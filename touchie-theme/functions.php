@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'TOUCHIE_VERSION', '1.0.0' );
+define( 'TOUCHIE_VERSION', '1.0.1' );
 define( 'TOUCHIE_DIR', get_template_directory() );
 define( 'TOUCHIE_URI', get_template_directory_uri() );
 
@@ -18,28 +18,19 @@ define( 'TOUCHIE_URI', get_template_directory_uri() );
  * Sets up theme defaults and registers support for various WordPress features.
  */
 function touchie_setup() {
-    // Make theme available for translation.
     load_theme_textdomain( 'touchie-theme', TOUCHIE_DIR . '/languages' );
-
-    // Add default posts and comments RSS feed links to head.
     add_theme_support( 'automatic-feed-links' );
-
-    // Let WordPress manage the document title.
     add_theme_support( 'title-tag' );
-
-    // Enable support for Post Thumbnails on posts and pages.
     add_theme_support( 'post-thumbnails' );
     set_post_thumbnail_size( 600, 600, true );
     add_image_size( 'touchie-product', 800, 800, true );
     add_image_size( 'touchie-hero', 1200, 800, true );
 
-    // Register Navigation Menus.
     register_nav_menus( array(
         'primary' => __( 'Menu Chính (Header)', 'touchie-theme' ),
         'footer'  => __( 'Menu Chân Trang (Footer)', 'touchie-theme' ),
     ) );
 
-    // Switch default core markup for search form, comment form, and comments to output valid HTML5.
     add_theme_support( 'html5', array(
         'search-form',
         'comment-form',
@@ -50,7 +41,6 @@ function touchie_setup() {
         'script',
     ) );
 
-    // Custom Logo Support
     add_theme_support( 'custom-logo', array(
         'height'      => 60,
         'width'       => 200,
@@ -58,11 +48,8 @@ function touchie_setup() {
         'flex-width'  => true,
     ) );
 
-    // Responsive embeds & Align Wide
     add_theme_support( 'responsive-embeds' );
     add_theme_support( 'align-wide' );
-
-    // WooCommerce Support
     add_theme_support( 'woocommerce' );
     add_theme_support( 'wc-product-gallery-zoom' );
     add_theme_support( 'wc-product-gallery-lightbox' );
@@ -70,17 +57,11 @@ function touchie_setup() {
 }
 add_action( 'after_setup_theme', 'touchie_setup' );
 
-/**
- * Set the content width in pixels, based on the theme's design and stylesheet.
- */
 function touchie_content_width() {
     $GLOBALS['content_width'] = apply_filters( 'touchie_content_width', 1200 );
 }
 add_action( 'after_setup_theme', 'touchie_content_width', 0 );
 
-/**
- * Register widget area.
- */
 function touchie_widgets_init() {
     register_sidebar( array(
         'name'          => __( 'Thanh bên Cẩm nang (Sidebar)', 'touchie-theme' ),
@@ -98,18 +79,64 @@ add_action( 'widgets_init', 'touchie_widgets_init' );
  * Enqueue scripts and styles.
  */
 function touchie_scripts() {
-    // Google Fonts (Cormorant Garamond & Plus Jakarta Sans)
+    // 1. Google Fonts: Cormorant Garamond, Fraunces & Plus Jakarta Sans
     wp_enqueue_style(
         'touchie-google-fonts',
-        'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap',
+        'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap',
         array(),
         null
     );
 
-    // Main Theme Stylesheet (Metadata + Base)
+    // 2. Tailwind CSS CDN
+    wp_enqueue_script(
+        'touchie-tailwind',
+        'https://cdn.tailwindcss.com',
+        array(),
+        '3.4.16',
+        false
+    );
+
+    // 3. Inline Tailwind Configuration with Boutique Palette & Typography
+    $tailwind_config = "
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            boutique: {
+              bg: '#FAF7F2',
+              card: '#FFFFFF',
+              dark: '#1C1917',
+              espresso: '#3D2B1F',
+              mocha: '#6B5344',
+              sand: '#F2ECE4',
+              gold: '#C5A880',
+              terracotta: '#C85A17',
+              terracotta_hover: '#AF4B0E',
+              amber: '#D9822B',
+              sage: '#7A8B7B',
+              lavender: '#8E7C93'
+            }
+          },
+          fontFamily: {
+            serif: ['\"Cormorant Garamond\"', 'Georgia', 'serif'],
+            display: ['\"Fraunces\"', 'Georgia', 'serif'],
+            sans: ['\"Plus Jakarta Sans\"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
+          },
+          boxShadow: {
+            'boutique-card': '0 10px 30px -5px rgba(61, 43, 31, 0.05), 0 2px 6px -1px rgba(61, 43, 31, 0.02)',
+            'boutique-hover': '0 20px 35px -8px rgba(61, 43, 31, 0.12), 0 4px 10px -2px rgba(61, 43, 31, 0.05)',
+            'boutique-drawer': '-10px 0 35px rgba(28, 25, 23, 0.15)'
+          }
+        }
+      }
+    };
+    ";
+    wp_add_inline_script( 'touchie-tailwind', $tailwind_config, 'after' );
+
+    // 4. Main Theme Stylesheet (Metadata + Base)
     wp_enqueue_style( 'touchie-style', get_stylesheet_uri(), array(), TOUCHIE_VERSION );
 
-    // Comprehensive Boutique CSS
+    // 5. Comprehensive Boutique CSS
     wp_enqueue_style(
         'touchie-main-css',
         TOUCHIE_URI . '/assets/css/main.css',
@@ -117,7 +144,7 @@ function touchie_scripts() {
         TOUCHIE_VERSION
     );
 
-    // Vanilla JavaScript Logic
+    // 6. Vanilla JavaScript Logic
     wp_enqueue_script(
         'touchie-main-js',
         TOUCHIE_URI . '/assets/js/main.js',
@@ -126,7 +153,7 @@ function touchie_scripts() {
         true
     );
 
-    // Localize Script for AJAX and Dynamic URLs
+    // 7. Localize Script for AJAX and Dynamic URLs
     wp_localize_script( 'touchie-main-js', 'touchieData', array(
         'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
         'nonce'     => wp_create_nonce( 'touchie_order_nonce' ),
@@ -147,7 +174,6 @@ function touchie_img( $filename ) {
 
 /**
  * Default Boutique Products Data
- * Provides reliable, rich fallback data matching Touchie Vietnam catalog
  */
 function touchie_get_default_products() {
     return array(
@@ -160,7 +186,6 @@ function touchie_get_default_products() {
             'price'       => 149000,
             'regular_price' => 199000,
             'image'       => touchie_img( 'warm-orange.png' ),
-            'mockup'      => touchie_img( 'warm-orange-mockup.png' ),
             'desc'        => 'Hương cam vàng mọng nước chín đượm, hòa quyện hương thông Siberi thanh mát và hổ phách ấm nồng. Thích hợp xua tan áp lực và làm mới không gian.',
             'top_note'    => 'Cam vàng chín mọng, vỏ quýt sấy khô, tinh dầu bưởi hồng',
             'top_desc'    => 'Mang lại cảm giác sảng khoái, xua tan căng thẳng mệt mỏi ngay tức thì.',
@@ -184,7 +209,6 @@ function touchie_get_default_products() {
             'price'       => 149000,
             'regular_price' => 199000,
             'image'       => touchie_img( 'creamy-butter.png' ),
-            'mockup'      => touchie_img( 'creamy-butter.png' ),
             'desc'        => 'Vị béo ngậy ngọt dịu của bơ hạt mỡ kết hợp vani Madagascar và hạnh nhân nướng. Êm ái, ấm cúng và vỗ về cảm xúc như bước vào tiệm bánh.',
             'top_note'    => 'Sữa tươi ấm, hạnh nhân nướng giòn',
             'top_desc'    => 'Cảm giác êm ái, thân thuộc như bước vào một tiệm bánh ngọt châu Âu.',
@@ -208,7 +232,6 @@ function touchie_get_default_products() {
             'price'       => 149000,
             'regular_price' => 199000,
             'image'       => touchie_img( 'orchid-veil.png' ),
-            'mockup'      => touchie_img( 'orchid-veil.png' ),
             'desc'        => 'Hương phong lan dại thanh khiết, quả lê tươi mọng kết hợp gỗ đàn hương Mysore trầm lắng. Tinh tế, thanh lọc tâm trí và thích hợp cho góc thiền/làm việc.',
             'top_note'    => 'Quả lê xanh mọng nước, sương mai buổi sớm',
             'top_desc'    => 'Gợi mở không gian tươi mát, thanh lọc khứu giác nhẹ nhàng.',
@@ -237,7 +260,6 @@ function touchie_ajax_submit_order() {
     $address  = isset( $_POST['address'] ) ? sanitize_text_field( $_POST['address'] ) : '';
     $note     = isset( $_POST['note'] ) ? sanitize_textarea_field( $_POST['note'] ) : '';
     $method   = isset( $_POST['method'] ) ? sanitize_text_field( $_POST['method'] ) : 'vietqr';
-    $cart     = isset( $_POST['cart'] ) ? (array) $_POST['cart'] : array();
     $total    = isset( $_POST['total'] ) ? intval( $_POST['total'] ) : 0;
 
     if ( empty( $name ) || empty( $phone ) || empty( $address ) ) {
@@ -246,7 +268,6 @@ function touchie_ajax_submit_order() {
 
     $order_id = 'TC' . wp_rand( 1000, 9999 );
 
-    // If WooCommerce is active, we can optionally create a WooCommerce order
     if ( class_exists( 'WC_Order' ) ) {
         try {
             $wc_order = wc_create_order();

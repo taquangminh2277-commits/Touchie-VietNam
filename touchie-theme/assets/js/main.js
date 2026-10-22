@@ -2,10 +2,10 @@
  * Touchie Vietnam Boutique - Main JavaScript
  * 
  * @package Touchie_Theme
- * @version 1.0.0
+ * @version 1.0.1
  */
 
-const TouchieApp = (function() {
+(function(window, document) {
     'use strict';
 
     // State Giỏ hàng
@@ -138,8 +138,8 @@ const TouchieApp = (function() {
             itemsEl.innerHTML = `
                 <div class="text-center py-10 space-y-3">
                     <span class="text-3xl block">🕯️</span>
-                    <p class="text-xs text-[#6B5344]">Giỏ hàng của bạn đang trống.</p>
-                    <a href="#collections" onclick="TouchieApp.closeDrawer()" class="inline-block text-[11px] uppercase tracking-wider text-[#C85A17] underline font-medium">Khám phá các mùi hương &rarr;</a>
+                    <p class="text-xs text-boutique-mocha">Giỏ hàng của bạn đang trống.</p>
+                    <a href="#collections" onclick="closeDrawer()" class="inline-block text-[11px] uppercase tracking-wider text-boutique-terracotta underline font-medium">Khám phá các mùi hương &rarr;</a>
                 </div>
             `;
             totalEl.textContent = '0₫';
@@ -147,7 +147,7 @@ const TouchieApp = (function() {
             if (progressText) progressText.innerHTML = 'Thêm 399.000₫ để nhận <b>Freeship toàn quốc</b>';
             if (shippingBadge) {
                 shippingBadge.textContent = 'Chưa đạt';
-                shippingBadge.className = 'font-semibold text-[#C85A17]';
+                shippingBadge.className = 'font-semibold text-boutique-terracotta';
             }
             return;
         }
@@ -157,24 +157,24 @@ const TouchieApp = (function() {
             const itemTotal = item.price * item.qty;
             total += itemTotal;
             return `
-                <div class="flex items-center justify-between gap-3 pb-3 border-b border-[#F2ECE4] text-xs">
-                    <div class="w-12 h-12 bg-[#FAF7F2] border border-[#F2ECE4] flex-shrink-0 overflow-hidden flex items-center justify-center">
+                <div class="flex items-center justify-between gap-3 pb-3 border-b border-boutique-sand text-xs">
+                    <div class="w-12 h-12 bg-boutique-bg border border-boutique-sand flex-shrink-0 overflow-hidden flex items-center justify-center">
                         ${item.img ? `<img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover">` : '<span class="text-lg">🕯️</span>'}
                     </div>
                     <div class="flex-1 min-w-0">
-                        <p class="font-medium text-[#1C1917] truncate">${item.name}</p>
-                        <p class="text-[#6B5344] text-[11px] mt-0.5">${item.price.toLocaleString('vi-VN')}₫</p>
+                        <p class="font-medium text-boutique-dark truncate">${item.name}</p>
+                        <p class="text-boutique-mocha text-[11px] mt-0.5">${item.price.toLocaleString('vi-VN')}₫</p>
                         
                         <div class="flex items-center gap-2 mt-1.5">
-                            <button type="button" onclick="TouchieApp.changeQty(${idx}, -1)" class="w-5 h-5 rounded border border-[#F2ECE4] bg-white text-[#1C1917] flex items-center justify-center hover:bg-[#F2ECE4] text-[11px]">-</button>
+                            <button type="button" onclick="changeQty(${idx}, -1)" class="w-5 h-5 rounded border border-boutique-sand bg-white text-boutique-dark flex items-center justify-center hover:bg-boutique-sand text-[11px]">-</button>
                             <span class="font-medium text-xs px-1">${item.qty}</span>
-                            <button type="button" onclick="TouchieApp.changeQty(${idx}, 1)" class="w-5 h-5 rounded border border-[#F2ECE4] bg-white text-[#1C1917] flex items-center justify-center hover:bg-[#F2ECE4] text-[11px]">+</button>
+                            <button type="button" onclick="changeQty(${idx}, 1)" class="w-5 h-5 rounded border border-boutique-sand bg-white text-boutique-dark flex items-center justify-center hover:bg-boutique-sand text-[11px]">+</button>
                         </div>
                     </div>
 
                     <div class="text-right flex flex-col items-end gap-1">
-                        <span class="font-semibold text-[#1C1917]">${itemTotal.toLocaleString('vi-VN')}₫</span>
-                        <button type="button" onclick="TouchieApp.removeFromCart(${idx})" class="text-[#6B5344] hover:text-red-600 text-sm p-1" title="Xóa món này">&times;</button>
+                        <span class="font-semibold text-boutique-dark">${itemTotal.toLocaleString('vi-VN')}₫</span>
+                        <button type="button" onclick="removeFromCart(${idx})" class="text-boutique-mocha hover:text-red-600 text-sm p-1" title="Xóa món này">&times;</button>
                     </div>
                 </div>
             `;
@@ -198,7 +198,7 @@ const TouchieApp = (function() {
             if (progressText) progressText.innerHTML = `Thêm <b>${remaining.toLocaleString('vi-VN')}₫</b> để nhận <b>Freeship toàn quốc</b>`;
             if (shippingBadge) {
                 shippingBadge.textContent = 'Còn thiếu';
-                shippingBadge.className = 'font-semibold text-[#C85A17]';
+                shippingBadge.className = 'font-semibold text-boutique-terracotta';
             }
         }
     }
@@ -244,7 +244,7 @@ const TouchieApp = (function() {
     // Interactive Mood Matcher
     function selectMood(type) {
         const themeUrl = typeof touchieData !== 'undefined' ? touchieData.themeUrl : '';
-        document.querySelectorAll('.mood-card').forEach(card => card.classList.remove('active-mood'));
+        document.querySelectorAll('.mood-card').forEach(card => card.classList.remove('ring-2', 'ring-boutique-terracotta', 'bg-boutique-sand/20'));
 
         const resultBox = document.getElementById('mood-result-box');
         const icon = document.getElementById('mood-res-icon');
@@ -254,7 +254,7 @@ const TouchieApp = (function() {
 
         if (type === 'warm-orange') {
             const card = document.getElementById('mood-card-1');
-            if (card) card.classList.add('active-mood');
+            if (card) card.classList.add('ring-2', 'ring-boutique-terracotta', 'bg-boutique-sand/20');
             if (icon) icon.textContent = '🍊';
             if (title) title.textContent = 'Nến Thơm Warm Orange (100gr)';
             if (desc) desc.textContent = 'Cam vàng ngọt mọng kết hợp gỗ thông và hổ phách — tiếp thêm nguồn năng lượng tích cực và ấm áp cho ngày mới.';
@@ -262,7 +262,7 @@ const TouchieApp = (function() {
             selectedMoodProduct = { name: 'Warm Orange (100gr)', price: 149000, img: themeUrl + '/assets/images/warm-orange.png' };
         } else if (type === 'creamy-butter') {
             const card = document.getElementById('mood-card-2');
-            if (card) card.classList.add('active-mood');
+            if (card) card.classList.add('ring-2', 'ring-boutique-terracotta', 'bg-boutique-sand/20');
             if (icon) icon.textContent = '🧁';
             if (title) title.textContent = 'Nến Thơm Creamy Butter (100gr)';
             if (desc) desc.textContent = 'Vani béo mịn và bánh nướng tươi — ôm ấp vỗ về tâm trí, đưa bạn vào giấc ngủ êm đềm như một cái ôm ấm.';
@@ -270,7 +270,7 @@ const TouchieApp = (function() {
             selectedMoodProduct = { name: 'Creamy Butter (100gr)', price: 149000, img: themeUrl + '/assets/images/creamy-butter.png' };
         } else if (type === 'orchid-veil') {
             const card = document.getElementById('mood-card-3');
-            if (card) card.classList.add('active-mood');
+            if (card) card.classList.add('ring-2', 'ring-boutique-terracotta', 'bg-boutique-sand/20');
             if (icon) icon.textContent = '🪻';
             if (title) title.textContent = 'Nến Thơm Orchid Veil (100gr)';
             if (desc) desc.textContent = 'Hoa lan tím đan xen gỗ đàn hương Mysore sâu lắng — tạo không gian tĩnh tại thuần khiết để làm việc sâu hoặc thư giãn.';
@@ -343,7 +343,7 @@ const TouchieApp = (function() {
             if (popQrBox) popQrBox.style.display = 'none';
         }
 
-        // Fire asynchronous background order notification to WordPress backend if available
+        // Fire asynchronous background order notification to WordPress backend
         if (typeof touchieData !== 'undefined' && touchieData.ajaxUrl) {
             const formData = new FormData();
             formData.append('action', 'touchie_submit_order');
@@ -381,7 +381,8 @@ const TouchieApp = (function() {
         renderCart();
     });
 
-    return {
+    // Expose both namespaces and global shortcuts
+    const TouchieApp = {
         toggleMobileNav,
         openDrawer,
         closeDrawer,
@@ -398,4 +399,22 @@ const TouchieApp = (function() {
         submitOrder,
         closeQrPopup
     };
-})();
+
+    window.TouchieApp = TouchieApp;
+    window.toggleMobileNav = toggleMobileNav;
+    window.openDrawer = openDrawer;
+    window.closeDrawer = closeDrawer;
+    window.addToCart = addToCart;
+    window.changeQty = changeQty;
+    window.removeFromCart = removeFromCart;
+    window.addBundle = addBundle;
+    window.renderCart = renderCart;
+    window.openQuickView = openQuickView;
+    window.closeQuickView = closeQuickView;
+    window.selectMood = selectMood;
+    window.addSelectedMoodToCart = addSelectedMoodToCart;
+    window.scrollToScentMatcher = scrollToScentMatcher;
+    window.submitOrder = submitOrder;
+    window.closeQrPopup = closeQrPopup;
+
+})(window, document);
