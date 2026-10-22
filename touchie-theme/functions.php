@@ -1,0 +1,281 @@
+<?php
+/**
+ * Touchie Vietnam Theme Functions & Definitions
+ *
+ * @package Touchie_Theme
+ * @version 1.0.0
+ */
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit; // Exit if accessed directly
+}
+
+define( 'TOUCHIE_VERSION', '1.0.0' );
+define( 'TOUCHIE_DIR', get_template_directory() );
+define( 'TOUCHIE_URI', get_template_directory_uri() );
+
+/**
+ * Sets up theme defaults and registers support for various WordPress features.
+ */
+function touchie_setup() {
+    // Make theme available for translation.
+    load_theme_textdomain( 'touchie-theme', TOUCHIE_DIR . '/languages' );
+
+    // Add default posts and comments RSS feed links to head.
+    add_theme_support( 'automatic-feed-links' );
+
+    // Let WordPress manage the document title.
+    add_theme_support( 'title-tag' );
+
+    // Enable support for Post Thumbnails on posts and pages.
+    add_theme_support( 'post-thumbnails' );
+    set_post_thumbnail_size( 600, 600, true );
+    add_image_size( 'touchie-product', 800, 800, true );
+    add_image_size( 'touchie-hero', 1200, 800, true );
+
+    // Register Navigation Menus.
+    register_nav_menus( array(
+        'primary' => __( 'Menu Chính (Header)', 'touchie-theme' ),
+        'footer'  => __( 'Menu Chân Trang (Footer)', 'touchie-theme' ),
+    ) );
+
+    // Switch default core markup for search form, comment form, and comments to output valid HTML5.
+    add_theme_support( 'html5', array(
+        'search-form',
+        'comment-form',
+        'comment-list',
+        'gallery',
+        'caption',
+        'style',
+        'script',
+    ) );
+
+    // Custom Logo Support
+    add_theme_support( 'custom-logo', array(
+        'height'      => 60,
+        'width'       => 200,
+        'flex-height' => true,
+        'flex-width'  => true,
+    ) );
+
+    // Responsive embeds & Align Wide
+    add_theme_support( 'responsive-embeds' );
+    add_theme_support( 'align-wide' );
+
+    // WooCommerce Support
+    add_theme_support( 'woocommerce' );
+    add_theme_support( 'wc-product-gallery-zoom' );
+    add_theme_support( 'wc-product-gallery-lightbox' );
+    add_theme_support( 'wc-product-gallery-slider' );
+}
+add_action( 'after_setup_theme', 'touchie_setup' );
+
+/**
+ * Set the content width in pixels, based on the theme's design and stylesheet.
+ */
+function touchie_content_width() {
+    $GLOBALS['content_width'] = apply_filters( 'touchie_content_width', 1200 );
+}
+add_action( 'after_setup_theme', 'touchie_content_width', 0 );
+
+/**
+ * Register widget area.
+ */
+function touchie_widgets_init() {
+    register_sidebar( array(
+        'name'          => __( 'Thanh bên Cẩm nang (Sidebar)', 'touchie-theme' ),
+        'id'            => 'sidebar-1',
+        'description'   => __( 'Khu vực hiển thị widget ở trang bài viết và cẩm nang.', 'touchie-theme' ),
+        'before_widget' => '<section id="%1$s" class="widget %2$s mb-8 p-6 bg-white border border-[#F2ECE4]">',
+        'after_widget'  => '</section>',
+        'before_title'  => '<h3 class="widget-title font-luxury text-xl text-[#1C1917] mb-4 pb-2 border-b border-[#F2ECE4]">',
+        'after_title'   => '</h3>',
+    ) );
+}
+add_action( 'widgets_init', 'touchie_widgets_init' );
+
+/**
+ * Enqueue scripts and styles.
+ */
+function touchie_scripts() {
+    // Google Fonts (Cormorant Garamond & Plus Jakarta Sans)
+    wp_enqueue_style(
+        'touchie-google-fonts',
+        'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap',
+        array(),
+        null
+    );
+
+    // Main Theme Stylesheet (Metadata + Base)
+    wp_enqueue_style( 'touchie-style', get_stylesheet_uri(), array(), TOUCHIE_VERSION );
+
+    // Comprehensive Boutique CSS
+    wp_enqueue_style(
+        'touchie-main-css',
+        TOUCHIE_URI . '/assets/css/main.css',
+        array( 'touchie-style' ),
+        TOUCHIE_VERSION
+    );
+
+    // Vanilla JavaScript Logic
+    wp_enqueue_script(
+        'touchie-main-js',
+        TOUCHIE_URI . '/assets/js/main.js',
+        array(),
+        TOUCHIE_VERSION,
+        true
+    );
+
+    // Localize Script for AJAX and Dynamic URLs
+    wp_localize_script( 'touchie-main-js', 'touchieData', array(
+        'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
+        'nonce'     => wp_create_nonce( 'touchie_order_nonce' ),
+        'themeUrl'  => TOUCHIE_URI,
+        'siteUrl'   => home_url( '/' ),
+        'isWc'      => class_exists( 'WooCommerce' ),
+        'currency'  => '₫',
+    ) );
+}
+add_action( 'wp_enqueue_scripts', 'touchie_scripts' );
+
+/**
+ * Helper: Get Asset Image URI
+ */
+function touchie_img( $filename ) {
+    return TOUCHIE_URI . '/assets/images/' . sanitize_file_name( $filename );
+}
+
+/**
+ * Default Boutique Products Data
+ * Provides reliable, rich fallback data matching Touchie Vietnam catalog
+ */
+function touchie_get_default_products() {
+    return array(
+        'warm-orange' => array(
+            'id'          => 'warm-orange',
+            'name'        => 'Warm Orange',
+            'sub_title'   => 'Hũ Thủy Tinh Hổ Phách 100gr',
+            'category'    => 'Citrus & Wood',
+            'badge'       => 'Bestseller',
+            'price'       => 149000,
+            'regular_price' => 199000,
+            'image'       => touchie_img( 'warm-orange.png' ),
+            'mockup'      => touchie_img( 'warm-orange-mockup.png' ),
+            'desc'        => 'Hương cam vàng mọng nước chín đượm, hòa quyện hương thông Siberi thanh mát và hổ phách ấm nồng. Thích hợp xua tan áp lực và làm mới không gian.',
+            'top_note'    => 'Cam vàng chín mọng, vỏ quýt sấy khô, tinh dầu bưởi hồng',
+            'top_desc'    => 'Mang lại cảm giác sảng khoái, xua tan căng thẳng mệt mỏi ngay tức thì.',
+            'heart_note'  => 'Nhựa thông Siberi mộc mạc, quế thanh thoang thoảng',
+            'heart_desc'  => 'Tạo chiều sâu ấm cúng, êm dịu lan tỏa khắp căn phòng.',
+            'base_note'   => 'Hổ phách vàng ấm nồng, gỗ tuyết tùng trầm ấm',
+            'base_desc'   => 'Lưu giữ dư vị bình yên bền bỉ nhiều giờ sau khi tắt nến.',
+            'burn_time'   => '15 giờ liên tục',
+            'room_size'   => '20 - 30m²',
+            'scent_strength' => '4/5',
+            'tag'         => 'Ấm áp & Tươi mới',
+            'mood_key'    => 'Cần Xua Tan Áp Lực',
+            'mood_icon'   => '🍊',
+        ),
+        'creamy-butter' => array(
+            'id'          => 'creamy-butter',
+            'name'        => 'Creamy Butter',
+            'sub_title'   => 'Hũ Thủy Tinh Hổ Phách 100gr',
+            'category'    => 'Gourmand & Vanilla',
+            'badge'       => 'Ngọt Dịu',
+            'price'       => 149000,
+            'regular_price' => 199000,
+            'image'       => touchie_img( 'creamy-butter.png' ),
+            'mockup'      => touchie_img( 'creamy-butter.png' ),
+            'desc'        => 'Vị béo ngậy ngọt dịu của bơ hạt mỡ kết hợp vani Madagascar và hạnh nhân nướng. Êm ái, ấm cúng và vỗ về cảm xúc như bước vào tiệm bánh.',
+            'top_note'    => 'Sữa tươi ấm, hạnh nhân nướng giòn',
+            'top_desc'    => 'Cảm giác êm ái, thân thuộc như bước vào một tiệm bánh ngọt châu Âu.',
+            'heart_note'  => 'Bơ hạt mỡ béo mịn, vỏ bánh nướng thơm lừng',
+            'heart_desc'  => 'Vỗ về cảm xúc, thích hợp đốt vào những buổi tối mát mẻ hoặc ngày mưa.',
+            'base_note'   => 'Vani hạt Madagascar, đường nâu caramel dịu nhẹ',
+            'base_desc'   => 'Dư vị ngọt ngào êm ái ru bạn vào giấc ngủ ngon sâu.',
+            'burn_time'   => '15 giờ liên tục',
+            'room_size'   => '25 - 35m²',
+            'scent_strength' => '5/5',
+            'tag'         => 'Ngọt ngào & Vỗ về',
+            'mood_key'    => 'Cần Vỗ Về Ngọt Ngào',
+            'mood_icon'   => '🧁',
+        ),
+        'orchid-veil' => array(
+            'id'          => 'orchid-veil',
+            'name'        => 'Orchid Veil',
+            'sub_title'   => 'Hũ Thủy Tinh Hổ Phách 100gr',
+            'category'    => 'Floral & Sandalwood',
+            'badge'       => 'Thư Giãn',
+            'price'       => 149000,
+            'regular_price' => 199000,
+            'image'       => touchie_img( 'orchid-veil.png' ),
+            'mockup'      => touchie_img( 'orchid-veil.png' ),
+            'desc'        => 'Hương phong lan dại thanh khiết, quả lê tươi mọng kết hợp gỗ đàn hương Mysore trầm lắng. Tinh tế, thanh lọc tâm trí và thích hợp cho góc thiền/làm việc.',
+            'top_note'    => 'Quả lê xanh mọng nước, sương mai buổi sớm',
+            'top_desc'    => 'Gợi mở không gian tươi mát, thanh lọc khứu giác nhẹ nhàng.',
+            'heart_note'  => 'Hoa phong lan dại, linh lan trắng thuần khiết',
+            'heart_desc'  => 'Mang lại vẻ quý phái sang trọng, giúp đầu óc thư thái và tập trung.',
+            'base_note'   => 'Gỗ đàn hương Mysore cổ thụ, xạ hương sạch',
+            'base_desc'   => 'Nốt gỗ tĩnh tại, hoàn hảo cho góc thiền định, đọc sách hoặc yoga.',
+            'burn_time'   => '15 giờ liên tục',
+            'room_size'   => '20 - 28m²',
+            'scent_strength' => '4/5',
+            'tag'         => 'Thanh khiết & Tĩnh tại',
+            'mood_key'    => 'Cần Tĩnh Lặng & Tập Trung',
+            'mood_icon'   => '🪻',
+        ),
+    );
+}
+
+/**
+ * Handle Fast Express Order AJAX
+ */
+function touchie_ajax_submit_order() {
+    check_ajax_referer( 'touchie_order_nonce', 'nonce' );
+
+    $name     = isset( $_POST['name'] ) ? sanitize_text_field( $_POST['name'] ) : '';
+    $phone    = isset( $_POST['phone'] ) ? sanitize_text_field( $_POST['phone'] ) : '';
+    $address  = isset( $_POST['address'] ) ? sanitize_text_field( $_POST['address'] ) : '';
+    $note     = isset( $_POST['note'] ) ? sanitize_textarea_field( $_POST['note'] ) : '';
+    $method   = isset( $_POST['method'] ) ? sanitize_text_field( $_POST['method'] ) : 'vietqr';
+    $cart     = isset( $_POST['cart'] ) ? (array) $_POST['cart'] : array();
+    $total    = isset( $_POST['total'] ) ? intval( $_POST['total'] ) : 0;
+
+    if ( empty( $name ) || empty( $phone ) || empty( $address ) ) {
+        wp_send_json_error( array( 'message' => 'Vui lòng cung cấp đầy đủ thông tin giao hàng.' ) );
+    }
+
+    $order_id = 'TC' . wp_rand( 1000, 9999 );
+
+    // If WooCommerce is active, we can optionally create a WooCommerce order
+    if ( class_exists( 'WC_Order' ) ) {
+        try {
+            $wc_order = wc_create_order();
+            $wc_order->set_address( array(
+                'first_name' => $name,
+                'phone'      => $phone,
+                'address_1'  => $address,
+            ), 'billing' );
+            $wc_order->set_address( array(
+                'first_name' => $name,
+                'phone'      => $phone,
+                'address_1'  => $address,
+            ), 'shipping' );
+            $wc_order->set_customer_note( $note );
+            $wc_order->set_payment_method( $method === 'vietqr' ? 'bacs' : 'cod' );
+            $wc_order->set_payment_method_title( $method === 'vietqr' ? 'Chuyển khoản VietQR' : 'Thanh toán COD' );
+            $wc_order->set_total( $total );
+            $wc_order->calculate_totals();
+            $wc_order->update_status( 'processing', __( 'Khách đặt đơn nhanh từ theme Touchie Vietnam', 'touchie-theme' ) );
+            $order_id = 'TC' . $wc_order->get_id();
+        } catch ( Exception $e ) {
+            // Fallback gracefully
+        }
+    }
+
+    wp_send_json_success( array(
+        'order_id' => $order_id,
+        'message'  => 'Đặt hàng thành công! Đội ngũ Touchie sẽ liên hệ với bạn trong ít phút.',
+    ) );
+}
+add_action( 'wp_ajax_touchie_submit_order', 'touchie_ajax_submit_order' );
+add_action( 'wp_ajax_nopriv_touchie_submit_order', 'touchie_ajax_submit_order' );
