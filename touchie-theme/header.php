@@ -39,23 +39,23 @@
         </div>
 
         <!-- Left: Navigation Links (Desktop) -->
-        <nav class="hidden lg:flex items-center gap-8 touchie-nav-links">
+        <nav class="hidden lg:flex items-center gap-7 touchie-nav-links">
             <?php
             if ( has_nav_menu( 'primary' ) ) {
                 wp_nav_menu( array(
                     'theme_location' => 'primary',
                     'container'      => false,
-                    'menu_class'     => 'flex items-center gap-8',
+                    'menu_class'     => 'flex items-center gap-7',
                     'fallback_cb'    => false,
                 ) );
             } else {
                 ?>
-                <a href="<?php echo esc_url( home_url( '/#collections' ) ); ?>" class="nav-link">Bộ Sưu Tập</a>
+                <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="nav-link">Cửa Hàng</a>
                 <a href="<?php echo esc_url( home_url( '/#fragrance-pyramid' ) ); ?>" class="nav-link">3 Tầng Hương</a>
-                <a href="<?php echo esc_url( home_url( '/#scent-matcher' ) ); ?>" class="nav-link">Chọn Mùi Hương</a>
-                <a href="<?php echo esc_url( home_url( '/#giftsets' ) ); ?>" class="nav-link">Set Quà Tặng</a>
-                <a href="<?php echo esc_url( home_url( '/#care-guide' ) ); ?>" class="nav-link">Cẩm Nang Đốt Nến</a>
-                <a href="<?php echo esc_url( home_url( '/#philosophy' ) ); ?>" class="nav-link">Về Touchie</a>
+                <a href="<?php echo esc_url( home_url( '/quay-chon-huong/' ) ); ?>" class="nav-link">Chọn Mùi Hương</a>
+                <a href="<?php echo esc_url( home_url( '/qua-tang-doanh-nghiep/' ) ); ?>" class="nav-link">Quà Doanh Nghiệp</a>
+                <a href="<?php echo esc_url( home_url( '/ve-touchie/' ) ); ?>" class="nav-link">Về Touchie</a>
+                <a href="<?php echo esc_url( home_url( '/lien-he/' ) ); ?>" class="nav-link">Liên Hệ</a>
                 <?php
             }
             ?>
@@ -109,12 +109,12 @@
                 <button onclick="TouchieApp.toggleMobileNav()" class="text-[#6B5344] hover:text-[#1C1917] text-2xl p-1" aria-label="<?php esc_attr_e( 'Đóng menu', 'touchie-theme' ); ?>">&times;</button>
             </div>
             <nav class="flex flex-col gap-5 py-6">
-                <a href="<?php echo esc_url( home_url( '/#collections' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17]">✦ Bộ Sưu Tập Nến</a>
-                <a href="<?php echo esc_url( home_url( '/#fragrance-pyramid' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17]">✦ 3 Tầng Hương Độc Bản</a>
-                <a href="<?php echo esc_url( home_url( '/#scent-matcher' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17]">✦ Tìm Hương Theo Tâm Trạng</a>
-                <a href="<?php echo esc_url( home_url( '/#giftsets' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17]">✦ Set Quà Tặng Trio</a>
-                <a href="<?php echo esc_url( home_url( '/#care-guide' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17]">✦ Cẩm Nang Đốt Nến</a>
-                <a href="<?php echo esc_url( home_url( '/#philosophy' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17]">✦ Câu Chuyện Thương Hiệu</a>
+                <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17]">✦ Cửa Hàng Nến Thơm</a>
+                <a href="<?php echo esc_url( home_url( '/quay-chon-huong/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17]">✦ Quầy Chọn Hương Theo Tâm Trạng</a>
+                <a href="<?php echo esc_url( home_url( '/qua-tang-doanh-nghiep/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17]">✦ Quà Tặng Doanh Nghiệp (B2B)</a>
+                <a href="<?php echo esc_url( home_url( '/ve-touchie/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17]">✦ Câu Chuyện Thương Hiệu</a>
+                <a href="<?php echo esc_url( home_url( '/cam-nang/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17]">✦ Cẩm Nang Đốt Nến</a>
+                <a href="<?php echo esc_url( home_url( '/lien-he/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17]">✦ Liên Hệ & Hỗ Trợ</a>
             </nav>
         </div>
         <div class="border-t border-[#F2ECE4] pt-6 text-xs text-[#6B5344] space-y-2">

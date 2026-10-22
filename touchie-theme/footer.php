@@ -29,11 +29,11 @@
         <div class="space-y-3">
             <h4 class="text-xs uppercase tracking-widest text-white font-medium">Danh mục sản phẩm</h4>
             <ul class="space-y-2 text-white/60">
-                <li><a href="<?php echo esc_url( home_url( '/#collections' ) ); ?>" class="hover:text-white transition-colors">Nến thơm Warm Orange 100gr</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/#collections' ) ); ?>" class="hover:text-white transition-colors">Nến thơm Creamy Butter 100gr</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/#collections' ) ); ?>" class="hover:text-white transition-colors">Nến thơm Orchid Veil 100gr</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/#giftsets' ) ); ?>" class="hover:text-white transition-colors">The Signature Trio Giftset (499k)</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/#care-guide' ) ); ?>" class="hover:text-white transition-colors">Phụ kiện & Cẩm nang đốt nến</a></li>
+                <li><a href="<?php echo esc_url( home_url( '/product/warm-orange/' ) ); ?>" class="hover:text-white transition-colors">Nến thơm Warm Orange 100gr</a></li>
+                <li><a href="<?php echo esc_url( home_url( '/product/creamy-butter/' ) ); ?>" class="hover:text-white transition-colors">Nến thơm Creamy Butter 100gr</a></li>
+                <li><a href="<?php echo esc_url( home_url( '/product/orchid-veil/' ) ); ?>" class="hover:text-white transition-colors">Nến thơm Orchid Veil 100gr</a></li>
+                <li><a href="<?php echo esc_url( home_url( '/product/giftset-trio/' ) ); ?>" class="hover:text-white transition-colors">The Signature Trio Giftset (499k)</a></li>
+                <li><a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="hover:text-white transition-colors">Xem tất cả sản phẩm &rarr;</a></li>
             </ul>
         </div>
 
@@ -41,10 +41,10 @@
         <div class="space-y-3">
             <h4 class="text-xs uppercase tracking-widest text-white font-medium">Chính sách mua hàng</h4>
             <ul class="space-y-2 text-white/60">
-                <li><span class="hover:text-white cursor-pointer">Đổi mới 100% nếu nứt vỡ khi vận chuyển</span></li>
-                <li><span class="hover:text-white cursor-pointer">Miễn phí vận chuyển cho đơn từ 399.000₫</span></li>
-                <li><span class="hover:text-white cursor-pointer">Tặng kèm thiệp viết tay theo yêu cầu</span></li>
-                <li><span class="hover:text-white cursor-pointer">Cam kết bấc cotton nguyên chất không khói đen</span></li>
+                <li><a href="<?php echo esc_url( home_url( '/chinh-sach-doi-tra/' ) ); ?>" class="hover:text-white transition-colors">Đổi mới 100% nếu nứt vỡ khi vận chuyển</a></li>
+                <li><a href="<?php echo esc_url( home_url( '/chinh-sach-giao-hang/' ) ); ?>" class="hover:text-white transition-colors">Miễn phí vận chuyển cho đơn từ 399.000₫</a></li>
+                <li><a href="<?php echo esc_url( home_url( '/chinh-sach-bao-mat/' ) ); ?>" class="hover:text-white transition-colors">Chính sách bảo mật thông tin</a></li>
+                <li><a href="<?php echo esc_url( home_url( '/dieu-khoan-dich-vu/' ) ); ?>" class="hover:text-white transition-colors">Điều khoản dịch vụ & mua bán</a></li>
             </ul>
         </div>
 
@@ -54,7 +54,7 @@
             <p class="text-white/60">Xưởng thủ công: TP. Hồ Chí Minh & Hà Nội, Việt Nam</p>
             <p class="text-white/60">Hotline / Zalo: <a href="tel:0912345678" class="text-white font-medium hover:underline">0912 345 678</a></p>
             <p class="text-white/60">Email: <a href="mailto:boutique@touchievietnam.com" class="text-white hover:underline">boutique@touchievietnam.com</a></p>
-            <p class="text-white/60">Giờ hoạt động: 08:30 - 21:30 hàng ngày</p>
+            <p class="text-white/60"><a href="<?php echo esc_url( home_url( '/lien-he/' ) ); ?>" class="text-[#C85A17] hover:underline font-medium">Xem bản đồ & gửi yêu cầu &rarr;</a></p>
         </div>
 
     </div>
