@@ -10,9 +10,38 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'TOUCHIE_VERSION', '1.0.1' );
+define( 'TOUCHIE_VERSION', '1.0.3' );
 define( 'TOUCHIE_DIR', get_template_directory() );
 define( 'TOUCHIE_URI', get_template_directory_uri() );
+
+/**
+ * Ensure WooCommerce store is live (disable Coming Soon mode) & Permalinks adhere to Sitemap
+ */
+function touchie_live_site_sync() {
+    // 1. Force Disable WooCommerce Coming Soon mode permanently
+    if ( get_option( 'woocommerce_coming_soon' ) !== 'no' ) {
+        update_option( 'woocommerce_coming_soon', 'no' );
+    }
+    if ( get_option( 'woocommerce_store_pages_only' ) !== 'no' ) {
+        update_option( 'woocommerce_store_pages_only', 'no' );
+    }
+
+    // 2. Align WooCommerce permalinks with SITEMAP.md (/san-pham/ and /danh-muc/)
+    $wc_permalinks = get_option( 'woocommerce_permalinks', array() );
+    if ( ! isset( $wc_permalinks['product_base'] ) || $wc_permalinks['product_base'] !== '/san-pham' ) {
+        $wc_permalinks['product_base']   = '/san-pham';
+        $wc_permalinks['category_base']  = 'danh-muc';
+        $wc_permalinks['tag_base']       = 'the-san-pham';
+        update_option( 'woocommerce_permalinks', $wc_permalinks );
+        flush_rewrite_rules( false );
+    }
+}
+add_action( 'init', 'touchie_live_site_sync' );
+
+// Absolute filter bypass for WooCommerce 9+ Coming Soon mode
+add_filter( 'woocommerce_is_store_coming_soon', '__return_false', 999 );
+add_filter( 'woocommerce_coming_soon_exclude', '__return_true', 999 );
+
 
 /**
  * Sets up theme defaults and registers support for various WordPress features.

@@ -76,22 +76,27 @@
             ?>
         </div>
 
-        <!-- Right: Action Icons & Cart -->
-        <div class="header-actions flex items-center gap-3 sm:gap-5">
-            <button onclick="TouchieApp.scrollToScentMatcher()" class="text-xs uppercase tracking-wider text-[#6B5344] hover:text-[#C85A17] transition-colors hidden sm:flex items-center gap-1.5">
+        <!-- Right: Action Icons & Cart & CTA -->
+        <div class="header-actions flex items-center gap-2.5 sm:gap-4">
+            <button onclick="TouchieApp.scrollToScentMatcher()" class="text-xs uppercase tracking-wider text-[#6B5344] hover:text-[#C85A17] transition-colors hidden md:flex items-center gap-1.5">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                 </svg>
-                <span class="hidden md:inline">Tìm Mùi Hương</span>
+                <span>Tìm Hương</span>
             </button>
 
-            <button onclick="TouchieApp.openDrawer()" aria-label="<?php esc_attr_e( 'Mở giỏ hàng', 'touchie-theme' ); ?>" class="touchie-cart-btn relative p-2 text-[#1C1917] hover:text-[#C85A17] transition-colors flex items-center gap-2 bg-[#F2ECE4]/60 hover:bg-[#F2ECE4] px-3.5 py-2 rounded-full border border-[#F2ECE4]">
+            <button onclick="TouchieApp.openDrawer()" aria-label="<?php esc_attr_e( 'Mở giỏ hàng', 'touchie-theme' ); ?>" class="touchie-cart-btn relative p-2 text-[#1C1917] hover:text-[#C85A17] transition-colors flex items-center gap-2 bg-[#F2ECE4]/60 hover:bg-[#F2ECE4] px-3 sm:px-3.5 py-2 rounded-full border border-[#F2ECE4]">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
                 </svg>
-                <span class="text-[11px] font-medium tracking-wider uppercase hidden sm:inline">Giỏ hàng</span>
+                <span class="text-[11px] font-medium tracking-wider uppercase hidden sm:inline">Giỏ</span>
                 <span id="cart-count-badge" class="bg-[#C85A17] text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
             </button>
+
+            <!-- Boutique CTA Button per SITEMAP.md -->
+            <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="inline-flex items-center justify-center bg-[#1C1917] hover:bg-[#C85A17] text-white text-[11px] uppercase tracking-[0.2em] font-medium px-4 sm:px-5 py-2.5 transition-all duration-300 shadow-sm hover:shadow-md rounded-sm">
+                Mua Ngay
+            </a>
         </div>
 
     </div>

@@ -29,10 +29,10 @@
         <div class="space-y-3">
             <h4 class="text-xs uppercase tracking-widest text-white font-medium">Danh mục sản phẩm</h4>
             <ul class="space-y-2 text-white/60">
-                <li><a href="<?php echo esc_url( home_url( '/product/warm-orange/' ) ); ?>" class="hover:text-white transition-colors">Nến thơm Warm Orange 100gr</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/product/creamy-butter/' ) ); ?>" class="hover:text-white transition-colors">Nến thơm Creamy Butter 100gr</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/product/orchid-veil/' ) ); ?>" class="hover:text-white transition-colors">Nến thơm Orchid Veil 100gr</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/product/giftset-trio/' ) ); ?>" class="hover:text-white transition-colors">The Signature Trio Giftset (499k)</a></li>
+                <li><a href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" class="hover:text-white transition-colors">Nến thơm Warm Orange 100gr</a></li>
+                <li><a href="<?php echo esc_url( home_url( '/san-pham/creamy-butter/' ) ); ?>" class="hover:text-white transition-colors">Nến thơm Creamy Butter 100gr</a></li>
+                <li><a href="<?php echo esc_url( home_url( '/san-pham/orchid-veil/' ) ); ?>" class="hover:text-white transition-colors">Nến thơm Orchid Veil 100gr</a></li>
+                <li><a href="<?php echo esc_url( home_url( '/san-pham/giftset-trio/' ) ); ?>" class="hover:text-white transition-colors">The Signature Trio Giftset (499k)</a></li>
                 <li><a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="hover:text-white transition-colors">Xem tất cả sản phẩm &rarr;</a></li>
             </ul>
         </div>

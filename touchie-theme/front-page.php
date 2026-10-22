@@ -28,36 +28,40 @@ $products = touchie_get_default_products();
                 </div>
 
                 <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-luxury font-light text-[#1C1917] leading-[1.08]">
-                    Nghệ thuật khứu giác & những cái chạm <span class="italic font-normal text-[#C85A17]">ấm áp</span>.
+                    Chạm vào bình yên <span class="italic font-normal text-[#C85A17]">sau một ngày dài</span>.
                 </h1>
 
                 <p class="text-sm md:text-base text-[#6B5344] max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
                     Được đổ tay thủ công từ 100% sáp cọ và sáp đậu nành thiên nhiên. Sự hòa quyện tinh tế giữa tinh dầu cao cấp nhập khẩu và thảo mộc thuần Việt — đưa không gian sống của bạn chạm tới sự thư thái tuyệt đối.
                 </p>
 
-                <!-- CTA Action Buttons -->
+                <!-- CTA Action Buttons per SITEMAP.md -->
                 <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                    <a href="#collections" class="inline-flex items-center justify-center bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-[0.2em] font-medium px-8 py-4 transition-all duration-300 shadow-md hover:shadow-lg rounded-sm">
-                        Khám Phá Bộ Sưu Tập
+                    <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="inline-flex items-center justify-center bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-[0.2em] font-medium px-8 py-4 transition-all duration-300 shadow-md hover:shadow-lg rounded-sm">
+                        Khám Phá Mùi Hương
                     </a>
-                    <a href="#giftsets" class="inline-flex items-center justify-center border border-[#1C1917]/40 hover:border-[#1C1917] bg-white/60 hover:bg-white text-[#1C1917] text-xs uppercase tracking-[0.2em] font-medium px-8 py-4 transition-all duration-300 rounded-sm">
-                        Set Quà Tặng Trio (499k) &rarr;
+                    <a href="<?php echo esc_url( home_url( '/san-pham/giftset-trio/' ) ); ?>" class="inline-flex items-center justify-center border border-[#1C1917]/40 hover:border-[#1C1917] bg-white/60 hover:bg-white text-[#1C1917] text-xs uppercase tracking-[0.2em] font-medium px-8 py-4 transition-all duration-300 rounded-sm">
+                        Đặt Set Quà 499k &rarr;
                     </a>
                 </div>
 
-                <!-- Trust Badges -->
-                <div class="pt-8 border-t border-[#F2ECE4]/80 grid grid-cols-3 gap-4 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
+                <!-- Brand Trust: 4 Trụ Cột per SITEMAP.md -->
+                <div class="pt-8 border-t border-[#F2ECE4]/80 grid grid-cols-2 sm:grid-cols-4 gap-4 max-w-xl mx-auto lg:mx-0 text-center lg:text-left">
                     <div>
                         <p class="font-luxury text-xl text-[#1C1917]">100%</p>
                         <p class="text-[10px] uppercase tracking-wider text-[#6B5344] mt-0.5">Sáp Cọ & Đậu Nành</p>
+                    </div>
+                    <div>
+                        <p class="font-luxury text-xl text-[#1C1917]">Khói Sạch</p>
+                        <p class="text-[10px] uppercase tracking-wider text-[#6B5344] mt-0.5">An Toàn Tuyệt Đối</p>
                     </div>
                     <div>
                         <p class="font-luxury text-xl text-[#1C1917]">15 Giờ</p>
                         <p class="text-[10px] uppercase tracking-wider text-[#6B5344] mt-0.5">Thời Gian Cháy Sạch</p>
                     </div>
                     <div>
-                        <p class="font-luxury text-xl text-[#1C1917]">IFRA Safe</p>
-                        <p class="text-[10px] uppercase tracking-wider text-[#6B5344] mt-0.5">Tinh Dầu Chuẩn Quốc Tế</p>
+                        <p class="font-luxury text-xl text-[#1C1917]">Mộc Tự Nhiên</p>
+                        <p class="text-[10px] uppercase tracking-wider text-[#6B5344] mt-0.5">Cam Sấy & Thảo Mộc</p>
                     </div>
                 </div>
             </div>
