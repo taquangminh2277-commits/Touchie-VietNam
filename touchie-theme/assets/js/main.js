@@ -336,7 +336,7 @@
 
         if (payMethod === 'vietqr') {
             const bankId = 'MB';
-            const accountNo = '0912345678';
+            const accountNo = '0385315581';
             const desc = encodeURIComponent(`TOUCHIE ${orderId} ${phone}`);
             const qrUrl = `https://img.vietqr.io/image/${bankId}-${accountNo}-compact.png?amount=${totalAmount}&addInfo=${desc}&accountName=TOUCHIE%20VIETNAM`;
             if (popQrImg) popQrImg.src = qrUrl;

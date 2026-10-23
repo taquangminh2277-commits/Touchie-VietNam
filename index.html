@@ -5,7 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Touchie Vietnam Boutique | Nến Thơm Sáp Thực Vật & Nghệ Thuật Khứu Giác</title>
   
-  <!-- Favicon / Meta -->
+  <!-- Favicon / Site Icon -->
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/src/assets/images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/src/assets/images/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <meta name="description" content="Touchie Vietnam Boutique - Thương hiệu nến thơm thực vật thủ công và tinh dầu tỏa hương cao cấp theo phong cách The Candleholic. 100% sáp cọ và đậu nành tự nhiên, an toàn sức khỏe.">
 
   <!-- Google Fonts: Cormorant Garamond, Fraunces & Plus Jakarta Sans -->
@@ -55,6 +59,25 @@
       background-color: #FAF7F2;
       color: #1C1917;
       font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    h1 {
+      font-size: clamp(2.25rem, 5vw, 4.25rem);
+      line-height: 1.08;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    h2 {
+      font-size: clamp(1.85rem, 3.5vw, 3rem);
+      line-height: 1.2;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    h3 {
+      font-size: clamp(1.25rem, 2vw, 1.75rem);
+      line-height: 1.3;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+    }
+    h4 {
+      font-size: 1.125rem;
+      line-height: 1.4;
     }
     .font-luxury {
       font-family: 'Cormorant Garamond', serif;
@@ -135,7 +158,7 @@
 
       <!-- Center: Brand Logo (Retro Curved Font chuẩn thương hiệu) -->
       <a href="#" class="text-center group flex items-center justify-center py-1">
-        <img src="src/assets/images/touchie-logo-dark.png" alt="Touchie Vietnam" class="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+        <img src="src/assets/images/touchie-logo-dark.png" alt="Touchie Vietnam" height="44" style="height: 44px; max-height: 44px; width: auto; max-width: 180px; object-fit: contain;" class="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
       </a>
 
       <!-- Right: Action Icons & Cart -->
@@ -178,8 +201,8 @@
         </nav>
       </div>
       <div class="border-t border-boutique-sand pt-6 text-xs text-boutique-mocha space-y-2">
-        <p>Hotline / Zalo: <span class="font-medium text-boutique-dark">0912 345 678</span></p>
-        <p>Email: boutique@touchievietnam.com</p>
+        <p>Hotline / Zalo: <a href="tel:0385315581" class="font-medium text-boutique-dark">0385 315 581</a></p>
+        <p>Email: <a href="mailto:touchie.vn@gmail.com" class="hover:underline">touchie.vn@gmail.com</a></p>
       </div>
     </div>
   </div>
@@ -194,7 +217,7 @@
       <!-- Cột Trái: Text Typography Sang Trọng -->
       <div class="lg:col-span-7 text-center lg:text-left space-y-6">
         <div class="inline-flex items-center gap-2 px-3 py-1 bg-boutique-sand rounded-full border border-boutique-sand text-[11px] font-medium tracking-[0.25em] uppercase text-boutique-terracotta">
-          <span class="w-1.5 h-1.5 rounded-full bg-boutique-terracotta animate-pulse"></span>
+          <span class="w-1.5 h-1.5 rounded-full bg-boutique-terracotta"></span>
           Artisanal Botanical Candles
         </div>
 
@@ -254,7 +277,7 @@
             <div class="pt-4 flex items-center justify-between">
               <div>
                 <p class="text-[10px] tracking-widest uppercase text-boutique-mocha">Hũ Thủy Tinh Hổ Phách 100gr</p>
-                <h3 class="font-luxury text-xl font-medium text-boutique-dark">Warm Orange</h3>
+                <p class="font-luxury text-xl font-medium text-boutique-dark">Warm Orange</p>
               </div>
               <div class="text-right">
                 <span class="text-xs font-semibold text-boutique-terracotta">149.000₫</span>
@@ -277,6 +300,7 @@
   <!-- ==================== 4. 4 TRỤ CỘT CHẤT LƯỢNG (BRAND PHILOSOPHY & BOTANICAL TRUST) ==================== -->
   <section class="py-14 bg-white border-b border-boutique-sand">
     <div class="max-w-7xl mx-auto px-6">
+      <h2 class="sr-only">Cam kết chất lượng & Độc bản Touchie Vietnam</h2>
       <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
         
         <div class="flex flex-col items-center text-center p-4">
@@ -591,8 +615,8 @@
   </section>
 
   <!-- ==================== 7. TÌM HƯƠNG THEO TÂM TRẠNG (INTERACTIVE MOOD MATCHER) ==================== -->
-  <section id="scent-matcher" class="py-20 bg-boutique-sand/40 border-b border-boutique-sand">
-    <div class="max-w-4xl mx-auto px-6 text-center">
+  <section id="scent-matcher" class="py-20 md:py-24 bg-boutique-sand/40 border-b border-boutique-sand">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
       <span class="text-[11px] uppercase tracking-[0.3em] text-boutique-terracotta font-medium">Interactive Scent Concierge</span>
       <h2 class="text-3xl md:text-5xl font-luxury font-normal text-boutique-dark mt-2">
         Hôm Nay Tâm Trạng Bạn Cần Gì Nhất?
@@ -602,33 +626,39 @@
       </p>
 
       <!-- 3 Lựa chọn tâm trạng 1 chạm -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-10 text-left">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mt-10 text-left">
         
-        <div onclick="selectMood('warm-orange')" id="mood-card-1" class="mood-card cursor-pointer bg-white p-6 border-2 border-boutique-sand hover:border-boutique-terracotta transition-all shadow-sm">
-          <div class="text-3xl mb-3">🍊</div>
-          <h3 class="font-luxury text-xl text-boutique-dark font-medium">Cần Xua Tan Áp Lực</h3>
-          <p class="text-xs text-boutique-mocha mt-1.5 font-light">Sau một ngày dài mệt mỏi, cần năng lượng ấm áp, sảng khoái và thư giãn tinh thần.</p>
-          <div class="mt-4 pt-3 border-t border-boutique-sand flex items-center justify-between text-xs">
+        <div onclick="selectMood('warm-orange')" id="mood-card-1" class="mood-card cursor-pointer bg-white p-6 sm:p-7 border-2 border-boutique-sand hover:border-boutique-terracotta transition-all shadow-sm flex flex-col justify-between h-full">
+          <div>
+            <div class="text-3xl mb-3">🍊</div>
+            <h3 class="font-luxury text-xl text-boutique-dark font-medium">Cần Xua Tan Áp Lực</h3>
+            <p class="text-xs text-boutique-mocha mt-1.5 font-light leading-relaxed">Sau một ngày dài mệt mỏi, cần năng lượng ấm áp, sảng khoái và thư giãn tinh thần.</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-boutique-sand flex items-center justify-between text-xs">
             <span class="text-boutique-terracotta font-medium">Gợi ý: Warm Orange</span>
             <span class="text-boutique-dark">&rarr;</span>
           </div>
         </div>
 
-        <div onclick="selectMood('creamy-butter')" id="mood-card-2" class="mood-card cursor-pointer bg-white p-6 border-2 border-boutique-sand hover:border-boutique-amber transition-all shadow-sm">
-          <div class="text-3xl mb-3">🧁</div>
-          <h3 class="font-luxury text-xl text-boutique-dark font-medium">Cần Vỗ Về Ngọt Ngào</h3>
-          <p class="text-xs text-boutique-mocha mt-1.5 font-light">Muốn một góc phòng êm ái, hương bánh nướng ngậy thơm ru êm và chuẩn bị giấc ngủ ngon.</p>
-          <div class="mt-4 pt-3 border-t border-boutique-sand flex items-center justify-between text-xs">
+        <div onclick="selectMood('creamy-butter')" id="mood-card-2" class="mood-card cursor-pointer bg-white p-6 sm:p-7 border-2 border-boutique-sand hover:border-boutique-amber transition-all shadow-sm flex flex-col justify-between h-full">
+          <div>
+            <div class="text-3xl mb-3">🧁</div>
+            <h3 class="font-luxury text-xl text-boutique-dark font-medium">Cần Vỗ Về Ngọt Ngào</h3>
+            <p class="text-xs text-boutique-mocha mt-1.5 font-light leading-relaxed">Muốn một góc phòng êm ái, hương bánh nướng ngậy thơm ru êm và chuẩn bị giấc ngủ ngon.</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-boutique-sand flex items-center justify-between text-xs">
             <span class="text-boutique-amber font-medium">Gợi ý: Creamy Butter</span>
             <span class="text-boutique-dark">&rarr;</span>
           </div>
         </div>
 
-        <div onclick="selectMood('orchid-veil')" id="mood-card-3" class="mood-card cursor-pointer bg-white p-6 border-2 border-boutique-sand hover:border-boutique-lavender transition-all shadow-sm">
-          <div class="text-3xl mb-3">🪻</div>
-          <h3 class="font-luxury text-xl text-boutique-dark font-medium">Cần Tĩnh Lặng & Tập Trung</h3>
-          <p class="text-xs text-boutique-mocha mt-1.5 font-light">Không gian đọc sách, thiền định hoặc làm việc sâu đòi hỏi nốt hương hoa cỏ đan gỗ trầm thanh sạch.</p>
-          <div class="mt-4 pt-3 border-t border-boutique-sand flex items-center justify-between text-xs">
+        <div onclick="selectMood('orchid-veil')" id="mood-card-3" class="mood-card cursor-pointer bg-white p-6 sm:p-7 border-2 border-boutique-sand hover:border-boutique-lavender transition-all shadow-sm flex flex-col justify-between h-full">
+          <div>
+            <div class="text-3xl mb-3">🪻</div>
+            <h3 class="font-luxury text-xl text-boutique-dark font-medium">Cần Tĩnh Lặng & Tập Trung</h3>
+            <p class="text-xs text-boutique-mocha mt-1.5 font-light leading-relaxed">Không gian đọc sách, thiền định hoặc làm việc sâu đòi hỏi nốt hương hoa cỏ đan gỗ trầm thanh sạch.</p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-boutique-sand flex items-center justify-between text-xs">
             <span class="text-boutique-lavender font-medium">Gợi ý: Orchid Veil</span>
             <span class="text-boutique-dark">&rarr;</span>
           </div>
@@ -637,16 +667,16 @@
       </div>
 
       <!-- Khối hiển thị kết quả tư vấn sau khi click -->
-      <div id="mood-result-box" class="mt-8 bg-white p-6 border border-boutique-sand shadow-lg hidden max-w-xl mx-auto text-left animate-fadeIn">
-        <div class="flex items-center gap-4">
-          <div class="text-4xl" id="mood-res-icon">🍊</div>
-          <div>
+      <div id="mood-result-box" class="mt-8 bg-white p-6 sm:p-8 border border-boutique-sand shadow-lg hidden max-w-2xl mx-auto text-left animate-fadeIn">
+        <div class="flex items-center gap-5">
+          <div class="text-4xl sm:text-5xl" id="mood-res-icon">🍊</div>
+          <div class="flex-1">
             <p class="text-[10px] uppercase tracking-widest text-boutique-mocha">Khuyến nghị dành riêng cho bạn:</p>
-            <h4 class="font-luxury text-2xl text-boutique-dark font-medium" id="mood-res-title">Nến Thơm Warm Orange</h4>
-            <p class="text-xs text-boutique-mocha mt-0.5" id="mood-res-desc">Mùi hương cam chín kết hợp gỗ ấm giúp cân bằng cảm xúc và nạp lại năng lượng.</p>
+            <h4 class="font-luxury text-2xl text-boutique-dark font-medium mt-0.5" id="mood-res-title">Nến Thơm Warm Orange</h4>
+            <p class="text-xs text-boutique-mocha mt-1 leading-relaxed" id="mood-res-desc">Mùi hương cam chín kết hợp gỗ ấm giúp cân bằng cảm xúc và nạp lại năng lượng.</p>
           </div>
         </div>
-        <div class="mt-5 pt-4 border-t border-boutique-sand flex items-center justify-between">
+        <div class="mt-6 pt-5 border-t border-boutique-sand flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <span class="font-luxury text-2xl font-bold text-boutique-dark" id="mood-res-price">149.000₫</span>
           <button id="mood-res-btn" onclick="addSelectedMoodToCart()" class="bg-boutique-dark hover:bg-boutique-terracotta text-white text-xs uppercase tracking-widest px-6 py-3 transition-colors">
             Thêm Vào Giỏ Hàng Ngay
@@ -763,8 +793,8 @@
   </section>
 
   <!-- ==================== 9. CẨM NANG ĐỐT NẾN THƠM CHUẨN BOUTIQUE (CANDLE CARE GUIDE) ==================== -->
-  <section id="care-guide" class="py-20 bg-boutique-bg border-b border-boutique-sand">
-    <div class="max-w-6xl mx-auto px-6">
+  <section id="care-guide" class="py-20 md:py-24 bg-boutique-bg border-b border-boutique-sand">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-14">
         <span class="text-[11px] uppercase tracking-[0.3em] text-boutique-terracotta font-medium">Boutique Ritual</span>
         <h2 class="text-3xl md:text-5xl font-luxury font-normal text-boutique-dark mt-2">Nghệ Thuật Chăm Sóc Nến</h2>
@@ -773,38 +803,46 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
         
-        <div class="bg-white p-6 border border-boutique-sand">
-          <span class="font-luxury text-3xl text-boutique-terracotta">01</span>
-          <h3 class="font-luxury text-lg text-boutique-dark mt-2 font-medium">Cắt Ngắn Bấc Nến</h3>
-          <p class="text-xs text-boutique-mocha font-light mt-2 leading-relaxed">
-            Trước mỗi lần thắp, hãy cắt bấc nến còn khoảng 0.5cm để ngọn lửa cháy êm, không tỏa khói đen và giữ sáp sạch sẽ.
-          </p>
+        <div class="bg-white p-6 sm:p-7 border border-boutique-sand flex flex-col justify-between h-full hover:shadow-md transition-shadow">
+          <div>
+            <span class="font-luxury text-3xl text-boutique-terracotta">01</span>
+            <h3 class="font-luxury text-lg text-boutique-dark mt-2 font-medium">Cắt Ngắn Bấc Nến</h3>
+            <p class="text-xs text-boutique-mocha font-light mt-2 leading-relaxed">
+              Trước mỗi lần thắp, hãy cắt bấc nến còn khoảng 0.5cm để ngọn lửa cháy êm, không tỏa khói đen và giữ sáp sạch sẽ.
+            </p>
+          </div>
         </div>
 
-        <div class="bg-white p-6 border border-boutique-sand">
-          <span class="font-luxury text-3xl text-boutique-terracotta">02</span>
-          <h3 class="font-luxury text-lg text-boutique-dark mt-2 font-medium">Đốt Đủ 1 - 2 Tiếng</h3>
-          <p class="text-xs text-boutique-mocha font-light mt-2 leading-relaxed">
-            Ở lần đốt đầu tiên, hãy giữ nến cháy tối thiểu 1 tiếng để lớp sáp bề mặt tan đều tới thành cốc, chống hiện tượng tạo hố (tunneling).
-          </p>
+        <div class="bg-white p-6 sm:p-7 border border-boutique-sand flex flex-col justify-between h-full hover:shadow-md transition-shadow">
+          <div>
+            <span class="font-luxury text-3xl text-boutique-terracotta">02</span>
+            <h3 class="font-luxury text-lg text-boutique-dark mt-2 font-medium">Đốt Đủ 1 - 2 Tiếng</h3>
+            <p class="text-xs text-boutique-mocha font-light mt-2 leading-relaxed">
+              Ở lần đốt đầu tiên, hãy giữ nến cháy tối thiểu 1 tiếng để lớp sáp bề mặt tan đều tới thành cốc, chống hiện tượng tạo hố (tunneling).
+            </p>
+          </div>
         </div>
 
-        <div class="bg-white p-6 border border-boutique-sand">
-          <span class="font-luxury text-3xl text-boutique-terracotta">03</span>
-          <h3 class="font-luxury text-lg text-boutique-dark mt-2 font-medium">Đậy Nắp Tắt Lửa</h3>
-          <p class="text-xs text-boutique-mocha font-light mt-2 leading-relaxed">
-            Tránh thổi trực tiếp làm bay tàn bấc vào sáp. Hãy dùng chuông dập hoặc đậy nắp hũ lại để ngọn lửa tự tắt nhẹ nhàng.
-          </p>
+        <div class="bg-white p-6 sm:p-7 border border-boutique-sand flex flex-col justify-between h-full hover:shadow-md transition-shadow">
+          <div>
+            <span class="font-luxury text-3xl text-boutique-terracotta">03</span>
+            <h3 class="font-luxury text-lg text-boutique-dark mt-2 font-medium">Đậy Nắp Tắt Lửa</h3>
+            <p class="text-xs text-boutique-mocha font-light mt-2 leading-relaxed">
+              Tránh thổi trực tiếp làm bay tàn bấc vào sáp. Hãy dùng chuông dập hoặc đậy nắp hũ lại để ngọn lửa tự tắt nhẹ nhàng.
+            </p>
+          </div>
         </div>
 
-        <div class="bg-white p-6 border border-boutique-sand">
-          <span class="font-luxury text-3xl text-boutique-terracotta">04</span>
-          <h3 class="font-luxury text-lg text-boutique-dark mt-2 font-medium">Bảo Quản Hổ Phách</h3>
-          <p class="text-xs text-boutique-mocha font-light mt-2 leading-relaxed">
-            Đậy kín nắp khi sáp đã nguội và để nơi thoáng mát. Hũ thủy tinh hổ phách sẽ bảo quản trọn vẹn tinh dầu khỏi ánh sáng.
-          </p>
+        <div class="bg-white p-6 sm:p-7 border border-boutique-sand flex flex-col justify-between h-full hover:shadow-md transition-shadow">
+          <div>
+            <span class="font-luxury text-3xl text-boutique-terracotta">04</span>
+            <h3 class="font-luxury text-lg text-boutique-dark mt-2 font-medium">Bảo Quản Hổ Phách</h3>
+            <p class="text-xs text-boutique-mocha font-light mt-2 leading-relaxed">
+              Đậy kín nắp khi sáp đã nguội và để nơi thoáng mát. Hũ thủy tinh hổ phách sẽ bảo quản trọn vẹn tinh dầu khỏi ánh sáng.
+            </p>
+          </div>
         </div>
 
       </div>
@@ -812,7 +850,7 @@
   </section>
 
   <!-- ==================== 10. CÂU CHUYỆN THƯƠNG HIỆU (BRAND STORY & SUSTAINABILITY) ==================== -->
-  <section id="philosophy" class="py-20 max-w-4xl mx-auto px-6 text-center">
+  <section id="philosophy" class="py-20 md:py-24 max-w-5xl mx-auto px-4 sm:px-6 text-center">
     <span class="text-[11px] uppercase tracking-[0.3em] text-boutique-mocha font-medium">Touchie Vietnam Philosophy</span>
     <h2 class="text-3xl md:text-5xl font-luxury font-light text-boutique-dark mt-2 mb-6">
       "Mỗi ngọn lửa thắp lên là một lời chào bình yên"
@@ -823,20 +861,24 @@
 
     <!-- Social Proof Reviews -->
     <div class="mt-14 pt-12 border-t border-boutique-sand grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
-      <div class="bg-white p-6 border border-boutique-sand shadow-sm">
-        <div class="flex items-center text-boutique-amber text-xs gap-1 mb-2">★★★★★</div>
-        <p class="text-xs text-boutique-espresso font-light italic leading-relaxed">
-          "Hũ Warm Orange thơm cực kỳ sang và ấm cúng, không hề bị nồng gắt hóa chất như nến thông thường. Vỏ hũ hổ phách để decor góc làm việc cũng rất có gu!"
-        </p>
-        <p class="text-[11px] font-medium text-boutique-dark mt-3">— Chị Mai Phương (TP. HCM)</p>
+      <div class="bg-white p-6 sm:p-8 border border-boutique-sand shadow-sm flex flex-col justify-between h-full hover:shadow-md transition-shadow">
+        <div>
+          <div class="flex items-center text-boutique-amber text-xs gap-1 mb-2">★★★★★</div>
+          <p class="text-xs sm:text-sm text-boutique-espresso font-light italic leading-relaxed">
+            "Hũ Warm Orange thơm cực kỳ sang và ấm cúng, không hề bị nồng gắt hóa chất như nến thông thường. Vỏ hũ hổ phách để decor góc làm việc cũng rất có gu!"
+          </p>
+        </div>
+        <p class="text-[11px] font-medium text-boutique-dark mt-4 pt-3 border-t border-boutique-sand/60">— Chị Mai Phương (TP. HCM)</p>
       </div>
 
-      <div class="bg-white p-6 border border-boutique-sand shadow-sm">
-        <div class="flex items-center text-boutique-amber text-xs gap-1 mb-2">★★★★★</div>
-        <p class="text-xs text-boutique-espresso font-light italic leading-relaxed">
-          "Mình đặt set 3 hũ tặng tân gia bạn thân, shop đóng gói hộp cứng kèm nơ và thiệp viết tay cực kỳ chỉn chu. Bạn mình khen nức nở mùi Creamy Butter!"
-        </p>
-        <p class="text-[11px] font-medium text-boutique-dark mt-3">— Anh Hoàng Long (Hà Nội)</p>
+      <div class="bg-white p-6 sm:p-8 border border-boutique-sand shadow-sm flex flex-col justify-between h-full hover:shadow-md transition-shadow">
+        <div>
+          <div class="flex items-center text-boutique-amber text-xs gap-1 mb-2">★★★★★</div>
+          <p class="text-xs sm:text-sm text-boutique-espresso font-light italic leading-relaxed">
+            "Mình đặt set 3 hũ tặng tân gia bạn thân, shop đóng gói hộp cứng kèm nơ và thiệp viết tay cực kỳ chỉn chu. Bạn mình khen nức nở mùi Creamy Butter!"
+          </p>
+        </div>
+        <p class="text-[11px] font-medium text-boutique-dark mt-4 pt-3 border-t border-boutique-sand/60">— Anh Hoàng Long (Hà Nội)</p>
       </div>
     </div>
   </section>
@@ -972,7 +1014,7 @@
 
       <div id="popup-qr-box" class="bg-boutique-bg p-4 border border-boutique-sand">
         <p class="text-[11px] text-boutique-mocha mb-2">Mở app ngân hàng quét mã thanh toán:</p>
-        <img id="popup-qr-img" src="" alt="Mã VietQR" class="w-48 h-48 mx-auto shadow-sm border border-white">
+        <img id="popup-qr-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23FAF7F2'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23C5A880' font-size='12' font-family='sans-serif'%3ETouchie VietQR%3C/text%3E%3C/svg%3E" alt="Mã VietQR" class="w-48 h-48 mx-auto shadow-sm border border-white object-contain">
         <p id="popup-amount" class="text-base font-bold text-boutique-terracotta mt-2 font-luxury text-2xl">149.000₫</p>
       </div>
 
@@ -1027,9 +1069,9 @@
       <!-- Cột 4: Hotline & Xưởng thủ công -->
       <div class="space-y-3">
         <h4 class="text-xs uppercase tracking-widest text-white font-medium">Liên hệ chúng tôi</h4>
-        <p class="text-white/60">Xưởng thủ công: TP. Hồ Chí Minh & Hà Nội, Việt Nam</p>
-        <p class="text-white/60">Hotline / Zalo: <span class="text-white font-medium">0912 345 678</span></p>
-        <p class="text-white/60">Email: boutique@touchievietnam.com</p>
+        <p class="text-white/60">Xưởng thủ công: Hà Nội, Việt Nam</p>
+        <p class="text-white/60">Hotline / Zalo: <a href="tel:0385315581" class="text-white font-medium hover:underline">0385 315 581</a></p>
+        <p class="text-white/60">Email: <a href="mailto:touchie.vn@gmail.com" class="text-white hover:underline">touchie.vn@gmail.com</a></p>
         <p class="text-white/60">Giờ hoạt động: 08:30 - 21:30 hàng ngày</p>
       </div>
 
@@ -1295,7 +1337,7 @@
 
       if (payMethod === 'vietqr') {
         const bankId = 'MB';
-        const accountNo = '0912345678';
+        const accountNo = '0385315581';
         const desc = encodeURIComponent(`TOUCHIE ${orderId} ${phone}`);
         const qrUrl = `https://img.vietqr.io/image/${bankId}-${accountNo}-compact.png?amount=${totalAmount}&addInfo=${desc}&accountName=TOUCHIE%20VIETNAM`;
         

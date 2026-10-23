@@ -54,7 +54,7 @@
                 } else {
                     ?>
                     <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="group flex items-center justify-center" aria-label="<?php bloginfo( 'name' ); ?>">
-                        <img src="<?php echo esc_url( touchie_img( 'touchie-logo-dark.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="h-10 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+                        <img src="<?php echo esc_url( touchie_img( 'touchie-logo-dark.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="44" style="height: 44px !important; max-height: 44px !important; width: auto !important; max-width: 180px !important; object-fit: contain !important;" class="h-10 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
                     </a>
                     <?php
                 }
@@ -106,7 +106,7 @@
             <!-- Mobile Centered Logo -->
             <div class="header-logo flex items-center justify-center">
                 <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex items-center justify-center">
-                    <img src="<?php echo esc_url( touchie_img( 'touchie-logo-dark.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="h-9 sm:h-10 w-auto object-contain">
+                    <img src="<?php echo esc_url( touchie_img( 'touchie-logo-dark.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="38" style="height: 38px !important; max-height: 38px !important; width: auto !important; max-width: 150px !important; object-fit: contain !important;" class="h-9 sm:h-10 w-auto object-contain">
                 </a>
             </div>
 
@@ -134,7 +134,7 @@
         <div>
             <div class="flex items-center justify-between pb-6 border-b border-[#F2ECE4]">
                 <a href="<?php echo esc_url( home_url( '/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()">
-                    <img src="<?php echo esc_url( touchie_img( 'touchie-logo-dark.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="h-9 w-auto object-contain">
+                    <img src="<?php echo esc_url( touchie_img( 'touchie-logo-dark.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="36" style="height: 36px !important; max-height: 36px !important; width: auto !important; max-width: 140px !important; object-fit: contain !important;" class="h-9 w-auto object-contain">
                 </a>
                 <button onclick="TouchieApp.toggleMobileNav()" class="text-[#6B5344] hover:text-[#1C1917] text-2xl p-1" aria-label="<?php esc_attr_e( 'Đóng menu', 'touchie-theme' ); ?>">&times;</button>
             </div>
@@ -148,8 +148,8 @@
             </nav>
         </div>
         <div class="border-t border-[#F2ECE4] pt-6 text-xs text-[#6B5344] space-y-2">
-            <p>Hotline / Zalo: <a href="tel:0912345678" class="font-medium text-[#1C1917]">0912 345 678</a></p>
-            <p>Email: <a href="mailto:boutique@touchievietnam.com" class="hover:underline">boutique@touchievietnam.com</a></p>
+            <p>Hotline / Zalo: <a href="tel:0385315581" class="font-medium text-[#1C1917]">0385 315 581</a></p>
+            <p>Email: <a href="mailto:touchie.vn@gmail.com" class="hover:underline">touchie.vn@gmail.com</a></p>
         </div>
     </div>
 </div>

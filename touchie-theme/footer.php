@@ -14,7 +14,7 @@
         <!-- Cột 1: Thông tin thương hiệu -->
         <div class="space-y-4">
             <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="inline-block py-1">
-                <img src="<?php echo esc_url( touchie_img( 'touchie-logo-light.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="h-11 w-auto object-contain">
+                <img src="<?php echo esc_url( touchie_img( 'touchie-logo-light.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="44" style="height: 44px !important; max-height: 44px !important; width: auto !important; max-width: 180px !important; object-fit: contain !important;" class="h-11 w-auto object-contain">
             </a>
             <p class="text-white/60 leading-relaxed">
                 Thương hiệu nến thơm thực vật & giải pháp quà tặng khứu giác cao cấp. Tự hào sản xuất thủ công tại Việt Nam từ 100% sáp cọ và đậu nành tự nhiên, an toàn sức khỏe.
@@ -51,9 +51,9 @@
         <!-- Cột 4: Hotline & Xưởng thủ công -->
         <div class="space-y-3">
             <h4 class="text-xs uppercase tracking-widest text-white font-medium">Liên hệ chúng tôi</h4>
-            <p class="text-white/60">Xưởng thủ công: TP. Hồ Chí Minh & Hà Nội, Việt Nam</p>
-            <p class="text-white/60">Hotline / Zalo: <a href="tel:0912345678" class="text-white font-medium hover:underline">0912 345 678</a></p>
-            <p class="text-white/60">Email: <a href="mailto:boutique@touchievietnam.com" class="text-white hover:underline">boutique@touchievietnam.com</a></p>
+            <p class="text-white/60">Xưởng thủ công: Hà Nội, Việt Nam</p>
+            <p class="text-white/60">Hotline / Zalo: <a href="tel:0385315581" class="text-white font-medium hover:underline">0385 315 581</a></p>
+            <p class="text-white/60">Email: <a href="mailto:touchie.vn@gmail.com" class="text-white hover:underline">touchie.vn@gmail.com</a></p>
             <p class="text-white/60"><a href="<?php echo esc_url( home_url( '/lien-he/' ) ); ?>" class="text-[#C85A17] hover:underline font-medium">Xem bản đồ & gửi yêu cầu &rarr;</a></p>
         </div>
 
@@ -75,7 +75,7 @@
         <!-- Drawer Header -->
         <div class="p-6 border-b border-[#F2ECE4] flex items-center justify-between bg-[#FAF7F2]">
             <div class="flex items-center gap-3">
-                <img src="<?php echo esc_url( touchie_img( 'touchie-logo-dark.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="h-8 w-auto object-contain">
+                <img src="<?php echo esc_url( touchie_img( 'touchie-logo-dark.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="32" style="height: 32px !important; max-height: 32px !important; width: auto !important; max-width: 130px !important; object-fit: contain !important;" class="h-8 w-auto object-contain">
                 <div class="border-l border-[#F2ECE4] pl-3">
                     <h3 id="cart-title" class="font-luxury text-xl text-[#1C1917] font-medium">Giỏ Hàng Của Bạn</h3>
                     <p class="text-[10px] text-[#6B5344] uppercase tracking-wider">Touchie Vietnam Boutique</p>
