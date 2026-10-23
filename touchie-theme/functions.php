@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'TOUCHIE_VERSION', '1.1.2' );
+define( 'TOUCHIE_VERSION', '1.2.0' );
 define( 'TOUCHIE_DIR', get_template_directory() );
 define( 'TOUCHIE_URI', get_template_directory_uri() );
 
@@ -118,51 +118,13 @@ function touchie_scripts() {
         null
     );
 
-    // 2. Tailwind CSS CDN
-    wp_enqueue_script(
-        'touchie-tailwind',
-        'https://cdn.tailwindcss.com',
+    // 2. Compiled Production Tailwind CSS (Instant static render, 31KB vs 3.5MB JS CDN)
+    wp_enqueue_style(
+        'touchie-tailwind-compiled',
+        TOUCHIE_URI . '/assets/css/tailwind.min.css',
         array(),
-        '3.4.16',
-        false
+        TOUCHIE_VERSION
     );
-
-    // 3. Inline Tailwind Configuration with Boutique Palette & Typography
-    $tailwind_config = "
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            boutique: {
-              bg: '#FAF7F2',
-              card: '#FFFFFF',
-              dark: '#1C1917',
-              espresso: '#3D2B1F',
-              mocha: '#6B5344',
-              sand: '#F2ECE4',
-              gold: '#C5A880',
-              terracotta: '#C85A17',
-              terracotta_hover: '#AF4B0E',
-              amber: '#D9822B',
-              sage: '#7A8B7B',
-              lavender: '#8E7C93'
-            }
-          },
-          fontFamily: {
-            serif: ['\"Cormorant Garamond\"', 'Georgia', 'serif'],
-            display: ['\"Fraunces\"', 'Georgia', 'serif'],
-            sans: ['\"Plus Jakarta Sans\"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
-          },
-          boxShadow: {
-            'boutique-card': '0 10px 30px -5px rgba(61, 43, 31, 0.05), 0 2px 6px -1px rgba(61, 43, 31, 0.02)',
-            'boutique-hover': '0 20px 35px -8px rgba(61, 43, 31, 0.12), 0 4px 10px -2px rgba(61, 43, 31, 0.05)',
-            'boutique-drawer': '-10px 0 35px rgba(28, 25, 23, 0.15)'
-          }
-        }
-      }
-    };
-    ";
-    wp_add_inline_script( 'touchie-tailwind', $tailwind_config, 'after' );
 
     // 4. Main Theme Stylesheet (Metadata + Base)
     wp_enqueue_style( 'touchie-style', get_stylesheet_uri(), array(), TOUCHIE_VERSION );
