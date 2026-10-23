@@ -37,6 +37,29 @@ body.touchie-body {
   -webkit-font-smoothing: antialiased;
 }
 
+h1 {
+  font-size: clamp(2.25rem, 5vw, 4.25rem);
+  line-height: 1.08;
+  font-family: var(--font-serif);
+}
+
+h2 {
+  font-size: clamp(1.85rem, 3.5vw, 3rem);
+  line-height: 1.2;
+  font-family: var(--font-serif);
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.3;
+  font-family: var(--font-serif);
+}
+
+h4 {
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
 ::selection {
   background-color: var(--color-gold);
   color: #ffffff;
@@ -256,4 +279,34 @@ body.touchie-body {
   button, input, select, textarea, a.button {
     min-height: 44px;
   }
+}
+
+/* Taste-Skill / Anti-Slop Layout Calibration */
+html, body {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+.site-main section {
+  position: relative;
+  width: 100%;
+}
+
+/* Ensure smooth image scaling within fixed aspect-ratio frames */
+.aspect-square img {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+}
+
+/* Refined boutique typographic baseline */
+.font-luxury {
+  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
+}
+
+/* Balanced card height locks */
+.touchie-equal-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
 }

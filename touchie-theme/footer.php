@@ -195,7 +195,7 @@
 
         <div id="popup-qr-box" class="bg-[#FAF7F2] p-4 border border-[#F2ECE4]">
             <p class="text-[11px] text-[#6B5344] mb-2">Mở app ngân hàng quét mã thanh toán:</p>
-            <img id="popup-qr-img" src="" alt="Mã VietQR" class="w-48 h-48 mx-auto shadow-sm border border-white">
+            <img id="popup-qr-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23FAF7F2'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23C5A880' font-size='12' font-family='sans-serif'%3ETouchie VietQR%3C/text%3E%3C/svg%3E" alt="Mã VietQR" class="w-48 h-48 mx-auto shadow-sm border border-white object-contain">
             <p id="popup-amount" class="font-luxury text-2xl font-bold text-[#C85A17] mt-2">149.000₫</p>
         </div>
 

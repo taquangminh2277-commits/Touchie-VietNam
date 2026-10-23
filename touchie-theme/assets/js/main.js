@@ -123,6 +123,7 @@
     // Render giao diện giỏ hàng
     function renderCart() {
         const badgeEl = document.getElementById('cart-count-badge');
+        const badgeMobileEl = document.getElementById('cart-count-badge-mobile');
         const itemsEl = document.getElementById('cart-items');
         const totalEl = document.getElementById('cart-total');
         const progressBar = document.getElementById('shipping-progress-bar');
@@ -133,6 +134,7 @@
 
         const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
         if (badgeEl) badgeEl.textContent = totalQty;
+        if (badgeMobileEl) badgeMobileEl.textContent = totalQty;
 
         if (cart.length === 0) {
             itemsEl.innerHTML = `
