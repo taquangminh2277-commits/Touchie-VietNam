@@ -10,23 +10,69 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'TOUCHIE_VERSION', '1.0.3' );
+define( 'TOUCHIE_VERSION', '1.0.4' );
 define( 'TOUCHIE_DIR', get_template_directory() );
 define( 'TOUCHIE_URI', get_template_directory_uri() );
 
 /**
- * Ensure WooCommerce store is live (disable Coming Soon mode) & Permalinks adhere to Sitemap
+ * Boutique Store Privacy & Coming Soon Gatekeeper
+ * Restricts WooCommerce store pages to administrators and authorized previewers.
+ * Displays a luxury Touchie Coming Soon notice to all guest visitors.
  */
-function touchie_live_site_sync() {
-    // 1. Force Disable WooCommerce Coming Soon mode permanently
-    if ( get_option( 'woocommerce_coming_soon' ) !== 'no' ) {
-        update_option( 'woocommerce_coming_soon', 'no' );
-    }
-    if ( get_option( 'woocommerce_store_pages_only' ) !== 'no' ) {
-        update_option( 'woocommerce_store_pages_only', 'no' );
+function touchie_store_privacy_gatekeeper() {
+    if ( is_admin() || wp_doing_ajax() || wp_doing_cron() ) {
+        return;
     }
 
-    // 2. Align WooCommerce permalinks with SITEMAP.md (/san-pham/ and /danh-muc/)
+    // Determine if current view is part of the WooCommerce shopping funnel
+    $is_store_funnel = false;
+    if ( function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_shop() || is_product_category() || is_product_tag() || is_product() || is_cart() || is_checkout() ) ) {
+        $is_store_funnel = true;
+    }
+
+    // URI fallback check for pretty permalinks
+    if ( ! $is_store_funnel && isset( $_SERVER['REQUEST_URI'] ) ) {
+        $uri = strtok( $_SERVER['REQUEST_URI'], '?' );
+        if ( preg_match( '#^/(cua-hang|san-pham|danh-muc|gio-hang|thanh-toan|cart|checkout|shop|product)#', $uri ) ) {
+            $is_store_funnel = true;
+        }
+    }
+
+    if ( ! $is_store_funnel ) {
+        return; // Public pages (Home, About, Story, Contact, etc.) remain visible!
+    }
+
+    // 1. Authorized users: Administrators, Shop Managers, or logged-in editors
+    if ( is_user_logged_in() && ( current_user_can( 'manage_woocommerce' ) || current_user_can( 'manage_options' ) || current_user_can( 'edit_posts' ) ) ) {
+        return; // Full access for Admin!
+    }
+
+    // 2. Private Preview Key: ?touchie_preview=1609 (sets 30-day cookie)
+    if ( isset( $_GET['touchie_preview'] ) && $_GET['touchie_preview'] === '1609' ) {
+        setcookie( 'touchie_preview_pass', '1609', time() + ( 86400 * 30 ), '/' );
+        return; // Authorized via URL passkey!
+    }
+    if ( isset( $_COOKIE['touchie_preview_pass'] ) && $_COOKIE['touchie_preview_pass'] === '1609' ) {
+        return; // Authorized via Cookie!
+    }
+
+    // 3. For all public visitors: Render branded boutique Coming Soon template
+    status_header( 503 );
+    nocache_headers();
+    $coming_soon_file = TOUCHIE_DIR . '/template-parts/store-coming-soon.php';
+    if ( file_exists( $coming_soon_file ) ) {
+        include $coming_soon_file;
+    } else {
+        echo '<div style="text-align:center;padding:60px;font-family:sans-serif;"><h2>Gian hàng Touchie Vietnam đang trong giai đoạn hoàn thiện.</h2><p>Vui lòng quay lại sau hoặc liên hệ Hotline: 0912 345 678.</p></div>';
+    }
+    exit;
+}
+add_action( 'template_redirect', 'touchie_store_privacy_gatekeeper', 1 );
+
+/**
+ * Align WooCommerce permalinks with SITEMAP.md (/san-pham/ and /danh-muc/)
+ */
+function touchie_live_site_sync() {
     $wc_permalinks = get_option( 'woocommerce_permalinks', array() );
     if ( ! isset( $wc_permalinks['product_base'] ) || $wc_permalinks['product_base'] !== '/san-pham' ) {
         $wc_permalinks['product_base']   = '/san-pham';
@@ -37,10 +83,6 @@ function touchie_live_site_sync() {
     }
 }
 add_action( 'init', 'touchie_live_site_sync' );
-
-// Absolute filter bypass for WooCommerce 9+ Coming Soon mode
-add_filter( 'woocommerce_is_store_coming_soon', '__return_false', 999 );
-add_filter( 'woocommerce_coming_soon_exclude', '__return_true', 999 );
 
 
 /**
