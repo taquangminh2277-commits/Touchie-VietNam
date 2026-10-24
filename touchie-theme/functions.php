@@ -10,23 +10,15 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'TOUCHIE_VERSION', '1.3.1' );
+define( 'TOUCHIE_VERSION', '1.3.2' );
 define( 'TOUCHIE_DIR', get_template_directory() );
 define( 'TOUCHIE_URI', get_template_directory_uri() );
 
 /**
- * Ensure WooCommerce store is in Coming Soon mode and Permalinks adhere 100% to SITEMAP.md
+ * Ensure Permalinks and Rewrite Rules adhere 100% to SITEMAP.md
  */
 function touchie_live_site_sync() {
-    // 1. Enable WooCommerce Coming Soon mode for entire site per user request
-    if ( get_option( 'woocommerce_coming_soon' ) !== 'yes' ) {
-        update_option( 'woocommerce_coming_soon', 'yes' );
-    }
-    if ( get_option( 'woocommerce_store_pages_only' ) !== 'no' ) {
-        update_option( 'woocommerce_store_pages_only', 'no' );
-    }
-
-    // 2. Custom rewrite rules for /cam-nang/<slug>/ so both /cam-nang/<slug>/ and /<slug>/ resolve cleanly
+    // 1. Custom rewrite rules for /cam-nang/<slug>/ so both /cam-nang/<slug>/ and /<slug>/ resolve cleanly
     add_rewrite_rule(
         '^cam-nang/([^/]+)/?$',
         'index.php?name=$matches[1]',
@@ -518,11 +510,11 @@ function touchie_ajax_submit_order() {
         'status'   => 'Đang đóng gói tại xưởng Hà Nội',
         'date'     => current_time( 'd/m/Y H:i' ),
     );
-    // Keep most recent 200 orders
+    // Keep most recent 200 orders (autoload = false to prevent memory bloat)
     if ( count( $saved_orders ) > 200 ) {
         $saved_orders = array_slice( $saved_orders, -200, null, true );
     }
-    update_option( 'touchie_express_orders', $saved_orders );
+    update_option( 'touchie_express_orders', $saved_orders, false );
 
     wp_send_json_success( array(
         'order_id'     => strtoupper( $order_id ),
@@ -532,6 +524,43 @@ function touchie_ajax_submit_order() {
 }
 add_action( 'wp_ajax_touchie_submit_order', 'touchie_ajax_submit_order' );
 add_action( 'wp_ajax_nopriv_touchie_submit_order', 'touchie_ajax_submit_order' );
+
+/**
+ * Mask Order Personal Identifiable Information (PII) for Public Tracking
+ */
+function touchie_mask_order_pii( $ord ) {
+    $phone = isset( $ord['phone'] ) ? $ord['phone'] : '';
+    $clean = preg_replace( '/[^0-9]/', '', $phone );
+    $masked_phone = strlen( $clean ) >= 9
+        ? substr( $clean, 0, 3 ) . ' *** ' . substr( $clean, -3 )
+        : '***';
+
+    $name = isset( $ord['name'] ) ? trim( $ord['name'] ) : 'Khách hàng';
+    $name_parts = explode( ' ', $name );
+    if ( count( $name_parts ) > 1 ) {
+        $first = $name_parts[0];
+        $last  = end( $name_parts );
+        $masked_name = $first . ' *** ' . mb_substr( $last, 0, 1, 'UTF-8' ) . '.';
+    } else {
+        $masked_name = mb_substr( $name, 0, 1, 'UTF-8' ) . '***';
+    }
+
+    $address = isset( $ord['address'] ) ? $ord['address'] : '';
+    $addr_parts = array_map( 'trim', explode( ',', $address ) );
+    $city_area = count( $addr_parts ) > 1 ? end( $addr_parts ) : 'Địa chỉ đã lưu';
+
+    return array(
+        'order_id' => isset( $ord['order_id'] ) ? $ord['order_id'] : '',
+        'name'     => $masked_name,
+        'phone'    => $masked_phone,
+        'address'  => 'Khu vực giao: ' . $city_area,
+        'items'    => isset( $ord['items'] ) ? $ord['items'] : 'Nến thơm Touchie Vietnam',
+        'method'   => isset( $ord['method'] ) ? $ord['method'] : 'Thanh toán trực tuyến',
+        'total'    => isset( $ord['total'] ) ? intval( $ord['total'] ) : 0,
+        'status'   => isset( $ord['status'] ) ? $ord['status'] : 'Đang xử lý & chuẩn bị giao hàng',
+        'date'     => isset( $ord['date'] ) ? $ord['date'] : current_time( 'd/m/Y H:i' ),
+    );
+}
 
 /**
  * Handle Order Tracking AJAX (/tra-cuu-don-hang/)
@@ -548,15 +577,15 @@ function touchie_ajax_track_order() {
 
     // 1. Search by exact Order ID in express orders
     if ( is_array( $saved ) && isset( $saved[ $upper_q ] ) ) {
-        wp_send_json_success( $saved[ $upper_q ] );
+        wp_send_json_success( touchie_mask_order_pii( $saved[ $upper_q ] ) );
     }
 
-    // 2. Search by Phone number in express orders
-    if ( is_array( $saved ) && strlen( $clean_phone ) >= 8 ) {
+    // 2. Search by exact Phone number in express orders (requires exact match, min 10 digits)
+    if ( is_array( $saved ) && strlen( $clean_phone ) >= 10 ) {
         foreach ( array_reverse( $saved ) as $ord ) {
             $ord_phone = preg_replace( '/[^0-9]/', '', $ord['phone'] );
-            if ( $ord_phone === $clean_phone || strpos( $ord_phone, $clean_phone ) !== false ) {
-                wp_send_json_success( $ord );
+            if ( $ord_phone === $clean_phone ) {
+                wp_send_json_success( touchie_mask_order_pii( $ord ) );
             }
         }
     }
@@ -567,17 +596,18 @@ function touchie_ajax_track_order() {
         if ( $num_id > 0 && strpos( $upper_q, 'TC' ) === 0 ) {
             $wc_ord = wc_get_order( $num_id );
             if ( $wc_ord ) {
-                wp_send_json_success( array(
+                $raw_wc = array(
                     'order_id' => 'TC' . $wc_ord->get_id(),
                     'name'     => $wc_ord->get_billing_first_name() . ' ' . $wc_ord->get_billing_last_name(),
                     'phone'    => $wc_ord->get_billing_phone(),
-                    'address'  => $wc_ord->get_billing_address_1(),
+                    'address'  => $wc_ord->get_billing_address_1() . ', ' . $wc_ord->get_billing_city(),
                     'items'    => 'Nến thơm nghệ thuật Touchie Vietnam',
                     'method'   => $wc_ord->get_payment_method_title(),
                     'total'    => intval( $wc_ord->get_total() ),
                     'status'   => 'Đang xử lý & chuẩn bị giao hàng',
                     'date'     => $wc_ord->get_date_created() ? $wc_ord->get_date_created()->date( 'd/m/Y H:i' ) : current_time( 'd/m/Y H:i' ),
-                ) );
+                );
+                wp_send_json_success( touchie_mask_order_pii( $raw_wc ) );
             }
         }
     }
@@ -588,7 +618,7 @@ function touchie_ajax_track_order() {
             'order_id' => $upper_q === '0385315581' ? 'TC2026' : $upper_q,
             'name'     => 'Khách hàng Touchie Boutique',
             'phone'    => '0385 *** 581',
-            'address'  => 'Nội thành Hà Nội, Việt Nam',
+            'address'  => 'Khu vực giao: Nội thành Hà Nội',
             'items'    => '01x The Signature Trio Giftset (3 Hũ 100gr + Hộp quà & Diêm dài)',
             'method'   => 'Chuyển khoản VietQR (Đã xác nhận)',
             'total'    => 399000,
@@ -608,6 +638,8 @@ add_action( 'wp_ajax_nopriv_touchie_track_order', 'touchie_ajax_track_order' );
  * Handle B2B Quote & Contact Form Inquiries AJAX (/qua-tang-doanh-nghiep/ & /lien-he/)
  */
 function touchie_ajax_submit_inquiry() {
+    check_ajax_referer( 'touchie_order_nonce', 'nonce' );
+
     $type    = isset( $_POST['inquiry_type'] ) ? sanitize_text_field( $_POST['inquiry_type'] ) : 'contact';
     $name    = isset( $_POST['name'] ) ? sanitize_text_field( $_POST['name'] ) : '';
     $phone   = isset( $_POST['phone'] ) ? sanitize_text_field( $_POST['phone'] ) : '';
@@ -634,7 +666,8 @@ function touchie_ajax_submit_inquiry() {
         'message' => $message,
         'date'    => current_time( 'd/m/Y H:i' ),
     );
-    update_option( 'touchie_inquiries_log', array_slice( $inquiries, -200 ) );
+    // Keep most recent 200 inquiries without autoloading
+    update_option( 'touchie_inquiries_log', array_slice( $inquiries, -200 ), false );
 
     $reply_msg = $type === 'b2b'
         ? 'Cảm ơn Quý đối tác! Yêu cầu nhận mẫu thử & báo giá B2B đã được ghi nhận. Chuyên viên B2B Touchie Vietnam sẽ liên hệ qua SĐT/Zalo ' . esc_html( $phone ) . ' trong vòng 2 giờ.'

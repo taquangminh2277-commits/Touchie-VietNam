@@ -20,29 +20,8 @@
     <link rel="icon" type="image/x-icon" href="<?php echo esc_url( get_template_directory_uri() . '/favicon.ico?v=2' ); ?>">
     <link rel="apple-touch-icon" sizes="180x180" href="<?php echo esc_url( get_template_directory_uri() . '/assets/images/apple-touch-icon.png?v=2' ); ?>">
 
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        theme: {
-          extend: {
-            colors: {
-              boutique: {
-                bg: '#FAF7F2',
-                card: '#FFFFFF',
-                dark: '#1C1917',
-                sand: '#F2ECE4',
-                gold: '#C5A880',
-                terracotta: '#C85A17'
-              }
-            },
-            fontFamily: {
-              serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-              sans: ['"Plus Jakarta Sans"', '-apple-system', 'sans-serif']
-            }
-          }
-        }
-      }
-    </script>
+    <!-- Compiled Static Tailwind CSS -->
+    <link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() . '/assets/css/tailwind.min.css?v=' . TOUCHIE_VERSION ); ?>">
     <style>
       body {
         background-color: #FAF7F2;

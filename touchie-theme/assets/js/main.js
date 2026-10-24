@@ -559,6 +559,9 @@
     function submitInquiry(type) {
         const formData = new FormData();
         formData.append('action', 'touchie_submit_inquiry');
+        if (typeof touchieData !== 'undefined' && touchieData.nonce) {
+            formData.append('nonce', touchieData.nonce);
+        }
         formData.append('inquiry_type', type);
 
         let feedbackEl = null;
