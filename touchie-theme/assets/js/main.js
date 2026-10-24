@@ -1,42 +1,86 @@
 /**
  * Touchie Vietnam Boutique - Main JavaScript
- * 
+ *
  * @package Touchie_Theme
- * @version 1.0.1
+ * @version 1.3.0
  */
 
 (function(window, document) {
     'use strict';
 
-    // State Giỏ hàng
+    // State Giỏ hàng & Bộ lọc Shop
     let cart = [];
+    let activeScentFilter = 'all';
+    let activePriceFilter = 'all';
 
-    // Danh mục dữ liệu QuickView
+    const baseThemeUrl = (typeof touchieData !== 'undefined' ? touchieData.themeUrl : '');
+    const baseSiteUrl  = (typeof touchieData !== 'undefined' ? touchieData.siteUrl : '/');
+
+    // Danh mục dữ liệu đầy đủ 7 sản phẩm cho QuickView
     const productData = {
         'warm-orange': {
-            title: 'Warm Orange (100gr)',
-            badge: 'Bestseller',
+            title: 'Nến Thơm Warm Orange (100gr)',
+            badge: 'Best Seller',
             price: 149000,
             desc: 'Hương cam vàng mọng nước chín đượm, hòa quyện hương thông Siberi thanh mát và hổ phách ấm nồng. Thích hợp xua tan áp lực và làm mới không gian.',
-            img: (typeof touchieData !== 'undefined' ? touchieData.themeUrl : '') + '/assets/images/warm-orange.png'
+            img: baseThemeUrl + '/assets/images/warm-orange.png',
+            url: baseSiteUrl + 'san-pham/warm-orange/'
         },
         'creamy-butter': {
-            title: 'Creamy Butter (100gr)',
+            title: 'Nến Thơm Creamy Butter (100gr)',
             badge: 'Gourmand Sweet',
             price: 149000,
             desc: 'Vị béo ngậy ngọt dịu của bơ hạt mỡ kết hợp vani Madagascar và hạnh nhân nướng. Êm ái, ấm cúng và vỗ về cảm xúc như bước vào tiệm bánh.',
-            img: (typeof touchieData !== 'undefined' ? touchieData.themeUrl : '') + '/assets/images/creamy-butter.png'
+            img: baseThemeUrl + '/assets/images/creamy-butter.png',
+            url: baseSiteUrl + 'san-pham/creamy-butter/'
         },
         'orchid-veil': {
-            title: 'Orchid Veil (100gr)',
+            title: 'Nến Thơm Orchid Veil (100gr)',
             badge: 'Floral & Sandalwood',
             price: 149000,
             desc: 'Hương phong lan dại thanh khiết, quả lê tươi mọng kết hợp gỗ đàn hương Mysore trầm lắng. Tinh tế, thanh lọc tâm trí và thích hợp cho góc thiền/làm việc.',
-            img: (typeof touchieData !== 'undefined' ? touchieData.themeUrl : '') + '/assets/images/orchid-veil.png'
+            img: baseThemeUrl + '/assets/images/orchid-veil.png',
+            url: baseSiteUrl + 'san-pham/orchid-veil/'
+        },
+        'giftset-trio': {
+            title: 'The Signature Trio Giftset (3 Hũ 100gr)',
+            badge: 'Tiết kiệm 20% + Freeship',
+            price: 399000,
+            desc: 'Trọn bộ 3 mùi hương Signature trong hộp quà cứng cao cấp kèm diêm gỗ dài vintage, thiệp thảo mộc viết tay và miễn phí vận chuyển toàn quốc.',
+            img: baseThemeUrl + '/assets/images/warm-orange.png',
+            url: baseSiteUrl + 'san-pham/giftset-trio/'
+        },
+        'combo-2-hu-tu-chon': {
+            title: 'Combo 2 Hũ Nến Thơm Tự Chọn',
+            badge: 'Tiết kiệm 19k',
+            price: 279000,
+            desc: 'Combo tiết kiệm gồm 02 hũ nến thơm 100gr tùy chọn mùi hương (Warm Orange, Creamy Butter hoặc Orchid Veil), tặng kèm diêm dài vintage.',
+            img: baseThemeUrl + '/assets/images/creamy-butter.png',
+            url: baseSiteUrl + 'san-pham/combo-2-hu-tu-chon/'
+        },
+        'bo-phu-kien-cham-soc-nen': {
+            title: 'Bộ Phụ Kiện Chăm Sóc Nến 3 Món',
+            badge: 'Mới',
+            price: 129000,
+            desc: 'Bộ dụng cụ chăm sóc nến bằng thép không gỉ sơn tĩnh điện đen nhám: gồm Kéo cắt bấc, Chuông chụp tắt lửa không khói và Khay đặt.',
+            img: baseThemeUrl + '/assets/images/warm-orange-mockup.png',
+            url: baseSiteUrl + 'san-pham/bo-phu-kien-cham-soc-nen/'
+        },
+        'diem-go-dai-vintage': {
+            title: 'Lọ Diêm Gỗ Dài Vintage (50 Que)',
+            badge: 'Phụ Kiện Hot',
+            price: 39000,
+            desc: 'Lọ thủy tinh nút bần đựng 50 que diêm gỗ thông tự nhiên dài 10cm, tích hợp giấy đánh lửa dưới đáy lọ giúp thắp nến sâu an toàn.',
+            img: baseThemeUrl + '/assets/images/orchid-veil.png',
+            url: baseSiteUrl + 'san-pham/diem-go-dai-vintage/'
         }
     };
 
-    let selectedMoodProduct = null;
+    let selectedMoodProduct = {
+        name: 'Nến Thơm Warm Orange (100gr)',
+        price: 149000,
+        img: baseThemeUrl + '/assets/images/warm-orange.png'
+    };
 
     // Load Cart from localStorage
     function loadSavedCart() {
@@ -81,15 +125,32 @@
 
     // Thêm sản phẩm vào giỏ
     function addToCart(name, price, img) {
+        addToCartWithQty(name, price, img, 1, false);
+    }
+
+    // Thêm sản phẩm với số lượng tùy chọn & chế độ Mua ngay VietQR
+    function addToCartWithQty(name, price, img, qty, expressVietQr) {
+        const amount = Math.max(1, parseInt(qty || 1, 10));
         const existing = cart.find(i => i.name === name);
         if (existing) {
-            existing.qty += 1;
+            existing.qty += amount;
         } else {
-            cart.push({ name, price, qty: 1, img: img || '' });
+            cart.push({ name, price, qty: amount, img: img || '' });
         }
         saveCart();
         renderCart();
         openDrawer();
+
+        if (expressVietQr) {
+            const vietqrRadio = document.getElementById('pay-method-vietqr');
+            if (vietqrRadio) vietqrRadio.checked = true;
+            const nameInput = document.getElementById('order-name');
+            if (nameInput) {
+                setTimeout(function() {
+                    nameInput.focus();
+                }, 200);
+            }
+        }
     }
 
     // Điều chỉnh số lượng (+ / -)
@@ -112,11 +173,10 @@
 
     // Thêm combo nhanh
     function addBundle(type) {
-        const themeUrl = typeof touchieData !== 'undefined' ? touchieData.themeUrl : '';
         if (type === 2) {
-            addToCart('Combo 2 Hũ Nến Tự Chọn (Tiết kiệm 19k)', 279000, themeUrl + '/assets/images/warm-orange.png');
+            addToCart('Combo 2 Hũ Nến Tự Chọn (Tiết kiệm 19k)', 279000, baseThemeUrl + '/assets/images/creamy-butter.png');
         } else if (type === 3) {
-            addToCart('Set 3 Hũ The Signature Trio Giftset', 399000, themeUrl + '/assets/images/warm-orange.png');
+            addToCart('Set 3 Hũ The Signature Trio Giftset', 399000, baseThemeUrl + '/assets/images/warm-orange.png');
         }
     }
 
@@ -140,8 +200,8 @@
             itemsEl.innerHTML = `
                 <div class="text-center py-10 space-y-3">
                     <span class="text-3xl block">🕯️</span>
-                    <p class="text-xs text-boutique-mocha">Giỏ hàng của bạn đang trống.</p>
-                    <a href="#collections" onclick="closeDrawer()" class="inline-block text-[11px] uppercase tracking-wider text-boutique-terracotta underline font-medium">Khám phá các mùi hương &rarr;</a>
+                    <p class="text-xs text-[#6B5344]">Giỏ hàng của bạn đang trống.</p>
+                    <a href="${baseSiteUrl}cua-hang/" onclick="TouchieApp.closeDrawer()" class="inline-block text-[11px] uppercase tracking-wider text-[#C85A17] underline font-medium">Khám phá các mùi hương &rarr;</a>
                 </div>
             `;
             totalEl.textContent = '0₫';
@@ -149,7 +209,7 @@
             if (progressText) progressText.innerHTML = 'Thêm 399.000₫ để nhận <b>Freeship toàn quốc</b>';
             if (shippingBadge) {
                 shippingBadge.textContent = 'Chưa đạt';
-                shippingBadge.className = 'font-semibold text-boutique-terracotta';
+                shippingBadge.className = 'font-semibold text-[#C85A17]';
             }
             return;
         }
@@ -159,24 +219,24 @@
             const itemTotal = item.price * item.qty;
             total += itemTotal;
             return `
-                <div class="flex items-center justify-between gap-3 pb-3 border-b border-boutique-sand text-xs">
-                    <div class="w-12 h-12 bg-boutique-bg border border-boutique-sand flex-shrink-0 overflow-hidden flex items-center justify-center">
+                <div class="flex items-center justify-between gap-3 pb-3 border-b border-[#F2ECE4] text-xs">
+                    <div class="w-12 h-12 bg-[#FAF7F2] border border-[#F2ECE4] flex-shrink-0 overflow-hidden flex items-center justify-center">
                         ${item.img ? `<img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover">` : '<span class="text-lg">🕯️</span>'}
                     </div>
                     <div class="flex-1 min-w-0">
-                        <p class="font-medium text-boutique-dark truncate">${item.name}</p>
-                        <p class="text-boutique-mocha text-[11px] mt-0.5">${item.price.toLocaleString('vi-VN')}₫</p>
+                        <p class="font-medium text-[#1C1917] truncate">${item.name}</p>
+                        <p class="text-[#6B5344] text-[11px] mt-0.5">${item.price.toLocaleString('vi-VN')}₫</p>
                         
                         <div class="flex items-center gap-2 mt-1.5">
-                            <button type="button" onclick="changeQty(${idx}, -1)" class="w-5 h-5 rounded border border-boutique-sand bg-white text-boutique-dark flex items-center justify-center hover:bg-boutique-sand text-[11px]">-</button>
+                            <button type="button" onclick="TouchieApp.changeQty(${idx}, -1)" class="w-5 h-5 rounded border border-[#F2ECE4] bg-white text-[#1C1917] flex items-center justify-center hover:bg-[#F2ECE4] text-[11px]">-</button>
                             <span class="font-medium text-xs px-1">${item.qty}</span>
-                            <button type="button" onclick="changeQty(${idx}, 1)" class="w-5 h-5 rounded border border-boutique-sand bg-white text-boutique-dark flex items-center justify-center hover:bg-boutique-sand text-[11px]">+</button>
+                            <button type="button" onclick="TouchieApp.changeQty(${idx}, 1)" class="w-5 h-5 rounded border border-[#F2ECE4] bg-white text-[#1C1917] flex items-center justify-center hover:bg-[#F2ECE4] text-[11px]">+</button>
                         </div>
                     </div>
 
                     <div class="text-right flex flex-col items-end gap-1">
-                        <span class="font-semibold text-boutique-dark">${itemTotal.toLocaleString('vi-VN')}₫</span>
-                        <button type="button" onclick="removeFromCart(${idx})" class="text-boutique-mocha hover:text-red-600 text-sm p-1" title="Xóa món này">&times;</button>
+                        <span class="font-semibold text-[#1C1917]">${itemTotal.toLocaleString('vi-VN')}₫</span>
+                        <button type="button" onclick="TouchieApp.removeFromCart(${idx})" class="text-[#6B5344] hover:text-red-600 text-sm p-1" title="Xóa món này">&times;</button>
                     </div>
                 </div>
             `;
@@ -200,7 +260,7 @@
             if (progressText) progressText.innerHTML = `Thêm <b>${remaining.toLocaleString('vi-VN')}₫</b> để nhận <b>Freeship toàn quốc</b>`;
             if (shippingBadge) {
                 shippingBadge.textContent = 'Còn thiếu';
-                shippingBadge.className = 'font-semibold text-boutique-terracotta';
+                shippingBadge.className = 'font-semibold text-[#C85A17]';
             }
         }
     }
@@ -213,18 +273,20 @@
         const modal = document.getElementById('quickview-modal');
         if (!modal) return;
 
-        const qvTitle = document.getElementById('qv-title');
-        const qvBadge = document.getElementById('qv-badge');
-        const qvPrice = document.getElementById('qv-price');
-        const qvDesc  = document.getElementById('qv-desc');
-        const qvImg   = document.getElementById('qv-img');
-        const btnAdd  = document.getElementById('qv-btn-add');
+        const qvTitle  = document.getElementById('qv-title');
+        const qvBadge  = document.getElementById('qv-badge');
+        const qvPrice  = document.getElementById('qv-price');
+        const qvDesc   = document.getElementById('qv-desc');
+        const qvImg    = document.getElementById('qv-img');
+        const btnAdd   = document.getElementById('qv-btn-add');
+        const linkDet  = document.getElementById('qv-link-detail');
 
         if (qvTitle) qvTitle.textContent = data.title;
         if (qvBadge) qvBadge.textContent = data.badge;
         if (qvPrice) qvPrice.textContent = data.price.toLocaleString('vi-VN') + '₫';
         if (qvDesc)  qvDesc.textContent = data.desc;
         if (qvImg)   qvImg.src = data.img;
+        if (linkDet && data.url) linkDet.href = data.url;
 
         if (btnAdd) {
             btnAdd.onclick = function() {
@@ -243,10 +305,68 @@
         }
     }
 
-    // Interactive Mood Matcher
+    // Bộ lọc thông minh tại /cua-hang/ (Lọc theo Nốt hương & Giá)
+    function filterShop(filterType, value, btnEl) {
+        if (filterType === 'scent') {
+            activeScentFilter = value;
+            document.querySelectorAll('.shop-scent-btn').forEach(b => {
+                b.className = 'shop-scent-btn bg-[#FAF7F2] text-[#3D2B1F] hover:border-[#C85A17] px-3 py-1.5 rounded-sm border border-[#F2ECE4] transition-colors';
+            });
+            if (btnEl) {
+                btnEl.className = 'shop-scent-btn active bg-[#1C1917] text-white px-3 py-1.5 rounded-sm border border-[#1C1917] transition-colors';
+            }
+        } else if (filterType === 'price') {
+            activePriceFilter = value;
+            document.querySelectorAll('.shop-price-btn').forEach(b => {
+                b.className = 'shop-price-btn bg-[#FAF7F2] text-[#3D2B1F] hover:border-[#C85A17] px-3 py-1.5 rounded-sm border border-[#F2ECE4] transition-colors';
+            });
+            if (btnEl) {
+                btnEl.className = 'shop-price-btn active bg-[#1C1917] text-white px-3 py-1.5 rounded-sm border border-[#1C1917] transition-colors';
+            }
+        }
+
+        applyShopFilters();
+    }
+
+    function applyShopFilters() {
+        const cards = document.querySelectorAll('.touchie-shop-card');
+        let visibleCount = 0;
+
+        cards.forEach(card => {
+            const cardScents = (card.getAttribute('data-scent') || '').split(' ');
+            const cardPrice  = card.getAttribute('data-price') || '';
+
+            const matchScent = (activeScentFilter === 'all') || cardScents.includes(activeScentFilter);
+            const matchPrice = (activePriceFilter === 'all') || (cardPrice === activePriceFilter);
+
+            if (matchScent && matchPrice) {
+                card.classList.remove('hidden');
+                visibleCount++;
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+
+        const emptyMsg = document.getElementById('shop-empty-filter');
+        if (emptyMsg) {
+            if (visibleCount === 0 && cards.length > 0) {
+                emptyMsg.classList.remove('hidden');
+            } else {
+                emptyMsg.classList.add('hidden');
+            }
+        }
+    }
+
+    function resetShopFilters() {
+        const firstScentBtn = document.querySelector('.shop-scent-btn');
+        const firstPriceBtn = document.querySelector('.shop-price-btn');
+        filterShop('scent', 'all', firstScentBtn);
+        filterShop('price', 'all', firstPriceBtn);
+    }
+
+    // Interactive Mood Matcher (Trang chủ & /quay-chon-huong/)
     function selectMood(type) {
-        const themeUrl = typeof touchieData !== 'undefined' ? touchieData.themeUrl : '';
-        document.querySelectorAll('.mood-card').forEach(card => card.classList.remove('ring-2', 'ring-boutique-terracotta', 'bg-boutique-sand/20'));
+        document.querySelectorAll('.mood-card').forEach(card => card.classList.remove('ring-2', 'ring-[#C85A17]', 'bg-[#F2ECE4]/30'));
 
         const resultBox = document.getElementById('mood-result-box');
         const icon = document.getElementById('mood-res-icon');
@@ -256,28 +376,28 @@
 
         if (type === 'warm-orange') {
             const card = document.getElementById('mood-card-1');
-            if (card) card.classList.add('ring-2', 'ring-boutique-terracotta', 'bg-boutique-sand/20');
+            if (card) card.classList.add('ring-2', 'ring-[#C85A17]', 'bg-[#F2ECE4]/30');
             if (icon) icon.textContent = '🍊';
             if (title) title.textContent = 'Nến Thơm Warm Orange (100gr)';
             if (desc) desc.textContent = 'Cam vàng ngọt mọng kết hợp gỗ thông và hổ phách — tiếp thêm nguồn năng lượng tích cực và ấm áp cho ngày mới.';
             if (price) price.textContent = '149.000₫';
-            selectedMoodProduct = { name: 'Warm Orange (100gr)', price: 149000, img: themeUrl + '/assets/images/warm-orange.png' };
+            selectedMoodProduct = { name: 'Nến Thơm Warm Orange (100gr)', price: 149000, img: baseThemeUrl + '/assets/images/warm-orange.png' };
         } else if (type === 'creamy-butter') {
             const card = document.getElementById('mood-card-2');
-            if (card) card.classList.add('ring-2', 'ring-boutique-terracotta', 'bg-boutique-sand/20');
+            if (card) card.classList.add('ring-2', 'ring-[#C85A17]', 'bg-[#F2ECE4]/30');
             if (icon) icon.textContent = '🧁';
             if (title) title.textContent = 'Nến Thơm Creamy Butter (100gr)';
             if (desc) desc.textContent = 'Vani béo mịn và bánh nướng tươi — ôm ấp vỗ về tâm trí, đưa bạn vào giấc ngủ êm đềm như một cái ôm ấm.';
             if (price) price.textContent = '149.000₫';
-            selectedMoodProduct = { name: 'Creamy Butter (100gr)', price: 149000, img: themeUrl + '/assets/images/creamy-butter.png' };
+            selectedMoodProduct = { name: 'Nến Thơm Creamy Butter (100gr)', price: 149000, img: baseThemeUrl + '/assets/images/creamy-butter.png' };
         } else if (type === 'orchid-veil') {
             const card = document.getElementById('mood-card-3');
-            if (card) card.classList.add('ring-2', 'ring-boutique-terracotta', 'bg-boutique-sand/20');
+            if (card) card.classList.add('ring-2', 'ring-[#C85A17]', 'bg-[#F2ECE4]/30');
             if (icon) icon.textContent = '🪻';
             if (title) title.textContent = 'Nến Thơm Orchid Veil (100gr)';
             if (desc) desc.textContent = 'Hoa lan tím đan xen gỗ đàn hương Mysore sâu lắng — tạo không gian tĩnh tại thuần khiết để làm việc sâu hoặc thư giãn.';
             if (price) price.textContent = '149.000₫';
-            selectedMoodProduct = { name: 'Orchid Veil (100gr)', price: 149000, img: themeUrl + '/assets/images/orchid-veil.png' };
+            selectedMoodProduct = { name: 'Nến Thơm Orchid Veil (100gr)', price: 149000, img: baseThemeUrl + '/assets/images/orchid-veil.png' };
         }
 
         if (resultBox) {
@@ -295,6 +415,8 @@
         const target = document.getElementById('scent-matcher');
         if (target) {
             target.scrollIntoView({ behavior: 'smooth' });
+        } else {
+            window.location.href = baseSiteUrl + 'quay-chon-huong/';
         }
     }
 
@@ -321,6 +443,7 @@
         }
 
         const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        const itemsSummary = cart.map(item => `${item.qty}x ${item.name}`).join(', ');
         const payMethodEl = document.querySelector('input[name="pay-method"]:checked');
         const payMethod = payMethodEl ? payMethodEl.value : 'vietqr';
         const orderId = 'TC' + Math.floor(1000 + Math.random() * 9000);
@@ -330,9 +453,13 @@
         const popQrBox = document.getElementById('popup-qr-box');
         const popQrImg = document.getElementById('popup-qr-img');
         const popModal = document.getElementById('qr-popup');
+        const popThankyouLink = document.getElementById('popup-thankyou-link');
 
         if (popOrderId) popOrderId.textContent = orderId;
         if (popAmount) popAmount.textContent = totalAmount.toLocaleString('vi-VN') + '₫';
+        if (popThankyouLink) {
+            popThankyouLink.href = `${baseSiteUrl}hoan-tat-don-hang/?order_id=${encodeURIComponent(orderId)}&amount=${totalAmount}&method=${encodeURIComponent(payMethod)}`;
+        }
 
         if (payMethod === 'vietqr') {
             const bankId = 'MB';
@@ -356,6 +483,7 @@
             formData.append('note', note);
             formData.append('method', payMethod);
             formData.append('total', totalAmount);
+            formData.append('items', itemsSummary);
             formData.append('order_id', orderId);
 
             fetch(touchieData.ajaxUrl, {
@@ -377,6 +505,100 @@
         alert('Cảm ơn bạn đã tin tưởng lựa chọn Touchie Vietnam Boutique! Chúng tôi sẽ liên hệ trong ít phút.');
     }
 
+    // Tra cứu tiến trình đơn hàng (/tra-cuu-don-hang/)
+    function trackOrder() {
+        const inputEl = document.getElementById('tracking-query-input');
+        const resBox  = document.getElementById('tracking-result-box');
+        const errBox  = document.getElementById('tracking-error-box');
+        const btnEl   = document.getElementById('tracking-submit-btn');
+
+        if (!inputEl) return;
+        const query = inputEl.value.trim();
+        if (!query) return;
+
+        if (btnEl) btnEl.textContent = 'Đang tra cứu...';
+        if (resBox) resBox.classList.add('hidden');
+        if (errBox) errBox.classList.add('hidden');
+
+        const formData = new FormData();
+        formData.append('action', 'touchie_track_order');
+        formData.append('query', query);
+
+        const ajaxEndpoint = (typeof touchieData !== 'undefined' && touchieData.ajaxUrl) ? touchieData.ajaxUrl : '/wp-admin/admin-ajax.php';
+
+        fetch(ajaxEndpoint, {
+            method: 'POST',
+            body: formData
+        })
+        .then(r => r.json())
+        .then(res => {
+            if (btnEl) btnEl.textContent = 'Tra Cứu Ngay';
+            if (res && res.success && res.data) {
+                const d = res.data;
+                document.getElementById('track-res-id').textContent = d.order_id || query;
+                document.getElementById('track-res-status').textContent = d.status || 'Đang xử lý';
+                document.getElementById('track-res-name').textContent = d.name || 'Khách hàng Touchie';
+                document.getElementById('track-res-date').textContent = d.date || 'Hôm nay';
+                document.getElementById('track-res-items').textContent = d.items || 'Nến thơm nghệ thuật Touchie Vietnam';
+                document.getElementById('track-res-method').textContent = d.method || 'Chuyển khoản VietQR';
+                document.getElementById('track-res-total').textContent = Number(d.total || 0).toLocaleString('vi-VN') + '₫';
+                if (resBox) resBox.classList.remove('hidden');
+            } else {
+                if (errBox) {
+                    errBox.textContent = (res && res.data && res.data.message) ? res.data.message : 'Không tìm thấy đơn hàng. Vui lòng liên hệ Zalo 0385 315 581.';
+                    errBox.classList.remove('hidden');
+                }
+            }
+        })
+        .catch(() => {
+            if (btnEl) btnEl.textContent = 'Tra Cứu Ngay';
+        });
+    }
+
+    // Gửi yêu cầu B2B hoặc Liên hệ (/qua-tang-doanh-nghiep/ & /lien-he/)
+    function submitInquiry(type) {
+        const formData = new FormData();
+        formData.append('action', 'touchie_submit_inquiry');
+        formData.append('inquiry_type', type);
+
+        let feedbackEl = null;
+
+        if (type === 'b2b') {
+            formData.append('name', (document.getElementById('b2b-name') || {}).value || '');
+            formData.append('phone', (document.getElementById('b2b-phone') || {}).value || '');
+            formData.append('company', (document.getElementById('b2b-company') || {}).value || '');
+            formData.append('quantity', (document.getElementById('b2b-qty') || {}).value || '');
+            formData.append('message', (document.getElementById('b2b-message') || {}).value || '');
+            feedbackEl = document.getElementById('b2b-form-feedback');
+        } else {
+            formData.append('name', (document.getElementById('contact-name') || {}).value || '');
+            formData.append('phone', (document.getElementById('contact-phone') || {}).value || '');
+            formData.append('email', (document.getElementById('contact-email') || {}).value || '');
+            formData.append('message', (document.getElementById('contact-message') || {}).value || '');
+            feedbackEl = document.getElementById('contact-form-feedback');
+        }
+
+        const ajaxEndpoint = (typeof touchieData !== 'undefined' && touchieData.ajaxUrl) ? touchieData.ajaxUrl : '/wp-admin/admin-ajax.php';
+
+        fetch(ajaxEndpoint, {
+            method: 'POST',
+            body: formData
+        })
+        .then(r => r.json())
+        .then(res => {
+            if (feedbackEl) {
+                feedbackEl.textContent = (res && res.data && res.data.message) ? res.data.message : 'Đã gửi yêu cầu thành công! Touchie Vietnam sẽ phản hồi bạn sớm nhất.';
+                feedbackEl.classList.remove('hidden');
+            }
+        })
+        .catch(() => {
+            if (feedbackEl) {
+                feedbackEl.textContent = 'Đã ghi nhận thông tin! Chuyên viên Touchie sẽ liên hệ với bạn ngay.';
+                feedbackEl.classList.remove('hidden');
+            }
+        });
+    }
+
     // Auto-initialize on DOM ready
     document.addEventListener('DOMContentLoaded', function() {
         loadSavedCart();
@@ -389,17 +611,22 @@
         openDrawer,
         closeDrawer,
         addToCart,
+        addToCartWithQty,
         changeQty,
         removeFromCart,
         addBundle,
         renderCart,
         openQuickView,
         closeQuickView,
+        filterShop,
+        resetShopFilters,
         selectMood,
         addSelectedMoodToCart,
         scrollToScentMatcher,
         submitOrder,
-        closeQrPopup
+        closeQrPopup,
+        trackOrder,
+        submitInquiry
     };
 
     window.TouchieApp = TouchieApp;

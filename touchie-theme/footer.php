@@ -3,7 +3,7 @@
  * Touchie Vietnam Footer Template
  *
  * @package Touchie_Theme
- * @version 1.0.0
+ * @version 1.3.0
  */
 ?>
 
@@ -19,9 +19,10 @@
             <p class="text-white/60 leading-relaxed">
                 Thương hiệu nến thơm thực vật & giải pháp quà tặng khứu giác cao cấp. Tự hào sản xuất thủ công tại Việt Nam từ 100% sáp cọ và đậu nành tự nhiên, an toàn sức khỏe.
             </p>
-            <div class="pt-2 flex items-center gap-3 text-white/70">
-                <span class="text-xs">✦ 100% Sáp Thực Vật</span>
-                <span class="text-xs">✦ Chuẩn IFRA</span>
+            <div class="pt-1 flex flex-wrap items-center gap-3 text-white/70">
+                <a href="<?php echo esc_url( home_url( '/ve-touchie/' ) ); ?>" class="hover:text-white underline">Về Touchie Vietnam</a>
+                <span>•</span>
+                <a href="<?php echo esc_url( home_url( '/cam-nang/' ) ); ?>" class="hover:text-white underline">Cẩm Nang Nến Thơm</a>
             </div>
         </div>
 
@@ -32,17 +33,19 @@
                 <li><a href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" class="hover:text-white transition-colors">Nến thơm Warm Orange 100gr</a></li>
                 <li><a href="<?php echo esc_url( home_url( '/san-pham/creamy-butter/' ) ); ?>" class="hover:text-white transition-colors">Nến thơm Creamy Butter 100gr</a></li>
                 <li><a href="<?php echo esc_url( home_url( '/san-pham/orchid-veil/' ) ); ?>" class="hover:text-white transition-colors">Nến thơm Orchid Veil 100gr</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/san-pham/giftset-trio/' ) ); ?>" class="hover:text-white transition-colors">The Signature Trio Giftset (499k)</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="hover:text-white transition-colors">Xem tất cả sản phẩm &rarr;</a></li>
+                <li><a href="<?php echo esc_url( home_url( '/san-pham/giftset-trio/' ) ); ?>" class="hover:text-white transition-colors">The Signature Trio Giftset (399k)</a></li>
+                <li><a href="<?php echo esc_url( home_url( '/danh-muc/phu-kien-nen/' ) ); ?>" class="hover:text-white transition-colors">Phụ kiện chăm sóc nến</a></li>
+                <li><a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="hover:text-white transition-colors">Xem tất cả cửa hàng &rarr;</a></li>
             </ul>
         </div>
 
         <!-- Cột 3: Cam kết & Chính sách -->
         <div class="space-y-3">
-            <h4 class="text-xs uppercase tracking-widest text-white font-medium">Chính sách mua hàng</h4>
+            <h4 class="text-xs uppercase tracking-widest text-white font-medium">Hỗ trợ & Chính sách</h4>
             <ul class="space-y-2 text-white/60">
+                <li><a href="<?php echo esc_url( home_url( '/tra-cuu-don-hang/' ) ); ?>" class="text-[#C85A17] hover:text-white font-medium transition-colors">✦ Tra cứu tiến trình đơn hàng</a></li>
                 <li><a href="<?php echo esc_url( home_url( '/chinh-sach-doi-tra/' ) ); ?>" class="hover:text-white transition-colors">Đổi mới 100% nếu nứt vỡ khi vận chuyển</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/chinh-sach-giao-hang/' ) ); ?>" class="hover:text-white transition-colors">Miễn phí vận chuyển cho đơn từ 399.000₫</a></li>
+                <li><a href="<?php echo esc_url( home_url( '/chinh-sach-giao-hang/' ) ); ?>" class="hover:text-white transition-colors">Chính sách giao hàng & Hỏa tốc 2H</a></li>
                 <li><a href="<?php echo esc_url( home_url( '/chinh-sach-bao-mat/' ) ); ?>" class="hover:text-white transition-colors">Chính sách bảo mật thông tin</a></li>
                 <li><a href="<?php echo esc_url( home_url( '/dieu-khoan-dich-vu/' ) ); ?>" class="hover:text-white transition-colors">Điều khoản dịch vụ & mua bán</a></li>
             </ul>
@@ -54,6 +57,7 @@
             <p class="text-white/60">Xưởng thủ công: Hà Nội, Việt Nam</p>
             <p class="text-white/60">Hotline / Zalo: <a href="tel:0385315581" class="text-white font-medium hover:underline">0385 315 581</a></p>
             <p class="text-white/60">Email: <a href="mailto:touchie.vn@gmail.com" class="text-white hover:underline">touchie.vn@gmail.com</a></p>
+            <p class="text-white/60"><a href="<?php echo esc_url( home_url( '/qua-tang-doanh-nghiep/' ) ); ?>" class="hover:text-white underline">Dịch vụ Quà tặng Doanh nghiệp (B2B)</a></p>
             <p class="text-white/60"><a href="<?php echo esc_url( home_url( '/lien-he/' ) ); ?>" class="text-[#C85A17] hover:underline font-medium">Xem bản đồ & gửi yêu cầu &rarr;</a></p>
         </div>
 
@@ -128,11 +132,11 @@
 
                 <div class="space-y-2 pt-2">
                     <label class="flex items-center gap-2.5 text-xs text-[#1C1917] cursor-pointer p-2 border border-[#F2ECE4] hover:bg-[#F2ECE4]/20">
-                        <input type="radio" name="pay-method" value="vietqr" checked class="accent-[#C85A17]">
+                        <input type="radio" id="pay-method-vietqr" name="pay-method" value="vietqr" checked class="accent-[#C85A17]">
                         <span>Chuyển khoản VietQR (Tự động sinh mã chính xác)</span>
                     </label>
                     <label class="flex items-center gap-2.5 text-xs text-[#1C1917] cursor-pointer p-2 border border-[#F2ECE4] hover:bg-[#F2ECE4]/20">
-                        <input type="radio" name="pay-method" value="cod" class="accent-[#C85A17]">
+                        <input type="radio" id="pay-method-cod" name="pay-method" value="cod" class="accent-[#C85A17]">
                         <span>Thanh toán khi nhận hàng (COD tận nhà)</span>
                     </label>
                 </div>
@@ -173,14 +177,18 @@
                 </p>
 
                 <div class="py-2 border-y border-[#F2ECE4] text-xs space-y-1.5 text-[#3D2B1F]">
-                    <p>✦ Dung tích: <b>100gr (Hũ thủy tinh hổ phách)</b></p>
-                    <p>✦ Thời gian cháy: <b>15 giờ liên tục</b></p>
-                    <p>✦ Diện tích phòng: <b>20 - 30m²</b></p>
+                    <p>✦ Chất lượng: <b>100% Sáp thực vật & Tinh dầu IFRA</b></p>
+                    <p>✦ Bảo hành: <b>Đổi mới 100% nếu nứt vỡ khi giao</b></p>
                 </div>
 
-                <button id="qv-btn-add" type="button" class="w-full bg-[#1C1917] hover:bg-[#C85A17] text-white py-3.5 text-xs uppercase tracking-widest font-medium transition-colors">
-                    Thêm Vào Giỏ Hàng
-                </button>
+                <div class="flex gap-2">
+                    <a id="qv-link-detail" href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" class="border border-[#F2ECE4] hover:border-[#1C1917] text-[#1C1917] px-4 py-3.5 text-xs uppercase tracking-wider font-medium transition-colors">
+                        Chi Tiết
+                    </a>
+                    <button id="qv-btn-add" type="button" class="flex-1 bg-[#1C1917] hover:bg-[#C85A17] text-white py-3.5 text-xs uppercase tracking-widest font-medium transition-colors">
+                        Thêm Vào Giỏ Hàng
+                    </button>
+                </div>
             </div>
         </div>
     </div>
@@ -201,9 +209,14 @@
 
         <p class="text-[11px] text-[#6B5344] font-light">Chuyên viên tư vấn Touchie Vietnam sẽ liên hệ xác nhận đơn hàng với bạn trong ít phút.</p>
 
-        <button onclick="TouchieApp.closeQrPopup()" type="button" class="w-full bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-widest py-3.5 transition-colors font-medium">
-            Đã Hoàn Tất & Xác Nhận
-        </button>
+        <div class="space-y-2">
+            <button onclick="TouchieApp.closeQrPopup()" type="button" class="w-full bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-widest py-3.5 transition-colors font-medium">
+                Đã Hoàn Tất & Xác Nhận
+            </button>
+            <a id="popup-thankyou-link" href="<?php echo esc_url( home_url( '/hoan-tat-don-hang/' ) ); ?>" class="block text-[11px] text-[#C85A17] hover:underline font-medium">
+                Mở trang chi tiết xác nhận đơn hàng &rarr;
+            </a>
+        </div>
     </div>
 </div>
 

@@ -1,94 +1,79 @@
 /*
-Theme Name: Touchie Vietnam
+Theme Name: Touchie Vietnam Boutique
 Theme URI: https://touchie.vn
-Author: Touchie Vietnam Boutique
+Author: Touchie Vietnam Design Team
 Author URI: https://touchie.vn
-Description: Luxury artisanal scented candles boutique theme for Touchie Vietnam. Highly optimized for mobile responsiveness, sub-second performance, and seamless WooCommerce integration.
-Version: 1.2.0
-Tested up to: 6.7
+Description: Giao diện độc quyền dành cho Touchie Vietnam - Nến Thơm Thực Vật & Quà Tặng Tinh Tế. Tối ưu tốc độ, chuẩn SEO, tích hợp chọn mùi theo tâm trạng (Mood Matcher), giỏ hàng trượt thông minh và thanh toán VietQR tự động.
+Version: 1.3.0
 Requires at least: 6.0
+Tested up to: 6.7
 Requires PHP: 7.4
 License: GNU General Public License v2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 Text Domain: touchie-theme
-Tags: e-commerce, custom-colors, custom-menu, featured-images, flexible-header, full-width-template, theme-options, translation-ready, woocommerce
+Tags: e-commerce, custom-logo, custom-menu, featured-images, full-width-template, sticky-post, theme-options, translation-ready, blog
 */
 
-:root {
-  /* Brand Color Tokens */
-  --touchie-primary: #D97706;        /* Warm Amber Gold */
-  --touchie-primary-dark: #B45309;   /* Deep Amber / Honey */
-  --touchie-primary-light: #FDE68A;  /* Soft Amber Glow */
-  --touchie-bg-cream: #FFFDF9;       /* Royal Warm Cream Background */
-  --touchie-bg-card: #FFFFFF;        /* Pure White Card */
-  --touchie-bg-dark: #0F172A;        /* Deep Charcoal / Midnight */
-  --touchie-surface-dark: #1E293B;   /* Slate Warm Dark */
-  --touchie-text-main: #0F172A;      /* Primary Dark Text */
-  --touchie-text-muted: #64748B;     /* Muted Subtitle Text */
-  --touchie-text-light: #F8FAFC;     /* Light Text */
-  --touchie-border: #F1F5F9;         /* Soft Border */
-  --touchie-border-gold: #FCD34D;    /* Gold Border Accent */
-  --touchie-accent-green: #059669;   /* Botanical Herbal Green */
+/* 
+ * Touchie Vietnam Base WordPress Alignment & Screen Reader Styles
+ * Full boutique styling is loaded from /assets/css/main.css
+ */
 
-  /* Typography */
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-
-  /* Spacing & Radii */
-  --radius-sm: 8px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --radius-full: 9999px;
-  --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
-  --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
-  --shadow-lg: 0 16px 40px rgba(217, 119, 6, 0.12);
-  --shadow-glow: 0 0 30px rgba(217, 119, 6, 0.25);
-  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+.screen-reader-text {
+    border: 0;
+    clip: rect(1px, 1px, 1px, 1px);
+    clip-path: inset(50%);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute !important;
+    width: 1px;
+    word-wrap: normal !important;
 }
 
-/* Reset & Base Styles */
-*, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+.alignleft {
+    float: left;
+    margin-right: 1.5em;
+    margin-bottom: 1em;
 }
 
-html {
-  font-size: 16px;
-  scroll-behavior: smooth;
-  -webkit-text-size-adjust: 100%;
+.alignright {
+    float: right;
+    margin-left: 1.5em;
+    margin-bottom: 1em;
 }
 
-body {
-  font-family: var(--font-sans);
-  background-color: var(--touchie-bg-cream);
-  color: var(--touchie-text-main);
-  line-height: 1.6;
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
+.aligncenter {
+    clear: both;
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 1em;
 }
 
-img {
-  max-width: 100%;
-  height: auto;
-  display: block;
+.wp-caption {
+    max-width: 100%;
+    margin-bottom: 1.5em;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
-  transition: var(--transition);
+.wp-caption img[class*="wp-image-"] {
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
 }
 
-button, input, select, textarea {
-  font-family: inherit;
+.wp-caption-text {
+    text-align: center;
+    font-size: 0.85rem;
+    color: #6B5344;
+    margin-top: 0.5em;
 }
 
-.container {
-  width: 100%;
-  max-width: 1240px;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 20px;
-  padding-right: 20px;
+.bypostauthor {
+    display: block;
+}
+
+.gallery-caption {
+    display: block;
 }

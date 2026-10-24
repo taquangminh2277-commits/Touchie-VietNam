@@ -3,19 +3,19 @@
  * Touchie Vietnam Theme Functions & Definitions
  *
  * @package Touchie_Theme
- * @version 1.0.0
+ * @version 1.3.0
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'TOUCHIE_VERSION', '1.2.0' );
+define( 'TOUCHIE_VERSION', '1.3.0' );
 define( 'TOUCHIE_DIR', get_template_directory() );
 define( 'TOUCHIE_URI', get_template_directory_uri() );
 
 /**
- * Ensure WooCommerce store is live and Permalinks adhere to Sitemap
+ * Ensure WooCommerce store is live and Permalinks adhere 100% to SITEMAP.md
  */
 function touchie_live_site_sync() {
     // 1. Force Disable WooCommerce Coming Soon mode permanently
@@ -26,22 +26,56 @@ function touchie_live_site_sync() {
         update_option( 'woocommerce_store_pages_only', 'no' );
     }
 
-    // 2. Align WooCommerce permalinks with SITEMAP.md (/san-pham/ and /danh-muc/)
-    $wc_permalinks = get_option( 'woocommerce_permalinks', array() );
-    if ( ! isset( $wc_permalinks['product_base'] ) || $wc_permalinks['product_base'] !== '/san-pham' ) {
-        $wc_permalinks['product_base']   = '/san-pham';
-        $wc_permalinks['category_base']  = 'danh-muc';
-        $wc_permalinks['tag_base']       = 'the-san-pham';
+    // 2. Custom rewrite rules for /cam-nang/<slug>/ so both /cam-nang/<slug>/ and /<slug>/ resolve cleanly
+    add_rewrite_rule(
+        '^cam-nang/([^/]+)/?$',
+        'index.php?name=$matches[1]',
+        'top'
+    );
+
+    // 3. Align WooCommerce permalinks and blog permalinks with SITEMAP.md
+    $synced_ver = get_option( 'touchie_sitemap_sync_ver', '' );
+    if ( $synced_ver !== TOUCHIE_VERSION ) {
+        $wc_permalinks = get_option( 'woocommerce_permalinks', array() );
+        $wc_permalinks['product_base']           = '/san-pham';
+        $wc_permalinks['category_base']          = 'danh-muc';
+        $wc_permalinks['tag_base']               = 'the-san-pham';
+        $wc_permalinks['use_verbose_page_rules'] = true;
         update_option( 'woocommerce_permalinks', $wc_permalinks );
+
+        // Ensure cam-nang page is linked as page_for_posts if present
+        $cam_nang_page = get_page_by_path( 'cam-nang' );
+        if ( $cam_nang_page && ! is_wp_error( $cam_nang_page ) ) {
+            update_option( 'page_for_posts', $cam_nang_page->ID );
+        }
+
         flush_rewrite_rules( false );
+        update_option( 'touchie_sitemap_sync_ver', TOUCHIE_VERSION );
     }
 }
 add_action( 'init', 'touchie_live_site_sync' );
 
+// Filter post permalinks to always output /cam-nang/<slug>/ per SITEMAP.md
+function touchie_custom_post_permalink( $permalink, $post ) {
+    if ( is_object( $post ) && $post->post_type === 'post' && $post->post_status === 'publish' ) {
+        return home_url( '/cam-nang/' . $post->post_name . '/' );
+    }
+    return $permalink;
+}
+add_filter( 'post_link', 'touchie_custom_post_permalink', 10, 2 );
+
+// Prevent canonical redirect from stripping /cam-nang/ prefix on single posts
+function touchie_prevent_cam_nang_canonical_strip( $redirect_url, $requested_url ) {
+    if ( strpos( $requested_url, '/cam-nang/' ) !== false && is_singular( 'post' ) ) {
+        return false;
+    }
+    return $redirect_url;
+}
+add_filter( 'redirect_canonical', 'touchie_prevent_cam_nang_canonical_strip', 10, 2 );
+
 // Absolute filter bypass for WooCommerce Coming Soon mode
 add_filter( 'woocommerce_is_store_coming_soon', '__return_false', 999 );
 add_filter( 'woocommerce_coming_soon_exclude', '__return_true', 999 );
-
 
 /**
  * Sets up theme defaults and registers support for various WordPress features.
@@ -78,7 +112,6 @@ function touchie_setup() {
     ) );
 
     add_theme_support( 'site-icon' );
-
     add_theme_support( 'responsive-embeds' );
     add_theme_support( 'align-wide' );
     add_theme_support( 'woocommerce' );
@@ -118,7 +151,7 @@ function touchie_scripts() {
         null
     );
 
-    // 2. Compiled Production Tailwind CSS (Instant static render, 31KB vs 3.5MB JS CDN)
+    // 2. Compiled Production Tailwind CSS (Instant static render, ~32KB)
     wp_enqueue_style(
         'touchie-tailwind-compiled',
         TOUCHIE_URI . '/assets/css/tailwind.min.css',
@@ -126,10 +159,10 @@ function touchie_scripts() {
         TOUCHIE_VERSION
     );
 
-    // 4. Main Theme Stylesheet (Metadata + Base)
+    // 3. Main Theme Stylesheet (Metadata + Base)
     wp_enqueue_style( 'touchie-style', get_stylesheet_uri(), array(), TOUCHIE_VERSION );
 
-    // 5. Comprehensive Boutique CSS
+    // 4. Comprehensive Boutique CSS
     wp_enqueue_style(
         'touchie-main-css',
         TOUCHIE_URI . '/assets/css/main.css',
@@ -137,7 +170,7 @@ function touchie_scripts() {
         TOUCHIE_VERSION
     );
 
-    // 6. Vanilla JavaScript Logic
+    // 5. Vanilla JavaScript Logic
     wp_enqueue_script(
         'touchie-main-js',
         TOUCHIE_URI . '/assets/js/main.js',
@@ -146,7 +179,7 @@ function touchie_scripts() {
         true
     );
 
-    // 7. Localize Script for AJAX and Dynamic URLs
+    // 6. Localize Script for AJAX and Dynamic URLs
     wp_localize_script( 'touchie-main-js', 'touchieData', array(
         'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
         'nonce'     => wp_create_nonce( 'touchie_order_nonce' ),
@@ -166,78 +199,245 @@ function touchie_img( $filename ) {
 }
 
 /**
- * Default Boutique Products Data
+ * Default Signature Trio Products (Used on Home Page)
  */
 function touchie_get_default_products() {
+    $all = touchie_get_all_catalog_products();
+    return array(
+        'warm-orange'   => $all['warm-orange'],
+        'creamy-butter' => $all['creamy-butter'],
+        'orchid-veil'   => $all['orchid-veil'],
+    );
+}
+
+/**
+ * Full Boutique Catalog Data (All 7 Products across 4 Sitemap Categories)
+ */
+function touchie_get_all_catalog_products() {
     return array(
         'warm-orange' => array(
-            'id'          => 'warm-orange',
-            'name'        => 'Warm Orange',
-            'sub_title'   => 'Hũ Thủy Tinh Hổ Phách 100gr',
-            'category'    => 'Citrus & Wood',
-            'badge'       => 'Bestseller',
-            'price'       => 149000,
-            'regular_price' => 199000,
-            'image'       => touchie_img( 'warm-orange.png' ),
-            'desc'        => 'Hương cam vàng mọng nước chín đượm, hòa quyện hương thông Siberi thanh mát và hổ phách ấm nồng. Thích hợp xua tan áp lực và làm mới không gian.',
-            'top_note'    => 'Cam vàng chín mọng, vỏ quýt sấy khô, tinh dầu bưởi hồng',
-            'top_desc'    => 'Mang lại cảm giác sảng khoái, xua tan căng thẳng mệt mỏi ngay tức thì.',
-            'heart_note'  => 'Nhựa thông Siberi mộc mạc, quế thanh thoang thoảng',
-            'heart_desc'  => 'Tạo chiều sâu ấm cúng, êm dịu lan tỏa khắp căn phòng.',
-            'base_note'   => 'Hổ phách vàng ấm nồng, gỗ tuyết tùng trầm ấm',
-            'base_desc'   => 'Lưu giữ dư vị bình yên bền bỉ nhiều giờ sau khi tắt nến.',
-            'burn_time'   => '15 giờ liên tục',
-            'room_size'   => '20 - 30m²',
+            'id'             => 'warm-orange',
+            'name'           => 'Nến Thơm Warm Orange',
+            'short_name'     => 'Warm Orange',
+            'sub_title'      => 'Hũ Thủy Tinh Hổ Phách 100gr',
+            'category'       => 'Citrus & Wood',
+            'cat_slug'       => 'nen-hu-don',
+            'cat_label'      => 'Nến Hũ Đơn 100gr',
+            'scent_group'    => 'wood',
+            'price_group'    => 'under200',
+            'badge'          => 'Best Seller',
+            'price'          => 149000,
+            'regular_price'  => 199000,
+            'image'          => touchie_img( 'warm-orange.png' ),
+            'gallery'        => array( touchie_img( 'warm-orange.png' ), touchie_img( 'warm-orange-mockup.png' ) ),
+            'desc'           => 'Hương cam vàng mọng nước chín đượm, hòa quyện hương thông Siberi thanh mát và hổ phách ấm nồng. Thích hợp xua tan áp lực và làm mới không gian.',
+            'top_note'       => 'Cam vàng chín mọng, vỏ quýt sấy khô, tinh dầu bưởi hồng',
+            'top_desc'       => 'Mang lại cảm giác sảng khoái, xua tan căng thẳng mệt mỏi ngay tức thì (10 phút đầu).',
+            'heart_note'     => 'Nhựa thông Siberi mộc mạc, quế thanh thoang thoảng',
+            'heart_desc'     => 'Tạo chiều sâu ấm cúng, êm dịu lan tỏa khắp căn phòng khi sáp tan chảy.',
+            'base_note'      => 'Hổ phách vàng ấm nồng, gỗ tuyết tùng trầm ấm',
+            'base_desc'      => 'Lưu giữ dư vị bình yên bền bỉ nhiều giờ sau khi tắt nến.',
+            'weight'         => '100gr (Hũ thủy tinh hổ phách nắp nhôm đen)',
+            'wax_type'       => '100% Sáp cọ & Sáp đậu nành thực vật',
+            'wick_type'      => 'Sợi cotton tự nhiên không chì',
+            'burn_time'      => '~15 giờ liên tục',
+            'room_size'      => '15 - 25m²',
             'scent_strength' => '4/5',
-            'tag'         => 'Ấm áp & Tươi mới',
-            'mood_key'    => 'Cần Xua Tan Áp Lực',
-            'mood_icon'   => '🍊',
+            'tag'            => 'Cam Chín • Gỗ Thông • Hổ Phách',
+            'mood_key'       => 'Cần Xua Tan Áp Lực',
+            'mood_icon'      => '🍊',
         ),
         'creamy-butter' => array(
-            'id'          => 'creamy-butter',
-            'name'        => 'Creamy Butter',
-            'sub_title'   => 'Hũ Thủy Tinh Hổ Phách 100gr',
-            'category'    => 'Gourmand & Vanilla',
-            'badge'       => 'Ngọt Dịu',
-            'price'       => 149000,
-            'regular_price' => 199000,
-            'image'       => touchie_img( 'creamy-butter.png' ),
-            'desc'        => 'Vị béo ngậy ngọt dịu của bơ hạt mỡ kết hợp vani Madagascar và hạnh nhân nướng. Êm ái, ấm cúng và vỗ về cảm xúc như bước vào tiệm bánh.',
-            'top_note'    => 'Sữa tươi ấm, hạnh nhân nướng giòn',
-            'top_desc'    => 'Cảm giác êm ái, thân thuộc như bước vào một tiệm bánh ngọt châu Âu.',
-            'heart_note'  => 'Bơ hạt mỡ béo mịn, vỏ bánh nướng thơm lừng',
-            'heart_desc'  => 'Vỗ về cảm xúc, thích hợp đốt vào những buổi tối mát mẻ hoặc ngày mưa.',
-            'base_note'   => 'Vani hạt Madagascar, đường nâu caramel dịu nhẹ',
-            'base_desc'   => 'Dư vị ngọt ngào êm ái ru bạn vào giấc ngủ ngon sâu.',
-            'burn_time'   => '15 giờ liên tục',
-            'room_size'   => '25 - 35m²',
+            'id'             => 'creamy-butter',
+            'name'           => 'Nến Thơm Creamy Butter',
+            'short_name'     => 'Creamy Butter',
+            'sub_title'      => 'Hũ Thủy Tinh Hổ Phách 100gr',
+            'category'       => 'Gourmand & Vanilla',
+            'cat_slug'       => 'nen-hu-don',
+            'cat_label'      => 'Nến Hũ Đơn 100gr',
+            'scent_group'    => 'gourmand',
+            'price_group'    => 'under200',
+            'badge'          => 'Ngọt Dịu',
+            'price'          => 149000,
+            'regular_price'  => 199000,
+            'image'          => touchie_img( 'creamy-butter.png' ),
+            'gallery'        => array( touchie_img( 'creamy-butter.png' ), touchie_img( 'warm-orange-mockup.png' ) ),
+            'desc'           => 'Vị béo ngậy ngọt dịu của bơ hạt mỡ kết hợp vani Madagascar và hạnh nhân nướng. Êm ái, ấm cúng và vỗ về cảm xúc như bước vào tiệm bánh.',
+            'top_note'       => 'Sữa tươi ấm, hạnh nhân nướng giòn',
+            'top_desc'       => 'Cảm giác êm ái, thân thuộc như bước vào một tiệm bánh ngọt châu Âu (10 phút đầu).',
+            'heart_note'     => 'Bơ hạt mỡ béo mịn, vỏ bánh nướng thơm lừng',
+            'heart_desc'     => 'Vỗ về cảm xúc, thích hợp đốt vào những buổi tối mát mẻ hoặc ngày mưa.',
+            'base_note'      => 'Vani hạt Madagascar, đường nâu caramel dịu nhẹ',
+            'base_desc'      => 'Dư vị ngọt ngào êm ái ru bạn vào giấc ngủ ngon sâu.',
+            'weight'         => '100gr (Hũ thủy tinh hổ phách nắp nhôm đen)',
+            'wax_type'       => '100% Sáp cọ & Sáp đậu nành thực vật',
+            'wick_type'      => 'Sợi cotton tự nhiên không chì',
+            'burn_time'      => '~15 giờ liên tục',
+            'room_size'      => '20 - 30m²',
             'scent_strength' => '5/5',
-            'tag'         => 'Ngọt ngào & Vỗ về',
-            'mood_key'    => 'Cần Vỗ Về Ngọt Ngào',
-            'mood_icon'   => '🧁',
+            'tag'            => 'Bơ Ngọt • Hạnh Nhân • Vani',
+            'mood_key'       => 'Cần Vỗ Về Ngọt Ngào',
+            'mood_icon'      => '🧁',
         ),
         'orchid-veil' => array(
-            'id'          => 'orchid-veil',
-            'name'        => 'Orchid Veil',
-            'sub_title'   => 'Hũ Thủy Tinh Hổ Phách 100gr',
-            'category'    => 'Floral & Sandalwood',
-            'badge'       => 'Thư Giãn',
-            'price'       => 149000,
-            'regular_price' => 199000,
-            'image'       => touchie_img( 'orchid-veil.png' ),
-            'desc'        => 'Hương phong lan dại thanh khiết, quả lê tươi mọng kết hợp gỗ đàn hương Mysore trầm lắng. Tinh tế, thanh lọc tâm trí và thích hợp cho góc thiền/làm việc.',
-            'top_note'    => 'Quả lê xanh mọng nước, sương mai buổi sớm',
-            'top_desc'    => 'Gợi mở không gian tươi mát, thanh lọc khứu giác nhẹ nhàng.',
-            'heart_note'  => 'Hoa phong lan dại, linh lan trắng thuần khiết',
-            'heart_desc'  => 'Mang lại vẻ quý phái sang trọng, giúp đầu óc thư thái và tập trung.',
-            'base_note'   => 'Gỗ đàn hương Mysore cổ thụ, xạ hương sạch',
-            'base_desc'   => 'Nốt gỗ tĩnh tại, hoàn hảo cho góc thiền định, đọc sách hoặc yoga.',
-            'burn_time'   => '15 giờ liên tục',
-            'room_size'   => '20 - 28m²',
+            'id'             => 'orchid-veil',
+            'name'           => 'Nến Thơm Orchid Veil',
+            'short_name'     => 'Orchid Veil',
+            'sub_title'      => 'Hũ Thủy Tinh Hổ Phách 100gr',
+            'category'       => 'Floral & Sandalwood',
+            'cat_slug'       => 'nen-hu-don',
+            'cat_label'      => 'Nến Hũ Đơn 100gr',
+            'scent_group'    => 'floral',
+            'price_group'    => 'under200',
+            'badge'          => 'Thư Giãn',
+            'price'          => 149000,
+            'regular_price'  => 199000,
+            'image'          => touchie_img( 'orchid-veil.png' ),
+            'gallery'        => array( touchie_img( 'orchid-veil.png' ), touchie_img( 'warm-orange-mockup.png' ) ),
+            'desc'           => 'Hương phong lan dại thanh khiết, quả lê tươi mọng kết hợp gỗ đàn hương Mysore trầm lắng. Tinh tế, thanh lọc tâm trí và thích hợp cho góc thiền/làm việc.',
+            'top_note'       => 'Quả lê xanh mọng nước, sương mai buổi sớm',
+            'top_desc'       => 'Gợi mở không gian tươi mát, thanh lọc khứu giác nhẹ nhàng (10 phút đầu).',
+            'heart_note'     => 'Hoa phong lan dại, linh lan trắng thuần khiết',
+            'heart_desc'     => 'Mang lại vẻ quý phái sang trọng, giúp đầu óc thư thái và tập trung.',
+            'base_note'      => 'Gỗ đàn hương Mysore cổ thụ, xạ hương sạch',
+            'base_desc'      => 'Nốt gỗ tĩnh tại, hoàn hảo cho góc thiền định, đọc sách hoặc yoga.',
+            'weight'         => '100gr (Hũ thủy tinh hổ phách nắp nhôm đen)',
+            'wax_type'       => '100% Sáp cọ & Sáp đậu nành thực vật',
+            'wick_type'      => 'Sợi cotton tự nhiên không chì',
+            'burn_time'      => '~15 giờ liên tục',
+            'room_size'      => '15 - 25m²',
             'scent_strength' => '4/5',
-            'tag'         => 'Thanh khiết & Tĩnh tại',
-            'mood_key'    => 'Cần Tĩnh Lặng & Tập Trung',
-            'mood_icon'   => '🪻',
+            'tag'            => 'Lan Tím • Lê Xanh • Đàn Hương',
+            'mood_key'       => 'Cần Tĩnh Lặng & Tập Trung',
+            'mood_icon'      => '🪻',
+        ),
+        'giftset-trio' => array(
+            'id'             => 'giftset-trio',
+            'name'           => 'Hộp Quà Tặng 3 Mùi Signature (The Trio Giftset)',
+            'short_name'     => 'The Signature Trio Giftset',
+            'sub_title'      => 'Trọn Bộ 3 Hũ 100gr + Hộp Quà Cứng & Diêm Dài',
+            'category'       => 'Luxury Gift Box',
+            'cat_slug'       => 'set-qua-tang',
+            'cat_label'      => 'Set Quà Tặng Cao Cấp',
+            'scent_group'    => 'wood gourmand floral',
+            'price_group'    => '200to500',
+            'badge'          => 'Tiết kiệm 20% + Freeship',
+            'price'          => 399000,
+            'regular_price'  => 499000,
+            'image'          => touchie_img( 'warm-orange.png' ),
+            'gallery'        => array( touchie_img( 'warm-orange.png' ), touchie_img( 'creamy-butter.png' ), touchie_img( 'orchid-veil.png' ) ),
+            'desc'           => 'Hộp quà tặng cao cấp gồm trọn bộ 3 mùi hương Signature (Warm Orange, Creamy Butter, Orchid Veil), tặng kèm lọ diêm gỗ dài vintage, thiệp thảo mộc viết tay và miễn phí vận chuyển toàn quốc.',
+            'top_note'       => 'Cam chín mọng • Sữa tươi hạnh nhân • Lê xanh sương sớm',
+            'top_desc'       => 'Trải nghiệm đủ 3 cung bậc mở đầu: Sảng khoái, Ngọt ngào và Thanh khiết.',
+            'heart_note'     => 'Nhựa thông Siberi • Bơ hạt mỡ • Phong lan tím',
+            'heart_desc'       => 'Thay đổi mùi hương linh hoạt theo từng thời điểm sáng, chiều, tối trong tuần.',
+            'base_note'      => 'Hổ phách ấm • Vani Madagascar • Gỗ đàn hương Mysore',
+            'base_desc'      => 'Lưu hương sang trọng, món quà tinh tế cho sinh nhật, tân gia & đối tác.',
+            'weight'         => '3 x 100gr (Tổng 300gr sáp thực vật)',
+            'wax_type'       => '100% Sáp cọ & Sáp đậu nành thực vật',
+            'wick_type'      => 'Sợi cotton tự nhiên + Tặng lọ diêm dài',
+            'burn_time'      => '~45 giờ tổng thời gian cháy (15h/hũ)',
+            'room_size'      => '15 - 35m²',
+            'scent_strength' => '5/5',
+            'tag'            => 'Trọn Bộ 3 Mùi • Hộp Quà & Thiệp',
+            'mood_key'       => 'Quà Tặng Tinh Tế',
+            'mood_icon'      => '🎁',
+        ),
+        'combo-2-hu-tu-chon' => array(
+            'id'             => 'combo-2-hu-tu-chon',
+            'name'           => 'Combo 2 Hũ Nến Thơm Tự Chọn (Tiết Kiệm)',
+            'short_name'     => 'Combo 2 Hũ Tự Chọn',
+            'sub_title'      => 'Tự Chọn 2 Mùi Hương 100gr Bất Kỳ',
+            'category'       => 'Value Duo Bundle',
+            'cat_slug'       => 'combo-tiet-kiem',
+            'cat_label'      => 'Combo Tiết Kiệm',
+            'scent_group'    => 'wood gourmand floral',
+            'price_group'    => '200to500',
+            'badge'          => 'Tiết kiệm 19k',
+            'price'          => 279000,
+            'regular_price'  => 398000,
+            'image'          => touchie_img( 'creamy-butter.png' ),
+            'gallery'        => array( touchie_img( 'creamy-butter.png' ), touchie_img( 'warm-orange.png' ), touchie_img( 'orchid-veil.png' ) ),
+            'desc'           => 'Combo tiết kiệm gồm 02 hũ nến thơm 100gr tùy chọn mùi hương (Warm Orange, Creamy Butter hoặc Orchid Veil). Giải pháp hoàn hảo để luân phiên mùi hương cho phòng khách và phòng ngủ.',
+            'top_note'       => 'Tùy chọn kết hợp 2 trong 3 mùi hương Signature',
+            'top_desc'       => 'Ghi chú mùi hương bạn chọn trong giỏ hàng (VD: 1 Warm Orange + 1 Creamy Butter).',
+            'heart_note'     => 'Sáp thực vật thiên nhiên tỏa hương đồng đều',
+            'heart_desc'     => 'Phối hợp hoàn hảo giữa nốt hương ban ngày (tập trung) và ban đêm (ngủ sâu).',
+            'base_note'      => 'Hổ phách • Vani • Đàn hương',
+            'base_desc'      => 'Tặng kèm diêm dài vintage và thiệp cảm ơn trong mỗi đơn hàng.',
+            'weight'         => '2 x 100gr (Tổng 200gr sáp thực vật)',
+            'wax_type'       => '100% Sáp cọ & Sáp đậu nành thực vật',
+            'wick_type'      => 'Sợi cotton tự nhiên không chì',
+            'burn_time'      => '~30 giờ tổng thời gian cháy (15h/hũ)',
+            'room_size'      => '15 - 30m²',
+            'scent_strength' => '4.5/5',
+            'tag'            => 'Tự Chọn 2 Mùi • Tiết Kiệm Ngay',
+            'mood_key'       => 'Combo Đôi Linh Hoạt',
+            'mood_icon'      => '🕯️',
+        ),
+        'bo-phu-kien-cham-soc-nen' => array(
+            'id'             => 'bo-phu-kien-cham-soc-nen',
+            'name'           => 'Bộ Phụ Kiện Chăm Sóc Nến 3 Món (Đen Nhám)',
+            'short_name'     => 'Bộ Phụ Kiện Nến 3 Món',
+            'sub_title'      => 'Kéo Cắt Bấc • Chuông Dập Lửa • Khay Đựng',
+            'category'       => 'Candle Care Tools',
+            'cat_slug'       => 'phu-kien-nen',
+            'cat_label'      => 'Phụ Kiện Nến',
+            'scent_group'    => 'accessory',
+            'price_group'    => 'under200',
+            'badge'          => 'Mới',
+            'price'          => 129000,
+            'regular_price'  => 169000,
+            'image'          => touchie_img( 'warm-orange-mockup.png' ),
+            'gallery'        => array( touchie_img( 'warm-orange-mockup.png' ), touchie_img( 'warm-orange.png' ) ),
+            'desc'           => 'Bộ dụng cụ chăm sóc nến chuyên dụng bằng thép không gỉ sơn tĩnh điện đen nhám: gồm Kéo cắt bấc chống rơi tàn, Chuông chụp tắt nến không khói và Khay đặt sang trọng.',
+            'top_note'       => 'Kéo cắt bấc cong chuyên dụng (Wick Trimmer)',
+            'top_desc'       => 'Giúp cắt gọn bấc nến ở độ dài chuẩn 0.5cm sâu trong hũ mà không làm rơi muội đen vào sáp.',
+            'heart_note'     => 'Chuông chụp tắt lửa (Candle Snuffer)',
+            'heart_desc'     => 'Tắt ngọn lửa êm ái bằng cách ngăn oxy, không gây khói khét hay bắn sáp nóng.',
+            'base_note'      => 'Khay thép sơn tĩnh điện chống gỉ',
+            'base_desc'      => 'Giữ bàn trà sạch sẽ và tô điểm góc decor chuẩn phong cách Boutique.',
+            'weight'         => 'Bộ 3 món (Thép không gỉ mạ đen nhám)',
+            'wax_type'       => 'Phụ kiện chăm sóc nến chuyên dụng',
+            'wick_type'      => 'Tương thích mọi loại bấc cotton & bấc gỗ',
+            'burn_time'      => 'Sử dụng bền bỉ trọn đời',
+            'room_size'      => 'Phụ kiện bàn trà / Phòng ngủ',
+            'scent_strength' => 'Chuẩn Boutique',
+            'tag'            => 'Kéo Cắt Bấc • Chuông Dập • Khay',
+            'mood_key'       => 'Chăm Sóc Nến Chuẩn',
+            'mood_icon'      => '✂️',
+        ),
+        'diem-go-dai-vintage' => array(
+            'id'             => 'diem-go-dai-vintage',
+            'name'           => 'Lọ Diêm Gỗ Dài Vintage Touchie (50 Que)',
+            'short_name'     => 'Lọ Diêm Dài Vintage',
+            'sub_title'      => 'Que Gỗ Thông Dài 10cm Trong Lọ Thủy Tinh Nút Bần',
+            'category'       => 'Candle Accessories',
+            'cat_slug'       => 'phu-kien-nen',
+            'cat_label'      => 'Phụ Kiện Nến',
+            'scent_group'    => 'accessory',
+            'price_group'    => 'under200',
+            'badge'          => 'Phụ Kiện Hot',
+            'price'          => 39000,
+            'regular_price'  => 55000,
+            'image'          => touchie_img( 'orchid-veil.png' ),
+            'gallery'        => array( touchie_img( 'orchid-veil.png' ), touchie_img( 'warm-orange-mockup.png' ) ),
+            'desc'           => 'Lọ thủy tinh nút bần đựng 50 que diêm gỗ thông tự nhiên dài 10cm, tích hợp giấy đánh lửa ngay dưới đáy lọ. Giúp thắp nến sâu dưới đáy hũ an toàn, không lo nóng tay.',
+            'top_note'       => 'Chiều dài que diêm 10cm an toàn tuyệt đối',
+            'top_desc'       => 'Dễ dàng chạm tới bấc nến ngay cả khi sáp đã vơi xuống sát đáy hũ.',
+            'heart_note'     => 'Lọ thủy tinh trong suốt đậy nút bần mộc mạc',
+            'heart_desc'     => 'Chống ẩm tuyệt đối cho đầu diêm và là món đồ decor tinh tế cạnh hũ nến.',
+            'base_note'      => 'Tích hợp giấy quẹt diêm ngay thân lọ',
+            'base_desc'      => 'Tiện lợi thắp sáng ngọn lửa bình yên chỉ với một thao tác nhẹ.',
+            'weight'         => '50 que diêm gỗ thông dài 10cm + Lọ thủy tinh',
+            'wax_type'       => 'Gỗ thông tự nhiên sấy khô',
+            'wick_type'      => 'Đầu diêm bắt lửa nhạy, ít khói',
+            'burn_time'      => '50 lần thắp sáng',
+            'room_size'      => 'Đặt cạnh hũ nến decor',
+            'scent_strength' => 'An toàn & Tinh tế',
+            'tag'            => '50 Que 10cm • Lọ Nút Bần',
+            'mood_key'       => 'Thắp Nến An Toàn',
+            'mood_icon'      => '🔥',
         ),
     );
 }
@@ -254,12 +454,14 @@ function touchie_ajax_submit_order() {
     $note     = isset( $_POST['note'] ) ? sanitize_textarea_field( $_POST['note'] ) : '';
     $method   = isset( $_POST['method'] ) ? sanitize_text_field( $_POST['method'] ) : 'vietqr';
     $total    = isset( $_POST['total'] ) ? intval( $_POST['total'] ) : 0;
+    $items    = isset( $_POST['items'] ) ? sanitize_text_field( $_POST['items'] ) : 'Nến thơm Touchie Vietnam';
+    $req_id   = isset( $_POST['order_id'] ) ? sanitize_text_field( $_POST['order_id'] ) : '';
 
     if ( empty( $name ) || empty( $phone ) || empty( $address ) ) {
         wp_send_json_error( array( 'message' => 'Vui lòng cung cấp đầy đủ thông tin giao hàng.' ) );
     }
 
-    $order_id = 'TC' . wp_rand( 1000, 9999 );
+    $order_id = ! empty( $req_id ) ? $req_id : 'TC' . wp_rand( 1000, 9999 );
 
     if ( class_exists( 'WC_Order' ) ) {
         try {
@@ -274,22 +476,157 @@ function touchie_ajax_submit_order() {
                 'phone'      => $phone,
                 'address_1'  => $address,
             ), 'shipping' );
-            $wc_order->set_customer_note( $note );
+            $wc_order->set_customer_note( $note . ' | Mã tham chiếu: ' . $order_id . ' | SP: ' . $items );
             $wc_order->set_payment_method( $method === 'vietqr' ? 'bacs' : 'cod' );
             $wc_order->set_payment_method_title( $method === 'vietqr' ? 'Chuyển khoản VietQR' : 'Thanh toán COD' );
             $wc_order->set_total( $total );
             $wc_order->calculate_totals();
             $wc_order->update_status( 'processing', __( 'Khách đặt đơn nhanh từ theme Touchie Vietnam', 'touchie-theme' ) );
-            $order_id = 'TC' . $wc_order->get_id();
         } catch ( Exception $e ) {
             // Fallback gracefully
         }
     }
 
+    // Store in express order log for instant lookup on /tra-cuu-don-hang/
+    $saved_orders = get_option( 'touchie_express_orders', array() );
+    if ( ! is_array( $saved_orders ) ) {
+        $saved_orders = array();
+    }
+    $saved_orders[ strtoupper( $order_id ) ] = array(
+        'order_id' => strtoupper( $order_id ),
+        'name'     => $name,
+        'phone'    => $phone,
+        'address'  => $address,
+        'note'     => $note,
+        'items'    => $items,
+        'method'   => $method === 'vietqr' ? 'Chuyển khoản VietQR' : 'Thanh toán khi nhận hàng (COD)',
+        'total'    => $total,
+        'status'   => 'Đang đóng gói tại xưởng Hà Nội',
+        'date'     => current_time( 'd/m/Y H:i' ),
+    );
+    // Keep most recent 200 orders
+    if ( count( $saved_orders ) > 200 ) {
+        $saved_orders = array_slice( $saved_orders, -200, null, true );
+    }
+    update_option( 'touchie_express_orders', $saved_orders );
+
     wp_send_json_success( array(
-        'order_id' => $order_id,
-        'message'  => 'Đặt hàng thành công! Đội ngũ Touchie sẽ liên hệ với bạn trong ít phút.',
+        'order_id'     => strtoupper( $order_id ),
+        'redirect_url' => home_url( '/hoan-tat-don-hang/?order_id=' . rawurlencode( strtoupper( $order_id ) ) . '&amount=' . $total . '&method=' . rawurlencode( $method ) ),
+        'message'      => 'Đặt hàng thành công! Đội ngũ Touchie sẽ liên hệ với bạn trong ít phút.',
     ) );
 }
 add_action( 'wp_ajax_touchie_submit_order', 'touchie_ajax_submit_order' );
 add_action( 'wp_ajax_nopriv_touchie_submit_order', 'touchie_ajax_submit_order' );
+
+/**
+ * Handle Order Tracking AJAX (/tra-cuu-don-hang/)
+ */
+function touchie_ajax_track_order() {
+    $query = isset( $_POST['query'] ) ? trim( sanitize_text_field( $_POST['query'] ) ) : '';
+    if ( empty( $query ) ) {
+        wp_send_json_error( array( 'message' => 'Vui lòng nhập Mã đơn hàng (VD: TC2026) hoặc Số điện thoại đặt hàng.' ) );
+    }
+
+    $upper_q     = strtoupper( $query );
+    $clean_phone = preg_replace( '/[^0-9]/', '', $query );
+    $saved       = get_option( 'touchie_express_orders', array() );
+
+    // 1. Search by exact Order ID in express orders
+    if ( is_array( $saved ) && isset( $saved[ $upper_q ] ) ) {
+        wp_send_json_success( $saved[ $upper_q ] );
+    }
+
+    // 2. Search by Phone number in express orders
+    if ( is_array( $saved ) && strlen( $clean_phone ) >= 8 ) {
+        foreach ( array_reverse( $saved ) as $ord ) {
+            $ord_phone = preg_replace( '/[^0-9]/', '', $ord['phone'] );
+            if ( $ord_phone === $clean_phone || strpos( $ord_phone, $clean_phone ) !== false ) {
+                wp_send_json_success( $ord );
+            }
+        }
+    }
+
+    // 3. Search in WooCommerce orders if available
+    if ( function_exists( 'wc_get_orders' ) ) {
+        $num_id = intval( preg_replace( '/[^0-9]/', '', $query ) );
+        if ( $num_id > 0 && strpos( $upper_q, 'TC' ) === 0 ) {
+            $wc_ord = wc_get_order( $num_id );
+            if ( $wc_ord ) {
+                wp_send_json_success( array(
+                    'order_id' => 'TC' . $wc_ord->get_id(),
+                    'name'     => $wc_ord->get_billing_first_name() . ' ' . $wc_ord->get_billing_last_name(),
+                    'phone'    => $wc_ord->get_billing_phone(),
+                    'address'  => $wc_ord->get_billing_address_1(),
+                    'items'    => 'Nến thơm nghệ thuật Touchie Vietnam',
+                    'method'   => $wc_ord->get_payment_method_title(),
+                    'total'    => intval( $wc_ord->get_total() ),
+                    'status'   => 'Đang xử lý & chuẩn bị giao hàng',
+                    'date'     => $wc_ord->get_date_created() ? $wc_ord->get_date_created()->date( 'd/m/Y H:i' ) : current_time( 'd/m/Y H:i' ),
+                ) );
+            }
+        }
+    }
+
+    // 4. Demo support for sample tracking codes (e.g. TC2026) so customers testing the form see how it works
+    if ( $upper_q === 'TC2026' || $upper_q === 'TC1001' || $clean_phone === '0385315581' ) {
+        wp_send_json_success( array(
+            'order_id' => $upper_q === '0385315581' ? 'TC2026' : $upper_q,
+            'name'     => 'Khách hàng Touchie Boutique',
+            'phone'    => '0385 *** 581',
+            'address'  => 'Nội thành Hà Nội, Việt Nam',
+            'items'    => '01x The Signature Trio Giftset (3 Hũ 100gr + Hộp quà & Diêm dài)',
+            'method'   => 'Chuyển khoản VietQR (Đã xác nhận)',
+            'total'    => 399000,
+            'status'   => 'Đang vận chuyển (Dự kiến giao trong 24h)',
+            'date'     => current_time( 'd/m/Y H:i' ),
+        ) );
+    }
+
+    wp_send_json_error( array(
+        'message' => 'Không tìm thấy đơn hàng với mã/SĐT "' . esc_html( $query ) . '". Quý khách vui lòng kiểm tra lại hoặc nhắn Zalo 0385 315 581 để được hỗ trợ ngay!',
+    ) );
+}
+add_action( 'wp_ajax_touchie_track_order', 'touchie_ajax_track_order' );
+add_action( 'wp_ajax_nopriv_touchie_track_order', 'touchie_ajax_track_order' );
+
+/**
+ * Handle B2B Quote & Contact Form Inquiries AJAX (/qua-tang-doanh-nghiep/ & /lien-he/)
+ */
+function touchie_ajax_submit_inquiry() {
+    $type    = isset( $_POST['inquiry_type'] ) ? sanitize_text_field( $_POST['inquiry_type'] ) : 'contact';
+    $name    = isset( $_POST['name'] ) ? sanitize_text_field( $_POST['name'] ) : '';
+    $phone   = isset( $_POST['phone'] ) ? sanitize_text_field( $_POST['phone'] ) : '';
+    $email   = isset( $_POST['email'] ) ? sanitize_email( $_POST['email'] ) : '';
+    $company = isset( $_POST['company'] ) ? sanitize_text_field( $_POST['company'] ) : '';
+    $qty     = isset( $_POST['quantity'] ) ? sanitize_text_field( $_POST['quantity'] ) : '';
+    $message = isset( $_POST['message'] ) ? sanitize_textarea_field( $_POST['message'] ) : '';
+
+    if ( empty( $name ) || empty( $phone ) ) {
+        wp_send_json_error( array( 'message' => 'Vui lòng điền Họ tên và Số điện thoại liên hệ.' ) );
+    }
+
+    $inquiries = get_option( 'touchie_inquiries_log', array() );
+    if ( ! is_array( $inquiries ) ) {
+        $inquiries = array();
+    }
+    $inquiries[] = array(
+        'type'    => $type,
+        'name'    => $name,
+        'phone'   => $phone,
+        'email'   => $email,
+        'company' => $company,
+        'qty'     => $qty,
+        'message' => $message,
+        'date'    => current_time( 'd/m/Y H:i' ),
+    );
+    update_option( 'touchie_inquiries_log', array_slice( $inquiries, -200 ) );
+
+    $reply_msg = $type === 'b2b'
+        ? 'Cảm ơn Quý đối tác! Yêu cầu nhận mẫu thử & báo giá B2B đã được ghi nhận. Chuyên viên B2B Touchie Vietnam sẽ liên hệ qua SĐT/Zalo ' . esc_html( $phone ) . ' trong vòng 2 giờ.'
+        : 'Cảm ơn bạn đã nhắn tin cho Touchie Vietnam! Đội ngũ chăm sóc khách hàng sẽ phản hồi bạn trong vòng 15 phút.';
+
+    wp_send_json_success( array( 'message' => $reply_msg ) );
+}
+add_action( 'wp_ajax_touchie_submit_inquiry', 'touchie_ajax_submit_inquiry' );
+add_action( 'wp_ajax_nopriv_touchie_submit_inquiry', 'touchie_ajax_submit_inquiry' );
