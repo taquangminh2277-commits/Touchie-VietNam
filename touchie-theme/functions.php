@@ -10,17 +10,17 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'TOUCHIE_VERSION', '1.3.0' );
+define( 'TOUCHIE_VERSION', '1.3.1' );
 define( 'TOUCHIE_DIR', get_template_directory() );
 define( 'TOUCHIE_URI', get_template_directory_uri() );
 
 /**
- * Ensure WooCommerce store is live and Permalinks adhere 100% to SITEMAP.md
+ * Ensure WooCommerce store is in Coming Soon mode and Permalinks adhere 100% to SITEMAP.md
  */
 function touchie_live_site_sync() {
-    // 1. Force Disable WooCommerce Coming Soon mode permanently
-    if ( get_option( 'woocommerce_coming_soon' ) !== 'no' ) {
-        update_option( 'woocommerce_coming_soon', 'no' );
+    // 1. Enable WooCommerce Coming Soon mode for entire site per user request
+    if ( get_option( 'woocommerce_coming_soon' ) !== 'yes' ) {
+        update_option( 'woocommerce_coming_soon', 'yes' );
     }
     if ( get_option( 'woocommerce_store_pages_only' ) !== 'no' ) {
         update_option( 'woocommerce_store_pages_only', 'no' );
@@ -73,9 +73,23 @@ function touchie_prevent_cam_nang_canonical_strip( $redirect_url, $requested_url
 }
 add_filter( 'redirect_canonical', 'touchie_prevent_cam_nang_canonical_strip', 10, 2 );
 
-// Absolute filter bypass for WooCommerce Coming Soon mode
-add_filter( 'woocommerce_is_store_coming_soon', '__return_false', 999 );
-add_filter( 'woocommerce_coming_soon_exclude', '__return_true', 999 );
+/**
+ * Intercept template for Coming Soon mode
+ * Shows branded Coming Soon landing page to non-logged-in visitors across the whole site.
+ * Logged-in administrators can preview and manage the live site normally.
+ */
+function touchie_coming_soon_template_include( $template ) {
+    $is_coming_soon = get_option( 'woocommerce_coming_soon' ) === 'yes';
+
+    if ( $is_coming_soon && ! current_user_can( 'manage_options' ) && ! is_user_logged_in() ) {
+        $coming_soon_file = TOUCHIE_DIR . '/coming-soon.php';
+        if ( file_exists( $coming_soon_file ) ) {
+            return $coming_soon_file;
+        }
+    }
+    return $template;
+}
+add_filter( 'template_include', 'touchie_coming_soon_template_include', 99 );
 
 /**
  * Sets up theme defaults and registers support for various WordPress features.
