@@ -68,18 +68,18 @@
                 <!-- Value Props Micro-Ribbon -->
                 <div class="pt-4 border-t border-[#F2ECE4] flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs text-[#6B5344]">
                     <span class="flex items-center gap-1.5">✦ <b>100%</b> Sáp Thực Vật</span>
-                    <span class="flex items-center gap-1.5">✦ <b>IFRA</b> An Toàn Hô Hấp</span>
+                    <span class="flex items-center gap-1.5">✦ <b>Bấc Cotton</b> Không Khói Độc</span>
                     <span class="flex items-center gap-1.5">✦ Đổ Tay Tại Việt Nam</span>
                 </div>
 
                 <!-- Newsletter / Early Access Box -->
-                <div class="pt-4 bg-white p-5 sm:p-6 border border-[#F2ECE4] shadow-sm rounded-sm lux-card-glow">
+                <div class="pt-4 bg-white p-5 sm:p-6 border border-[#F2ECE4] shadow-sm rounded-2xl lux-card-glow">
                     <p class="text-xs uppercase tracking-wider text-[#1C1917] font-medium mb-2">Nhận thông báo khi mở bán & quà tặng khai trương</p>
                     <p class="text-[11px] text-[#6B5344] mb-3">Tặng kèm diêm vintage và thiệp thảo mộc viết tay cho 100 đơn hàng đầu tiên.</p>
                     
                     <form onsubmit="event.preventDefault(); alert('Cảm ơn bạn! Touchie Vietnam sẽ gửi thông báo và mã ưu đãi ngay khi mở bán.'); this.reset();" class="flex flex-col sm:flex-row gap-2">
-                        <input type="text" required placeholder="Nhập số điện thoại hoặc email của bạn..." class="flex-1 bg-[#FAF7F2] border border-[#F2ECE4] px-4 py-3 text-xs text-[#1C1917] focus:outline-none focus:border-[#1C1917]">
-                        <button type="submit" class="bg-[#1C1917] hover:bg-[#C85A17] text-white px-6 py-3 text-xs uppercase tracking-widest font-medium transition-colors whitespace-nowrap">
+                        <input type="text" required placeholder="Nhập số điện thoại hoặc email của bạn..." class="flex-1 bg-[#FAF7F2] border border-[#F2ECE4] px-4 py-3 text-xs text-[#1C1917] focus:outline-none focus:border-[#1C1917] rounded-full">
+                        <button type="submit" class="bg-[#1C1917] hover:bg-[#C85A17] text-white px-6 py-3 text-xs uppercase tracking-widest font-medium transition-colors whitespace-nowrap rounded-full">
                             Đăng Ký
                         </button>
                     </form>

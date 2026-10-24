@@ -37,29 +37,29 @@ $current_cat  = is_product_category() ? get_queried_object()->slug : '';
             </nav>
 
             <!-- 2. SINGLE PRODUCT MAIN SHOWCASE (SITEMAP 2.3) -->
-            <div class="bg-white border border-[#F2ECE4] p-6 sm:p-10 lg:p-12 shadow-sm">
+            <div class="bg-white border border-[#F2ECE4] p-6 sm:p-10 lg:p-12 shadow-sm rounded-3xl">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
 
                     <!-- Cột Trái: Thư viện ảnh sản phẩm (5 cols) -->
                     <div class="lg:col-span-5 space-y-4">
-                        <div class="relative bg-[#FAF7F2] aspect-square border border-[#F2ECE4] overflow-hidden flex items-center justify-center">
-                            <span class="absolute top-4 left-4 z-10 bg-[#1C1917] text-white text-[10px] uppercase tracking-widest px-3 py-1 font-medium">
+                        <div class="relative bg-[#FAF7F2] aspect-square border border-[#F2ECE4] overflow-hidden flex items-center justify-center rounded-2xl">
+                            <span class="absolute top-4 left-4 z-10 bg-[#1C1917] text-white text-[10px] uppercase tracking-widest px-3.5 py-1 font-medium rounded-full shadow-sm">
                                 <?php echo esc_html( $prod['badge'] ); ?>
                             </span>
                             <img id="single-main-img" src="<?php echo esc_url( $prod['image'] ); ?>" alt="<?php echo esc_attr( $prod['name'] ); ?>" class="w-full h-full object-cover transition-all duration-500">
                         </div>
 
-                        <!-- Thumbnails -->
+                        <!-- Thumbnails (Bo tròn xl) -->
                         <div class="grid grid-cols-3 gap-3">
                             <?php foreach ( $gallery as $idx => $g_img ) : ?>
-                                <button type="button" onclick="document.getElementById('single-main-img').src='<?php echo esc_url( $g_img ); ?>'" class="bg-[#FAF7F2] aspect-square border border-[#F2ECE4] hover:border-[#C85A17] p-1 overflow-hidden transition-colors">
-                                    <img src="<?php echo esc_url( $g_img ); ?>" alt="Thumbnail <?php echo intval( $idx + 1 ); ?>" class="w-full h-full object-cover">
+                                <button type="button" onclick="document.getElementById('single-main-img').src='<?php echo esc_url( $g_img ); ?>'" class="bg-[#FAF7F2] aspect-square border border-[#F2ECE4] hover:border-[#C85A17] p-1 overflow-hidden transition-colors rounded-xl">
+                                    <img src="<?php echo esc_url( $g_img ); ?>" alt="Thumbnail <?php echo intval( $idx + 1 ); ?>" class="w-full h-full object-cover rounded-lg">
                                 </button>
                             <?php endforeach; ?>
                         </div>
 
-                        <!-- Cam kết chất lượng dưới ảnh -->
-                        <div class="bg-[#FAF7F2] border border-[#F2ECE4] p-4 space-y-2.5 text-xs text-[#3D2B1F]">
+                        <!-- Cam kết chất lượng dưới ảnh (Bo tròn 2xl) -->
+                        <div class="bg-[#FAF7F2] border border-[#F2ECE4] p-5 space-y-2.5 text-xs text-[#3D2B1F] rounded-2xl">
                             <div class="flex items-center gap-2.5">
                                 <span class="text-[#C85A17] font-bold">✓</span>
                                 <span><b>Đổi trả 100% miễn phí</b> nếu nứt vỡ hũ khi vận chuyển</span>
@@ -109,25 +109,25 @@ $current_cat  = is_product_category() ? get_queried_object()->slug : '';
                                 <?php echo esc_html( $prod['desc'] ); ?>
                             </p>
 
-                            <!-- BẢNG PHÂN TẦNG MÙI HƯƠNG (FRAGRANCE PYRAMID - SITEMAP 2.3.2) -->
-                            <div class="bg-[#FAF7F2] border border-[#F2ECE4] p-5 space-y-3.5">
+                            <!-- BẢNG PHÂN TẦNG MÙI HƯƠNG (FRAGRANCE PYRAMID - SITEMAP 2.3.2 - Bo tròn 2xl) -->
+                            <div class="bg-[#FAF7F2] border border-[#F2ECE4] p-5 space-y-3.5 rounded-2xl">
                                 <div class="flex items-center justify-between border-b border-[#F2ECE4] pb-2.5">
                                     <h2 class="font-luxury text-xl text-[#1C1917] font-medium">Bảng Phân Tầng Mùi Hương (Fragrance Pyramid)</h2>
-                                    <span class="text-[11px] text-[#C85A17] font-medium"><?php echo esc_html( $prod['tag'] ); ?></span>
+                                    <span class="text-[11px] text-[#C85A17] font-medium bg-white px-2.5 py-0.5 rounded-full border border-[#F2ECE4]"><?php echo esc_html( $prod['tag'] ); ?></span>
                                 </div>
 
                                 <div class="grid grid-cols-1 gap-3 text-xs">
-                                    <div class="bg-white p-3.5 border-l-2 border-[#C85A17]">
+                                    <div class="bg-white p-3.5 border-l-2 border-[#C85A17] rounded-r-xl shadow-xs">
                                         <p class="text-[10px] uppercase tracking-wider text-[#6B5344] font-semibold">✦ Top Notes (Hương đầu - Cảm nhận trong 10 phút đầu)</p>
                                         <p class="text-[#1C1917] font-medium mt-0.5"><?php echo esc_html( $prod['top_note'] ); ?></p>
                                         <p class="text-[11px] text-[#6B5344] font-light mt-0.5"><?php echo esc_html( $prod['top_desc'] ); ?></p>
                                     </div>
-                                    <div class="bg-white p-3.5 border-l-2 border-[#C5A880]">
+                                    <div class="bg-white p-3.5 border-l-2 border-[#C5A880] rounded-r-xl shadow-xs">
                                         <p class="text-[10px] uppercase tracking-wider text-[#6B5344] font-semibold">✦ Heart Notes (Hương giữa - Tỏa hương chủ đạo khi sáp tan)</p>
                                         <p class="text-[#1C1917] font-medium mt-0.5"><?php echo esc_html( $prod['heart_note'] ); ?></p>
                                         <p class="text-[11px] text-[#6B5344] font-light mt-0.5"><?php echo esc_html( $prod['heart_desc'] ); ?></p>
                                     </div>
-                                    <div class="bg-white p-3.5 border-l-2 border-[#3D2B1F]">
+                                    <div class="bg-white p-3.5 border-l-2 border-[#3D2B1F] rounded-r-xl shadow-xs">
                                         <p class="text-[10px] uppercase tracking-wider text-[#6B5344] font-semibold">✦ Base Notes (Hương cuối - Đọng lại ấm áp trong không gian)</p>
                                         <p class="text-[#1C1917] font-medium mt-0.5"><?php echo esc_html( $prod['base_note'] ); ?></p>
                                         <p class="text-[11px] text-[#6B5344] font-light mt-0.5"><?php echo esc_html( $prod['base_desc'] ); ?></p>
@@ -135,8 +135,8 @@ $current_cat  = is_product_category() ? get_queried_object()->slug : '';
                                 </div>
                             </div>
 
-                            <!-- THÔNG SỐ KỸ THUẬT (TECHNICAL SPECS - SITEMAP 2.3.3) -->
-                            <div class="border border-[#F2ECE4] p-5 bg-white">
+                            <!-- THÔNG SỐ KỸ THUẬT (TECHNICAL SPECS - SITEMAP 2.3.3 - Bo tròn 2xl) -->
+                            <div class="border border-[#F2ECE4] p-5 bg-white rounded-2xl">
                                 <h3 class="font-luxury text-lg text-[#1C1917] font-medium mb-3 pb-2 border-b border-[#F2ECE4]">Thông Số Kỹ Thuật Chi Tiết</h3>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-6 text-xs text-[#3D2B1F]">
                                     <div class="flex justify-between border-b border-[#F2ECE4]/60 pb-1.5">
@@ -161,29 +161,29 @@ $current_cat  = is_product_category() ? get_queried_object()->slug : '';
                                     </div>
                                     <div class="flex justify-between border-b border-[#F2ECE4]/60 pb-1.5">
                                         <span class="text-[#6B5344]">Độ tỏa hương:</span>
-                                        <b class="text-[#C85A17] text-right"><?php echo esc_html( $prod['scent_strength'] ); ?> (Chuẩn IFRA)</b>
+                                        <b class="text-[#C85A17] text-right"><?php echo esc_html( $prod['scent_strength'] ); ?> (Dịu nhẹ thư giãn)</b>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- CỤM NÚT MUA HÀNG KÉP (SITEMAP 2.3.4) -->
+                        <!-- CỤM NÚT MUA HÀNG KÉP (SITEMAP 2.3.4 - Bo tròn full) -->
                         <div class="pt-4 border-t border-[#F2ECE4] space-y-3">
                             <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                                <!-- Chọn số lượng -->
-                                <div class="flex items-center justify-between border border-[#F2ECE4] bg-[#FAF7F2] px-3 py-2 sm:w-32">
+                                <!-- Chọn số lượng (Bo tròn full) -->
+                                <div class="flex items-center justify-between border border-[#F2ECE4] bg-[#FAF7F2] px-3.5 py-2 sm:w-32 rounded-full">
                                     <button type="button" onclick="var q=document.getElementById('single-qty'); if(parseInt(q.value)>1) q.value=parseInt(q.value)-1;" class="w-7 h-7 flex items-center justify-center text-sm font-bold text-[#1C1917] hover:text-[#C85A17]">-</button>
                                     <input id="single-qty" type="number" value="1" min="1" max="50" class="w-10 text-center bg-transparent text-xs font-semibold text-[#1C1917] focus:outline-none" readonly>
                                     <button type="button" onclick="var q=document.getElementById('single-qty'); q.value=parseInt(q.value)+1;" class="w-7 h-7 flex items-center justify-center text-sm font-bold text-[#1C1917] hover:text-[#C85A17]">+</button>
                                 </div>
 
-                                <!-- Nút Thêm Vào Giỏ -->
-                                <button type="button" onclick="TouchieApp.addToCartWithQty('<?php echo esc_js( $prod['name'] ); ?>', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>', parseInt(document.getElementById('single-qty').value||1), false)" class="flex-1 bg-[#1C1917] hover:bg-[#3D2B1F] text-white text-xs uppercase tracking-[0.18em] font-medium py-4 px-6 transition-colors">
+                                <!-- Nút Thêm Vào Giỏ (Bo tròn full) -->
+                                <button type="button" onclick="TouchieApp.addToCartWithQty('<?php echo esc_js( $prod['name'] ); ?>', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>', parseInt(document.getElementById('single-qty').value||1), false)" class="flex-1 bg-[#1C1917] hover:bg-[#3D2B1F] text-white text-xs uppercase tracking-[0.18em] font-medium py-4 px-6 transition-colors rounded-full shadow-sm hover:shadow-md">
                                     Thêm Vào Giỏ Hàng
                                 </button>
 
-                                <!-- Nút Mua Ngay Bằng VietQR -->
-                                <button type="button" onclick="TouchieApp.addToCartWithQty('<?php echo esc_js( $prod['name'] ); ?>', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>', parseInt(document.getElementById('single-qty').value||1), true)" class="flex-1 bg-[#C85A17] hover:bg-[#AF4B0E] text-white text-xs uppercase tracking-[0.18em] font-medium py-4 px-6 transition-colors shadow-md">
+                                <!-- Nút Mua Ngay Bằng VietQR (Bo tròn full) -->
+                                <button type="button" onclick="TouchieApp.addToCartWithQty('<?php echo esc_js( $prod['name'] ); ?>', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>', parseInt(document.getElementById('single-qty').value||1), true)" class="flex-1 bg-[#C85A17] hover:bg-[#AF4B0E] text-white text-xs uppercase tracking-[0.18em] font-medium py-4 px-6 transition-colors shadow-md rounded-full hover:shadow-lg">
                                     ✦ Mua Ngay Bằng VietQR
                                 </button>
                             </div>
@@ -278,7 +278,7 @@ $current_cat  = is_product_category() ? get_queried_object()->slug : '';
                     ?>
                 </h1>
                 <p class="text-sm md:text-base text-[#6B5344] font-light leading-relaxed">
-                    Được đổ tay thủ công từ 100% sáp cọ và sáp đậu nành thiên nhiên. Khói sạch an toàn, lưu hương êm ái cùng tinh dầu cao cấp chuẩn quốc tế IFRA.
+                    Được đổ tay thủ công từ 100% sáp cọ và sáp đậu nành thiên nhiên. Khói sạch an toàn, lưu hương êm ái cùng tinh dầu tự nhiên nhập khẩu dịu nhẹ.
                 </p>
             </div>
 
@@ -308,21 +308,21 @@ $current_cat  = is_product_category() ? get_queried_object()->slug : '';
                 </div>
             </div>
 
-            <!-- 3. BỘ LỌC THÔNG MINH (SMART FILTERS: NỐT HƯƠNG & MỨC GIÁ - SITEMAP 2.2) -->
-            <div class="mb-8 bg-white border border-[#F2ECE4] p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 text-xs">
+            <!-- 3. BỘ LỌC THÔNG MINH (SMART FILTERS: NỐT HƯƠNG & MỨC GIÁ - SITEMAP 2.2 - Bo tròn) -->
+            <div class="mb-8 bg-white border border-[#F2ECE4] p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 text-xs rounded-2xl">
                 <!-- Lọc theo nốt hương -->
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="text-[#6B5344] uppercase tracking-wider font-semibold mr-1">Lọc nốt hương:</span>
-                    <button type="button" onclick="TouchieApp.filterShop('scent', 'all', this)" class="shop-scent-btn active bg-[#1C1917] text-white px-3 py-1.5 rounded-sm border border-[#1C1917] transition-colors">
+                    <button type="button" onclick="TouchieApp.filterShop('scent', 'all', this)" class="shop-scent-btn active bg-[#1C1917] text-white px-3.5 py-1.5 rounded-full border border-[#1C1917] transition-colors">
                         Tất cả
                     </button>
-                    <button type="button" onclick="TouchieApp.filterShop('scent', 'wood', this)" class="shop-scent-btn bg-[#FAF7F2] text-[#3D2B1F] hover:border-[#C85A17] px-3 py-1.5 rounded-sm border border-[#F2ECE4] transition-colors">
+                    <button type="button" onclick="TouchieApp.filterShop('scent', 'wood', this)" class="shop-scent-btn bg-[#FAF7F2] text-[#3D2B1F] hover:border-[#C85A17] px-3.5 py-1.5 rounded-full border border-[#F2ECE4] transition-colors">
                         🍊 Hương Gỗ Ấm
                     </button>
-                    <button type="button" onclick="TouchieApp.filterShop('scent', 'gourmand', this)" class="shop-scent-btn bg-[#FAF7F2] text-[#3D2B1F] hover:border-[#C85A17] px-3 py-1.5 rounded-sm border border-[#F2ECE4] transition-colors">
+                    <button type="button" onclick="TouchieApp.filterShop('scent', 'gourmand', this)" class="shop-scent-btn bg-[#FAF7F2] text-[#3D2B1F] hover:border-[#C85A17] px-3.5 py-1.5 rounded-full border border-[#F2ECE4] transition-colors">
                         🧁 Hương Ngọt Béo
                     </button>
-                    <button type="button" onclick="TouchieApp.filterShop('scent', 'floral', this)" class="shop-scent-btn bg-[#FAF7F2] text-[#3D2B1F] hover:border-[#C85A17] px-3 py-1.5 rounded-sm border border-[#F2ECE4] transition-colors">
+                    <button type="button" onclick="TouchieApp.filterShop('scent', 'floral', this)" class="shop-scent-btn bg-[#FAF7F2] text-[#3D2B1F] hover:border-[#C85A17] px-3.5 py-1.5 rounded-full border border-[#F2ECE4] transition-colors">
                         🪻 Hương Hoa Thanh Khiết
                     </button>
                 </div>
@@ -330,19 +330,19 @@ $current_cat  = is_product_category() ? get_queried_object()->slug : '';
                 <!-- Lọc theo mức giá -->
                 <div class="flex flex-wrap items-center gap-2">
                     <span class="text-[#6B5344] uppercase tracking-wider font-semibold mr-1">Lọc theo giá:</span>
-                    <button type="button" onclick="TouchieApp.filterShop('price', 'all', this)" class="shop-price-btn active bg-[#1C1917] text-white px-3 py-1.5 rounded-sm border border-[#1C1917] transition-colors">
+                    <button type="button" onclick="TouchieApp.filterShop('price', 'all', this)" class="shop-price-btn active bg-[#1C1917] text-white px-3.5 py-1.5 rounded-full border border-[#1C1917] transition-colors">
                         Mọi mức giá
                     </button>
-                    <button type="button" onclick="TouchieApp.filterShop('price', 'under200', this)" class="shop-price-btn bg-[#FAF7F2] text-[#3D2B1F] hover:border-[#C85A17] px-3 py-1.5 rounded-sm border border-[#F2ECE4] transition-colors">
+                    <button type="button" onclick="TouchieApp.filterShop('price', 'under200', this)" class="shop-price-btn bg-[#FAF7F2] text-[#3D2B1F] hover:border-[#C85A17] px-3.5 py-1.5 rounded-full border border-[#F2ECE4] transition-colors">
                         Dưới 200k
                     </button>
-                    <button type="button" onclick="TouchieApp.filterShop('price', '200to500', this)" class="shop-price-btn bg-[#FAF7F2] text-[#3D2B1F] hover:border-[#C85A17] px-3 py-1.5 rounded-sm border border-[#F2ECE4] transition-colors">
+                    <button type="button" onclick="TouchieApp.filterShop('price', '200to500', this)" class="shop-price-btn bg-[#FAF7F2] text-[#3D2B1F] hover:border-[#C85A17] px-3.5 py-1.5 rounded-full border border-[#F2ECE4] transition-colors">
                         200k – 500k
                     </button>
                 </div>
             </div>
 
-            <!-- 4. LƯỚI SẢN PHẨM BOUTIQUE (3 CỘT CHUẨN RESPONSIVE - SITEMAP 2.2) -->
+            <!-- 4. LƯỚI SẢN PHẨM BOUTIQUE (3 CỘT CHUẨN RESPONSIVE - SITEMAP 2.2 - Bo tròn [24px]) -->
             <div id="touchie-shop-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <?php
                 foreach ( $all_products as $key => $prod ) :
@@ -351,13 +351,13 @@ $current_cat  = is_product_category() ? get_queried_object()->slug : '';
                         continue;
                     }
                     ?>
-                    <article class="touchie-shop-card group bg-white border border-[#F2ECE4] p-5 sm:p-6 flex flex-col justify-between h-full hover:border-[#C85A17]/50 hover:shadow-xl transition-all duration-300"
+                    <article class="touchie-shop-card group bg-white border border-[#F2ECE4] p-5 sm:p-6 flex flex-col justify-between h-full hover:border-[#C85A17]/50 hover:shadow-xl transition-all duration-300 rounded-[24px]"
                              data-scent="<?php echo esc_attr( $prod['scent_group'] ); ?>"
                              data-price="<?php echo esc_attr( $prod['price_group'] ); ?>">
                         <div>
-                            <!-- Hình ảnh & Nút Xem Nhanh (Quick View) -->
-                            <div class="relative bg-[#FAF7F2] aspect-square overflow-hidden flex items-center justify-center border border-[#F2ECE4]/60">
-                                <span class="absolute top-3 left-3 z-10 bg-[#1C1917] text-white text-[9px] uppercase tracking-widest px-2.5 py-1 font-medium">
+                            <!-- Hình ảnh & Nút Xem Nhanh (Quick View - Bo tròn 2xl & full) -->
+                            <div class="relative bg-[#FAF7F2] aspect-square overflow-hidden flex items-center justify-center border border-[#F2ECE4]/60 rounded-2xl">
+                                <span class="absolute top-3 left-3 z-10 bg-[#1C1917] text-white text-[9px] uppercase tracking-widest px-3 py-1 font-medium rounded-full shadow-sm">
                                     <?php echo esc_html( $prod['badge'] ); ?>
                                 </span>
 
@@ -365,7 +365,7 @@ $current_cat  = is_product_category() ? get_queried_object()->slug : '';
                                     <img src="<?php echo esc_url( $prod['image'] ); ?>" alt="<?php echo esc_attr( $prod['name'] ); ?>" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
                                 </a>
 
-                                <button type="button" onclick="TouchieApp.openQuickView('<?php echo esc_attr( $key ); ?>')" class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm text-[#1C1917] text-[11px] uppercase tracking-wider font-medium py-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-[#F2ECE4] hover:bg-[#1C1917] hover:text-white">
+                                <button type="button" onclick="TouchieApp.openQuickView('<?php echo esc_attr( $key ); ?>')" class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm text-[#1C1917] text-[11px] uppercase tracking-wider font-medium py-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-[#F2ECE4] hover:bg-[#1C1917] hover:text-white rounded-full shadow-sm">
                                     Xem Nhanh (Quick View)
                                 </button>
                             </div>
@@ -384,7 +384,7 @@ $current_cat  = is_product_category() ? get_queried_object()->slug : '';
                                     <?php echo esc_html( $prod['desc'] ); ?>
                                 </p>
 
-                                <div class="mt-4 py-2 border-y border-[#F2ECE4]/70 text-[11px] text-[#3D2B1F] flex items-center justify-center gap-1.5">
+                                <div class="mt-4 py-2 border border-[#F2ECE4]/70 bg-[#FAF7F2]/60 rounded-xl text-[11px] text-[#3D2B1F] flex items-center justify-center gap-1.5">
                                     <span class="text-[#6B5344]">Điểm nhấn:</span>
                                     <b class="font-medium text-[#1C1917]"><?php echo esc_html( $prod['tag'] ); ?></b>
                                 </div>
@@ -396,12 +396,12 @@ $current_cat  = is_product_category() ? get_queried_object()->slug : '';
                             </div>
                         </div>
 
-                        <!-- Cụm nút: Chi tiết & Mua ngay -->
+                        <!-- Cụm nút: Chi tiết & Mua ngay (Nút bo tròn full) -->
                         <div class="mt-5 grid grid-cols-12 gap-2">
-                            <a href="<?php echo esc_url( home_url( '/san-pham/' . $prod['id'] . '/' ) ); ?>" class="col-span-4 border border-[#F2ECE4] hover:border-[#1C1917] text-[#1C1917] text-[11px] uppercase tracking-wider py-3 flex items-center justify-center transition-colors font-medium">
+                            <a href="<?php echo esc_url( home_url( '/san-pham/' . $prod['id'] . '/' ) ); ?>" class="col-span-4 border border-[#F2ECE4] hover:border-[#1C1917] text-[#1C1917] text-[11px] uppercase tracking-wider py-3 flex items-center justify-center transition-colors font-medium rounded-full">
                                 Chi Tiết
                             </a>
-                            <button type="button" onclick="TouchieApp.addToCart('<?php echo esc_js( $prod['name'] ); ?>', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>')" class="col-span-8 bg-[#1C1917] hover:bg-[#C85A17] text-white text-[11px] uppercase tracking-[0.15em] py-3 transition-colors font-medium">
+                            <button type="button" onclick="TouchieApp.addToCart('<?php echo esc_js( $prod['name'] ); ?>', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>')" class="col-span-8 bg-[#1C1917] hover:bg-[#C85A17] text-white text-[11px] uppercase tracking-[0.15em] py-3 transition-colors font-medium rounded-full shadow-sm hover:shadow-md">
                                 + Mua Ngay
                             </button>
                         </div>
@@ -410,15 +410,15 @@ $current_cat  = is_product_category() ? get_queried_object()->slug : '';
             </div>
 
             <!-- Thông báo khi bộ lọc không khớp -->
-            <div id="shop-empty-filter" class="hidden text-center py-12 bg-white border border-[#F2ECE4] mt-6 p-8">
+            <div id="shop-empty-filter" class="hidden text-center py-12 bg-white border border-[#F2ECE4] mt-6 p-8 rounded-2xl">
                 <p class="text-sm text-[#6B5344]">Không có sản phẩm nào khớp với bộ lọc hiện tại.</p>
-                <button type="button" onclick="TouchieApp.resetShopFilters()" class="mt-4 bg-[#1C1917] text-white text-xs uppercase tracking-widest px-6 py-2.5">
+                <button type="button" onclick="TouchieApp.resetShopFilters()" class="mt-4 bg-[#1C1917] text-white text-xs uppercase tracking-widest px-6 py-2.5 rounded-full hover:bg-[#C85A17] transition-colors">
                     Xem Tất Cả Sản Phẩm
                 </button>
             </div>
 
-            <!-- 5. CAM KẾT DỊCH VỤ BOUTIQUE -->
-            <div class="mt-12 bg-white border border-[#F2ECE4] p-5 rounded-sm shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-4 text-center text-xs text-[#3D2B1F]">
+            <!-- 5. CAM KẾT DỊCH VỤ BOUTIQUE (Bo tròn 2xl) -->
+            <div class="mt-12 bg-white border border-[#F2ECE4] p-6 rounded-2xl shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-4 text-center text-xs text-[#3D2B1F]">
                 <div class="flex items-center justify-center gap-2">
                     <span class="text-[#C85A17]">✦</span>
                     <span><b>Freeship toàn quốc</b> từ 399.000₫</span>

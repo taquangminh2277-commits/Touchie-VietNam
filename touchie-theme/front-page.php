@@ -50,30 +50,30 @@ $scent_meters = array(
                     Được đổ tay thủ công từ 100% sáp cọ và sáp đậu nành thiên nhiên. Sự hòa quyện tinh tế giữa tinh dầu cao cấp nhập khẩu và thảo mộc thuần Việt — đưa không gian sống của bạn chạm tới sự thư thái tuyệt đối.
                 </p>
 
-                <!-- CTA Action Buttons per SITEMAP.md -->
-                <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                    <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="inline-flex items-center justify-center bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-[0.2em] font-medium px-8 py-4 transition-all duration-300 shadow-md hover:shadow-lg rounded-sm">
-                        Khám Phá Mùi Hương
-                    </a>
-                    <a href="<?php echo esc_url( home_url( '/san-pham/giftset-trio/' ) ); ?>" class="inline-flex items-center justify-center border border-[#1C1917]/40 hover:border-[#C85A17] bg-white/60 hover:bg-white text-[#1C1917] text-xs uppercase tracking-[0.2em] font-medium px-8 py-4 transition-all duration-300 rounded-sm">
-                        Đặt Set Quà 399k &rarr;
-                    </a>
+                <!-- 3 Thẻ cam kết nhanh (Pill Tags) chuẩn 100% ảnh tham khảo & Brief khách hàng -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-2">
+                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-[#E8DFD5] shadow-xs text-xs font-normal text-[#3D2B1F] hover:border-[#C85A17] hover:bg-[#FAF7F2] transition-all duration-300">
+                        <span>🌿</span>
+                        <span>100% Sáp Cọ & Đậu Nành</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-[#E8DFD5] shadow-xs text-xs font-normal text-[#3D2B1F] hover:border-[#C85A17] hover:bg-[#FAF7F2] transition-all duration-300">
+                        <span>🔥</span>
+                        <span>15 Giờ Thắp Sáng</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-[#E8DFD5] shadow-xs text-xs font-normal text-[#3D2B1F] hover:border-[#C85A17] hover:bg-[#FAF7F2] transition-all duration-300">
+                        <span>✨</span>
+                        <span>Không Khói Độc</span>
+                    </span>
                 </div>
 
-                <!-- Brand Trust Micro-Ribbon in Hero -->
-                <div class="pt-8 border-t border-[#F2ECE4] flex flex-wrap items-center justify-center lg:justify-start gap-x-6 gap-y-3 text-xs text-[#6B5344]">
-                    <div class="flex items-center gap-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#C85A17]"></span>
-                        <span><b>100%</b> Sáp Thực Vật Tự Nhiên</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#C85A17]"></span>
-                        <span><b>IFRA</b> An Toàn Hô Hấp</span>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#C85A17]"></span>
-                        <span><b>15 Giờ</b> Cháy Sạch Không Khói</span>
-                    </div>
+                <!-- CTA Action Buttons per SITEMAP.md -->
+                <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="inline-flex items-center justify-center bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-[0.2em] font-medium px-8 py-4 transition-all duration-300 shadow-md hover:shadow-lg rounded-full">
+                        Khám Phá Mùi Hương
+                    </a>
+                    <a href="<?php echo esc_url( home_url( '/san-pham/giftset-trio/' ) ); ?>" class="inline-flex items-center justify-center border border-[#1C1917]/40 hover:border-[#C85A17] bg-white/60 hover:bg-white text-[#1C1917] text-xs uppercase tracking-[0.2em] font-medium px-8 py-4 transition-all duration-300 rounded-full">
+                        Đặt Set Quà 399k &rarr;
+                    </a>
                 </div>
             </div>
 
@@ -90,9 +90,9 @@ $scent_meters = array(
                     <span class="touchie-ember" style="left: 35%; bottom: 55%; --ember-duration: 8.0s; --ember-delay: 0.7s; --ember-drift: 14px;"></span>
                     <span class="touchie-ember" style="left: 62%; bottom: 50%; --ember-duration: 6.1s; --ember-delay: 3.1s; --ember-drift: -20px;"></span>
 
-                    <!-- Khung ảnh Gallery -->
-                    <div class="lux-card-glow relative bg-white p-4 sm:p-5 shadow-2xl border border-[#F2ECE4]">
-                        <div class="overflow-hidden bg-[#FAF7F2] aspect-square flex items-center justify-center relative">
+                    <!-- Khung ảnh Gallery (Bo tròn mềm mại chuẩn Brief) -->
+                    <div class="lux-card-glow relative bg-white p-4 sm:p-5 shadow-2xl border border-[#F2ECE4] rounded-[24px]">
+                        <div class="overflow-hidden bg-[#FAF7F2] aspect-square flex items-center justify-center relative rounded-2xl">
                             <!-- SVG Botanical Scent Vapor Wisp Overlay -->
                             <svg class="touchie-vapor-wisp absolute top-4 left-1/2 -translate-x-1/2 w-32 h-32 z-10 opacity-30" viewBox="0 0 100 100" fill="none">
                                 <path d="M50 90 C35 68, 65 45, 48 15" stroke="#D9822B" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
@@ -101,7 +101,7 @@ $scent_meters = array(
 
                             <img id="hero-showcase-img" src="<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>" alt="Touchie Signature Candle" class="w-full h-full object-cover filter contrast-[1.02] transition-all duration-700 group-hover:scale-105">
                             
-                            <span id="hero-showcase-badge" class="absolute top-3 left-3 bg-[#1C1917]/90 text-white text-[9px] tracking-widest uppercase px-2.5 py-1">
+                            <span id="hero-showcase-badge" class="absolute top-3 left-3 bg-[#1C1917]/90 text-white text-[9px] tracking-widest uppercase px-3 py-1 font-medium rounded-full shadow-sm">
                                 Signature Scent
                             </span>
                         </div>
@@ -113,26 +113,26 @@ $scent_meters = array(
                                 <p id="hero-showcase-title" class="font-luxury text-2xl font-medium text-[#1C1917]">Warm Orange</p>
                             </div>
                             <div class="text-right">
-                                <span class="text-sm font-semibold text-[#C85A17]">149.000₫</span>
-                                <p class="text-[10px] text-[#6B5344] line-through">199.000₫</p>
+                                <span class="text-sm font-semibold text-[#C85A17]">120.000₫</span>
+                                <p class="text-[10px] text-[#6B5344] line-through">150.000₫</p>
                             </div>
                         </div>
 
                         <!-- Tầng hương tích hợp cân đối bên dưới -->
-                        <div class="pt-3 flex items-center justify-between text-xs bg-[#FAF7F2]/60 px-3.5 py-2 mt-2 border border-[#F2ECE4]">
+                        <div class="pt-3 flex items-center justify-between text-xs bg-[#FAF7F2]/60 px-3.5 py-2 mt-2 border border-[#F2ECE4] rounded-xl">
                             <span class="text-[10px] uppercase tracking-wider text-[#C85A17] font-semibold">Tầng hương chính:</span>
                             <span id="hero-showcase-notes" class="font-serif font-medium text-[#1C1917]">Cam Chín • Nhựa Thông • Hổ Phách</span>
                         </div>
 
-                        <!-- Bộ chuyển đổi ánh sáng & mùi hương trực tiếp trên Hero -->
+                        <!-- Bộ chuyển đổi ánh sáng & mùi hương trực tiếp trên Hero (Nút bo tròn) -->
                         <div class="mt-3 pt-2.5 border-t border-[#F2ECE4] flex items-center justify-between gap-1.5 text-[10px]">
-                            <button type="button" onclick="TouchieApp.previewHeroScent('warm-orange')" class="hero-scent-pill flex-1 py-1.5 px-2 border border-[#C85A17] bg-[#FAF7F2] text-[#1C1917] font-medium transition-all">
+                            <button type="button" onclick="TouchieApp.previewHeroScent('warm-orange')" class="hero-scent-pill flex-1 py-1.5 px-2 border border-[#C85A17] bg-[#FAF7F2] text-[#1C1917] font-medium rounded-full text-center transition-all">
                                 🍊 Warm Orange
                             </button>
-                            <button type="button" onclick="TouchieApp.previewHeroScent('creamy-butter')" class="hero-scent-pill flex-1 py-1.5 px-2 border border-[#F2ECE4] hover:border-[#D9822B] text-[#6B5344] transition-all">
+                            <button type="button" onclick="TouchieApp.previewHeroScent('creamy-butter')" class="hero-scent-pill flex-1 py-1.5 px-2 border border-[#F2ECE4] hover:border-[#D9822B] text-[#6B5344] rounded-full text-center transition-all">
                                 🧁 Creamy Butter
                             </button>
-                            <button type="button" onclick="TouchieApp.previewHeroScent('orchid-veil')" class="hero-scent-pill flex-1 py-1.5 px-2 border border-[#F2ECE4] hover:border-[#8E7C93] text-[#6B5344] transition-all">
+                            <button type="button" onclick="TouchieApp.previewHeroScent('orchid-veil')" class="hero-scent-pill flex-1 py-1.5 px-2 border border-[#F2ECE4] hover:border-[#8E7C93] text-[#6B5344] rounded-full text-center transition-all">
                                 🪻 Orchid Veil
                             </button>
                         </div>
@@ -143,56 +143,49 @@ $scent_meters = array(
         </div>
     </section>
 
-    <!-- 4. 4 TRỤ CỘT CHẤT LƯỢNG (BRAND PHILOSOPHY & BOTANICAL TRUST) -->
+    <!-- 4. 3 TRỤ CỘT CHẤT LƯỢNG (BRAND PHILOSOPHY & BOTANICAL TRUST) -->
     <section class="py-16 md:py-20 bg-white border-b border-[#F2ECE4]">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-12 lux-reveal">
                 <span class="text-[11px] uppercase tracking-[0.3em] text-[#C85A17] font-medium">Boutique Craftsmanship</span>
                 <h2 class="text-2xl md:text-4xl font-luxury font-normal text-[#1C1917] mt-1.5">Chuẩn Mực Thực Vật & Chế Tác Thủ Công</h2>
                 <p class="text-xs md:text-sm text-[#6B5344] font-light mt-2 leading-relaxed">
-                    Mỗi hũ nến Touchie là sự kết hợp khắt khe giữa nguồn sáp cọ tự nhiên và nghệ thuật phối hương chuẩn mực quốc tế.
+                    Mỗi hũ nến Touchie là sự kết tinh khắt khe giữa nguồn sáp cọ tự nhiên và nghệ thuật đổ tay thủ công mang trọn xúc cảm ấm áp.
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 
-                <div class="lux-reveal lux-stagger-1 lux-card-glow bg-[#FAF7F2]/60 p-6 sm:p-7 border border-[#F2ECE4] flex flex-col justify-between h-full">
+                <!-- Trụ Cột 1: 100% Sáp Thực Vật -->
+                <div class="lux-reveal lux-stagger-1 lux-card-glow bg-[#FAF7F2]/60 p-7 sm:p-8 border border-[#F2ECE4] flex flex-col justify-between h-full rounded-2xl shadow-sm hover:shadow-md transition-shadow">
                     <div>
-                        <div class="w-11 h-11 rounded-full bg-[#F2ECE4] flex items-center justify-center text-[#C85A17] mb-4">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        <div class="w-12 h-12 rounded-full bg-[#F2ECE4] flex items-center justify-center text-[#C85A17] mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                         </div>
-                        <h3 class="font-luxury text-xl text-[#1C1917] font-medium">100% Sáp Thực Vật</h3>
-                        <p class="text-xs text-[#6B5344] font-light mt-2 leading-relaxed">Sáp cọ & sáp đậu nành thuần khiết. Không pha paraffin, không muội than hay benzen độc hại khi thắp.</p>
+                        <h3 class="font-luxury text-xl sm:text-2xl text-[#1C1917] font-medium">100% Sáp Thực Vật</h3>
+                        <p class="text-xs sm:text-[13px] text-[#6B5344] font-light mt-3 leading-relaxed">Sáp cọ & sáp đậu nành thuần khiết. Không pha paraffin, không muội than hay benzen độc hại khi thắp.</p>
                     </div>
                 </div>
 
-                <div class="lux-reveal lux-stagger-2 lux-card-glow bg-[#FAF7F2]/60 p-6 sm:p-7 border border-[#F2ECE4] flex flex-col justify-between h-full">
+                <!-- Trụ Cột 2: 15 Giờ Thắp Sáng Êm -->
+                <div class="lux-reveal lux-stagger-2 lux-card-glow bg-[#FAF7F2]/60 p-7 sm:p-8 border border-[#F2ECE4] flex flex-col justify-between h-full rounded-2xl shadow-sm hover:shadow-md transition-shadow">
                     <div>
-                        <div class="w-11 h-11 rounded-full bg-[#F2ECE4] flex items-center justify-center text-[#C85A17] mb-4">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+                        <div class="w-12 h-12 rounded-full bg-[#F2ECE4] flex items-center justify-center text-[#C85A17] mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         </div>
-                        <h3 class="font-luxury text-xl text-[#1C1917] font-medium">Tinh Dầu Chuẩn IFRA</h3>
-                        <p class="text-xs text-[#6B5344] font-light mt-2 leading-relaxed">Tinh dầu cao cấp đạt chứng nhận Hiệp hội Nước hoa Quốc tế, an toàn cho hệ hô hấp của trẻ nhỏ & thú cưng.</p>
+                        <h3 class="font-luxury text-xl sm:text-2xl text-[#1C1917] font-medium">15 Giờ Thắp Sáng Êm</h3>
+                        <p class="text-xs sm:text-[13px] text-[#6B5344] font-light mt-3 leading-relaxed">Bấc cotton dệt sợi tự nhiên giúp ngọn lửa êm dịu, sáp tan chảy phẳng phiu không bao giờ bị lõm hố.</p>
                     </div>
                 </div>
 
-                <div class="lux-reveal lux-stagger-3 lux-card-glow bg-[#FAF7F2]/60 p-6 sm:p-7 border border-[#F2ECE4] flex flex-col justify-between h-full">
+                <!-- Trụ Cột 3: Đổ Tay Tại Việt Nam -->
+                <div class="lux-reveal lux-stagger-3 lux-card-glow bg-[#FAF7F2]/60 p-7 sm:p-8 border border-[#F2ECE4] flex flex-col justify-between h-full rounded-2xl shadow-sm hover:shadow-md transition-shadow">
                     <div>
-                        <div class="w-11 h-11 rounded-full bg-[#F2ECE4] flex items-center justify-center text-[#C85A17] mb-4">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        <div class="w-12 h-12 rounded-full bg-[#F2ECE4] flex items-center justify-center text-[#C85A17] mb-5">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         </div>
-                        <h3 class="font-luxury text-xl text-[#1C1917] font-medium">15 Giờ Thắp Sáng Êm</h3>
-                        <p class="text-xs text-[#6B5344] font-light mt-2 leading-relaxed">Bấc cotton dệt sợi tự nhiên giúp ngọn lửa êm dịu, sáp tan chảy phẳng phiu không bao giờ bị lõm hố.</p>
-                    </div>
-                </div>
-
-                <div class="lux-reveal lux-stagger-4 lux-card-glow bg-[#FAF7F2]/60 p-6 sm:p-7 border border-[#F2ECE4] flex flex-col justify-between h-full">
-                    <div>
-                        <div class="w-11 h-11 rounded-full bg-[#F2ECE4] flex items-center justify-center text-[#C85A17] mb-4">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                        </div>
-                        <h3 class="font-luxury text-xl text-[#1C1917] font-medium">Đổ Tay Tại Việt Nam</h3>
-                        <p class="text-xs text-[#6B5344] font-light mt-2 leading-relaxed">Từng mẻ nến được nghệ nhân chăm chút thủ công, bảo tồn trọn vẹn hương thơm và vẻ đẹp mộc mạc.</p>
+                        <h3 class="font-luxury text-xl sm:text-2xl text-[#1C1917] font-medium">Đổ Tay Tại Việt Nam</h3>
+                        <p class="text-xs sm:text-[13px] text-[#6B5344] font-light mt-3 leading-relaxed">Từng mẻ nến được nghệ nhân chăm chút thủ công, bảo tồn trọn vẹn hương thơm và vẻ đẹp mộc mạc.</p>
                     </div>
                 </div>
 
@@ -219,11 +212,11 @@ $scent_meters = array(
             foreach ( $products as $key => $prod ) :
                 ?>
             <div onmouseenter="TouchieApp.setAmbientScent('<?php echo esc_attr( $key ); ?>')"
-                 class="lux-reveal lux-stagger-<?php echo intval( $stagger_idx ); ?> lux-card-glow group bg-white border border-[#F2ECE4] p-5 sm:p-6 flex flex-col justify-between h-full">
+                 class="lux-reveal lux-stagger-<?php echo intval( $stagger_idx ); ?> lux-card-glow group bg-white border border-[#F2ECE4] p-5 sm:p-6 flex flex-col justify-between h-full rounded-[24px] shadow-sm hover:shadow-lg transition-all duration-300">
                 <div>
-                    <!-- Image Container -->
-                    <div class="relative bg-[#FAF7F2] aspect-square overflow-hidden flex items-center justify-center border border-[#F2ECE4]/60">
-                        <span class="absolute top-3 left-3 z-10 bg-[#1C1917] text-white text-[9px] uppercase tracking-widest px-2.5 py-1 font-medium">
+                    <!-- Image Container (Bo tròn mềm mại) -->
+                    <div class="relative bg-[#FAF7F2] aspect-square overflow-hidden flex items-center justify-center border border-[#F2ECE4]/60 rounded-2xl">
+                        <span class="absolute top-3 left-3 z-10 bg-[#1C1917] text-white text-[9px] uppercase tracking-widest px-3 py-1 font-medium rounded-full shadow-sm">
                             <?php echo esc_html( $prod['badge'] ); ?>
                         </span>
 
@@ -232,7 +225,7 @@ $scent_meters = array(
                         </a>
 
                         <!-- Quick View Button Overlay -->
-                        <button onclick="TouchieApp.openQuickView('<?php echo esc_attr( $key ); ?>')" class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm text-[#1C1917] text-[11px] uppercase tracking-wider font-medium py-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-[#F2ECE4] hover:bg-[#1C1917] hover:text-white">
+                        <button onclick="TouchieApp.openQuickView('<?php echo esc_attr( $key ); ?>')" class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm text-[#1C1917] text-[11px] uppercase tracking-wider font-medium py-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-[#F2ECE4] hover:bg-[#1C1917] hover:text-white rounded-full shadow-sm">
                             Xem Chi Tiết Mùi Hương
                         </button>
                     </div>
@@ -252,8 +245,8 @@ $scent_meters = array(
                         </div>
                         
                         <div>
-                            <!-- Fragrance Notes Preview -->
-                            <div class="mt-4 py-2 border-y border-[#F2ECE4]/60 text-[11px] text-[#3D2B1F]/80 flex items-center justify-center gap-1.5">
+                            <!-- Fragrance Notes Preview (Hộp bo tròn xinh xắn) -->
+                            <div class="mt-4 py-2 border border-[#F2ECE4]/60 bg-[#FAF7F2]/60 rounded-xl text-[11px] text-[#3D2B1F]/80 flex items-center justify-center gap-1.5">
                                 <span class="text-[#6B5344]">Tầng hương:</span>
                                 <b class="font-medium text-[#1C1917]"><?php echo esc_html( $prod['tag'] ); ?></b>
                             </div>
@@ -266,7 +259,7 @@ $scent_meters = array(
                     </div>
                 </div>
 
-                <button onclick="TouchieApp.addToCart('<?php echo esc_js( $prod['short_name'] ); ?> (100gr)', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>')" class="mt-5 w-full bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-[0.2em] py-3.5 transition-colors font-medium">
+                <button onclick="TouchieApp.addToCart('<?php echo esc_js( $prod['short_name'] ); ?> (100gr)', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>')" class="mt-5 w-full bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-[0.2em] py-3.5 transition-colors font-medium rounded-full shadow-sm hover:shadow-md">
                     Thêm Vào Giỏ Hàng
                 </button>
             </div>
@@ -295,30 +288,30 @@ $scent_meters = array(
                     $meters = isset( $scent_meters[ $key ] ) ? $scent_meters[ $key ] : $scent_meters['warm-orange'];
                     ?>
                 <div onmouseenter="TouchieApp.setAmbientScent('<?php echo esc_attr( $key ); ?>')"
-                     class="lux-reveal lux-stagger-<?php echo intval( $stagger_idx ); ?> lux-card-glow bg-[#FAF7F2] p-7 sm:p-8 border border-[#F2ECE4] flex flex-col justify-between h-full relative">
+                     class="lux-reveal lux-stagger-<?php echo intval( $stagger_idx ); ?> lux-card-glow bg-[#FAF7F2] p-7 sm:p-8 border border-[#F2ECE4] flex flex-col justify-between h-full relative rounded-2xl shadow-sm hover:shadow-md transition-shadow">
                     <div class="flex-1">
                         <div class="flex items-center justify-between pb-4 border-b border-[#F2ECE4] mb-6">
                             <div>
-                                <span class="text-[10px] uppercase tracking-widest text-[#C85A17] font-medium"><?php echo esc_html( $prod['badge'] ); ?></span>
+                                <span class="text-[10px] uppercase tracking-widest text-[#C85A17] font-medium bg-white px-2.5 py-1 rounded-full border border-[#F2ECE4] inline-block mb-1"><?php echo esc_html( $prod['badge'] ); ?></span>
                                 <h3 class="font-luxury text-2xl text-[#1C1917] font-medium"><?php echo esc_html( $prod['short_name'] ); ?></h3>
                             </div>
                             <span class="text-2xl"><?php echo esc_html( $prod['mood_icon'] ); ?></span>
                         </div>
 
                         <div class="space-y-4 text-xs">
-                            <div class="bg-white p-3.5 border-l-2 border-[#C85A17] shadow-sm">
+                            <div class="bg-white p-3.5 border-l-2 border-[#C85A17] shadow-xs rounded-r-xl">
                                 <p class="text-[10px] uppercase tracking-wider text-[#6B5344] font-semibold">Tầng Hương Đầu (Top Notes - 15 phút đầu)</p>
                                 <p class="text-[#1C1917] font-medium mt-1"><?php echo esc_html( $prod['top_note'] ); ?></p>
                                 <p class="text-[11px] text-[#6B5344] mt-0.5 font-light"><?php echo esc_html( $prod['top_desc'] ); ?></p>
                             </div>
 
-                            <div class="bg-white p-3.5 border-l-2 border-[#C5A880] shadow-sm">
+                            <div class="bg-white p-3.5 border-l-2 border-[#C5A880] shadow-xs rounded-r-xl">
                                 <p class="text-[10px] uppercase tracking-wider text-[#6B5344] font-semibold">Tầng Hương Giữa (Heart Notes - Sau 30 phút)</p>
                                 <p class="text-[#1C1917] font-medium mt-1"><?php echo esc_html( $prod['heart_note'] ); ?></p>
                                 <p class="text-[11px] text-[#6B5344] mt-0.5 font-light"><?php echo esc_html( $prod['heart_desc'] ); ?></p>
                             </div>
 
-                            <div class="bg-white p-3.5 border-l-2 border-[#3D2B1F] shadow-sm">
+                            <div class="bg-white p-3.5 border-l-2 border-[#3D2B1F] shadow-xs rounded-r-xl">
                                 <p class="text-[10px] uppercase tracking-wider text-[#6B5344] font-semibold">Tầng Hương Cuối (Base Notes - Đọng lại lưu hương)</p>
                                 <p class="text-[#1C1917] font-medium mt-1"><?php echo esc_html( $prod['base_note'] ); ?></p>
                                 <p class="text-[11px] text-[#6B5344] mt-0.5 font-light"><?php echo esc_html( $prod['base_desc'] ); ?></p>
@@ -332,7 +325,7 @@ $scent_meters = array(
                                     <span>Độ tỏa hương (Scent Throw)</span>
                                     <b class="text-[#1C1917]"><?php echo esc_html( $meters['throw'] ); ?></b>
                                 </div>
-                                <div class="scent-meter-track">
+                                <div class="scent-meter-track rounded-full">
                                     <div class="scent-meter-fill" style="--meter-target: <?php echo esc_attr( $meters['throw'] ); ?>;"></div>
                                 </div>
                             </div>
@@ -341,7 +334,7 @@ $scent_meters = array(
                                     <span>Độ ấm & Chiều sâu cảm xúc</span>
                                     <b class="text-[#1C1917]"><?php echo esc_html( $meters['warmth'] ); ?></b>
                                 </div>
-                                <div class="scent-meter-track">
+                                <div class="scent-meter-track rounded-full">
                                     <div class="scent-meter-fill" style="--meter-target: <?php echo esc_attr( $meters['warmth'] ); ?>;"></div>
                                 </div>
                             </div>
@@ -378,10 +371,10 @@ $scent_meters = array(
                 </p>
             </div>
 
-            <!-- 3 Lựa chọn tâm trạng 1 chạm -->
+            <!-- 3 Lựa chọn tâm trạng 1 chạm (Bo tròn 2xl mềm mại) -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mt-10 text-left">
                 
-                <div onclick="TouchieApp.selectMood('warm-orange')" id="mood-card-1" class="lux-reveal lux-stagger-1 mood-card cursor-pointer bg-white p-6 sm:p-7 border-2 border-[#F2ECE4] hover:border-[#C85A17] transition-all shadow-sm flex flex-col justify-between h-full">
+                <div onclick="TouchieApp.selectMood('warm-orange')" id="mood-card-1" class="lux-reveal lux-stagger-1 mood-card cursor-pointer bg-white p-6 sm:p-7 border-2 border-[#F2ECE4] hover:border-[#C85A17] transition-all shadow-sm flex flex-col justify-between h-full rounded-2xl">
                     <div>
                         <div class="text-3xl mb-3">🍊</div>
                         <h3 class="font-luxury text-xl text-[#1C1917] font-medium">Cần Xua Tan Áp Lực</h3>
@@ -393,7 +386,7 @@ $scent_meters = array(
                     </div>
                 </div>
 
-                <div onclick="TouchieApp.selectMood('creamy-butter')" id="mood-card-2" class="lux-reveal lux-stagger-2 mood-card cursor-pointer bg-white p-6 sm:p-7 border-2 border-[#F2ECE4] hover:border-[#D9822B] transition-all shadow-sm flex flex-col justify-between h-full">
+                <div onclick="TouchieApp.selectMood('creamy-butter')" id="mood-card-2" class="lux-reveal lux-stagger-2 mood-card cursor-pointer bg-white p-6 sm:p-7 border-2 border-[#F2ECE4] hover:border-[#D9822B] transition-all shadow-sm flex flex-col justify-between h-full rounded-2xl">
                     <div>
                         <div class="text-3xl mb-3">🧁</div>
                         <h3 class="font-luxury text-xl text-[#1C1917] font-medium">Cần Vỗ Về Ngọt Ngào</h3>
@@ -405,7 +398,7 @@ $scent_meters = array(
                     </div>
                 </div>
 
-                <div onclick="TouchieApp.selectMood('orchid-veil')" id="mood-card-3" class="lux-reveal lux-stagger-3 mood-card cursor-pointer bg-white p-6 sm:p-7 border-2 border-[#F2ECE4] hover:border-[#8E7C93] transition-all shadow-sm flex flex-col justify-between h-full">
+                <div onclick="TouchieApp.selectMood('orchid-veil')" id="mood-card-3" class="lux-reveal lux-stagger-3 mood-card cursor-pointer bg-white p-6 sm:p-7 border-2 border-[#F2ECE4] hover:border-[#8E7C93] transition-all shadow-sm flex flex-col justify-between h-full rounded-2xl">
                     <div>
                         <div class="text-3xl mb-3">🪻</div>
                         <h3 class="font-luxury text-xl text-[#1C1917] font-medium">Cần Tĩnh Lặng & Tập Trung</h3>
@@ -419,8 +412,8 @@ $scent_meters = array(
 
             </div>
 
-            <!-- Khối hiển thị kết quả tư vấn sau khi click -->
-            <div id="mood-result-box" class="mt-8 bg-white p-6 sm:p-8 border border-[#F2ECE4] shadow-lg hidden max-w-2xl mx-auto text-left">
+            <!-- Khối hiển thị kết quả tư vấn sau khi click (Bo tròn 2xl & Nút bo tròn) -->
+            <div id="mood-result-box" class="mt-8 bg-white p-6 sm:p-8 border border-[#F2ECE4] shadow-lg hidden max-w-2xl mx-auto text-left rounded-2xl">
                 <div class="flex items-center gap-5">
                     <div class="text-4xl sm:text-5xl" id="mood-res-icon">🍊</div>
                     <div class="flex-1">
@@ -430,8 +423,8 @@ $scent_meters = array(
                     </div>
                 </div>
                 <div class="mt-6 pt-5 border-t border-[#F2ECE4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                    <span class="font-luxury text-3xl font-bold text-[#1C1917]" id="mood-res-price">149.000₫</span>
-                    <button id="mood-res-btn" onclick="TouchieApp.addSelectedMoodToCart()" class="bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-widest px-8 py-3.5 transition-colors font-medium">
+                    <span class="font-luxury text-3xl font-bold text-[#1C1917]" id="mood-res-price">120.000₫</span>
+                    <button id="mood-res-btn" onclick="TouchieApp.addSelectedMoodToCart()" class="bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-widest px-8 py-3.5 transition-colors font-medium rounded-full shadow-sm hover:shadow-md">
                         Thêm Vào Giỏ Hàng Ngay
                     </button>
                 </div>
@@ -445,33 +438,33 @@ $scent_meters = array(
         <div class="max-w-7xl mx-auto px-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
                 
-                <!-- Cột Trái: Trực quan Hộp Quà The Signature Trio -->
-                <div class="lg:col-span-6 bg-[#FAF7F2] p-8 sm:p-12 border border-[#F2ECE4] shadow-lg text-center relative group lux-reveal">
-                    <div class="absolute top-4 left-4 bg-[#C85A17] text-white text-[9px] uppercase tracking-widest px-3 py-1 font-medium">
+                <!-- Cột Trái: Trực quan Hộp Quà The Signature Trio (Bo tròn [28px]) -->
+                <div class="lg:col-span-6 bg-[#FAF7F2] p-8 sm:p-12 border border-[#F2ECE4] shadow-lg text-center relative group lux-reveal rounded-[28px]">
+                    <div class="absolute top-4 left-4 bg-[#C85A17] text-white text-[9px] uppercase tracking-widest px-3.5 py-1.5 font-medium rounded-full shadow-sm">
                         Best Gift Idea
                     </div>
 
-                    <!-- Mockup Hộp Quà Sang Trọng -->
+                    <!-- Mockup Hộp Quà Sang Trọng (Bo tròn 2xl) -->
                     <div class="py-8 flex flex-col items-center">
-                        <div class="relative w-full max-w-sm bg-white p-6 shadow-xl border border-[#F2ECE4] lux-card-glow">
+                        <div class="relative w-full max-w-sm bg-white p-6 shadow-xl border border-[#F2ECE4] lux-card-glow rounded-2xl">
                             <!-- Nắp hộp có ruy băng -->
-                            <div class="w-full h-2 bg-[#C85A17] mb-4"></div>
+                            <div class="w-full h-2 bg-[#C85A17] mb-4 rounded-full"></div>
                             
                             <div class="grid grid-cols-3 gap-2 py-4 border-y border-[#F2ECE4]/60">
                                 <div class="text-center">
-                                    <div class="w-16 h-16 mx-auto rounded overflow-hidden border border-[#F2ECE4] shadow-sm mb-1.5">
+                                    <div class="w-16 h-16 mx-auto rounded-xl overflow-hidden border border-[#F2ECE4] shadow-sm mb-1.5">
                                         <img src="<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>" alt="Warm Orange" class="w-full h-full object-cover">
                                     </div>
                                     <p class="text-[9px] font-medium text-[#1C1917]">Warm Orange</p>
                                 </div>
                                 <div class="text-center border-x border-[#F2ECE4]/60 px-1">
-                                    <div class="w-16 h-16 mx-auto rounded overflow-hidden border border-[#F2ECE4] shadow-sm mb-1.5">
+                                    <div class="w-16 h-16 mx-auto rounded-xl overflow-hidden border border-[#F2ECE4] shadow-sm mb-1.5">
                                         <img src="<?php echo esc_url( touchie_img( 'creamy-butter.png' ) ); ?>" alt="Creamy Butter" class="w-full h-full object-cover">
                                     </div>
                                     <p class="text-[9px] font-medium text-[#1C1917]">Creamy Butter</p>
                                 </div>
                                 <div class="text-center">
-                                    <div class="w-16 h-16 mx-auto rounded overflow-hidden border border-[#F2ECE4] shadow-sm mb-1.5">
+                                    <div class="w-16 h-16 mx-auto rounded-xl overflow-hidden border border-[#F2ECE4] shadow-sm mb-1.5">
                                         <img src="<?php echo esc_url( touchie_img( 'orchid-veil.png' ) ); ?>" alt="Orchid Veil" class="w-full h-full object-cover">
                                     </div>
                                     <p class="text-[9px] font-medium text-[#1C1917]">Orchid Veil</p>
@@ -498,7 +491,7 @@ $scent_meters = array(
                         Giải pháp quà tặng tinh tế cho cá nhân & doanh nghiệp.
                     </h2>
                     <p class="text-sm text-[#6B5344] leading-relaxed font-light">
-                        Dù là sinh nhật, tân gia, kỷ niệm ngày yêu hay món quà tri ân đối tác kinh doanh, một set nến thơm sáp thực vật tự nhiên luôn là món quà mang theo xúc cảm chân thành và sự chăm chút sâu sắc nhất.
+                        Dù là sinh nhật, tân gia, kỷ niệm ngày yêu hay món quà tri ấn đối tác kinh doanh, một set nến thơm sáp thực vật tự nhiên luôn là món quà mang theo xúc cảm chân thành và sự chăm chút sâu sắc nhất.
                     </p>
 
                     <!-- Danh sách quyền lợi -->
@@ -525,17 +518,17 @@ $scent_meters = array(
                         </div>
                     </div>
 
-                    <!-- Giá & Nút Chốt Combo -->
+                    <!-- Giá & Nút Chốt Combo (Nút bo tròn) -->
                     <div class="pt-6 border-t border-[#F2ECE4] flex flex-col sm:flex-row sm:items-center gap-6">
                         <div>
                             <p class="text-[11px] text-[#6B5344] uppercase tracking-wider">Giá ưu đãi trọn set quà</p>
                             <div class="flex items-baseline gap-2">
-                                <span class="font-luxury text-4xl font-semibold text-[#1C1917]">399.000₫</span>
+                                <span class="font-luxury text-4xl font-semibold text-[#1C1917]">324.000₫</span>
                                 <span class="text-xs text-[#6B5344] line-through">499.000₫</span>
                             </div>
                         </div>
 
-                        <button onclick="TouchieApp.addToCart('Set 3 Hũ The Signature Trio Giftset', 399000, '<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>')" class="bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-[0.2em] px-8 py-4 font-medium transition-colors shadow-md">
+                        <button onclick="TouchieApp.addToCart('Set 3 Hũ The Signature Trio Giftset', 324000, '<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>')" class="bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-[0.2em] px-8 py-4 font-medium transition-colors shadow-md rounded-full hover:shadow-lg">
                             Thêm Set Quà Vào Giỏ
                         </button>
                     </div>
@@ -545,7 +538,7 @@ $scent_meters = array(
         </div>
     </section>
 
-    <!-- 9. CẨM NANG ĐỐT NẾN THƠM CHUẨN BOUTIQUE (CANDLE CARE GUIDE) -->
+    <!-- 9. CẨM NANG ĐỐT NẾN THƠM CHUẨN BOUTIQUE (CANDLE CARE GUIDE - Bo tròn 2xl) -->
     <section id="care-guide" class="py-20 md:py-24 bg-[#FAF7F2] border-b border-[#F2ECE4]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <div class="text-center max-w-2xl mx-auto mb-14 lux-reveal">
@@ -558,7 +551,7 @@ $scent_meters = array(
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
                 
-                <div class="lux-reveal lux-stagger-1 lux-card-glow bg-white p-6 sm:p-7 border border-[#F2ECE4] flex flex-col justify-between h-full">
+                <div class="lux-reveal lux-stagger-1 lux-card-glow bg-white p-6 sm:p-7 border border-[#F2ECE4] flex flex-col justify-between h-full rounded-2xl shadow-sm hover:shadow-md transition-shadow">
                     <div>
                         <span class="font-luxury text-3xl text-[#C85A17]">01</span>
                         <h3 class="font-luxury text-lg text-[#1C1917] mt-2 font-medium">Cắt Ngắn Bấc Nến</h3>
@@ -568,7 +561,7 @@ $scent_meters = array(
                     </div>
                 </div>
 
-                <div class="lux-reveal lux-stagger-2 lux-card-glow bg-white p-6 sm:p-7 border border-[#F2ECE4] flex flex-col justify-between h-full">
+                <div class="lux-reveal lux-stagger-2 lux-card-glow bg-white p-6 sm:p-7 border border-[#F2ECE4] flex flex-col justify-between h-full rounded-2xl shadow-sm hover:shadow-md transition-shadow">
                     <div>
                         <span class="font-luxury text-3xl text-[#C85A17]">02</span>
                         <h3 class="font-luxury text-lg text-[#1C1917] mt-2 font-medium">Đốt Đủ 1 - 2 Tiếng</h3>
@@ -578,7 +571,7 @@ $scent_meters = array(
                     </div>
                 </div>
 
-                <div class="lux-reveal lux-stagger-3 lux-card-glow bg-white p-6 sm:p-7 border border-[#F2ECE4] flex flex-col justify-between h-full">
+                <div class="lux-reveal lux-stagger-3 lux-card-glow bg-white p-6 sm:p-7 border border-[#F2ECE4] flex flex-col justify-between h-full rounded-2xl shadow-sm hover:shadow-md transition-shadow">
                     <div>
                         <span class="font-luxury text-3xl text-[#C85A17]">03</span>
                         <h3 class="font-luxury text-lg text-[#1C1917] mt-2 font-medium">Đậy Nắp Tắt Lửa</h3>
@@ -588,7 +581,7 @@ $scent_meters = array(
                     </div>
                 </div>
 
-                <div class="lux-reveal lux-stagger-4 lux-card-glow bg-white p-6 sm:p-7 border border-[#F2ECE4] flex flex-col justify-between h-full">
+                <div class="lux-reveal lux-stagger-4 lux-card-glow bg-white p-6 sm:p-7 border border-[#F2ECE4] flex flex-col justify-between h-full rounded-2xl shadow-sm hover:shadow-md transition-shadow">
                     <div>
                         <span class="font-luxury text-3xl text-[#C85A17]">04</span>
                         <h3 class="font-luxury text-lg text-[#1C1917] mt-2 font-medium">Bảo Quản Hổ Phách</h3>
@@ -602,7 +595,7 @@ $scent_meters = array(
         </div>
     </section>
 
-    <!-- 10. CÂU CHUYỆN THƯƠNG HIỆU (BRAND STORY & REVIEWS) -->
+    <!-- 10. CÂU CHUYỆN THƯƠNG HIỆU (BRAND STORY & REVIEWS - Bo tròn 2xl) -->
     <section id="philosophy" class="py-20 md:py-24 max-w-5xl mx-auto px-4 sm:px-6 text-center">
         <div class="lux-reveal">
             <span class="text-[11px] uppercase tracking-[0.3em] text-[#6B5344] font-medium">Touchie Vietnam Philosophy</span>
@@ -614,9 +607,9 @@ $scent_meters = array(
             </p>
         </div>
 
-        <!-- Social Proof Reviews -->
+        <!-- Social Proof Reviews (Bo tròn 2xl mềm mại) -->
         <div class="mt-14 pt-12 border-t border-[#F2ECE4] grid grid-cols-1 md:grid-cols-2 gap-8 text-left">
-            <div class="lux-reveal lux-stagger-1 lux-card-glow bg-white p-6 sm:p-8 border border-[#F2ECE4] shadow-sm flex flex-col justify-between h-full">
+            <div class="lux-reveal lux-stagger-1 lux-card-glow bg-white p-6 sm:p-8 border border-[#F2ECE4] shadow-sm flex flex-col justify-between h-full rounded-2xl">
                 <div>
                     <div class="flex items-center text-[#D9822B] text-xs gap-1 mb-2">★★★★★</div>
                     <p class="text-xs sm:text-sm text-[#3D2B1F] font-light italic leading-relaxed">
@@ -626,7 +619,7 @@ $scent_meters = array(
                 <p class="text-[11px] font-medium text-[#1C1917] mt-4 pt-3 border-t border-[#F2ECE4]/60">— Chị Mai Phương (TP. HCM)</p>
             </div>
 
-            <div class="lux-reveal lux-stagger-2 lux-card-glow bg-white p-6 sm:p-8 border border-[#F2ECE4] shadow-sm flex flex-col justify-between h-full">
+            <div class="lux-reveal lux-stagger-2 lux-card-glow bg-white p-6 sm:p-8 border border-[#F2ECE4] shadow-sm flex flex-col justify-between h-full rounded-2xl">
                 <div>
                     <div class="flex items-center text-[#D9822B] text-xs gap-1 mb-2">★★★★★</div>
                     <p class="text-xs sm:text-sm text-[#3D2B1F] font-light italic leading-relaxed">
