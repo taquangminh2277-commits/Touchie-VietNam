@@ -1,9 +1,10 @@
 <?php
 /**
  * Touchie Vietnam - Luxury Boutique Coming Soon Template
+ * Includes $10k Luxury Lighting, Candlelight Mode & Floating Embers
  *
  * @package Touchie_Theme
- * @version 1.1.1
+ * @version 1.4.0
  */
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?> class="scroll-smooth">
@@ -20,20 +21,11 @@
     <link rel="icon" type="image/x-icon" href="<?php echo esc_url( get_template_directory_uri() . '/favicon.ico?v=2' ); ?>">
     <link rel="apple-touch-icon" sizes="180x180" href="<?php echo esc_url( get_template_directory_uri() . '/assets/images/apple-touch-icon.png?v=2' ); ?>">
 
-    <!-- Compiled Static Tailwind CSS -->
+    <!-- Compiled Static Tailwind CSS & Luxury Lighting Styles -->
     <link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() . '/assets/css/tailwind.min.css?v=' . TOUCHIE_VERSION ); ?>">
-    <style>
-      body {
-        background-color: #FAF7F2;
-        color: #1C1917;
-        font-family: 'Plus Jakarta Sans', sans-serif;
-      }
-      .font-luxury {
-        font-family: 'Cormorant Garamond', Georgia, serif;
-      }
-    </style>
+    <link rel="stylesheet" href="<?php echo esc_url( get_template_directory_uri() . '/assets/css/main.css?v=' . TOUCHIE_VERSION ); ?>">
 </head>
-<body class="min-h-screen flex flex-col justify-between selection:bg-[#C5A880] selection:text-white">
+<body class="touchie-body touchie-cursor-stage min-h-screen flex flex-col justify-between selection:bg-[#C5A880] selection:text-white">
 
     <!-- Top Announcement Bar -->
     <header class="bg-[#1C1917] text-[#FAF7F2] py-2.5 px-4 text-center text-[11px] font-light tracking-[0.2em] uppercase">
@@ -41,15 +33,22 @@
     </header>
 
     <!-- Main Content -->
-    <main class="flex-1 flex items-center justify-center py-12 px-6">
-        <div class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+    <main class="flex-1 flex items-center justify-center py-12 px-6 relative overflow-hidden">
+        <!-- Living Chromatic Candlelight Aura Stage -->
+        <div class="touchie-ambient-aura absolute top-1/4 right-1/4 w-[28rem] h-[28rem] rounded-full"></div>
+
+        <div class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center relative z-10">
             
             <!-- Left: Brand Message -->
-            <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+            <div class="lg:col-span-7 text-center lg:text-left space-y-6 lux-reveal is-visible">
                 
-                <!-- Logo -->
-                <div class="flex justify-center lg:justify-start">
+                <!-- Logo & Candlelight Toggle -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-between gap-4">
                     <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/touchie-logo-dark.png' ); ?>" alt="<?php bloginfo( 'name' ); ?>" class="h-11 sm:h-12 w-auto object-contain">
+                    <button type="button" onclick="TouchieApp.toggleCandlelightMode()" class="candlelight-toggle-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-white hover:border-[#C85A17] rounded-full border border-[#F2ECE4] text-[11px] font-medium tracking-wider text-[#3D2B1F] transition-all shadow-sm">
+                        <span class="touchie-flame-badge">🕯️</span>
+                        <span class="candlelight-label">Thắp Nến Đêm</span>
+                    </button>
                 </div>
 
                 <!-- Coming Soon Pill -->
@@ -74,7 +73,7 @@
                 </div>
 
                 <!-- Newsletter / Early Access Box -->
-                <div class="pt-4 bg-white p-5 sm:p-6 border border-[#F2ECE4] shadow-sm rounded-sm">
+                <div class="pt-4 bg-white p-5 sm:p-6 border border-[#F2ECE4] shadow-sm rounded-sm lux-card-glow">
                     <p class="text-xs uppercase tracking-wider text-[#1C1917] font-medium mb-2">Nhận thông báo khi mở bán & quà tặng khai trương</p>
                     <p class="text-[11px] text-[#6B5344] mb-3">Tặng kèm diêm vintage và thiệp thảo mộc viết tay cho 100 đơn hàng đầu tiên.</p>
                     
@@ -88,20 +87,27 @@
 
             </div>
 
-            <!-- Right: Signature Candle Visual -->
-            <div class="lg:col-span-5 flex justify-center">
-                <div class="relative max-w-xs sm:max-w-sm w-full bg-white p-4 shadow-xl border border-[#F2ECE4]">
-                    <div class="aspect-square bg-[#FAF7F2] overflow-hidden flex items-center justify-center relative">
-                        <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/warm-orange.png' ); ?>" alt="Touchie Warm Orange Candle" class="w-full h-full object-cover">
-                        <span class="absolute top-3 left-3 bg-[#1C1917] text-white text-[9px] uppercase tracking-widest px-2.5 py-1">
-                            Signature Candle
-                        </span>
-                    </div>
+            <!-- Right: Signature Candle Visual + Embers -->
+            <div class="lg:col-span-5 flex justify-center relative">
+                <div class="relative max-w-xs sm:max-w-sm w-full">
+                    <div class="touchie-ambient-aura absolute -inset-6 rounded-full"></div>
+                    <span class="touchie-ember" style="left: 25%; bottom: 40%; --ember-duration: 5.8s; --ember-delay: 0s; --ember-drift: -14px;"></span>
+                    <span class="touchie-ember" style="left: 55%; bottom: 45%; --ember-duration: 7.0s; --ember-delay: 1.5s; --ember-drift: 16px;"></span>
+                    <span class="touchie-ember" style="left: 72%; bottom: 38%; --ember-duration: 6.2s; --ember-delay: 2.5s; --ember-drift: -10px;"></span>
 
-                    <div class="pt-4 text-center">
-                        <p class="text-[10px] tracking-widest uppercase text-[#C85A17] font-medium">Hũ Thủy Tinh Hổ Phách 100gr</p>
-                        <h2 class="font-luxury text-2xl text-[#1C1917] mt-0.5">Warm Orange</h2>
-                        <p class="text-xs font-serif text-[#6B5344] mt-1">Cam Chín • Nhựa Thông • Hổ Phách</p>
+                    <div class="lux-card-glow relative bg-white p-4 shadow-xl border border-[#F2ECE4]">
+                        <div class="aspect-square bg-[#FAF7F2] overflow-hidden flex items-center justify-center relative">
+                            <img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/warm-orange.png' ); ?>" alt="Touchie Warm Orange Candle" class="w-full h-full object-cover">
+                            <span class="absolute top-3 left-3 bg-[#1C1917] text-white text-[9px] uppercase tracking-widest px-2.5 py-1">
+                                Signature Candle
+                            </span>
+                        </div>
+
+                        <div class="pt-4 text-center">
+                            <p class="text-[10px] tracking-widest uppercase text-[#C85A17] font-medium">Hũ Thủy Tinh Hổ Phách 100gr</p>
+                            <h2 class="font-luxury text-2xl text-[#1C1917] mt-0.5">Warm Orange</h2>
+                            <p class="text-xs font-serif text-[#6B5344] mt-1">Cam Chín • Nhựa Thông • Hổ Phách</p>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -110,14 +116,15 @@
     </main>
 
     <!-- Footer -->
-    <footer class="border-t border-[#F2ECE4] bg-white py-6 px-6 text-center text-xs text-[#6B5344]">
+    <footer class="border-t border-[#F2ECE4] bg-white py-6 px-6 text-center text-xs text-[#6B5344] relative z-10">
         <div class="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px]">
-            <p>Hotline / Zalo hỗ trợ: <a href="tel:0912345678" class="font-medium text-[#1C1917] hover:underline">0912 345 678</a> • Email: <a href="mailto:boutique@touchievietnam.com" class="hover:underline">boutique@touchievietnam.com</a></p>
+            <p>Hotline / Zalo hỗ trợ: <a href="tel:0385315581" class="font-medium text-[#1C1917] hover:underline">0385 315 581</a> • Email: <a href="mailto:touchie.vn@gmail.com" class="hover:underline">touchie.vn@gmail.com</a></p>
             <a href="<?php echo esc_url( wp_login_url() ); ?>" class="text-[#6B5344] hover:text-[#1C1917] transition-colors underline">
                 Đăng nhập quản trị viên &rarr;
             </a>
         </div>
     </footer>
 
+    <script src="<?php echo esc_url( get_template_directory_uri() . '/assets/js/main.js?v=' . TOUCHIE_VERSION ); ?>"></script>
 </body>
 </html>

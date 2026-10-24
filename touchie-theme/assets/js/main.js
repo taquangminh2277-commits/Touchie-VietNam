@@ -663,6 +663,9 @@
         const formData = new FormData();
         formData.append('action', 'touchie_track_order');
         formData.append('query', query);
+        if (typeof touchieData !== 'undefined' && touchieData.nonce) {
+            formData.append('nonce', touchieData.nonce);
+        }
 
         const ajaxEndpoint = (typeof touchieData !== 'undefined' && touchieData.ajaxUrl) ? touchieData.ajaxUrl : '/wp-admin/admin-ajax.php';
 
@@ -699,6 +702,9 @@
         const formData = new FormData();
         formData.append('action', 'touchie_submit_inquiry');
         formData.append('inquiry_type', type);
+        if (typeof touchieData !== 'undefined' && touchieData.nonce) {
+            formData.append('nonce', touchieData.nonce);
+        }
 
         let feedbackEl = null;
 

@@ -18,6 +18,14 @@ define( 'TOUCHIE_URI', get_template_directory_uri() );
  * Ensure Permalinks and Rewrite Rules adhere 100% to SITEMAP.md
  */
 function touchie_live_site_sync() {
+    // 0. Ensure Live Store is open so visitors see the full Luxury Flagship experience
+    if ( get_option( 'woocommerce_coming_soon' ) !== 'no' ) {
+        update_option( 'woocommerce_coming_soon', 'no' );
+    }
+    if ( get_option( 'woocommerce_store_pages_only' ) !== 'no' ) {
+        update_option( 'woocommerce_store_pages_only', 'no' );
+    }
+
     // 1. Custom rewrite rules for /cam-nang/<slug>/ so both /cam-nang/<slug>/ and /<slug>/ resolve cleanly
     add_rewrite_rule(
         '^cam-nang/([^/]+)/?$',
