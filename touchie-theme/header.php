@@ -70,15 +70,22 @@
                     <a href="<?php echo esc_url( home_url( '/lien-he/' ) ); ?>" class="nav-link">Liên Hệ</a>
                 </nav>
 
-                <div class="flex items-center gap-1.5 pl-3 border-l border-[#F2ECE4]">
+                <div class="flex items-center gap-1 sm:gap-1.5 pl-3 border-l border-[#F2ECE4]">
                     <!-- Nút Công Tắc "🕯️ Thắp Nến Đêm" (Candlelight Sanctuary Mode) -->
-                    <button type="button" onclick="TouchieApp.toggleCandlelightMode()" class="candlelight-toggle-btn px-2.5 py-1.5 rounded-full border border-[#F2ECE4] bg-white hover:border-[#C85A17] text-[10px] uppercase tracking-wider font-medium text-[#3D2B1F] flex items-center gap-1 transition-all duration-300" title="Bật/Tắt không gian ánh nến đêm">
+                    <button type="button" onclick="TouchieApp.toggleCandlelightMode()" class="candlelight-toggle-btn px-2 py-1.5 rounded-full border border-[#F2ECE4] bg-white hover:border-[#C85A17] text-[10px] uppercase tracking-wider font-medium text-[#3D2B1F] flex items-center justify-center gap-1 transition-all duration-300" title="Bật/Tắt không gian ánh nến đêm" aria-label="<?php esc_attr_e( 'Chế độ thắp nến đêm', 'touchie-theme' ); ?>">
                         <span class="touchie-flame-badge">🕯️</span>
-                        <span class="candlelight-label">Thắp Nến</span>
+                        <span class="candlelight-label hidden 2xl:inline">Thắp Nến</span>
+                    </button>
+
+                    <!-- Kính Lúp: Tìm Hương Theo Tâm Trạng -->
+                    <button type="button" onclick="TouchieApp.scrollToScentMatcher()" class="p-2 text-[#6B5344] hover:text-[#C85A17] hover:bg-[#F2ECE4]/60 rounded-full transition-colors flex items-center justify-center" title="Tìm hương theo tâm trạng" aria-label="<?php esc_attr_e( 'Tìm hương theo tâm trạng', 'touchie-theme' ); ?>">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
                     </button>
 
                     <!-- Tài Khoản & Tra cứu đơn -->
-                    <a href="<?php echo esc_url( home_url( '/tra-cuu-don-hang/' ) ); ?>" class="p-2 text-[#6B5344] hover:text-[#C85A17] hover:bg-[#F2ECE4]/60 rounded-full transition-colors flex items-center justify-center" title="Tra cứu đơn hàng" aria-label="<?php esc_attr_e( 'Tra cứu đơn hàng', 'touchie-theme' ); ?>">
+                    <a href="<?php echo esc_url( home_url( '/tai-khoan/' ) ); ?>" class="p-2 text-[#6B5344] hover:text-[#C85A17] hover:bg-[#F2ECE4]/60 rounded-full transition-colors flex items-center justify-center" title="Tài khoản &amp; Tra cứu đơn" aria-label="<?php esc_attr_e( 'Tài khoản', 'touchie-theme' ); ?>">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
                         </svg>
@@ -114,11 +121,21 @@
                 </a>
             </div>
 
-            <!-- Mobile Candlelight Toggle & Cart -->
+            <!-- Mobile Candlelight Toggle, Search, Account & Cart -->
             <div class="flex items-center gap-1">
                 <button type="button" onclick="TouchieApp.toggleCandlelightMode()" class="candlelight-toggle-btn px-2 py-1 rounded-full border border-[#F2ECE4] bg-white text-[10px] font-medium text-[#3D2B1F] flex items-center gap-1" title="Bật/Tắt chế độ Thắp Nến">
                     <span class="touchie-flame-badge">🕯️</span>
                 </button>
+                <button type="button" onclick="TouchieApp.scrollToScentMatcher()" class="p-2 text-[#3D2B1F] hover:text-[#C85A17] transition-colors flex items-center justify-center" title="Tìm hương theo tâm trạng" aria-label="<?php esc_attr_e( 'Tìm hương theo tâm trạng', 'touchie-theme' ); ?>">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                    </svg>
+                </button>
+                <a href="<?php echo esc_url( home_url( '/tai-khoan/' ) ); ?>" aria-label="<?php esc_attr_e( 'Tài khoản', 'touchie-theme' ); ?>" class="p-2 text-[#3D2B1F] hover:text-[#C85A17] transition-colors" title="Tài khoản">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                    </svg>
+                </a>
                 <button onclick="TouchieApp.openDrawer()" aria-label="<?php esc_attr_e( 'Mở giỏ hàng', 'touchie-theme' ); ?>" class="touchie-cart-btn relative p-2 text-[#1C1917] hover:text-[#C85A17] transition-colors flex items-center justify-center">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
