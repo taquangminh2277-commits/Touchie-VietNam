@@ -1,8 +1,9 @@
 /**
  * Touchie Vietnam Boutique - Main JavaScript
+ * Version 1.4.0 - $10,000 Flagship Luxury Lighting & Editorial Motion Engine
  *
  * @package Touchie_Theme
- * @version 1.3.0
+ * @version 1.4.0
  */
 
 (function(window, document) {
@@ -15,6 +16,34 @@
 
     const baseThemeUrl = (typeof touchieData !== 'undefined' ? touchieData.themeUrl : '');
     const baseSiteUrl  = (typeof touchieData !== 'undefined' ? touchieData.siteUrl : '/');
+
+    // Cấu hình màu sắc ánh sáng môi trường (Chromatic Scent Aura)
+    const scentAuraPalettes = {
+        'warm-orange': {
+            primary: 'rgba(217, 130, 43, 0.28)',
+            secondary: 'rgba(200, 90, 23, 0.14)',
+            title: 'Warm Orange',
+            badge: 'Signature Scent • Bestseller',
+            notes: 'Cam Chín • Nhựa Thông • Hổ Phách',
+            img: baseThemeUrl + '/assets/images/warm-orange.png'
+        },
+        'creamy-butter': {
+            primary: 'rgba(235, 190, 115, 0.32)',
+            secondary: 'rgba(217, 130, 43, 0.15)',
+            title: 'Creamy Butter',
+            badge: 'Gourmand & Vanilla',
+            notes: 'Sữa Tươi • Bơ Hạt Mỡ • Vani Madagascar',
+            img: baseThemeUrl + '/assets/images/creamy-butter.png'
+        },
+        'orchid-veil': {
+            primary: 'rgba(142, 124, 147, 0.30)',
+            secondary: 'rgba(197, 168, 128, 0.15)',
+            title: 'Orchid Veil',
+            badge: 'Floral & Sandalwood',
+            notes: 'Lê Xanh • Phong Lan Tím • Đàn Hương Mysore',
+            img: baseThemeUrl + '/assets/images/orchid-veil.png'
+        }
+    };
 
     // Danh mục dữ liệu đầy đủ 7 sản phẩm cho QuickView
     const productData = {
@@ -82,7 +111,132 @@
         img: baseThemeUrl + '/assets/images/warm-orange.png'
     };
 
-    // Load Cart from localStorage
+    /* ======================================================================
+       1. LUXURY LIGHTING & MOTION ENGINE (Candlelight Mode, Aura, Reveal)
+       ====================================================================== */
+
+    function updateCandlelightLabels(isNight) {
+        document.querySelectorAll('.candlelight-label').forEach(el => {
+            el.textContent = isNight ? 'Tắt Nến (Sáng)' : 'Thắp Nến';
+        });
+    }
+
+    function toggleCandlelightMode() {
+        const isNight = document.body.classList.toggle('candlelight-mode');
+        updateCandlelightLabels(isNight);
+        try {
+            localStorage.setItem('touchie_candlelight_mode', isNight ? '1' : '0');
+        } catch (e) {}
+    }
+
+    function initCandlelightMode() {
+        try {
+            const saved = localStorage.getItem('touchie_candlelight_mode');
+            if (saved === '1') {
+                document.body.classList.add('candlelight-mode');
+                updateCandlelightLabels(true);
+            }
+        } catch (e) {}
+    }
+
+    // Đổi màu quầng sáng môi trường theo mùi hương
+    function setAmbientScent(scentKey) {
+        const palette = scentAuraPalettes[scentKey];
+        if (!palette) return;
+        document.documentElement.style.setProperty('--scent-aura-primary', palette.primary);
+        document.documentElement.style.setProperty('--scent-aura-secondary', palette.secondary);
+    }
+
+    // Chuyển đổi mùi hương & ánh sáng trực tiếp trên khung Hero
+    function previewHeroScent(scentKey) {
+        const palette = scentAuraPalettes[scentKey];
+        if (!palette) return;
+
+        setAmbientScent(scentKey);
+
+        const imgEl   = document.getElementById('hero-showcase-img');
+        const titleEl = document.getElementById('hero-showcase-title');
+        const badgeEl = document.getElementById('hero-showcase-badge');
+        const notesEl = document.getElementById('hero-showcase-notes');
+
+        if (imgEl) {
+            imgEl.style.opacity = '0.4';
+            setTimeout(function() {
+                imgEl.src = palette.img;
+                imgEl.style.opacity = '1';
+            }, 160);
+        }
+        if (titleEl) titleEl.textContent = palette.title;
+        if (badgeEl) badgeEl.textContent = palette.badge;
+        if (notesEl) notesEl.textContent = palette.notes;
+
+        document.querySelectorAll('.hero-scent-pill').forEach(btn => {
+            btn.classList.remove('border-[#C85A17]', 'bg-[#FAF7F2]', 'text-[#1C1917]');
+            btn.classList.add('border-[#F2ECE4]', 'text-[#6B5344]');
+        });
+        if (window.event && window.event.currentTarget) {
+            window.event.currentTarget.classList.remove('border-[#F2ECE4]', 'text-[#6B5344]');
+            window.event.currentTarget.classList.add('border-[#C85A17]', 'bg-[#FAF7F2]', 'text-[#1C1917]');
+        }
+    }
+
+    // Khởi tạo hiệu ứng cuộn Editorial Reveal & Thanh đo độ tỏa hương
+    function initScrollReveal() {
+        const revealEls = document.querySelectorAll('.lux-reveal');
+        const meterEls  = document.querySelectorAll('.scent-meter-fill');
+
+        if (!('IntersectionObserver' in window)) {
+            revealEls.forEach(el => el.classList.add('is-visible'));
+            meterEls.forEach(el => el.classList.add('is-animated'));
+            return;
+        }
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    if (entry.target.classList.contains('lux-reveal')) {
+                        entry.target.classList.add('is-visible');
+                    }
+                    if (entry.target.classList.contains('scent-meter-fill')) {
+                        entry.target.classList.add('is-animated');
+                    }
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12,
+            rootMargin: '0px 0px -40px 0px'
+        });
+
+        revealEls.forEach(el => observer.observe(el));
+        meterEls.forEach(el => observer.observe(el));
+    }
+
+    // Vầng sáng theo con trỏ chuột mượt 60 FPS
+    function initCursorGlow() {
+        if (!window.matchMedia || !window.matchMedia('(pointer: fine)').matches) return;
+        let rafPending = false;
+        let lastX = 0;
+        let lastY = 0;
+
+        window.addEventListener('pointermove', function(e) {
+            lastX = e.clientX;
+            lastY = e.clientY;
+            if (!rafPending) {
+                rafPending = true;
+                window.requestAnimationFrame(function() {
+                    document.documentElement.style.setProperty('--mouse-x', lastX + 'px');
+                    document.documentElement.style.setProperty('--mouse-y', lastY + 'px');
+                    rafPending = false;
+                });
+            }
+        }, { passive: true });
+    }
+
+    /* ======================================================================
+       2. CART, QUICK VIEW, SHOP FILTERS & CHECKOUT LOGIC
+       ====================================================================== */
+
     function loadSavedCart() {
         try {
             const saved = localStorage.getItem('touchie_boutique_cart');
@@ -100,7 +254,6 @@
         } catch (e) {}
     }
 
-    // Toggle Mobile Navigation
     function toggleMobileNav() {
         const drawer = document.getElementById('mobile-nav-drawer');
         if (drawer) {
@@ -108,7 +261,6 @@
         }
     }
 
-    // Toggle Cart Drawer
     function openDrawer() {
         const drawer = document.getElementById('cart-drawer');
         if (drawer) {
@@ -123,12 +275,10 @@
         }
     }
 
-    // Thêm sản phẩm vào giỏ
     function addToCart(name, price, img) {
         addToCartWithQty(name, price, img, 1, false);
     }
 
-    // Thêm sản phẩm với số lượng tùy chọn & chế độ Mua ngay VietQR
     function addToCartWithQty(name, price, img, qty, expressVietQr) {
         const amount = Math.max(1, parseInt(qty || 1, 10));
         const existing = cart.find(i => i.name === name);
@@ -153,7 +303,6 @@
         }
     }
 
-    // Điều chỉnh số lượng (+ / -)
     function changeQty(index, delta) {
         if (!cart[index]) return;
         cart[index].qty += delta;
@@ -164,14 +313,12 @@
         renderCart();
     }
 
-    // Xóa khỏi giỏ
     function removeFromCart(index) {
         cart.splice(index, 1);
         saveCart();
         renderCart();
     }
 
-    // Thêm combo nhanh
     function addBundle(type) {
         if (type === 2) {
             addToCart('Combo 2 Hũ Nến Tự Chọn (Tiết kiệm 19k)', 279000, baseThemeUrl + '/assets/images/creamy-butter.png');
@@ -180,7 +327,6 @@
         }
     }
 
-    // Render giao diện giỏ hàng
     function renderCart() {
         const badgeEl = document.getElementById('cart-count-badge');
         const badgeMobileEl = document.getElementById('cart-count-badge-mobile');
@@ -244,7 +390,6 @@
 
         totalEl.textContent = total.toLocaleString('vi-VN') + '₫';
 
-        // Freeship 399.000đ
         const freeshipTarget = 399000;
         const progressPercent = Math.min(100, Math.round((total / freeshipTarget) * 100));
         if (progressBar) progressBar.style.width = `${progressPercent}%`;
@@ -265,7 +410,6 @@
         }
     }
 
-    // Modal Quick View
     function openQuickView(slug) {
         const data = productData[slug];
         if (!data) return;
@@ -305,7 +449,6 @@
         }
     }
 
-    // Bộ lọc thông minh tại /cua-hang/ (Lọc theo Nốt hương & Giá)
     function filterShop(filterType, value, btnEl) {
         if (filterType === 'scent') {
             activeScentFilter = value;
@@ -364,8 +507,8 @@
         filterShop('price', 'all', firstPriceBtn);
     }
 
-    // Interactive Mood Matcher (Trang chủ & /quay-chon-huong/)
     function selectMood(type) {
+        setAmbientScent(type);
         document.querySelectorAll('.mood-card').forEach(card => card.classList.remove('ring-2', 'ring-[#C85A17]', 'bg-[#F2ECE4]/30'));
 
         const resultBox = document.getElementById('mood-result-box');
@@ -420,7 +563,6 @@
         }
     }
 
-    // Submit Order & VietQR
     function submitOrder() {
         if (cart.length === 0) {
             alert('Vui lòng chọn ít nhất 1 sản phẩm vào giỏ!');
@@ -472,7 +614,6 @@
             if (popQrBox) popQrBox.style.display = 'none';
         }
 
-        // Fire asynchronous background order notification to WordPress backend
         if (typeof touchieData !== 'undefined' && touchieData.ajaxUrl) {
             const formData = new FormData();
             formData.append('action', 'touchie_submit_order');
@@ -505,7 +646,6 @@
         alert('Cảm ơn bạn đã tin tưởng lựa chọn Touchie Vietnam Boutique! Chúng tôi sẽ liên hệ trong ít phút.');
     }
 
-    // Tra cứu tiến trình đơn hàng (/tra-cuu-don-hang/)
     function trackOrder() {
         const inputEl = document.getElementById('tracking-query-input');
         const resBox  = document.getElementById('tracking-result-box');
@@ -555,13 +695,9 @@
         });
     }
 
-    // Gửi yêu cầu B2B hoặc Liên hệ (/qua-tang-doanh-nghiep/ & /lien-he/)
     function submitInquiry(type) {
         const formData = new FormData();
         formData.append('action', 'touchie_submit_inquiry');
-        if (typeof touchieData !== 'undefined' && touchieData.nonce) {
-            formData.append('nonce', touchieData.nonce);
-        }
         formData.append('inquiry_type', type);
 
         let feedbackEl = null;
@@ -604,12 +740,18 @@
 
     // Auto-initialize on DOM ready
     document.addEventListener('DOMContentLoaded', function() {
+        initCandlelightMode();
+        initScrollReveal();
+        initCursorGlow();
         loadSavedCart();
         renderCart();
     });
 
     // Expose both namespaces and global shortcuts
     const TouchieApp = {
+        toggleCandlelightMode,
+        setAmbientScent,
+        previewHeroScent,
         toggleMobileNav,
         openDrawer,
         closeDrawer,

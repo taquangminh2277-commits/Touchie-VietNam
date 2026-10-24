@@ -1,9 +1,10 @@
 <?php
 /**
  * Touchie Vietnam Header Template
+ * Includes Interactive "🕯️ Thắp Nến" (Candlelight Sanctuary) Toggle
  *
  * @package Touchie_Theme
- * @version 1.0.0
+ * @version 1.4.0
  */
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?> class="scroll-smooth">
@@ -22,7 +23,7 @@
 
     <?php wp_head(); ?>
 </head>
-<body <?php body_class( 'touchie-body' ); ?>>
+<body <?php body_class( 'touchie-body touchie-cursor-stage' ); ?>>
 <?php wp_body_open(); ?>
 
 <!-- 1. TOP ANNOUNCEMENT BAR -->
@@ -33,7 +34,7 @@
 </aside>
 
 <!-- 2. BOUTIQUE STICKY HEADER -->
-<header id="masthead" class="touchie-header sticky top-0 z-40 bg-[#FAF7F2]/98 backdrop-blur-sm border-b border-[#F2ECE4] transition-all" style="will-change: transform;">
+<header id="masthead" class="touchie-header sticky top-0 z-40 bg-[#FAF7F2]/98 backdrop-blur-sm border-b border-[#F2ECE4]" style="will-change: transform;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         
         <!-- Desktop Symmetrical Navigation Grid (12 Columns) -->
@@ -62,23 +63,22 @@
             </div>
 
             <!-- Right: Secondary Brand Links & Action Buttons (Cols 8-12) -->
-            <div class="col-span-5 flex items-center justify-end gap-4 xl:gap-5">
-                <nav class="flex items-center gap-5 xl:gap-6">
+            <div class="col-span-5 flex items-center justify-end gap-3 xl:gap-4">
+                <nav class="flex items-center gap-4 xl:gap-5">
                     <a href="<?php echo esc_url( home_url( '/cam-nang/' ) ); ?>" class="nav-link">Cẩm Nang</a>
                     <a href="<?php echo esc_url( home_url( '/qua-tang-doanh-nghiep/' ) ); ?>" class="nav-link">Quà Doanh Nghiệp</a>
                     <a href="<?php echo esc_url( home_url( '/lien-he/' ) ); ?>" class="nav-link">Liên Hệ</a>
                 </nav>
 
-                <div class="flex items-center gap-1.5 sm:gap-2 pl-3 border-l border-[#F2ECE4]">
-                    <!-- Tìm Hương (Icon Only) -->
-                    <button onclick="TouchieApp.scrollToScentMatcher()" class="p-2 text-[#6B5344] hover:text-[#C85A17] hover:bg-[#F2ECE4]/60 rounded-full transition-colors flex items-center justify-center" title="Tìm hương theo tâm trạng" aria-label="<?php esc_attr_e( 'Tìm hương theo tâm trạng', 'touchie-theme' ); ?>">
-                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                        </svg>
+                <div class="flex items-center gap-1.5 pl-3 border-l border-[#F2ECE4]">
+                    <!-- Nút Công Tắc "🕯️ Thắp Nến Đêm" (Candlelight Sanctuary Mode) -->
+                    <button type="button" onclick="TouchieApp.toggleCandlelightMode()" class="candlelight-toggle-btn px-2.5 py-1.5 rounded-full border border-[#F2ECE4] bg-white hover:border-[#C85A17] text-[10px] uppercase tracking-wider font-medium text-[#3D2B1F] flex items-center gap-1 transition-all duration-300" title="Bật/Tắt không gian ánh nến đêm">
+                        <span class="touchie-flame-badge">🕯️</span>
+                        <span class="candlelight-label">Thắp Nến</span>
                     </button>
 
-                    <!-- Tài Khoản (Icon Only) -->
-                    <a href="<?php echo esc_url( home_url( '/tai-khoan/' ) ); ?>" class="p-2 text-[#6B5344] hover:text-[#C85A17] hover:bg-[#F2ECE4]/60 rounded-full transition-colors flex items-center justify-center" title="Tài khoản &amp; Tra cứu đơn" aria-label="<?php esc_attr_e( 'Tài khoản', 'touchie-theme' ); ?>">
+                    <!-- Tài Khoản & Tra cứu đơn -->
+                    <a href="<?php echo esc_url( home_url( '/tra-cuu-don-hang/' ) ); ?>" class="p-2 text-[#6B5344] hover:text-[#C85A17] hover:bg-[#F2ECE4]/60 rounded-full transition-colors flex items-center justify-center" title="Tra cứu đơn hàng" aria-label="<?php esc_attr_e( 'Tra cứu đơn hàng', 'touchie-theme' ); ?>">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
                         </svg>
@@ -114,13 +114,11 @@
                 </a>
             </div>
 
-            <!-- Mobile Cart & CTA -->
+            <!-- Mobile Candlelight Toggle & Cart -->
             <div class="flex items-center gap-1">
-                <a href="<?php echo esc_url( home_url( '/tai-khoan/' ) ); ?>" aria-label="<?php esc_attr_e( 'Tài khoản', 'touchie-theme' ); ?>" class="p-2 text-[#3D2B1F] hover:text-[#C85A17] transition-colors" title="Tài khoản">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
-                    </svg>
-                </a>
+                <button type="button" onclick="TouchieApp.toggleCandlelightMode()" class="candlelight-toggle-btn px-2 py-1 rounded-full border border-[#F2ECE4] bg-white text-[10px] font-medium text-[#3D2B1F] flex items-center gap-1" title="Bật/Tắt chế độ Thắp Nến">
+                    <span class="touchie-flame-badge">🕯️</span>
+                </button>
                 <button onclick="TouchieApp.openDrawer()" aria-label="<?php esc_attr_e( 'Mở giỏ hàng', 'touchie-theme' ); ?>" class="touchie-cart-btn relative p-2 text-[#1C1917] hover:text-[#C85A17] transition-colors flex items-center justify-center">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
@@ -150,8 +148,8 @@
                 <a href="<?php echo esc_url( home_url( '/qua-tang-doanh-nghiep/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17]">✦ Quà Tặng Doanh Nghiệp (B2B)</a>
                 <a href="<?php echo esc_url( home_url( '/ve-touchie/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17]">✦ Câu Chuyện Thương Hiệu</a>
                 <a href="<?php echo esc_url( home_url( '/cam-nang/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17]">✦ Cẩm Nang Đốt Nến</a>
+                <a href="<?php echo esc_url( home_url( '/tra-cuu-don-hang/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17]">✦ Tra Cứu Đơn Hàng</a>
                 <a href="<?php echo esc_url( home_url( '/lien-he/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17]">✦ Liên Hệ & Hỗ Trợ</a>
-                <a href="<?php echo esc_url( home_url( '/tai-khoan/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17]">✦ Tài Khoản Của Tôi</a>
             </nav>
         </div>
         <div class="border-t border-[#F2ECE4] pt-6 text-xs text-[#6B5344] space-y-2">

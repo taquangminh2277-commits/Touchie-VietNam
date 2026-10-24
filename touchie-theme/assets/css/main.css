@@ -1,5 +1,6 @@
 /* ==========================================================================
    Touchie Vietnam - Luxury Artisanal Candles Boutique Main Stylesheet
+   Version 1.4.0 - $10k Flagship Luxury Lighting & Editorial Motion System
    ========================================================================== */
 
 :root {
@@ -16,12 +17,21 @@
   --color-sage: #7A8B7B;
   --color-lavender: #8E7C93;
 
+  /* Dynamic Chromatic Scent Aura Variables */
+  --scent-aura-primary: rgba(217, 130, 43, 0.24);
+  --scent-aura-secondary: rgba(200, 90, 23, 0.12);
+  --scent-accent-hex: #C85A17;
+
+  /* Interactive Spotlight Coordinates */
+  --mouse-x: 50%;
+  --mouse-y: 30%;
+
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-display: 'Fraunces', Georgia, serif;
 
   --shadow-card: 0 10px 30px -5px rgba(61, 43, 31, 0.05), 0 2px 6px -1px rgba(61, 43, 31, 0.02);
-  --shadow-hover: 0 20px 35px -8px rgba(61, 43, 31, 0.12), 0 4px 10px -2px rgba(61, 43, 31, 0.05);
+  --shadow-hover: 0 22px 42px -10px rgba(200, 90, 23, 0.14), 0 4px 12px -2px rgba(61, 43, 31, 0.06);
   --shadow-drawer: -10px 0 35px rgba(28, 25, 23, 0.15);
 }
 
@@ -35,6 +45,7 @@ body.touchie-body {
   padding: 0;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
+  transition: background-color 0.75s cubic-bezier(0.22, 1, 0.36, 1), color 0.75s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 h1 {
@@ -103,7 +114,7 @@ h4 {
 
 /* 2. Header & Nav Links */
 .touchie-header {
-  transition: all 0.3s ease;
+  transition: background-color 0.5s ease, border-color 0.5s ease, box-shadow 0.5s ease;
 }
 
 /* Strict Logo Constraints - Prevents WooCommerce height:auto blowout */
@@ -133,6 +144,7 @@ h4 {
   max-width: 180px !important;
   object-fit: contain !important;
   display: block !important;
+  transition: filter 0.5s ease, transform 0.3s ease;
 }
 
 @media (max-width: 1023px) {
@@ -176,30 +188,289 @@ h4 {
   width: 100%;
 }
 
-/* Animation Utilities */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(6px);
+/* ==========================================================================
+   3. $10K LUXURY LIGHTING & EDITORIAL MOTION SYSTEM (60 FPS GPU ACCELERATED)
+   ========================================================================== */
+
+/* 3.1 Living Candlelight Aura & Chromatic Breathing */
+@keyframes candleBreathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.78;
   }
-  to {
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.09);
     opacity: 1;
-    transform: translateY(0);
   }
 }
 
-.animate-fadeIn {
-  animation: fadeIn 0.3s ease-out forwards;
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(-1deg);
+    opacity: 0.92;
+  }
+  25% {
+    transform: scale(1.04, 0.97) rotate(1.5deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(0.98, 1.05) rotate(-0.5deg);
+    opacity: 0.86;
+  }
+  75% {
+    transform: scale(1.03, 1.02) rotate(1deg);
+    opacity: 0.96;
+  }
+}
+
+.touchie-ambient-aura {
+  background: radial-gradient(
+    circle at 50% 50%,
+    var(--scent-aura-primary) 0%,
+    var(--scent-aura-secondary) 45%,
+    transparent 75%
+  );
+  filter: blur(36px);
+  animation: candleBreathe 4.8s ease-in-out infinite;
+  transition: background 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+  pointer-events: none;
+}
+
+.touchie-flame-badge {
+  animation: flameFlicker 3.2s ease-in-out infinite;
+  display: inline-block;
+}
+
+/* 3.2 Olfactory Vapor Wisps & Golden Micro-Embers */
+@keyframes emberFloat {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.6);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.85;
+  }
+  70% {
+    opacity: 0.55;
+  }
+  100% {
+    transform: translate3d(var(--ember-drift, 14px), -95px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes vaporRise {
+  0% {
+    transform: translate3d(0, 10px, 0) scaleX(0.95);
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.42;
+  }
+  100% {
+    transform: translate3d(-8px, -55px, 0) scaleX(1.08);
+    opacity: 0;
+  }
+}
+
+.touchie-ember {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 9999px;
+  background: radial-gradient(circle, #FFD28A 0%, #D9822B 70%, transparent 100%);
+  box-shadow: 0 0 10px 2px rgba(217, 130, 43, 0.65);
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: emberFloat var(--ember-duration, 6.5s) ease-in-out infinite;
+  animation-delay: var(--ember-delay, 0s);
+}
+
+.touchie-vapor-wisp {
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: vaporRise 7.5s ease-in-out infinite;
+}
+
+/* 3.3 Interactive Cursor Spotlight & Luxury Card Specular Glow */
+.touchie-cursor-stage {
+  position: relative;
+}
+
+.touchie-cursor-stage::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    550px circle at var(--mouse-x, 50%) var(--mouse-y, 30%),
+    var(--scent-aura-secondary),
+    transparent 65%
+  );
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.65;
+  transition: opacity 0.5s ease;
+}
+
+.lux-card-glow {
+  position: relative;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              box-shadow 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+              border-color 0.45s ease,
+              background-color 0.5s ease;
+}
+
+.lux-card-glow:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: var(--shadow-hover);
+  border-color: rgba(200, 90, 23, 0.45) !important;
+}
+
+/* 3.4 Editorial Scroll Choreography (.lux-reveal) */
+.lux-reveal {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.lux-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.lux-stagger-1 { transition-delay: 0.08s; }
+.lux-stagger-2 { transition-delay: 0.18s; }
+.lux-stagger-3 { transition-delay: 0.28s; }
+.lux-stagger-4 { transition-delay: 0.38s; }
+
+/* 3.5 Animated Olfactory Intensity Meters */
+.scent-meter-track {
+  width: 100%;
+  height: 5px;
+  background-color: #F2ECE4;
+  border-radius: 9999px;
+  overflow: hidden;
+  position: relative;
+}
+
+.scent-meter-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #C5A880 0%, #D9822B 55%, #C85A17 100%);
+  border-radius: 9999px;
+  transition: width 1.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.scent-meter-fill.is-animated {
+  width: var(--meter-target, 85%);
+}
+
+/* ==========================================================================
+   4. "🕯️ THẮP NẾN ĐÊM" SANCTUARY MODE (body.candlelight-mode)
+   ========================================================================== */
+
+body.candlelight-mode {
+  --color-bg: #14100D;
+  --color-card: #1E1814;
+  --color-dark: #FAF7F2;
+  --color-espresso: #E6DDD3;
+  --color-mocha: #B8A696;
+  --color-sand: #332922;
+  --scent-aura-primary: rgba(217, 130, 43, 0.42);
+  --scent-aura-secondary: rgba(200, 90, 23, 0.22);
+  --shadow-hover: 0 24px 48px -8px rgba(217, 130, 43, 0.28), 0 0 25px -4px rgba(200, 90, 23, 0.18);
+  background-color: #14100D !important;
+  color: #FAF7F2 !important;
+}
+
+body.candlelight-mode #masthead.touchie-header {
+  background-color: rgba(20, 16, 13, 0.94) !important;
+  border-color: #332922 !important;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+}
+
+/* Invert dark logo softly to warm ivory in Candlelight Mode */
+body.candlelight-mode #masthead .header-logo img,
+body.candlelight-mode #mobile-nav-drawer img,
+body.candlelight-mode #cart-drawer .p-6 img {
+  filter: brightness(0) invert(0.95) sepia(0.15) saturate(0.4) !important;
+}
+
+body.candlelight-mode .bg-white {
+  background-color: #1E1814 !important;
+}
+
+body.candlelight-mode .bg-\[\#FAF7F2\],
+body.candlelight-mode .bg-\[\#FAF7F2\]\/60,
+body.candlelight-mode .bg-\[\#FAF7F2\]\/50,
+body.candlelight-mode .bg-\[\#F2ECE4\]\/40,
+body.candlelight-mode .bg-\[\#F2ECE4\]\/50 {
+  background-color: #17120F !important;
+}
+
+body.candlelight-mode .bg-\[\#F2ECE4\] {
+  background-color: #2A211B !important;
+}
+
+body.candlelight-mode .text-\[\#1C1917\] {
+  color: #FAF7F2 !important;
+}
+
+body.candlelight-mode .text-\[\#3D2B1F\] {
+  color: #E6DDD3 !important;
+}
+
+body.candlelight-mode .text-\[\#6B5344\] {
+  color: #B8A696 !important;
+}
+
+body.candlelight-mode .border-\[\#F2ECE4\],
+body.candlelight-mode .border-\[\#F2ECE4\]\/60,
+body.candlelight-mode .border-\[\#F2ECE4\]\/70 {
+  border-color: #332922 !important;
+}
+
+body.candlelight-mode .scent-meter-track {
+  background-color: #2D241E !important;
+}
+
+body.candlelight-mode .touchie-ambient-aura {
+  filter: blur(42px) brightness(1.25);
+}
+
+body.candlelight-mode .candlelight-toggle-btn {
+  background-color: #C85A17 !important;
+  color: #FFFFFF !important;
+  border-color: #D9822B !important;
+  box-shadow: 0 0 18px rgba(217, 130, 43, 0.55);
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .touchie-ambient-aura,
+  .touchie-ember,
+  .touchie-vapor-wisp,
+  .touchie-flame-badge {
+    animation: none !important;
+  }
+  .lux-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
 
 /* Interactive Scent Concierge (Mood Matcher) */
 .mood-card {
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
   border-radius: 4px;
 }
 
 .mood-card:hover {
-  transform: translateY(-2px);
+  transform: translateY(-4px);
   box-shadow: var(--shadow-hover);
 }
 
@@ -243,111 +514,54 @@ h4 {
   line-height: 1.4 !important;
 }
 
-.woocommerce ul.products {
-  display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)) !important;
-  gap: 2rem !important;
-  margin: 2rem 0 !important;
-  padding: 0 !important;
-}
-.woocommerce ul.products::before,
-.woocommerce ul.products::after {
-  content: none !important;
-}
-.woocommerce ul.products li.product {
-  width: 100% !important;
-  margin: 0 !important;
-  float: none !important;
-  background: #ffffff;
-  border: 1px solid #F2ECE4;
-  padding: 1.25rem;
-  transition: all 0.3s ease;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-.woocommerce ul.products li.product:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 15px 30px -5px rgba(61, 43, 31, 0.08);
-  border-color: #C5A880;
-}
-.woocommerce ul.products li.product img {
-  width: 100% !important;
-  height: 240px !important;
-  object-fit: cover !important;
-  margin-bottom: 1rem !important;
-  background-color: #FAF7F2;
-  border: 1px solid #F2ECE4;
-}
-
-.woocommerce ul.products li.product .woocommerce-loop-product__title {
-  font-family: var(--font-serif) !important;
-  font-size: 1.35rem !important;
-  color: var(--color-dark) !important;
-  padding-top: 8px;
-  font-weight: 500;
-}
-
-.woocommerce ul.products li.product .price {
-  color: var(--color-terracotta) !important;
-  font-weight: 600 !important;
-  font-size: 1.1rem !important;
-  margin: 0.5rem 0 1rem 0 !important;
-}
-
 .woocommerce a.button, 
 .woocommerce button.button, 
 .woocommerce input.button {
   background-color: var(--color-dark) !important;
   color: #ffffff !important;
+  border-radius: 0 !important;
   font-size: 11px !important;
   text-transform: uppercase !important;
   letter-spacing: 0.15em !important;
-  padding: 12px 24px !important;
-  border-radius: 2px !important;
-  transition: all 0.3s ease !important;
-  text-align: center;
+  padding: 12px 20px !important;
+  font-weight: 500 !important;
+  transition: background-color 0.3s ease !important;
 }
 
 .woocommerce a.button:hover, 
 .woocommerce button.button:hover, 
 .woocommerce input.button:hover {
   background-color: var(--color-terracotta) !important;
+  color: #ffffff !important;
 }
 
-/* Mobile Touch Target Standards */
-@media (max-width: 640px) {
-  button, input, select, textarea, a.button {
-    min-height: 44px;
-  }
+/* Prose Typography for Blog & Pages */
+.touchie-prose h2 {
+  font-family: var(--font-serif);
+  font-size: 1.85rem;
+  color: var(--color-dark);
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
 }
 
-/* Taste-Skill / Anti-Slop Layout Calibration */
-html, body {
-  max-width: 100vw;
-  overflow-x: hidden;
+.touchie-prose h3 {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--color-dark);
+  margin-top: 1.5rem;
+  margin-bottom: 0.5rem;
 }
 
-.site-main section {
-  position: relative;
-  width: 100%;
+.touchie-prose p {
+  margin-bottom: 1.25rem;
 }
 
-/* Ensure smooth image scaling within fixed aspect-ratio frames */
-.aspect-square img {
-  transform: translateZ(0);
-  backface-visibility: hidden;
+.touchie-prose ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-bottom: 1.25rem;
 }
 
-/* Refined boutique typographic baseline */
-.font-luxury {
-  font-feature-settings: "kern" 1, "liga" 1, "calt" 1;
-}
-
-/* Balanced card height locks */
-.touchie-equal-card {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  height: 100%;
+.touchie-prose li {
+  margin-bottom: 0.5rem;
 }
