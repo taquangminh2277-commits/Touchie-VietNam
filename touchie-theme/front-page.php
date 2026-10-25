@@ -161,8 +161,7 @@ $scent_meters = array(
     <section class="py-16 md:py-20 bg-white border-b border-[#F2ECE4]">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-12 lux-reveal">
-                <span class="text-[11px] uppercase tracking-[0.3em] text-[#C85A17] font-medium">Boutique Craftsmanship</span>
-                <h2 class="text-2xl md:text-4xl font-luxury font-normal text-[#1C1917] mt-1.5">Chuẩn Mực Thực Vật & Chế Tác Thủ Công</h2>
+                <h2 class="text-2xl md:text-4xl font-luxury font-normal text-[#1C1917]">NẾN TOUCHIE MANG LẠI ĐIỀU GÌ?</h2>
                 <p class="text-xs md:text-sm text-[#6B5344] font-light mt-2 leading-relaxed">
                     Mỗi hũ nến Touchie là sự kết tinh khắt khe giữa nguồn sáp cọ tự nhiên và nghệ thuật đổ tay thủ công mang trọn xúc cảm ấm áp.
                 </p>
