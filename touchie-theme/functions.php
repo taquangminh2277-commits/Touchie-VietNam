@@ -463,7 +463,7 @@ function touchie_get_all_catalog_products() {
         'giftset-trio' => array(
             'id'             => 'giftset-trio',
             'name'           => 'Hộp Quà Tặng 3 Mùi Signature (The Trio Giftset)',
-            'short_name'     => 'The Signature Trio Giftset',
+            'short_name'     => 'Set quà Combo 3 mùi hương',
             'sub_title'      => 'Trọn Bộ 3 Hũ 100gr + Hộp Quà Cứng & Diêm Dài',
             'category'       => 'Luxury Gift Box',
             'cat_slug'       => 'set-qua-tang',
@@ -803,7 +803,7 @@ function touchie_ajax_track_order() {
             'name'     => 'Khách hàng Touchie Boutique',
             'phone'    => '0385 *** 581',
             'address'  => 'Khu vực giao: Nội thành Hà Nội',
-            'items'    => '01x The Signature Trio Giftset (3 Hũ 100gr + Hộp quà & Diêm dài)',
+            'items'    => '01x Set quà Combo 3 mùi hương (3 Hũ 100gr + Hộp quà & Diêm dài)',
             'method'   => 'Chuyển khoản VietQR (Đã xác nhận)',
             'total'    => 324000,
             'status'   => 'Đang vận chuyển (Dự kiến giao trong 24h)',

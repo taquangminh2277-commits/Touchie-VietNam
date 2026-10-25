@@ -640,79 +640,6 @@
     </div>
   </section>
 
-  <!-- ==================== 7. TÌM HƯƠNG THEO TÂM TRẠNG (INTERACTIVE MOOD MATCHER) ==================== -->
-  <section id="scent-matcher" class="py-20 md:py-24 bg-boutique-sand/40 border-b border-boutique-sand">
-    <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center">
-      <span class="text-[11px] uppercase tracking-[0.3em] text-boutique-terracotta font-medium">Interactive Scent Concierge</span>
-      <h2 class="text-3xl md:text-5xl font-luxury font-normal text-boutique-dark mt-2">
-        Hôm Nay Tâm Trạng Bạn Cần Gì Nhất?
-      </h2>
-      <p class="text-xs md:text-sm text-boutique-mocha mt-3 font-light max-w-lg mx-auto">
-        Chọn mong muốn của bạn dưới đây, chuyên viên mùi hương Touchie sẽ gợi ý ngay hũ nến thích hợp nhất cho không gian của bạn.
-      </p>
-
-      <!-- 3 Lựa chọn tâm trạng 1 chạm -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mt-10 text-left">
-        
-        <div onclick="selectMood('warm-orange')" id="mood-card-1" class="mood-card cursor-pointer bg-white p-6 sm:p-7 border-2 border-boutique-sand hover:border-boutique-terracotta transition-all shadow-sm flex flex-col justify-between h-full rounded-2xl">
-          <div>
-            <div class="text-3xl mb-3">🍊</div>
-            <h3 class="font-luxury text-xl text-boutique-dark font-medium">Cần Xua Tan Áp Lực</h3>
-            <p class="text-xs text-boutique-mocha mt-1.5 font-light leading-relaxed">Sau một ngày dài mệt mỏi, cần năng lượng ấm áp, sảng khoái và thư giãn tinh thần.</p>
-          </div>
-          <div class="mt-5 pt-3 border-t border-boutique-sand flex items-center justify-between text-xs">
-            <span class="text-boutique-terracotta font-medium">Gợi ý: Warm Orange</span>
-            <span class="text-boutique-dark">&rarr;</span>
-          </div>
-        </div>
-
-        <div onclick="selectMood('creamy-butter')" id="mood-card-2" class="mood-card cursor-pointer bg-white p-6 sm:p-7 border-2 border-boutique-sand hover:border-boutique-amber transition-all shadow-sm flex flex-col justify-between h-full rounded-2xl">
-          <div>
-            <div class="text-3xl mb-3">🧁</div>
-            <h3 class="font-luxury text-xl text-boutique-dark font-medium">Cần Vỗ Về Ngọt Ngào</h3>
-            <p class="text-xs text-boutique-mocha mt-1.5 font-light leading-relaxed">Muốn một góc phòng êm ái, hương bánh nướng ngậy thơm ru êm và chuẩn bị giấc ngủ ngon.</p>
-          </div>
-          <div class="mt-5 pt-3 border-t border-boutique-sand flex items-center justify-between text-xs">
-            <span class="text-boutique-amber font-medium">Gợi ý: Creamy Butter</span>
-            <span class="text-boutique-dark">&rarr;</span>
-          </div>
-        </div>
-
-        <div onclick="selectMood('orchid-veil')" id="mood-card-3" class="mood-card cursor-pointer bg-white p-6 sm:p-7 border-2 border-boutique-sand hover:border-boutique-lavender transition-all shadow-sm flex flex-col justify-between h-full rounded-2xl">
-          <div>
-            <div class="text-3xl mb-3">🪻</div>
-            <h3 class="font-luxury text-xl text-boutique-dark font-medium">Cần Tĩnh Lặng & Tập Trung</h3>
-            <p class="text-xs text-boutique-mocha mt-1.5 font-light leading-relaxed">Không gian đọc sách, thiền định hoặc làm việc sâu đòi hỏi nốt hương hoa cỏ đan gỗ trầm thanh sạch.</p>
-          </div>
-          <div class="mt-5 pt-3 border-t border-boutique-sand flex items-center justify-between text-xs">
-            <span class="text-boutique-lavender font-medium">Gợi ý: Orchid Veil</span>
-            <span class="text-boutique-dark">&rarr;</span>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Khối hiển thị kết quả tư vấn sau khi click -->
-      <div id="mood-result-box" class="mt-8 bg-white p-6 sm:p-8 border border-boutique-sand shadow-lg hidden max-w-2xl mx-auto text-left animate-fadeIn">
-        <div class="flex items-center gap-5">
-          <div class="text-4xl sm:text-5xl" id="mood-res-icon">🍊</div>
-          <div class="flex-1">
-            <p class="text-[10px] uppercase tracking-widest text-boutique-mocha">Khuyến nghị dành riêng cho bạn:</p>
-            <h4 class="font-luxury text-2xl text-boutique-dark font-medium mt-0.5" id="mood-res-title">Nến Thơm Warm Orange</h4>
-            <p class="text-xs text-boutique-mocha mt-1 leading-relaxed" id="mood-res-desc">Mùi hương cam chín kết hợp gỗ ấm giúp cân bằng cảm xúc và nạp lại năng lượng.</p>
-          </div>
-        </div>
-        <div class="mt-6 pt-5 border-t border-boutique-sand flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <span class="font-luxury text-2xl font-bold text-boutique-dark" id="mood-res-price">120.000₫</span>
-          <button id="mood-res-btn" onclick="addSelectedMoodToCart()" class="bg-boutique-dark hover:bg-boutique-terracotta text-white text-xs uppercase tracking-widest px-6 py-3 transition-colors">
-            Thêm Vào Giỏ Hàng Ngay
-          </button>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
   <!-- ==================== 8. SET QUÀ TẶNG CAO CẤP (THE TRIO GIFTSET SOLUTION) ==================== -->
   <section id="giftsets" class="py-20 bg-white border-b border-boutique-sand">
     <div class="max-w-7xl mx-auto px-6">
@@ -757,7 +684,7 @@
               </div>
             </div>
 
-            <h3 class="font-luxury text-3xl text-boutique-dark mt-6 font-medium">The Signature Trio Giftset</h3>
+            <h3 class="font-luxury text-3xl text-boutique-dark mt-6 font-medium">Set quà Combo 3 mùi hương</h3>
             <p class="text-xs text-boutique-mocha mt-1 font-light max-w-md">
               Hộp cứng nắp gập cao cấp, thắt ruy băng thủ công, trao gửi trọn vẹn 3 sắc thái khứu giác tinh tế.
             </p>
