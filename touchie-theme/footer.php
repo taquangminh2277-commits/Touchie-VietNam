@@ -238,7 +238,7 @@
                 </h3>
                 <p id="qv-price" class="text-xl font-semibold text-[#1C1917]">120.000₫</p>
                 <p id="qv-desc" class="text-xs text-[#6B5344] leading-relaxed font-normal">
-                    Thơm mùi cam chín mọng vừa bóc vỏ, quyện chút gỗ thông và hổ phách ấm sực. Thắp lên là thấy bao nhiêu mệt mỏi ngoài kia dịu lại ngay!
+                    Thơm mùi cam chín mọng vừa bóc vỏ, quyện nốt quế thanh và hổ phách ấm sực. Thắp lên là thấy bao nhiêu mệt mỏi ngoài kia dịu lại ngay!
                 </p>
 
                 <div class="py-2 border-y border-[#F2ECE4] text-xs space-y-1.5 text-[#3D2B1F]">

@@ -34,10 +34,7 @@ $scent_meters = array(
             <!-- Cột Trái: Text Typography Sang Trọng -->
             <div class="lg:col-span-7 text-center lg:text-left space-y-6 lux-reveal is-visible">
                 <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
-                    <div class="inline-flex items-center gap-2 px-3.5 py-1 bg-[#F2ECE4] rounded-full border border-[#F2ECE4] text-[11px] font-medium tracking-[0.25em] uppercase text-[#C85A17]">
-                        <span class="w-1.5 h-1.5 rounded-full bg-[#C85A17]"></span>
-                        Artisanal Botanical Candles
-                    </div>
+                    
                     <button type="button" onclick="TouchieApp.toggleCandlelightMode()" class="candlelight-toggle-btn inline-flex items-center gap-1.5 px-3.5 py-1 bg-white hover:border-[#C85A17] rounded-full border border-[#F2ECE4] text-[11px] font-medium tracking-wider text-[#3D2B1F] transition-all shadow-sm">
                         <span class="touchie-flame-badge">🕯️</span>
                         <span class="candlelight-label">Trải Nghiệm Thắp Nến Đêm</span>
@@ -128,7 +125,7 @@ $scent_meters = array(
                         <!-- Tầng hương tích hợp cân đối bên dưới -->
                         <div class="pt-3 flex items-center justify-between text-xs bg-[#FAF7F2]/60 px-3.5 py-2 mt-2 border border-[#F2ECE4] rounded-xl">
                             <span class="text-[10px] uppercase tracking-wider text-[#C85A17] font-semibold">Tầng hương chính:</span>
-                            <span id="hero-showcase-notes" class="font-serif font-medium text-[#1C1917]">Cam Chín • Nhựa Thông • Hổ Phách</span>
+                            <span id="hero-showcase-notes" class="font-serif font-medium text-[#1C1917]">Cam Chín • Quế Thanh • Hổ Phách</span>
                         </div>
 
                         <!-- Bộ chuyển đổi ánh sáng & mùi hương trực tiếp trên Hero (Nút bo tròn) -->

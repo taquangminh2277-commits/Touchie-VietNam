@@ -86,7 +86,7 @@ $products = touchie_get_default_products();
                                 <div class="flex-1">
                                     <p class="text-xs text-[#C85A17] font-semibold">💌 Hũ nến Touchie chọn riêng cho bạn tối nay:</p>
                                     <h4 class="font-luxury text-2xl text-[#1C1917] font-medium mt-0.5" id="mood-res-title">Nến Thơm Warm Orange (100gr)</h4>
-                                    <p class="text-xs text-[#6B5344] mt-1 leading-relaxed" id="mood-res-desc">Thơm mùi cam chín mọng vừa bóc vỏ, quyện chút gỗ thông và hổ phách ấm sực giúp vỗ về cảm xúc.</p>
+                                    <p class="text-xs text-[#6B5344] mt-1 leading-relaxed" id="mood-res-desc">Thơm mùi cam chín mọng vừa bóc vỏ, quyện nốt quế thanh và hổ phách ấm sực giúp vỗ về cảm xúc.</p>
                                 </div>
                             </div>
                             <div class="mt-6 pt-5 border-t border-[#F2ECE4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
