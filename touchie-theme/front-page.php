@@ -445,7 +445,6 @@ $scent_meters = array(
 
                 <!-- Cột Phải: Thông điệp Quà Tặng Doanh Nghiệp & Cá Nhân -->
                 <div class="lg:col-span-6 space-y-6 lux-reveal lux-stagger-2">
-                    <span class="text-[11px] uppercase tracking-[0.3em] text-[#C85A17] font-medium">Boutique Gifting Service</span>
                     <h2 class="text-3xl md:text-5xl font-luxury font-light text-[#1C1917] leading-tight">
                         Giải pháp quà tặng tinh tế cho cá nhân & doanh nghiệp.
                     </h2>
