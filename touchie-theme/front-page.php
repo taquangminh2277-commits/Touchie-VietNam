@@ -303,7 +303,7 @@ $scent_meters = array(
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-16 lux-reveal">
                 <span class="text-[11px] uppercase tracking-[0.3em] text-[#C85A17] font-medium">Scent Olfactory Architecture</span>
-                <h2 class="text-3xl md:text-5xl font-luxury font-normal text-[#1C1917] mt-2">Tháp 3 Tầng Hương Chi Tiết</h2>
+                <h2 class="text-3xl md:text-5xl font-luxury font-normal text-[#1C1917] mt-2">THÁP 3 TẦNG HƯƠNG CHI TIẾT</h2>
                 <p class="text-xs md:text-sm text-[#6B5344] mt-3 font-light leading-relaxed">
                     Tương tự nghệ thuật nước hoa cao cấp, mỗi hũ nến Touchie giải phóng từng lớp hương tinh tế theo thời gian thắp sáng.
                 </p>
