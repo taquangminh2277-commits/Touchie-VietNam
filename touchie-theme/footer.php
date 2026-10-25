@@ -132,7 +132,7 @@
             <div class="flex items-center gap-3">
                 <img src="<?php echo esc_url( touchie_img( 'touchie-logo-dark.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="32" style="height: 32px !important; max-height: 32px !important; width: auto !important; max-width: 130px !important; object-fit: contain !important;" class="h-8 w-auto object-contain">
                 <div class="border-l border-[#F2ECE4] pl-3">
-                    <h3 id="cart-title" class="font-luxury text-xl text-[#1C1917] font-medium">Giỏ Nhỏ Của Bạn 🕯️</h3>
+                    <h3 id="cart-title" class="font-luxury text-xl text-[#1C1917] font-medium">GIỎ HÀNG CỦA QUÝ KHÁCH</h3>
                     <p class="text-[11px] text-[#6B5344]">Touchie Vietnam • Nến thơm &amp; Quà tặng</p>
                 </div>
             </div>
@@ -192,10 +192,10 @@
 
             <!-- One-Step Checkout Form Inside Drawer -->
             <form id="drawer-checkout-form" onsubmit="TouchieApp.submitDrawerOrder(event)" class="space-y-2.5 pt-2">
-                <input type="text" id="cust-name" required placeholder="Tên thương mến của bạn *" class="w-full px-3.5 py-2.5 text-xs border border-[#F2ECE4] rounded-xl focus:outline-none focus:border-[#C85A17]">
-                <input type="tel" id="cust-phone" required placeholder="Số điện thoại nhận nến thơm *" class="w-full px-3.5 py-2.5 text-xs border border-[#F2ECE4] rounded-xl focus:outline-none focus:border-[#C85A17]">
-                <input type="text" id="cust-address" required placeholder="Địa chỉ tụi mình gửi nến tới bạn *" class="w-full px-3.5 py-2.5 text-xs border border-[#F2ECE4] rounded-xl focus:outline-none focus:border-[#C85A17]">
-                <input type="text" id="cust-note" placeholder="Lời nhắn viết thiệp tay hoặc ghi chú giao hàng (nếu có)" class="w-full px-3.5 py-2.5 text-xs border border-[#F2ECE4] rounded-xl focus:outline-none focus:border-[#C85A17]">
+                <input type="text" id="cust-name" required placeholder="Họ và tên của bạn *" class="w-full px-3.5 py-2.5 text-xs border border-[#F2ECE4] rounded-xl focus:outline-none focus:border-[#C85A17]">
+                <input type="tel" id="cust-phone" required placeholder="Số điện thoại nhận hàng *" class="w-full px-3.5 py-2.5 text-xs border border-[#F2ECE4] rounded-xl focus:outline-none focus:border-[#C85A17]">
+                <input type="text" id="cust-address" required placeholder="Địa chỉ giao hàng chi tiết *" class="w-full px-3.5 py-2.5 text-xs border border-[#F2ECE4] rounded-xl focus:outline-none focus:border-[#C85A17]">
+                <input type="text" id="cust-note" placeholder="Ghi chú đơn hàng hoặc lời nhắn viết thiệp (nếu có)" class="w-full px-3.5 py-2.5 text-xs border border-[#F2ECE4] rounded-xl focus:outline-none focus:border-[#C85A17]">
                 
                 <div class="grid grid-cols-2 gap-2 pt-1 text-[11px]">
                     <label class="flex items-center gap-1.5 p-2 border border-[#F2ECE4] rounded-xl cursor-pointer hover:border-[#C85A17]">
@@ -209,7 +209,7 @@
                 </div>
 
                 <button type="submit" id="btn-checkout-submit" class="w-full bg-[#1C1917] hover:bg-[#C85A17] text-white py-3.5 text-xs tracking-wide font-semibold rounded-full transition-colors duration-300 mt-2 shadow-sm">
-                    💌 Gửi Đơn Hàng Ngay
+                    TIẾN HÀNH ĐẶT HÀNG
                 </button>
             </form>
         </div>
@@ -249,11 +249,11 @@
 
                 <div class="space-y-2">
                     <button id="qv-btn-add" onclick="" class="w-full bg-[#1C1917] hover:bg-[#C85A17] text-white py-3.5 text-xs tracking-wide font-semibold transition-colors rounded-full">
-                        🛒 Bỏ Vào Giỏ Nhỏ
+                        THÊM VÀO GIỎ HÀNG
                     </button>
                     <div class="grid grid-cols-2 gap-2 text-[11px]">
                         <a id="qv-link-detail" href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" class="py-2.5 px-3 rounded-full border border-[#F2ECE4] hover:border-[#1C1917] text-[#1C1917] font-semibold text-center transition-colors">
-                            Xem kỹ mùi này
+                            CHI TIẾT SẢN PHẨM
                         </a>
                         <a href="<?php echo esc_url( ! empty( $social_links['shopee'] ) ? $social_links['shopee'] : 'https://shopee.vn/touchie.vn?categoryId=100636&entryPoint=ShopByPDP&itemId=52318657722&is_from_login=true' ); ?>" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-full bg-[#C85A17] hover:bg-[#B34D10] text-white font-semibold text-center transition-colors">
                             🛍️ Đặt trên Shopee
@@ -269,8 +269,8 @@
 <div id="qr-popup" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
     <div class="bg-white max-w-sm w-full p-8 border border-[#F2ECE4] shadow-2xl text-center space-y-4 rounded-3xl">
         <span class="text-3xl block">💌</span>
-        <h3 class="font-luxury text-3xl text-[#1C1917] font-medium">Yay! Tụi Mình Nhận Được Đơn Rồi</h3>
-        <p class="text-xs text-[#6B5344]">Mã đơn nhỏ của bạn: <span id="popup-order-id" class="font-bold text-[#1C1917]">TC2026</span></p>
+        <h3 class="font-luxury text-3xl text-[#1C1917] font-medium">Đặt Hàng Thành Công</h3>
+        <p class="text-xs text-[#6B5344]">Mã đơn hàng của quý khách: <span id="popup-order-id" class="font-bold text-[#1C1917]">TC2026</span></p>
 
         <div id="popup-qr-box" class="bg-[#FAF7F2] p-4 border border-[#F2ECE4] rounded-2xl">
             <p class="text-[11px] text-[#6B5344] mb-2">Bạn mở ứng dụng ngân hàng quét mã VietQR dưới đây nhé:</p>

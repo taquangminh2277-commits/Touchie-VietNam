@@ -362,8 +362,8 @@
             itemsEl.innerHTML = `
                 <div class="text-center py-10 space-y-3">
                     <span class="text-3xl block">🕯️</span>
-                    <p class="text-xs text-[#6B5344]">Giỏ nhỏ của bạn chưa có hũ nến nào nè ~</p>
-                    <a href="${baseSiteUrl}cua-hang/" onclick="TouchieApp.closeDrawer()" class="inline-block text-xs tracking-wide text-[#C85A17] underline font-semibold">✨ Cùng Touchie dạo tiệm chọn mùi hương nhé &rarr;</a>
+                    <p class="text-xs text-[#6B5344]">Giỏ hàng của quý khách hiện đang trống.</p>
+                    <a href="${baseSiteUrl}cua-hang/" onclick="TouchieApp.closeDrawer()" class="inline-block text-xs tracking-wide text-[#C85A17] underline font-semibold">Khám phá bộ sưu tập mùi hương &rarr;</a>
                 </div>
             `;
             if (subtotalEl) subtotalEl.textContent = '0₫';
@@ -421,14 +421,14 @@
         if (progressBar) progressBar.style.width = `${progressPercent}%`;
 
         if (total >= freeshipTarget) {
-            if (progressText) progressText.innerHTML = '🎉 Yay! Đơn của bạn đã được Touchie tặng <b>Miễn phí vận chuyển toàn quốc</b> rồi nhé!';
+            if (progressText) progressText.innerHTML = 'Đơn hàng của quý khách đã được <b>Miễn phí vận chuyển toàn quốc</b>.';
             if (shippingBadge) {
                 shippingBadge.textContent = 'Được Freeship';
                 shippingBadge.className = 'font-semibold text-green-700';
             }
         } else {
             const remaining = freeshipTarget - total;
-            if (progressText) progressText.innerHTML = `Chỉ cần thêm <b>${remaining.toLocaleString('vi-VN')}₫</b> nữa là được <b>Freeship toàn quốc</b> nè!`;
+            if (progressText) progressText.innerHTML = `Mua thêm <b>${remaining.toLocaleString('vi-VN')}₫</b> để được <b>Miễn phí vận chuyển toàn quốc</b>.`;
             if (shippingBadge) {
                 shippingBadge.textContent = 'Sắp đạt';
                 shippingBadge.className = 'font-semibold text-[#C85A17]';
@@ -650,7 +650,7 @@
         if (isSubmittingOrder) return;
 
         if (cart.length === 0) {
-            alert('Giỏ nhỏ của bạn chưa có hũ nến nào nè ~ Bạn chọn ít nhất 1 mùi hương trước nhé!');
+            alert('Vui lòng chọn ít nhất 1 sản phẩm vào giỏ hàng!');
             return;
         }
 
@@ -665,13 +665,13 @@
         const note = noteInput ? noteInput.value.trim() : '';
 
         if (!name || !phone || !address) {
-            alert('Bạn điền giúp tụi mình đầy đủ Tên, Số điện thoại và Địa chỉ nhận nến nhé!');
+            alert('Vui lòng điền đầy đủ Họ tên, Số điện thoại và Địa chỉ giao hàng.');
             return;
         }
 
         const cleanPhone = phone.replace(/\D+/g, '');
         if (cleanPhone.length < 9 || cleanPhone.length > 12) {
-            alert('Số điện thoại chưa đúng định dạng (9 - 12 chữ số). Bạn kiểm tra lại giúp tụi mình nha!');
+            alert('Số điện thoại chưa đúng định dạng (9 - 12 chữ số). Vui lòng kiểm tra lại.');
             if (phoneInput) phoneInput.focus();
             return;
         }
@@ -692,7 +692,7 @@
         isSubmittingOrder = true;
         if (submitBtn) {
             submitBtn.disabled = true;
-            submitBtn.textContent = '⏳ Tụi mình đang tạo đơn...';
+            submitBtn.textContent = '⏳ Đang xử lý đơn hàng...';
         }
 
         const ajaxEndpoint = (typeof touchieData !== 'undefined' && touchieData.ajaxUrl) ? touchieData.ajaxUrl : '/wp-admin/admin-ajax.php';

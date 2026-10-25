@@ -222,10 +222,10 @@ $products = touchie_get_default_products();
                             💌
                         </div>
                         <div>
-                            <span class="text-xs tracking-wide text-[#C85A17] font-semibold">🎉 Tụi mình nhận được đơn rồi!</span>
-                            <h2 class="font-luxury text-3xl text-[#1C1917] mt-1">Cảm Ơn Bạn Đã Thương Chọn Touchie Nhé!</h2>
+                            <span class="text-xs tracking-wide text-[#C85A17] font-semibold">✦ ĐẶT HÀNG THÀNH CÔNG ✦</span>
+                            <h2 class="font-luxury text-3xl text-[#1C1917] mt-1">Cảm Ơn Quý Khách Đã Đặt Hàng Tại Touchie Vietnam</h2>
                             <p class="text-xs text-[#6B5344] mt-2">
-                                Mã đơn nhỏ của bạn: <b id="thankyou-order-id" class="text-[#1C1917] bg-[#FAF7F2] px-2.5 py-1 border border-[#F2ECE4] rounded-lg"><?php echo esc_html( $ord_id ); ?></b>
+                                Mã đơn hàng của quý khách: <b id="thankyou-order-id" class="text-[#1C1917] bg-[#FAF7F2] px-2.5 py-1 border border-[#F2ECE4] rounded-lg"><?php echo esc_html( $ord_id ); ?></b>
                             </p>
                         </div>
 
@@ -254,10 +254,10 @@ $products = touchie_get_default_products();
 
                         <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
                             <a href="<?php echo esc_url( home_url( '/tra-cuu-don-hang/' ) ); ?>" class="border border-[#1C1917] text-[#1C1917] hover:bg-[#1C1917] hover:text-white text-xs tracking-wide px-6 py-3.5 transition-colors font-semibold rounded-full">
-                                📦 Xem Đơn Hàng
+                                Tra Cứu Đơn Hàng
                             </a>
                             <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="bg-[#C85A17] hover:bg-[#AF4B0E] text-white text-xs tracking-wide px-6 py-3.5 transition-colors font-semibold rounded-full">
-                                ✨ Dạo Tiếp Tiệm Nến &rarr;
+                                Tiếp Tục Mua Sắm &rarr;
                             </a>
                         </div>
                     </div>
