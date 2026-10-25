@@ -23,24 +23,24 @@
             primary: 'rgba(217, 130, 43, 0.28)',
             secondary: 'rgba(200, 90, 23, 0.14)',
             title: 'Warm Orange',
-            badge: 'Signature Scent • Bestseller',
-            notes: 'Cam Chín • Nhựa Thông • Hổ Phách',
+            badge: '🍊 Mùi hương được thương nhất',
+            notes: 'Cam Chín Mọng • Gỗ Thông • Hổ Phách Ấm',
             img: baseThemeUrl + '/assets/images/warm-orange.png'
         },
         'creamy-butter': {
             primary: 'rgba(235, 190, 115, 0.32)',
             secondary: 'rgba(217, 130, 43, 0.15)',
             title: 'Creamy Butter',
-            badge: 'Gourmand & Vanilla',
-            notes: 'Sữa Tươi • Bơ Hạt Mỡ • Vani Madagascar',
+            badge: '🧁 Ngọt ngào êm ái',
+            notes: 'Bánh Bơ Ấm • Vani Madagascar • Hạnh Nhân',
             img: baseThemeUrl + '/assets/images/creamy-butter.png'
         },
         'orchid-veil': {
             primary: 'rgba(142, 124, 147, 0.30)',
             secondary: 'rgba(197, 168, 128, 0.15)',
             title: 'Orchid Veil',
-            badge: 'Floral & Sandalwood',
-            notes: 'Lê Xanh • Phong Lan Tím • Đàn Hương Mysore',
+            badge: '🪻 Thanh yên dịu mát',
+            notes: 'Lê Xanh Sương Sớm • Hoa Lan Tím • Đàn Hương',
             img: baseThemeUrl + '/assets/images/orchid-veil.png'
         }
     };
@@ -49,57 +49,57 @@
     const productData = {
         'warm-orange': {
             title: 'Nến Thơm Warm Orange (100gr)',
-            badge: 'Best Seller',
+            badge: '🍊 Được thương nhất',
             price: 120000,
-            desc: 'Hương cam vàng mọng nước chín đượm, hòa quyện hương thông Siberi thanh mát và hổ phách ấm nồng. Thích hợp xua tan áp lực và làm mới không gian.',
+            desc: 'Thơm mùi cam chín mọng vừa bóc vỏ, quyện chút gỗ thông và hổ phách ấm sực. Thắp lên là thấy bao nhiêu mệt mỏi ngoài kia dịu lại ngay!',
             img: baseThemeUrl + '/assets/images/warm-orange.png',
             url: baseSiteUrl + 'san-pham/warm-orange/'
         },
         'creamy-butter': {
             title: 'Nến Thơm Creamy Butter (100gr)',
-            badge: 'Gourmand Sweet',
+            badge: '🧁 Ngọt ngào êm ái',
             price: 120000,
-            desc: 'Vị béo ngậy ngọt dịu của bơ hạt mỡ kết hợp vani Madagascar và hạnh nhân nướng. Êm ái, ấm cúng và vỗ về cảm xúc như bước vào tiệm bánh.',
+            desc: 'Thơm ngậy dịu dàng như vừa bước vào một tiệm bánh bơ vani ấm áp ngày mưa. Cực kỳ hợp để tự thưởng cho mình một giấc ngủ thật sâu.',
             img: baseThemeUrl + '/assets/images/creamy-butter.png',
             url: baseSiteUrl + 'san-pham/creamy-butter/'
         },
         'orchid-veil': {
             title: 'Nến Thơm Orchid Veil (100gr)',
-            badge: 'Floral & Sandalwood',
+            badge: '🪻 Thanh yên dịu mát',
             price: 120000,
-            desc: 'Hương phong lan dại thanh khiết, quả lê tươi mọng kết hợp gỗ đàn hương Mysore trầm lắng. Tinh tế, thanh lọc tâm trí và thích hợp cho góc thiền/làm việc.',
+            desc: 'Trong trẻo mùi lê xanh sương sớm cùng hoa lan tím và gỗ đàn hương tĩnh lặng. Người bạn đồng hành tuyệt vời khi bạn đọc sách hay làm việc.',
             img: baseThemeUrl + '/assets/images/orchid-veil.png',
             url: baseSiteUrl + 'san-pham/orchid-veil/'
         },
         'giftset-trio': {
-            title: 'The Signature Trio Giftset (3 Hũ 100gr)',
-            badge: 'Tiết kiệm 20% + Freeship',
+            title: 'Hộp Quà 3 Hũ Thương Mến (Trio Giftset)',
+            badge: '🎁 Tặng thiệp & Freeship',
             price: 324000,
-            desc: 'Trọn bộ 3 mùi hương Signature trong hộp quà cứng cao cấp kèm diêm gỗ dài vintage, thiệp thảo mộc viết tay và miễn phí vận chuyển toàn quốc.',
+            desc: 'Gói trọn cả 3 hũ nến thơm trong chiếc hộp cứng thắt nơ xinh xắn, kèm lọ diêm gỗ dài và tấm thiệp tụi mình viết tay theo lời nhắn của bạn.',
             img: baseThemeUrl + '/assets/images/warm-orange.png',
             url: baseSiteUrl + 'san-pham/giftset-trio/'
         },
         'combo-2-hu-tu-chon': {
-            title: 'Combo 2 Hũ Nến Thơm Tự Chọn',
-            badge: 'Tiết kiệm 19k',
+            title: 'Combo Đôi Bạn Thân (2 Hũ Tự Chọn)',
+            badge: '💛 Tiết kiệm 24k',
             price: 216000,
-            desc: 'Combo tiết kiệm gồm 02 hũ nến thơm 100gr tùy chọn mùi hương (Warm Orange, Creamy Butter hoặc Orchid Veil), tặng kèm diêm dài vintage.',
+            desc: 'Một hũ để bàn làm việc, một hũ để góc đầu giường — hoặc rủ người bạn thân cùng chia sẻ 2 mùi hương yêu thích với giá thật hạt dẻ.',
             img: baseThemeUrl + '/assets/images/creamy-butter.png',
             url: baseSiteUrl + 'san-pham/combo-2-hu-tu-chon/'
         },
         'bo-phu-kien-cham-soc-nen': {
-            title: 'Bộ Phụ Kiện Chăm Sóc Nến 3 Món',
-            badge: 'Mới',
+            title: 'Bộ Chăm Nến Ngoan 3 Món (Đen Nhám)',
+            badge: '✨ Phụ kiện xinh',
             price: 129000,
-            desc: 'Bộ dụng cụ chăm sóc nến bằng thép không gỉ sơn tĩnh điện đen nhám: gồm Kéo cắt bấc, Chuông chụp tắt lửa không khói và Khay đặt.',
+            desc: 'Trọn bộ kéo tỉa bấc, chuông chụp tắt nến không khói và khay đựng nhỏ xinh giúp hũ nến của bạn luôn sạch tinh tươm.',
             img: baseThemeUrl + '/assets/images/warm-orange.png',
             url: baseSiteUrl + 'san-pham/bo-phu-kien-cham-soc-nen/'
         },
         'diem-go-dai-vintage': {
-            title: 'Lọ Diêm Gỗ Dài Vintage (50 Que)',
-            badge: 'Phụ Kiện Hot',
+            title: 'Lọ Diêm Gỗ Dài Xinh Xắn (50 Que)',
+            badge: '🔥 Ai cũng thích',
             price: 39000,
-            desc: 'Lọ thủy tinh nút bần đựng 50 que diêm gỗ thông tự nhiên dài 10cm, tích hợp giấy đánh lửa dưới đáy lọ giúp thắp nến sâu an toàn.',
+            desc: 'Lọ thủy tinh nút bần đựng 50 que diêm gỗ thông dài 10cm, có sẵn mặt quẹt dưới đáy lọ để bạn thắp nến sâu thật dễ và an toàn.',
             img: baseThemeUrl + '/assets/images/orchid-veil.png',
             url: baseSiteUrl + 'san-pham/diem-go-dai-vintage/'
         }
@@ -117,7 +117,7 @@
 
     function updateCandlelightLabels(isNight) {
         document.querySelectorAll('.candlelight-label').forEach(el => {
-            el.textContent = isNight ? 'Tắt Nến (Sáng)' : 'Thắp Nến';
+            el.textContent = isNight ? '☀️ Bật đèn sáng lại' : 'Thắp nến nhỏ';
         });
     }
 
@@ -353,15 +353,15 @@
             itemsEl.innerHTML = `
                 <div class="text-center py-10 space-y-3">
                     <span class="text-3xl block">🕯️</span>
-                    <p class="text-xs text-[#6B5344]">Giỏ hàng của bạn đang trống.</p>
-                    <a href="${baseSiteUrl}cua-hang/" onclick="TouchieApp.closeDrawer()" class="inline-block text-[11px] uppercase tracking-wider text-[#C85A17] underline font-medium">Khám phá các mùi hương &rarr;</a>
+                    <p class="text-xs text-[#6B5344]">Giỏ nhỏ của bạn chưa có hũ nến nào nè ~</p>
+                    <a href="${baseSiteUrl}cua-hang/" onclick="TouchieApp.closeDrawer()" class="inline-block text-xs tracking-wide text-[#C85A17] underline font-semibold">✨ Cùng Touchie dạo tiệm chọn mùi hương nhé &rarr;</a>
                 </div>
             `;
             totalEl.textContent = '0₫';
             if (progressBar) progressBar.style.width = '0%';
-            if (progressText) progressText.innerHTML = 'Thêm 324.000₫ để nhận <b>Freeship toàn quốc</b>';
+            if (progressText) progressText.innerHTML = 'Chọn thêm 324.000₫ để tụi mình <b>Freeship toàn quốc</b> cho bạn nhé!';
             if (shippingBadge) {
-                shippingBadge.textContent = 'Chưa đạt';
+                shippingBadge.textContent = 'Sắp đạt';
                 shippingBadge.className = 'font-semibold text-[#C85A17]';
             }
             return;
@@ -373,23 +373,23 @@
             total += itemTotal;
             return `
                 <div class="flex items-center justify-between gap-3 pb-3 border-b border-[#F2ECE4] text-xs">
-                    <div class="w-12 h-12 bg-[#FAF7F2] border border-[#F2ECE4] flex-shrink-0 overflow-hidden flex items-center justify-center">
+                    <div class="w-12 h-12 bg-[#FAF7F2] border border-[#F2ECE4] rounded-xl flex-shrink-0 overflow-hidden flex items-center justify-center">
                         ${item.img ? `<img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover">` : '<span class="text-lg">🕯️</span>'}
                     </div>
                     <div class="flex-1 min-w-0">
-                        <p class="font-medium text-[#1C1917] truncate">${item.name}</p>
+                        <p class="font-semibold text-[#1C1917] truncate">${item.name}</p>
                         <p class="text-[#6B5344] text-[11px] mt-0.5">${item.price.toLocaleString('vi-VN')}₫</p>
                         
                         <div class="flex items-center gap-2 mt-1.5">
-                            <button type="button" onclick="TouchieApp.changeQty(${idx}, -1)" class="w-5 h-5 rounded border border-[#F2ECE4] bg-white text-[#1C1917] flex items-center justify-center hover:bg-[#F2ECE4] text-[11px]">-</button>
-                            <span class="font-medium text-xs px-1">${item.qty}</span>
-                            <button type="button" onclick="TouchieApp.changeQty(${idx}, 1)" class="w-5 h-5 rounded border border-[#F2ECE4] bg-white text-[#1C1917] flex items-center justify-center hover:bg-[#F2ECE4] text-[11px]">+</button>
+                            <button type="button" onclick="TouchieApp.changeQty(${idx}, -1)" class="w-5 h-5 rounded-full border border-[#F2ECE4] bg-white text-[#1C1917] flex items-center justify-center hover:bg-[#F2ECE4] text-[11px]">-</button>
+                            <span class="font-semibold text-xs px-1">${item.qty}</span>
+                            <button type="button" onclick="TouchieApp.changeQty(${idx}, 1)" class="w-5 h-5 rounded-full border border-[#F2ECE4] bg-white text-[#1C1917] flex items-center justify-center hover:bg-[#F2ECE4] text-[11px]">+</button>
                         </div>
                     </div>
 
                     <div class="text-right flex flex-col items-end gap-1">
                         <span class="font-semibold text-[#1C1917]">${itemTotal.toLocaleString('vi-VN')}₫</span>
-                        <button type="button" onclick="TouchieApp.removeFromCart(${idx})" class="text-[#6B5344] hover:text-red-600 text-sm p-1" title="Xóa món này">&times;</button>
+                        <button type="button" onclick="TouchieApp.removeFromCart(${idx})" class="text-[#6B5344] hover:text-red-600 text-sm p-1" title="Bỏ món này ra">&times;</button>
                     </div>
                 </div>
             `;
@@ -402,16 +402,16 @@
         if (progressBar) progressBar.style.width = `${progressPercent}%`;
 
         if (total >= freeshipTarget) {
-            if (progressText) progressText.innerHTML = '🎉 Bạn đã đủ điều kiện <b>Miễn phí vận chuyển toàn quốc!</b>';
+            if (progressText) progressText.innerHTML = '🎉 Yay! Đơn của bạn đã được Touchie tặng <b>Miễn phí vận chuyển toàn quốc</b> rồi nhé!';
             if (shippingBadge) {
-                shippingBadge.textContent = 'Đã đạt Freeship';
+                shippingBadge.textContent = 'Được Freeship';
                 shippingBadge.className = 'font-semibold text-green-700';
             }
         } else {
             const remaining = freeshipTarget - total;
-            if (progressText) progressText.innerHTML = `Thêm <b>${remaining.toLocaleString('vi-VN')}₫</b> để nhận <b>Freeship toàn quốc</b>`;
+            if (progressText) progressText.innerHTML = `Chỉ cần thêm <b>${remaining.toLocaleString('vi-VN')}₫</b> nữa là được <b>Freeship toàn quốc</b> nè!`;
             if (shippingBadge) {
-                shippingBadge.textContent = 'Còn thiếu';
+                shippingBadge.textContent = 'Sắp đạt';
                 shippingBadge.className = 'font-semibold text-[#C85A17]';
             }
         }
@@ -541,7 +541,7 @@
             if (card) card.classList.add('ring-2', 'ring-[#C85A17]', 'bg-[#F2ECE4]/30');
             if (icon) icon.textContent = '🍊';
             if (title) title.textContent = 'Nến Thơm Warm Orange (100gr)';
-            if (desc) desc.textContent = 'Cam vàng ngọt mọng kết hợp gỗ thông và hổ phách — tiếp thêm nguồn năng lượng tích cực và ấm áp cho ngày mới.';
+            if (desc) desc.textContent = 'Thơm mùi cam chín mọng vừa bóc vỏ, quyện chút gỗ thông và hổ phách ấm sực — xua tan mệt mỏi và nạp lại năng lượng ấm áp cho bạn!';
             if (price) price.textContent = '120.000₫';
             selectedMoodProduct = { name: 'Nến Thơm Warm Orange (100gr)', price: 120000, img: baseThemeUrl + '/assets/images/warm-orange.png' };
         } else if (type === 'creamy-butter') {
@@ -549,7 +549,7 @@
             if (card) card.classList.add('ring-2', 'ring-[#C85A17]', 'bg-[#F2ECE4]/30');
             if (icon) icon.textContent = '🧁';
             if (title) title.textContent = 'Nến Thơm Creamy Butter (100gr)';
-            if (desc) desc.textContent = 'Vani béo mịn và bánh nướng tươi — ôm ấp vỗ về tâm trí, đưa bạn vào giấc ngủ êm đềm như một cái ôm ấm.';
+            if (desc) desc.textContent = 'Thơm ngậy dịu dàng như vừa bước vào tiệm bánh bơ vani ấm áp ngày mưa — ôm ấp tâm trí và ru bạn vào giấc ngủ thật sâu.';
             if (price) price.textContent = '120.000₫';
             selectedMoodProduct = { name: 'Nến Thơm Creamy Butter (100gr)', price: 120000, img: baseThemeUrl + '/assets/images/creamy-butter.png' };
         } else if (type === 'orchid-veil') {
@@ -557,7 +557,7 @@
             if (card) card.classList.add('ring-2', 'ring-[#C85A17]', 'bg-[#F2ECE4]/30');
             if (icon) icon.textContent = '🪻';
             if (title) title.textContent = 'Nến Thơm Orchid Veil (100gr)';
-            if (desc) desc.textContent = 'Hoa lan tím đan xen gỗ đàn hương Mysore sâu lắng — tạo không gian tĩnh tại thuần khiết để làm việc sâu hoặc thư giãn.';
+            if (desc) desc.textContent = 'Trong trẻo mùi lê xanh sương sớm cùng hoa lan tím và gỗ đàn hương tĩnh lặng — tạo góc nhỏ bình yên để bạn đọc sách hay làm việc.';
             if (price) price.textContent = '120.000₫';
             selectedMoodProduct = { name: 'Nến Thơm Orchid Veil (100gr)', price: 120000, img: baseThemeUrl + '/assets/images/orchid-veil.png' };
         }
@@ -662,7 +662,7 @@
         cart = [];
         saveCart();
         renderCart();
-        alert('Cảm ơn bạn đã tin tưởng lựa chọn Touchie Vietnam Boutique! Chúng tôi sẽ liên hệ trong ít phút.');
+        alert('💛 Cảm ơn bạn đã thương chọn Touchie Vietnam nhé! Tụi mình sẽ liên hệ xác nhận đơn với bạn trong ít phút nè.');
     }
 
     function trackOrder() {
@@ -771,10 +771,10 @@
         const descEl  = document.getElementById('channel-toast-desc');
 
         if (titleEl) {
-            titleEl.textContent = 'Kênh ' + (channelName || 'Mạng Xã Hội') + ' Đang Cập Nhật';
+            titleEl.textContent = 'Kênh ' + (channelName || 'Mạng Xã Hội') + ' đang được tụi mình dọn nhà mới nè ~';
         }
         if (descEl) {
-            descEl.textContent = 'Kênh ' + (channelName || 'này') + ' của Touchie Vietnam sẽ sớm ra mắt. Quý khách có thể kết nối ngay qua Facebook Fanpage hoặc đặt mua trực tiếp trên Gian hàng Shopee chính thức!';
+            descEl.textContent = 'Ngôi nhà nhỏ trên ' + (channelName || 'kênh này') + ' đang được tụi mình trang hoàng thêm chút nến thơm. Bạn ghé chơi Facebook Fanpage hoặc đặt nến trên Shopee cùng Touchie trước nha!';
         }
 
         if (toastEl) {

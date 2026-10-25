@@ -63,20 +63,20 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
                         <!-- Cam kết chất lượng dưới ảnh (Bo tròn 2xl) -->
                         <div class="bg-[#FAF7F2] border border-[#F2ECE4] p-5 space-y-2.5 text-xs text-[#3D2B1F] rounded-2xl">
                             <div class="flex items-center gap-2.5">
-                                <span class="text-[#C85A17] font-bold">✓</span>
-                                <span><b>Đổi trả 100% miễn phí</b> nếu nứt vỡ hũ khi vận chuyển</span>
+                                <span class="text-[#C85A17] font-bold">💛</span>
+                                <span><b>Đổi mới 100% miễn phí</b> nếu hũ nến chẳng may bị nứt vỡ khi đi đường</span>
                             </div>
                             <div class="flex items-center gap-2.5">
-                                <span class="text-[#C85A17] font-bold">✓</span>
-                                <span><b>Đồng kiểm khi nhận hàng</b> trước khi thanh toán</span>
+                                <span class="text-[#C85A17] font-bold">📦</span>
+                                <span><b>Được mở hộp kiểm tra</b> trước khi nhận hàng</span>
                             </div>
                             <div class="flex items-center gap-2.5">
-                                <span class="text-[#C85A17] font-bold">✓</span>
-                                <span><b>Tặng kèm diêm gỗ dài vintage</b> & thiệp thảo mộc viết tay</span>
+                                <span class="text-[#C85A17] font-bold">💌</span>
+                                <span><b>Tặng kèm lọ diêm gỗ xinh</b> &amp; thiệp viết tay theo lời nhắn của bạn</span>
                             </div>
                             <div class="flex items-center gap-2.5">
-                                <span class="text-[#C85A17] font-bold">✓</span>
-                                <span><b>Freeship toàn quốc</b> cho đơn từ 399.000₫ (Hỏa tốc 2H Hà Nội)</span>
+                                <span class="text-[#C85A17] font-bold">🚚</span>
+                                <span><b>Freeship toàn quốc</b> cho đơn từ 324.000₫ (Có ship hỏa tốc 2H tại Hà Nội)</span>
                             </div>
                         </div>
                     </div>
@@ -85,10 +85,10 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
                     <div class="lg:col-span-7 flex flex-col justify-between space-y-6">
                         <div class="space-y-5">
                             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[#F2ECE4] pb-4">
-                                <span class="text-[11px] uppercase tracking-[0.25em] text-[#C85A17] font-semibold">
+                                <span class="text-xs tracking-wide text-[#C85A17] font-semibold">
                                     <?php echo esc_html( $prod['category'] ); ?> • <?php echo esc_html( $prod['sub_title'] ); ?>
                                 </span>
-                                <span class="text-xs text-[#D9822B]">★★★★★ <span class="text-[#6B5344]">(4.9/5 • Đã bán 350+)</span></span>
+                                <span class="text-xs text-[#D9822B]">★★★★★ <span class="text-[#6B5344]">(4.9/5 • 350+ bạn đã rinh về)</span></span>
                             </div>
 
                             <h1 class="font-luxury text-3xl sm:text-5xl text-[#1C1917] font-medium leading-tight">
@@ -107,63 +107,63 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
                                 </span>
                             </div>
 
-                            <p class="text-sm text-[#3D2B1F] font-light leading-relaxed">
+                            <p class="text-sm text-[#3D2B1F] font-normal leading-relaxed">
                                 <?php echo esc_html( $prod['desc'] ); ?>
                             </p>
 
                             <!-- BẢNG PHÂN TẦNG MÙI HƯƠNG (FRAGRANCE PYRAMID - SITEMAP 2.3.2 - Bo tròn 2xl) -->
                             <div class="bg-[#FAF7F2] border border-[#F2ECE4] p-5 space-y-3.5 rounded-2xl">
                                 <div class="flex items-center justify-between border-b border-[#F2ECE4] pb-2.5">
-                                    <h2 class="font-luxury text-xl text-[#1C1917] font-medium">Bảng Phân Tầng Mùi Hương (Fragrance Pyramid)</h2>
-                                    <span class="text-[11px] text-[#C85A17] font-medium bg-white px-2.5 py-0.5 rounded-full border border-[#F2ECE4]"><?php echo esc_html( $prod['tag'] ); ?></span>
+                                    <h2 class="font-luxury text-xl text-[#1C1917] font-medium">🌸 3 Tầng Hương Của Bé Này</h2>
+                                    <span class="text-[11px] text-[#C85A17] font-semibold bg-white px-2.5 py-0.5 rounded-full border border-[#F2ECE4]"><?php echo esc_html( $prod['tag'] ); ?></span>
                                 </div>
 
                                 <div class="grid grid-cols-1 gap-3 text-xs">
                                     <div class="bg-white p-3.5 border-l-2 border-[#C85A17] rounded-r-xl shadow-xs">
-                                        <p class="text-[10px] uppercase tracking-wider text-[#6B5344] font-semibold">✦ Top Notes (Hương đầu - Cảm nhận trong 10 phút đầu)</p>
-                                        <p class="text-[#1C1917] font-medium mt-0.5"><?php echo esc_html( $prod['top_note'] ); ?></p>
-                                        <p class="text-[11px] text-[#6B5344] font-light mt-0.5"><?php echo esc_html( $prod['top_desc'] ); ?></p>
+                                        <p class="text-[11px] text-[#C85A17] font-semibold">✨ Nốt hương chào đón (10 – 15 phút đầu mới thắp)</p>
+                                        <p class="text-[#1C1917] font-semibold mt-0.5"><?php echo esc_html( $prod['top_note'] ); ?></p>
+                                        <p class="text-[11px] text-[#6B5344] font-normal mt-0.5"><?php echo esc_html( $prod['top_desc'] ); ?></p>
                                     </div>
                                     <div class="bg-white p-3.5 border-l-2 border-[#C5A880] rounded-r-xl shadow-xs">
-                                        <p class="text-[10px] uppercase tracking-wider text-[#6B5344] font-semibold">✦ Heart Notes (Hương giữa - Tỏa hương chủ đạo khi sáp tan)</p>
-                                        <p class="text-[#1C1917] font-medium mt-0.5"><?php echo esc_html( $prod['heart_note'] ); ?></p>
-                                        <p class="text-[11px] text-[#6B5344] font-light mt-0.5"><?php echo esc_html( $prod['heart_desc'] ); ?></p>
+                                        <p class="text-[11px] text-[#6B5344] font-semibold">💛 Nốt hương ôm ấp (Sau 30 phút sáp tan đều)</p>
+                                        <p class="text-[#1C1917] font-semibold mt-0.5"><?php echo esc_html( $prod['heart_note'] ); ?></p>
+                                        <p class="text-[11px] text-[#6B5344] font-normal mt-0.5"><?php echo esc_html( $prod['heart_desc'] ); ?></p>
                                     </div>
                                     <div class="bg-white p-3.5 border-l-2 border-[#3D2B1F] rounded-r-xl shadow-xs">
-                                        <p class="text-[10px] uppercase tracking-wider text-[#6B5344] font-semibold">✦ Base Notes (Hương cuối - Đọng lại ấm áp trong không gian)</p>
-                                        <p class="text-[#1C1917] font-medium mt-0.5"><?php echo esc_html( $prod['base_note'] ); ?></p>
-                                        <p class="text-[11px] text-[#6B5344] font-light mt-0.5"><?php echo esc_html( $prod['base_desc'] ); ?></p>
+                                        <p class="text-[11px] text-[#3D2B1F] font-semibold">🌙 Nốt hương vương vấn (Lưu lại thật lâu trong phòng)</p>
+                                        <p class="text-[#1C1917] font-semibold mt-0.5"><?php echo esc_html( $prod['base_note'] ); ?></p>
+                                        <p class="text-[11px] text-[#6B5344] font-normal mt-0.5"><?php echo esc_html( $prod['base_desc'] ); ?></p>
                                     </div>
                                 </div>
                             </div>
 
-                            <!-- THÔNG SỐ KỸ THUẬT (TECHNICAL SPECS - SITEMAP 2.3.3 - Bo tròn 2xl) -->
+                            <!-- THÔNG TIN HŨ NẾN NHỎ (TECHNICAL SPECS - SITEMAP 2.3.3 - Bo tròn 2xl) -->
                             <div class="border border-[#F2ECE4] p-5 bg-white rounded-2xl">
-                                <h3 class="font-luxury text-lg text-[#1C1917] font-medium mb-3 pb-2 border-b border-[#F2ECE4]">Thông Số Kỹ Thuật Chi Tiết</h3>
+                                <h3 class="font-luxury text-lg text-[#1C1917] font-medium mb-3 pb-2 border-b border-[#F2ECE4]">🕯️ Thông Tin Chi Tiết Hũ Nến Nhỏ</h3>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-6 text-xs text-[#3D2B1F]">
                                     <div class="flex justify-between border-b border-[#F2ECE4]/60 pb-1.5">
-                                        <span class="text-[#6B5344]">Trọng lượng / Quy cách:</span>
+                                        <span class="text-[#6B5344]">Khối lượng / Hũ đựng:</span>
                                         <b class="text-[#1C1917] text-right"><?php echo esc_html( $prod['weight'] ); ?></b>
                                     </div>
                                     <div class="flex justify-between border-b border-[#F2ECE4]/60 pb-1.5">
-                                        <span class="text-[#6B5344]">Thành phần sáp:</span>
+                                        <span class="text-[#6B5344]">Chất sáp lành tính:</span>
                                         <b class="text-[#1C1917] text-right"><?php echo esc_html( $prod['wax_type'] ); ?></b>
                                     </div>
                                     <div class="flex justify-between border-b border-[#F2ECE4]/60 pb-1.5">
-                                        <span class="text-[#6B5344]">Loại bấc nến:</span>
+                                        <span class="text-[#6B5344]">Bấc nến:</span>
                                         <b class="text-[#1C1917] text-right"><?php echo esc_html( $prod['wick_type'] ); ?></b>
                                     </div>
                                     <div class="flex justify-between border-b border-[#F2ECE4]/60 pb-1.5">
-                                        <span class="text-[#6B5344]">Thời gian thắp sáng:</span>
+                                        <span class="text-[#6B5344]">Thời gian thắp ấm:</span>
                                         <b class="text-[#1C1917] text-right"><?php echo esc_html( $prod['burn_time'] ); ?></b>
                                     </div>
                                     <div class="flex justify-between border-b border-[#F2ECE4]/60 pb-1.5">
-                                        <span class="text-[#6B5344]">Diện tích phòng đề xuất:</span>
+                                        <span class="text-[#6B5344]">Góc phòng vừa vặn:</span>
                                         <b class="text-[#1C1917] text-right"><?php echo esc_html( $prod['room_size'] ); ?></b>
                                     </div>
                                     <div class="flex justify-between border-b border-[#F2ECE4]/60 pb-1.5">
-                                        <span class="text-[#6B5344]">Độ tỏa hương:</span>
-                                        <b class="text-[#C85A17] text-right"><?php echo esc_html( $prod['scent_strength'] ); ?> (Dịu nhẹ thư giãn)</b>
+                                        <span class="text-[#6B5344]">Độ lan tỏa hương:</span>
+                                        <b class="text-[#C85A17] text-right"><?php echo esc_html( $prod['scent_strength'] ); ?> (Dịu êm dễ chịu)</b>
                                     </div>
                                 </div>
                             </div>
@@ -180,19 +180,19 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
                                 </div>
 
                                 <!-- Nút Thêm Vào Giỏ (Bo tròn full) -->
-                                <button type="button" onclick="TouchieApp.addToCartWithQty('<?php echo esc_js( $prod['name'] ); ?>', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>', parseInt(document.getElementById('single-qty').value||1), false)" class="flex-1 bg-[#1C1917] hover:bg-[#3D2B1F] text-white text-xs uppercase tracking-[0.18em] font-medium py-4 px-6 transition-colors rounded-full shadow-sm hover:shadow-md">
-                                    Thêm Vào Giỏ Hàng
+                                <button type="button" onclick="TouchieApp.addToCartWithQty('<?php echo esc_js( $prod['name'] ); ?>', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>', parseInt(document.getElementById('single-qty').value||1), false)" class="flex-1 bg-[#1C1917] hover:bg-[#3D2B1F] text-white text-xs tracking-wide font-semibold py-4 px-6 transition-colors rounded-full shadow-sm hover:shadow-md">
+                                    🛒 Bỏ Vào Giỏ Nhỏ
                                 </button>
 
                                 <!-- Nút Mua Ngay Bằng VietQR (Bo tròn full) -->
-                                <button type="button" onclick="TouchieApp.addToCartWithQty('<?php echo esc_js( $prod['name'] ); ?>', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>', parseInt(document.getElementById('single-qty').value||1), true)" class="flex-1 bg-[#C85A17] hover:bg-[#AF4B0E] text-white text-xs uppercase tracking-[0.18em] font-medium py-4 px-6 transition-colors shadow-md rounded-full hover:shadow-lg">
-                                    ✦ Mua Ngay Bằng VietQR
+                                <button type="button" onclick="TouchieApp.addToCartWithQty('<?php echo esc_js( $prod['name'] ); ?>', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>', parseInt(document.getElementById('single-qty').value||1), true)" class="flex-1 bg-[#C85A17] hover:bg-[#AF4B0E] text-white text-xs tracking-wide font-semibold py-4 px-6 transition-colors shadow-md rounded-full hover:shadow-lg">
+                                    💌 Rinh Ngay Bằng VietQR
                                 </button>
                             </div>
 
                             <!-- Nút Đặt Mua Trên Gian Hàng Shopee Đang Mở Bán -->
-                            <a href="<?php echo esc_url( $shopee_url ); ?>" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-6 rounded-full border-2 border-[#C85A17] bg-[#FAF7F2] hover:bg-[#C85A17] text-[#C85A17] hover:text-white text-xs uppercase tracking-[0.15em] font-semibold flex items-center justify-center gap-2 transition-all">
-                                <span>🛍️ Đặt Mua Sản Phẩm Này Trên Gian Hàng Shopee Chính Thức &rarr;</span>
+                            <a href="<?php echo esc_url( $shopee_url ); ?>" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-6 rounded-full border-2 border-[#C85A17] bg-[#FAF7F2] hover:bg-[#C85A17] text-[#C85A17] hover:text-white text-xs tracking-wide font-semibold flex items-center justify-center gap-2 transition-all">
+                                <span>🛍️ Đặt Bé Này Trên Gian Hàng Shopee Chính Thức &rarr;</span>
                             </a>
                         </div>
                     </div>
@@ -204,11 +204,11 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
             <section class="mt-14 pt-12 border-t border-[#F2ECE4]">
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
                     <div>
-                        <span class="text-[11px] uppercase tracking-[0.25em] text-[#C85A17] font-medium">Complete Your Ritual</span>
-                        <h2 class="font-luxury text-2xl sm:text-4xl text-[#1C1917] mt-1">Gợi Ý Mua Kèm & Combo Tiết Kiệm</h2>
+                        <span class="text-xs tracking-wide text-[#C85A17] font-semibold">💛 Rinh thêm cho trọn bộ</span>
+                        <h2 class="font-luxury text-2xl sm:text-4xl text-[#1C1917] mt-1">Các Bé Nến &amp; Bộ Quà Xinh Khác</h2>
                     </div>
-                    <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="text-xs uppercase tracking-widest text-[#1C1917] hover:text-[#C85A17] font-medium mt-2 sm:mt-0">
-                        Xem toàn bộ cửa hàng &rarr;
+                    <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="text-xs tracking-wide text-[#1C1917] hover:text-[#C85A17] font-semibold mt-2 sm:mt-0">
+                        ✨ Dạo xem cả tiệm &rarr;
                     </a>
                 </div>
 
@@ -241,7 +241,7 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
                                         <img src="<?php echo esc_url( $cprod['image'] ); ?>" alt="<?php echo esc_attr( $cprod['name'] ); ?>" class="w-full h-full object-cover">
                                     </a>
                                     <div>
-                                        <span class="text-[10px] uppercase tracking-wider text-[#C85A17] font-semibold"><?php echo esc_html( $cprod['badge'] ); ?></span>
+                                        <span class="text-[11px] tracking-wide text-[#C85A17] font-semibold"><?php echo esc_html( $cprod['badge'] ); ?></span>
                                         <h3 class="font-luxury text-lg text-[#1C1917] font-medium leading-snug">
                                             <a href="<?php echo esc_url( home_url( '/san-pham/' . $cprod['id'] . '/' ) ); ?>" class="hover:text-[#C85A17]">
                                                 <?php echo esc_html( $cprod['short_name'] ); ?>
@@ -253,14 +253,14 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
                                         </div>
                                     </div>
                                 </div>
-                                <p class="text-xs text-[#6B5344] font-light mt-3 line-clamp-2">
+                                <p class="text-xs text-[#6B5344] font-normal mt-3 line-clamp-2">
                                     <?php echo esc_html( $cprod['desc'] ); ?>
                                 </p>
                             </div>
                             <div class="mt-4 pt-3 border-t border-[#F2ECE4] flex items-center justify-between gap-2">
-                                <a href="<?php echo esc_url( home_url( '/san-pham/' . $cprod['id'] . '/' ) ); ?>" class="text-[11px] uppercase tracking-wider text-[#6B5344] hover:text-[#1C1917]">Xem chi tiết</a>
-                                <button type="button" onclick="TouchieApp.addToCart('<?php echo esc_js( $cprod['name'] ); ?>', <?php echo esc_js( $cprod['price'] ); ?>, '<?php echo esc_url( $cprod['image'] ); ?>')" class="bg-[#1C1917] hover:bg-[#C85A17] text-white text-[11px] uppercase tracking-wider px-4 py-2 transition-colors rounded-full">
-                                    + Mua Kèm
+                                <a href="<?php echo esc_url( home_url( '/san-pham/' . $cprod['id'] . '/' ) ); ?>" class="text-xs font-semibold text-[#6B5344] hover:text-[#1C1917]">Xem kỹ hơn</a>
+                                <button type="button" onclick="TouchieApp.addToCart('<?php echo esc_js( $cprod['name'] ); ?>', <?php echo esc_js( $cprod['price'] ); ?>, '<?php echo esc_url( $cprod['image'] ); ?>')" class="bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs font-semibold px-4 py-2 transition-colors rounded-full">
+                                    + Bỏ vào giỏ
                                 </button>
                             </div>
                         </div>
@@ -276,51 +276,51 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
 
             <!-- 1. BOUTIQUE SHOP HEADER BANNER -->
             <div class="mb-10 text-center max-w-3xl mx-auto">
-                <span class="text-[11px] uppercase tracking-[0.25em] text-[#C85A17] font-medium bg-[#F2ECE4] px-3.5 py-1 rounded-full border border-[#F2ECE4]">
-                    Artisanal Candles & Gifting Collection
+                <span class="text-xs tracking-wide text-[#C85A17] font-semibold bg-[#F2ECE4] px-3.5 py-1 rounded-full border border-[#F2ECE4]">
+                    🕯️ Tiệm nến thơm &amp; Quà tặng nhỏ xinh
                 </span>
                 <h1 class="font-luxury text-3xl sm:text-5xl text-[#1C1917] mt-3 mb-4">
                     <?php
                     if ( is_product_category() ) {
                         $cat_titles = array(
-                            'nen-hu-don'      => 'Nến Hũ Đơn 100gr Signature',
-                            'set-qua-tang'    => 'Set Quà Tặng Cao Cấp',
-                            'combo-tiet-kiem' => 'Combo 2 Hũ Tự Chọn Tiết Kiệm',
-                            'phu-kien-nen'    => 'Phụ Kiện Chăm Sóc Nến Nghệ Thuật',
+                            'nen-hu-don'      => 'Các Bé Nến Hũ Nhỏ (100gr)',
+                            'set-qua-tang'    => 'Hộp Quà 3 Hũ Thương Mến',
+                            'combo-tiet-kiem' => 'Combo Đôi Bạn Thân Tiết Kiệm',
+                            'phu-kien-nen'    => 'Góc Chăm Nến Xinh Xắn',
                         );
                         echo isset( $cat_titles[ $current_cat ] ) ? esc_html( $cat_titles[ $current_cat ] ) : single_term_title( '', false );
                     } else {
-                        esc_html_e( 'Cửa Hàng Nến Thơm Nghệ Thuật', 'touchie-theme' );
+                        esc_html_e( 'Tiệm Nến Thơm Thủ Công Touchie', 'touchie-theme' );
                     }
                     ?>
                 </h1>
-                <p class="text-sm md:text-base text-[#6B5344] font-light leading-relaxed">
-                    Được đổ tay thủ công từ 100% sáp cọ và sáp đậu nành thiên nhiên. Khói sạch an toàn, lưu hương êm ái cùng tinh dầu tự nhiên nhập khẩu dịu nhẹ.
+                <p class="text-sm md:text-base text-[#6B5344] font-normal leading-relaxed">
+                    Từng hũ nến được tụi mình đổ tay từ 100% sáp cọ và sáp đậu nành lành tính. Khói sạch dịu êm, hương thơm thoang thoảng vỗ về không gian sống của bạn.
                 </p>
             </div>
 
             <!-- 2. SITEMAP CATEGORY TABS (LỌC THEO DÒNG SẢN PHẨM) -->
             <div class="mb-6 border-b border-[#F2ECE4] pb-4">
-                <div class="flex items-center justify-center flex-wrap gap-2 sm:gap-3 text-xs uppercase tracking-wider font-medium">
+                <div class="flex items-center justify-center flex-wrap gap-2 sm:gap-3 text-xs tracking-wide font-semibold">
                     <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" 
                        class="px-4 py-2.5 rounded-full border transition-all duration-200 <?php echo empty( $current_cat ) ? 'bg-[#1C1917] text-white border-[#1C1917] shadow-sm' : 'bg-white text-[#6B5344] border-[#F2ECE4] hover:border-[#1C1917] hover:text-[#1C1917]'; ?>">
-                        Tất Cả Sản Phẩm (<?php echo count( $all_products ); ?>)
+                        ✨ Cả tiệm (<?php echo count( $all_products ); ?>)
                     </a>
                     <a href="<?php echo esc_url( home_url( '/danh-muc/nen-hu-don/' ) ); ?>" 
                        class="px-4 py-2.5 rounded-full border transition-all duration-200 <?php echo $current_cat === 'nen-hu-don' ? 'bg-[#1C1917] text-white border-[#1C1917] shadow-sm' : 'bg-white text-[#6B5344] border-[#F2ECE4] hover:border-[#1C1917] hover:text-[#1C1917]'; ?>">
-                        Nến Hũ Đơn 100gr (3)
+                        🕯️ Hũ Nến Lẻ 100gr (3)
                     </a>
                     <a href="<?php echo esc_url( home_url( '/danh-muc/set-qua-tang/' ) ); ?>" 
                        class="px-4 py-2.5 rounded-full border transition-all duration-200 <?php echo $current_cat === 'set-qua-tang' ? 'bg-[#1C1917] text-white border-[#1C1917] shadow-sm' : 'bg-white text-[#6B5344] border-[#F2ECE4] hover:border-[#1C1917] hover:text-[#1C1917]'; ?>">
-                        Set Quà Tặng (1)
+                        🎁 Hộp Quà Tặng (1)
                     </a>
                     <a href="<?php echo esc_url( home_url( '/danh-muc/combo-tiet-kiem/' ) ); ?>" 
                        class="px-4 py-2.5 rounded-full border transition-all duration-200 <?php echo $current_cat === 'combo-tiet-kiem' ? 'bg-[#1C1917] text-white border-[#1C1917] shadow-sm' : 'bg-white text-[#6B5344] border-[#F2ECE4] hover:border-[#1C1917] hover:text-[#1C1917]'; ?>">
-                        Combo Tiết Kiệm (1)
+                        💛 Combo Đôi Bạn (1)
                     </a>
                     <a href="<?php echo esc_url( home_url( '/danh-muc/phu-kien-nen/' ) ); ?>" 
                        class="px-4 py-2.5 rounded-full border transition-all duration-200 <?php echo $current_cat === 'phu-kien-nen' ? 'bg-[#1C1917] text-white border-[#1C1917] shadow-sm' : 'bg-white text-[#6B5344] border-[#F2ECE4] hover:border-[#1C1917] hover:text-[#1C1917]'; ?>">
-                        Phụ Kiện Nến (2)
+                        🔥 Đồ Chăm Nến (2)
                     </a>
                 </div>
             </div>
@@ -329,24 +329,24 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
             <div class="mb-8 bg-white border border-[#F2ECE4] p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 text-xs rounded-2xl">
                 <!-- Lọc theo nốt hương -->
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-[#6B5344] uppercase tracking-wider font-semibold mr-1">Lọc nốt hương:</span>
+                    <span class="text-[#6B5344] font-semibold mr-1">Chọn gu hương:</span>
                     <button type="button" onclick="TouchieApp.filterShop('scent', 'all', this)" class="shop-scent-btn active bg-[#1C1917] text-white px-3.5 py-1.5 rounded-full border border-[#1C1917] transition-colors">
                         Tất cả
                     </button>
                     <button type="button" onclick="TouchieApp.filterShop('scent', 'wood', this)" class="shop-scent-btn bg-[#FAF7F2] text-[#3D2B1F] hover:border-[#C85A17] px-3.5 py-1.5 rounded-full border border-[#F2ECE4] transition-colors">
-                        🍊 Hương Gỗ Ấm
+                        🍊 Cam Ấm &amp; Gỗ Thông
                     </button>
                     <button type="button" onclick="TouchieApp.filterShop('scent', 'gourmand', this)" class="shop-scent-btn bg-[#FAF7F2] text-[#3D2B1F] hover:border-[#C85A17] px-3.5 py-1.5 rounded-full border border-[#F2ECE4] transition-colors">
-                        🧁 Hương Ngọt Béo
+                        🧁 Bánh Bơ &amp; Vani Ngọt
                     </button>
                     <button type="button" onclick="TouchieApp.filterShop('scent', 'floral', this)" class="shop-scent-btn bg-[#FAF7F2] text-[#3D2B1F] hover:border-[#C85A17] px-3.5 py-1.5 rounded-full border border-[#F2ECE4] transition-colors">
-                        🪻 Hương Hoa Thanh Khiết
+                        🪻 Hoa Lan &amp; Đàn Hương
                     </button>
                 </div>
 
                 <!-- Lọc theo mức giá -->
                 <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-[#6B5344] uppercase tracking-wider font-semibold mr-1">Lọc theo giá:</span>
+                    <span class="text-[#6B5344] font-semibold mr-1">Mức giá:</span>
                     <button type="button" onclick="TouchieApp.filterShop('price', 'all', this)" class="shop-price-btn active bg-[#1C1917] text-white px-3.5 py-1.5 rounded-full border border-[#1C1917] transition-colors">
                         Mọi mức giá
                     </button>
@@ -374,7 +374,7 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
                         <div>
                             <!-- Hình ảnh & Nút Xem Nhanh (Quick View - Bo tròn 2xl & full) -->
                             <div class="relative bg-[#FAF7F2] aspect-square overflow-hidden flex items-center justify-center border border-[#F2ECE4]/60 rounded-2xl">
-                                <span class="absolute top-3 left-3 z-10 bg-[#1C1917] text-white text-[9px] uppercase tracking-widest px-3 py-1 font-medium rounded-full shadow-sm">
+                                <span class="absolute top-3 left-3 z-10 bg-[#1C1917] text-white text-[10px] tracking-wide px-3 py-1 font-medium rounded-full shadow-sm">
                                     <?php echo esc_html( $prod['badge'] ); ?>
                                 </span>
 
@@ -382,14 +382,14 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
                                     <img src="<?php echo esc_url( $prod['image'] ); ?>" alt="<?php echo esc_attr( $prod['name'] ); ?>" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
                                 </a>
 
-                                <button type="button" onclick="TouchieApp.openQuickView('<?php echo esc_attr( $key ); ?>')" class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm text-[#1C1917] text-[11px] uppercase tracking-wider font-medium py-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-[#F2ECE4] hover:bg-[#1C1917] hover:text-white rounded-full shadow-sm">
-                                    Xem Nhanh (Quick View)
+                                <button type="button" onclick="TouchieApp.openQuickView('<?php echo esc_attr( $key ); ?>')" class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm text-[#1C1917] text-xs font-semibold py-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-[#F2ECE4] hover:bg-[#1C1917] hover:text-white rounded-full shadow-sm">
+                                    ✨ Ngắm nhanh mùi hương
                                 </button>
                             </div>
 
                             <!-- Thông tin sản phẩm -->
                             <div class="mt-5 text-center">
-                                <span class="text-[10px] uppercase tracking-[0.22em] text-[#C85A17] font-medium">
+                                <span class="text-[11px] tracking-wide text-[#C85A17] font-semibold">
                                     <?php echo esc_html( $prod['cat_label'] ); ?>
                                 </span>
                                 <h2 class="font-luxury text-2xl text-[#1C1917] mt-1 font-medium">
@@ -397,17 +397,17 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
                                         <?php echo esc_html( $prod['short_name'] ); ?>
                                     </a>
                                 </h2>
-                                <p class="text-xs text-[#6B5344] mt-1.5 font-light line-clamp-2 min-h-[2.25rem] leading-relaxed">
+                                <p class="text-xs text-[#6B5344] mt-1.5 font-normal line-clamp-2 min-h-[2.25rem] leading-relaxed">
                                     <?php echo esc_html( $prod['desc'] ); ?>
                                 </p>
 
                                 <div class="mt-4 py-2 border border-[#F2ECE4]/70 bg-[#FAF7F2]/60 rounded-xl text-[11px] text-[#3D2B1F] flex items-center justify-center gap-1.5">
-                                    <span class="text-[#6B5344]">Điểm nhấn:</span>
-                                    <b class="font-medium text-[#1C1917]"><?php echo esc_html( $prod['tag'] ); ?></b>
+                                    <span class="text-[#6B5344]">Hương thơm:</span>
+                                    <b class="font-semibold text-[#1C1917]"><?php echo esc_html( $prod['tag'] ); ?></b>
                                 </div>
 
                                 <div class="mt-3.5 flex items-center justify-center gap-2">
-                                    <span class="font-medium text-lg text-[#1C1917]"><?php echo number_format( $prod['price'], 0, ',', '.' ); ?>₫</span>
+                                    <span class="font-semibold text-lg text-[#1C1917]"><?php echo number_format( $prod['price'], 0, ',', '.' ); ?>₫</span>
                                     <span class="text-xs text-[#6B5344] line-through"><?php echo number_format( $prod['regular_price'], 0, ',', '.' ); ?>₫</span>
                                 </div>
                             </div>
@@ -416,15 +416,15 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
                         <!-- Cụm nút: Chi tiết, Mua ngay & Shopee (Nút bo tròn full) -->
                         <div class="mt-5 space-y-2">
                             <div class="grid grid-cols-12 gap-2">
-                                <a href="<?php echo esc_url( home_url( '/san-pham/' . $prod['id'] . '/' ) ); ?>" class="col-span-4 border border-[#F2ECE4] hover:border-[#1C1917] text-[#1C1917] text-[11px] uppercase tracking-wider py-3 flex items-center justify-center transition-colors font-medium rounded-full">
-                                    Chi Tiết
+                                <a href="<?php echo esc_url( home_url( '/san-pham/' . $prod['id'] . '/' ) ); ?>" class="col-span-4 border border-[#F2ECE4] hover:border-[#1C1917] text-[#1C1917] text-[11px] py-3 flex items-center justify-center transition-colors font-semibold rounded-full">
+                                    Xem kỹ
                                 </a>
-                                <button type="button" onclick="TouchieApp.addToCart('<?php echo esc_js( $prod['name'] ); ?>', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>')" class="col-span-8 bg-[#1C1917] hover:bg-[#C85A17] text-white text-[11px] uppercase tracking-[0.15em] py-3 transition-colors font-medium rounded-full shadow-sm hover:shadow-md">
-                                    + Mua Ngay
+                                <button type="button" onclick="TouchieApp.addToCart('<?php echo esc_js( $prod['name'] ); ?>', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>')" class="col-span-8 bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs tracking-wide py-3 transition-colors font-semibold rounded-full shadow-sm hover:shadow-md">
+                                    🛒 Bỏ vào giỏ nhỏ
                                 </button>
                             </div>
                             <a href="<?php echo esc_url( $shopee_url ); ?>" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-full border border-[#C85A17]/30 bg-[#FAF7F2] hover:bg-[#C85A17] text-[#C85A17] hover:text-white text-[11px] font-semibold text-center block transition-colors">
-                                🛍️ Mua Trên Gian Hàng Shopee
+                                🛍️ Đặt trên Gian Hàng Shopee
                             </a>
                         </div>
                     </article>
@@ -433,25 +433,25 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
 
             <!-- Thông báo khi bộ lọc không khớp -->
             <div id="shop-empty-filter" class="hidden text-center py-12 bg-white border border-[#F2ECE4] mt-6 p-8 rounded-2xl">
-                <p class="text-sm text-[#6B5344]">Không có sản phẩm nào khớp với bộ lọc hiện tại.</p>
-                <button type="button" onclick="TouchieApp.resetShopFilters()" class="mt-4 bg-[#1C1917] text-white text-xs uppercase tracking-widest px-6 py-2.5 rounded-full hover:bg-[#C85A17] transition-colors">
-                    Xem Tất Cả Sản Phẩm
+                <p class="text-sm text-[#6B5344]">Chưa có món nào khớp với lựa chọn này rồi ~ Bạn xem lại tất cả các bé nến nhé!</p>
+                <button type="button" onclick="TouchieApp.resetShopFilters()" class="mt-4 bg-[#1C1917] text-white text-xs tracking-wide font-semibold px-6 py-2.5 rounded-full hover:bg-[#C85A17] transition-colors">
+                    ✨ Xem Tất Cả Hũ Nến
                 </button>
             </div>
 
             <!-- 5. CAM KẾT DỊCH VỤ BOUTIQUE (Bo tròn 2xl) -->
             <div class="mt-12 bg-white border border-[#F2ECE4] p-6 rounded-2xl shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-4 text-center text-xs text-[#3D2B1F]">
                 <div class="flex items-center justify-center gap-2">
-                    <span class="text-[#C85A17]">✦</span>
-                    <span><b>Freeship toàn quốc</b> từ 399.000₫</span>
+                    <span class="text-[#C85A17]">🚚</span>
+                    <span><b>Freeship toàn quốc</b> từ 324.000₫</span>
                 </div>
                 <div class="flex items-center justify-center gap-2 border-y sm:border-y-0 sm:border-x border-[#F2ECE4] py-2 sm:py-0">
-                    <span class="text-[#C85A17]">✦</span>
-                    <span><b>Đổi mới 100%</b> nếu nứt vỡ khi vận chuyển</span>
+                    <span class="text-[#C85A17]">💛</span>
+                    <span><b>Đổi mới 100%</b> nếu hũ nến nứt vỡ</span>
                 </div>
                 <div class="flex items-center justify-center gap-2">
-                    <span class="text-[#C85A17]">✦</span>
-                    <span><b>Tặng diêm dài vintage</b> & thiệp thảo mộc</span>
+                    <span class="text-[#C85A17]">💌</span>
+                    <span><b>Tặng lọ diêm gỗ</b> &amp; thiệp viết tay</span>
                 </div>
             </div>
 
