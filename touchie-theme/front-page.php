@@ -216,7 +216,7 @@ $scent_meters = array(
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-[#F2ECE4] pb-6 lux-reveal">
             <div>
                 <span class="text-xs tracking-wide text-[#C85A17] font-semibold">🕯️ Bộ sưu tập thương mến</span>
-                <h2 class="text-3xl md:text-5xl font-luxury font-normal text-[#1C1917] mt-1">3 Hũ Nến Nhỏ Ôm Ấp Tâm Hồn</h2>
+                <h2 class="text-3xl md:text-5xl font-luxury font-normal text-[#1C1917] mt-1">Danh Mục 3 Mùi Hương Chủ Đạo</h2>
             </div>
             <div class="flex flex-wrap items-center gap-4 mt-3 md:mt-0">
                 <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="text-xs tracking-wide text-[#1C1917] hover:text-[#C85A17] font-semibold">
