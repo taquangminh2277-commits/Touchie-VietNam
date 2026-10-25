@@ -283,14 +283,17 @@
             </div>
         </div>
 
-        <p class="text-[11px] text-[#6B5344] font-normal">Tụi mình sẽ gọi hoặc nhắn Zalo xác nhận đơn và gói nến thật xinh gửi tới bạn ngay nhé!</p>
+        <div class="bg-[#FFF8E5] p-3 rounded-2xl border border-[#FFE082] text-left text-[11px] text-[#5D4037] space-y-1">
+            <p class="font-semibold text-[#B76E00]">📸 Mẹo nhỏ cho bạn:</p>
+            <p>Sau khi chuyển khoản, bạn nhớ lưu lại ảnh giao dịch nhé. Tụi mình sẽ kiểm tra với ngân hàng ACB và đóng gói nến gửi tới bạn ngay khi tiền về ví!</p>
+        </div>
 
         <a id="popup-thankyou-link" href="<?php echo esc_url( home_url( '/hoan-tat-don-hang/' ) ); ?>" class="block text-xs text-[#C85A17] hover:underline font-semibold">
             Xem trang xác nhận đơn hàng chi tiết &rarr;
         </a>
 
         <button type="button" onclick="TouchieApp.closeQrPopup()" class="w-full bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs tracking-wide py-3.5 transition-colors font-semibold rounded-full">
-            💛 Xong Rồi Nè, Cảm Ơn Touchie!
+            💛 Tôi Đã Chuyển Khoản Xong
         </button>
     </div>
 </div>

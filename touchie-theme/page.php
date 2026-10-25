@@ -240,6 +240,9 @@ $products = touchie_get_default_products();
                                     <p>💳 Số tài khoản: <b class="text-[#C85A17] tracking-wider font-mono text-sm">27258741</b></p>
                                     <p>👤 Chủ tài khoản: <b>DOAN NGOC MINH CHAU</b></p>
                                 </div>
+                                <div class="bg-[#FFF8E5] p-3 rounded-xl border border-[#FFE082] text-[11px] text-[#5D4037] text-left">
+                                    📸 <b>Mẹo nhỏ:</b> Bạn nhớ chụp lại biên lai chuyển khoản nhé. Ngay khi ngân hàng ACB xác nhận tiền về tài khoản, Touchie sẽ đóng gói nến gửi tới bạn ngay!
+                                </div>
                             </div>
                         <?php endif; ?>
 

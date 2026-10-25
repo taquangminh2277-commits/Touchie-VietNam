@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'TOUCHIE_VERSION', '1.4.8' );
+define( 'TOUCHIE_VERSION', '1.4.9' );
 define( 'TOUCHIE_ADMIN_EMAIL', 'touchie.vn@gmail.com' );
 define( 'TOUCHIE_BANK_ID', 'ACB' );
 define( 'TOUCHIE_BANK_ACCOUNT', '27258741' );
@@ -686,7 +686,7 @@ function touchie_ajax_submit_order() {
         'items'    => $items,
         'method'   => $method === 'vietqr' ? 'Chuyển khoản VietQR' : 'Thanh toán khi nhận hàng (COD)',
         'total'    => $total,
-        'status'   => 'Đang đóng gói tại xưởng Hà Nội',
+        'status'   => $method === 'vietqr' ? 'Chờ ngân hàng ACB xác nhận chuyển khoản' : 'Đang đóng gói tại xưởng Hà Nội',
         'date'     => current_time( 'd/m/Y H:i' ),
     );
     // Keep most recent 200 orders (autoload = false to prevent memory bloat)
@@ -897,6 +897,19 @@ function touchie_send_order_email( $order ) {
     $admin_url = admin_url( 'admin.php?page=touchie-orders' );
     $note_html = ! empty( $note ) ? '<tr><td style="color: #6B5344; padding: 6px 0; vertical-align: top;">Lời nhắn / Thiệp:</td><td style="color: #C85A17; font-weight: 600;">' . esc_html( $note ) . '</td></tr>' : '';
 
+    $is_vietqr = ( strpos( strtolower( $method ), 'vietqr' ) !== false || strpos( strtolower( $method ), 'chuyển khoản' ) !== false );
+    $alert_html = '';
+    if ( $is_vietqr ) {
+        $alert_html = '
+      <div style="background: #FFF8E5; border: 1px solid #FFE082; border-left: 4px solid #FF9800; padding: 12px 16px; border-radius: 6px; margin-bottom: 20px;">
+        <p style="margin: 0; font-size: 13px; font-weight: bold; color: #B76E00;">⚠️ CẢNH BÁO AN TOÀN DÒNG TIỀN (VIETQR ACB):</p>
+        <p style="margin: 4px 0 0; font-size: 12px; color: #5D4037; line-height: 1.5;">
+          Khách chọn thanh toán bằng <strong>Quét mã VietQR</strong>.<br>
+          👉 <strong>Vui lòng mở App ACB ONE</strong> xác nhận tài khoản <strong>27258741</strong> đã thực nhận đủ <strong>' . number_format( $total, 0, ',', '.' ) . '₫</strong> với nội dung <strong>TOUCHIE ' . esc_html( $order_id ) . '</strong> trước khi duyệt gửi nến nhé!
+        </p>
+      </div>';
+    }
+
     $body = '<!DOCTYPE html>
 <html>
 <head><meta charset="utf-8"></head>
@@ -911,6 +924,7 @@ function touchie_send_order_email( $order ) {
         <p style="margin: 0; font-size: 16px; font-weight: bold; color: #C85A17;">Mã đơn: #' . esc_html( $order_id ) . ' &bull; ' . number_format( $total, 0, ',', '.' ) . '₫ (' . esc_html( $method ) . ')</p>
         <p style="margin: 4px 0 0; font-size: 12px; color: #6B5344;">Thời gian đặt: ' . esc_html( $date ) . '</p>
       </div>
+      ' . $alert_html . '
 
       <h3 style="font-size: 15px; margin: 0 0 10px; color: #1C1917; border-bottom: 1px solid #F2ECE4; padding-bottom: 6px;">👤 Thông tin khách hàng</h3>
       <table style="width: 100%; font-size: 13px; margin-bottom: 20px; border-collapse: collapse;">
@@ -1125,7 +1139,8 @@ function touchie_render_admin_orders_page() {
     }
 
     $standard_statuses = array(
-        'Chờ xác nhận',
+        'Chờ ngân hàng ACB xác nhận chuyển khoản',
+        'Chờ xác nhận giao COD',
         'Đang đóng gói tại xưởng Hà Nội',
         'Đang vận chuyển (Giao trong 24h)',
         'Đã giao thành công',
@@ -1254,10 +1269,38 @@ function touchie_render_admin_orders_page() {
                                     </div>
                                 </td>
                                 <td>
+                                    <?php if ( $stat === 'Chờ ngân hàng ACB xác nhận chuyển khoản' ) : ?>
+                                        <div style="margin-bottom: 6px;">
+                                            <span style="display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: #FFF8E5; color: #B76E00; border: 1px solid #FFE082;">
+                                                🟡 Chờ tiền về ACB
+                                            </span>
+                                        </div>
+                                        <form method="post" style="margin-bottom: 6px;">
+                                            <?php wp_nonce_field( 'touchie_update_status', 'touchie_update_status_nonce' ); ?>
+                                            <input type="hidden" name="order_id" value="<?php echo esc_attr( $oid ); ?>">
+                                            <input type="hidden" name="order_status" value="Đang đóng gói tại xưởng Hà Nội">
+                                            <button type="submit" class="button button-primary button-small" style="background: #008a20; border-color: #008a20; font-weight: 600; font-size: 11px;" title="Xác nhận app ACB ONE đã báo tiền về ví">
+                                                ✅ Duyệt Đã Nhận Tiền
+                                            </button>
+                                        </form>
+                                    <?php elseif ( $stat === 'Đang đóng gói tại xưởng Hà Nội' ) : ?>
+                                        <div style="margin-bottom: 4px;">
+                                            <span style="display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: #EDF7ED; color: #1E4620; border: 1px solid #C8E6C9;">
+                                                🟢 Đang đóng gói
+                                            </span>
+                                        </div>
+                                    <?php elseif ( $stat === 'Đang vận chuyển (Giao trong 24h)' ) : ?>
+                                        <div style="margin-bottom: 4px;">
+                                            <span style="display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; background: #E7F3FE; color: #185ABC; border: 1px solid #BBDEFB;">
+                                                🚚 Đang giao hàng
+                                            </span>
+                                        </div>
+                                    <?php endif; ?>
+
                                     <form method="post" style="display: flex; gap: 4px; align-items: center;">
                                         <?php wp_nonce_field( 'touchie_update_status', 'touchie_update_status_nonce' ); ?>
                                         <input type="hidden" name="order_id" value="<?php echo esc_attr( $oid ); ?>">
-                                        <select name="order_status" style="font-size: 12px; height: 30px; max-width: 165px;">
+                                        <select name="order_status" style="font-size: 11px; height: 28px; max-width: 165px;">
                                             <?php foreach ( $standard_statuses as $st_opt ) : ?>
                                                 <option value="<?php echo esc_attr( $st_opt ); ?>" <?php selected( $stat, $st_opt ); ?>>
                                                     <?php echo esc_html( $st_opt ); ?>
@@ -1267,7 +1310,7 @@ function touchie_render_admin_orders_page() {
                                                 <option value="<?php echo esc_attr( $stat ); ?>" selected><?php echo esc_html( $stat ); ?></option>
                                             <?php endif; ?>
                                         </select>
-                                        <button type="submit" class="button button-small" title="Lưu trạng thái">Lưu</button>
+                                        <button type="submit" class="button button-small" style="font-size: 11px; padding: 0 8px; height: 28px;" title="Lưu trạng thái">Lưu</button>
                                     </form>
                                 </td>
                                 <td style="text-align: center;">
