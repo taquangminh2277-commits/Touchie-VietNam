@@ -211,8 +211,7 @@ $scent_meters = array(
         <div id="collections"></div>
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-[#F2ECE4] pb-6 lux-reveal">
             <div>
-                <span class="text-[11px] uppercase tracking-[0.3em] text-[#6B5344] font-medium">Boutique Collection</span>
-                <h2 class="text-3xl md:text-5xl font-luxury font-normal text-[#1C1917] mt-1">BỘ SƯU TẬP MINI 100GR</h2>
+                <h2 class="text-3xl md:text-5xl font-luxury font-normal text-[#1C1917]">BỘ SƯU TẬP MINI 100GR</h2>
             </div>
             <div class="flex flex-wrap items-center gap-4 mt-3 md:mt-0">
                 <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="text-xs uppercase tracking-widest text-[#1C1917] hover:text-[#C85A17] font-semibold">
