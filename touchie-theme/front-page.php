@@ -169,7 +169,7 @@ $scent_meters = array(
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 
-                <!-- Trụ Cột 1: 100% Sáp Thực Vật -->
+                <!-- Trụ Cột 1: 100% SÁP THỰC VẬT -->
                 <div class="lux-reveal lux-stagger-1 lux-card-glow bg-[#FAF7F2]/60 p-7 sm:p-8 border border-[#F2ECE4] flex flex-col justify-between h-full rounded-2xl shadow-sm hover:shadow-md transition-shadow">
                     <div>
                         <div class="w-12 h-12 rounded-full bg-[#F2ECE4] flex items-center justify-center text-[#C85A17] mb-5">
@@ -180,7 +180,7 @@ $scent_meters = array(
                     </div>
                 </div>
 
-                <!-- Trụ Cột 2: 15 Giờ Thắp Sáng Êm -->
+                <!-- Trụ Cột 2: 15 GIỜ THẮP SÁNG LIÊN TỤC -->
                 <div class="lux-reveal lux-stagger-2 lux-card-glow bg-[#FAF7F2]/60 p-7 sm:p-8 border border-[#F2ECE4] flex flex-col justify-between h-full rounded-2xl shadow-sm hover:shadow-md transition-shadow">
                     <div>
                         <div class="w-12 h-12 rounded-full bg-[#F2ECE4] flex items-center justify-center text-[#C85A17] mb-5">
@@ -191,7 +191,7 @@ $scent_meters = array(
                     </div>
                 </div>
 
-                <!-- Trụ Cột 3: Đổ Tay Tại Việt Nam -->
+                <!-- Trụ Cột 3: ĐỔ TAY TẠI VIỆT NAM -->
                 <div class="lux-reveal lux-stagger-3 lux-card-glow bg-[#FAF7F2]/60 p-7 sm:p-8 border border-[#F2ECE4] flex flex-col justify-between h-full rounded-2xl shadow-sm hover:shadow-md transition-shadow">
                     <div>
                         <div class="w-12 h-12 rounded-full bg-[#F2ECE4] flex items-center justify-center text-[#C85A17] mb-5">
