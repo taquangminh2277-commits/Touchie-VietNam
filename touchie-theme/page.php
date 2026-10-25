@@ -2,7 +2,6 @@
 /**
  * Touchie Vietnam Boutique Page Template
  * Includes specialized interactive templates for Sitemap pages:
- * - /quay-chon-huong/ (Interactive Mood Matcher)
  * - /tra-cuu-don-hang/ (Real-time Order Tracking)
  * - /hoan-tat-don-hang/ (Order Received & Express VietQR)
  * - /qua-tang-doanh-nghiep/ (B2B Corporate Gifting + Quote Form)
@@ -24,6 +23,10 @@ $products = touchie_get_default_products();
         while ( have_posts() ) :
             the_post();
             $page_slug = get_post_field( 'post_name', get_the_ID() );
+            if ( $page_slug === 'quay-chon-huong' ) {
+                wp_safe_redirect( home_url( '/cua-hang/' ), 301 );
+                exit;
+            }
             ?>
             <article id="post-<?php the_ID(); ?>" <?php post_class( 'bg-white border border-[#F2ECE4] p-6 sm:p-12 shadow-sm rounded-3xl' ); ?>>
                 <header class="entry-header mb-8 pb-6 border-b border-[#F2ECE4] text-center">
@@ -32,103 +35,8 @@ $products = touchie_get_default_products();
                         <?php the_title(); ?>
                     </h1>
                 </header>
-
-                <!-- 1. TRANG QUẦY CHỌN HƯƠNG TƯƠNG TÁC (/quay-chon-huong/) -->
-                <?php if ( $page_slug === 'quay-chon-huong' ) : ?>
-                    <div class="space-y-10">
-                        <p class="text-center text-sm text-[#6B5344] font-normal max-w-2xl mx-auto leading-relaxed">
-                            Mỗi hũ nến nhỏ của tụi mình được tạo nên để ôm ấp cảm xúc của bạn. Chạm nhẹ vào điều bạn đang mong mỏi lúc này để Touchie chọn giúp bạn mùi hương hợp gu nhất tối nay nhé:
-                        </p>
-
-                        <!-- 3 Lựa chọn tâm trạng 1 chạm -->
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-                            <div onclick="TouchieApp.selectMood('warm-orange')" id="mood-card-1" class="mood-card cursor-pointer bg-[#FAF7F2] p-6 border-2 border-[#F2ECE4] hover:border-[#C85A17] transition-all shadow-sm flex flex-col justify-between h-full rounded-2xl">
-                                <div>
-                                    <div class="text-3xl mb-3">🍊</div>
-                                    <h3 class="font-luxury text-xl text-[#1C1917] font-medium">Hôm nay hơi đuối sức...</h3>
-                                    <p class="text-xs text-[#6B5344] mt-1.5 font-normal leading-relaxed">Cần chút năng lượng cam ấm áp, tươi vui để xua tan hết mệt mỏi sau một ngày dài chăm chỉ!</p>
-                                </div>
-                                <div class="mt-5 pt-3 border-t border-[#F2ECE4] flex items-center justify-between text-xs">
-                                    <span class="text-[#C85A17] font-semibold">Gợi ý bé: Warm Orange</span>
-                                    <span class="text-[#1C1917]">&rarr;</span>
-                                </div>
-                            </div>
-
-                            <div onclick="TouchieApp.selectMood('creamy-butter')" id="mood-card-2" class="mood-card cursor-pointer bg-[#FAF7F2] p-6 border-2 border-[#F2ECE4] hover:border-[#D9822B] transition-all shadow-sm flex flex-col justify-between h-full rounded-2xl">
-                                <div>
-                                    <div class="text-3xl mb-3">🧁</div>
-                                    <h3 class="font-luxury text-xl text-[#1C1917] font-medium">Muốn được vỗ về ngọt ngào...</h3>
-                                    <p class="text-xs text-[#6B5344] mt-1.5 font-normal leading-relaxed">Thèm cảm giác cuộn tròn trong chăn ấm, hít hà hương bánh bơ vani thơm lừng và ngủ thật sâu.</p>
-                                </div>
-                                <div class="mt-5 pt-3 border-t border-[#F2ECE4] flex items-center justify-between text-xs">
-                                    <span class="text-[#D9822B] font-semibold">Gợi ý bé: Creamy Butter</span>
-                                    <span class="text-[#1C1917]">&rarr;</span>
-                                </div>
-                            </div>
-
-                            <div onclick="TouchieApp.selectMood('orchid-veil')" id="mood-card-3" class="mood-card cursor-pointer bg-[#FAF7F2] p-6 border-2 border-[#F2ECE4] hover:border-[#8E7C93] transition-all shadow-sm flex flex-col justify-between h-full rounded-2xl">
-                                <div>
-                                    <div class="text-3xl mb-3">🪻</div>
-                                    <h3 class="font-luxury text-xl text-[#1C1917] font-medium">Chỉ muốn một góc thật yên tĩnh...</h3>
-                                    <p class="text-xs text-[#6B5344] mt-1.5 font-normal leading-relaxed">Cần bầu không khí trong trẻo mùi hoa lan và gỗ đàn hương để thở phào nhẹ nhõm, đọc sách hay tập trung.</p>
-                                </div>
-                                <div class="mt-5 pt-3 border-t border-[#F2ECE4] flex items-center justify-between text-xs">
-                                    <span class="text-[#8E7C93] font-semibold">Gợi ý bé: Orchid Veil</span>
-                                    <span class="text-[#1C1917]">&rarr;</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Khối hiển thị kết quả tư vấn -->
-                        <div id="mood-result-box" class="bg-[#FAF7F2] p-6 sm:p-8 border-2 border-[#C85A17] shadow-md max-w-2xl mx-auto text-left rounded-2xl">
-                            <div class="flex items-center gap-5">
-                                <div class="text-4xl sm:text-5xl" id="mood-res-icon">🍊</div>
-                                <div class="flex-1">
-                                    <p class="text-xs text-[#C85A17] font-semibold">💌 Hũ nến Touchie chọn riêng cho bạn tối nay:</p>
-                                    <h4 class="font-luxury text-2xl text-[#1C1917] font-medium mt-0.5" id="mood-res-title">Nến Thơm Warm Orange (100gr)</h4>
-                                    <p class="text-xs text-[#6B5344] mt-1 leading-relaxed" id="mood-res-desc">Thơm mùi cam chín mọng vừa bóc vỏ, quyện nốt quế thanh và hổ phách ấm sực giúp vỗ về cảm xúc.</p>
-                                </div>
-                            </div>
-                            <div class="mt-6 pt-5 border-t border-[#F2ECE4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                                <div>
-                                    <span class="font-luxury text-3xl font-bold text-[#1C1917]" id="mood-res-price">120.000₫</span>
-                                    <span class="text-xs text-[#6B5344] ml-2">Hũ thủy tinh hổ phách • Thắp ấm 15 giờ</span>
-                                </div>
-                                <button id="mood-res-btn" type="button" onclick="TouchieApp.addSelectedMoodToCart()" class="bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs tracking-wide px-8 py-3.5 transition-colors font-semibold rounded-full">
-                                    🛒 Bỏ vào giỏ nhỏ ngay
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Bảng so sánh nhanh 3 mùi hương -->
-                        <div class="pt-6 border-t border-[#F2ECE4]">
-                            <h2 class="font-luxury text-2xl text-[#1C1917] text-center mb-6">🌸 Ngắm Nhanh 3 Tầng Hương Của Tụi Mình</h2>
-                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                                <?php foreach ( $products as $key => $prod ) : ?>
-                                    <div class="border border-[#F2ECE4] p-5 bg-[#FAF7F2]/50 flex flex-col justify-between rounded-2xl">
-                                        <div class="space-y-2 text-xs">
-                                            <span class="text-[11px] tracking-wide text-[#C85A17] font-semibold"><?php echo esc_html( $prod['category'] ); ?></span>
-                                            <h3 class="font-luxury text-2xl text-[#1C1917] font-medium">
-                                                <a href="<?php echo esc_url( home_url( '/san-pham/' . $key . '/' ) ); ?>" class="hover:text-[#C85A17]"><?php echo esc_html( $prod['short_name'] ); ?></a>
-                                            </h3>
-                                            <p class="text-[#6B5344] font-normal"><b>✨ Chào đón:</b> <?php echo esc_html( $prod['top_note'] ); ?></p>
-                                            <p class="text-[#6B5344] font-normal"><b>💛 Ôm ấp:</b> <?php echo esc_html( $prod['heart_note'] ); ?></p>
-                                            <p class="text-[#6B5344] font-normal"><b>🌙 Vương vấn:</b> <?php echo esc_html( $prod['base_note'] ); ?></p>
-                                        </div>
-                                        <div class="mt-4 pt-3 border-t border-[#F2ECE4] flex items-center justify-between">
-                                            <a href="<?php echo esc_url( home_url( '/san-pham/' . $key . '/' ) ); ?>" class="text-xs font-semibold text-[#6B5344] hover:text-[#1C1917]">Xem kỹ &rarr;</a>
-                                            <button type="button" onclick="TouchieApp.addToCart('<?php echo esc_js( $prod['name'] ); ?>', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>')" class="bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs font-semibold px-4 py-2 transition-colors rounded-full">
-                                                + Bỏ vào giỏ
-                                            </button>
-                                        </div>
-                                    </div>
-                                <?php endforeach; ?>
-                            </div>
-                        </div>
-                    </div>
-
-                <!-- 2. TRANG TRA CỨU ĐƠN HÀNG (/tra-cuu-don-hang/) -->
-                <?php elseif ( $page_slug === 'tra-cuu-don-hang' ) : ?>
+                <!-- 1. TRANG TRA CỨU ĐƠN HÀNG (/tra-cuu-don-hang/) -->
+                <?php if ( $page_slug === 'tra-cuu-don-hang' ) : ?>
                     <div class="max-w-2xl mx-auto space-y-8">
                         <p class="text-center text-sm text-[#6B5344] font-normal leading-relaxed">
                             Bạn nhập <b>Mã đơn nhỏ</b> (ví dụ: <code class="bg-[#FAF7F2] px-1.5 py-0.5 border border-[#F2ECE4] text-[#C85A17] rounded">TC2026</code>) hoặc <b>Số điện thoại nhận nến</b> của bạn để xem các bé nến đang đi tới đâu rồi nhé:

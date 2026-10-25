@@ -136,7 +136,7 @@
                 </button>
 
                 <!-- Kính Lúp: Tìm Hương Theo Tâm Trạng -->
-                <button type="button" onclick="TouchieApp.scrollToScentMatcher()" class="p-2 text-[#6B5344] hover:text-[#C85A17] hover:bg-[#F2ECE4]/60 rounded-full transition-colors flex items-center justify-center" title="Tìm kiếm &amp; Khám phá hương thơm" aria-label="<?php esc_attr_e( 'Tìm hương theo tâm trạng', 'touchie-theme' ); ?>">
+                <button type="button" onclick="TouchieApp.scrollToScentMatcher()" class="p-2 text-[#6B5344] hover:text-[#C85A17] hover:bg-[#F2ECE4]/60 rounded-full transition-colors flex items-center justify-center" title="Khám phá bộ sưu tập nến" aria-label="<?php esc_attr_e( 'Xem bộ sưu tập', 'touchie-theme' ); ?>">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                     </svg>
@@ -184,7 +184,7 @@
                 <button type="button" onclick="TouchieApp.toggleCandlelightMode()" class="candlelight-toggle-btn px-2 py-1 rounded-full border border-[#F2ECE4] bg-white text-[10px] font-medium text-[#3D2B1F] flex items-center gap-1" title="Bật/Tắt chế độ Thắp Nến">
                     <span class="touchie-flame-badge">🕯️</span>
                 </button>
-                <button type="button" onclick="TouchieApp.scrollToScentMatcher()" class="p-2 text-[#3D2B1F] hover:text-[#C85A17] transition-colors flex items-center justify-center" title="Tìm hương theo tâm trạng" aria-label="<?php esc_attr_e( 'Tìm hương theo tâm trạng', 'touchie-theme' ); ?>">
+                <button type="button" onclick="TouchieApp.scrollToScentMatcher()" class="p-2 text-[#3D2B1F] hover:text-[#C85A17] transition-colors flex items-center justify-center" title="Khám phá bộ sưu tập nến" aria-label="<?php esc_attr_e( 'Xem bộ sưu tập', 'touchie-theme' ); ?>">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                     </svg>

@@ -593,11 +593,11 @@
     }
 
     function scrollToScentMatcher() {
-        const target = document.getElementById('scent-matcher');
+        const target = document.getElementById('products');
         if (target) {
             target.scrollIntoView({ behavior: 'smooth' });
         } else {
-            window.location.href = baseSiteUrl + 'quay-chon-huong/';
+            window.location.href = baseSiteUrl + 'cua-hang/';
         }
     }
 

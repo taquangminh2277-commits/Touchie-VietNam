@@ -65,8 +65,8 @@ get_header();
                         <p class="text-xs text-[#6B5344] font-light">100% sáp cọ & đậu nành thực vật, tinh dầu thực vật dịu nhẹ an toàn sức khỏe.</p>
                     </div>
                     <div class="flex flex-wrap justify-center gap-3 shrink-0">
-                        <a href="<?php echo esc_url( home_url( '/quay-chon-huong/' ) ); ?>" class="border border-[#1C1917] text-[#1C1917] hover:bg-[#1C1917] hover:text-white text-xs uppercase tracking-wider px-5 py-3 transition-colors font-medium">
-                            Chọn Hương Theo Tâm Trạng
+                        <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="border border-[#1C1917] text-[#1C1917] hover:bg-[#1C1917] hover:text-white text-xs uppercase tracking-wider px-5 py-3 transition-colors font-medium">
+                            Khám Phá Các Mùi Hương
                         </a>
                         <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="bg-[#C85A17] hover:bg-[#AF4B0E] text-white text-xs uppercase tracking-wider px-5 py-3 transition-colors font-medium">
                             Khám Phá Cửa Hàng &rarr;
