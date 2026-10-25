@@ -241,7 +241,257 @@ $products = touchie_get_default_products();
                         </div>
                     </div>
 
-                <!-- 4. CÁC TRANG NỘI DUNG TIÊU CHUẨN + FORM B2B / LIÊN HỆ -->
+                <!-- 4. TRANG VỀ CHÚNG TÔI — CÂU CHUYỆN THƯƠNG HIỆU 6 CHƯƠNG (/ve-touchie/ & /cau-chuyen-thuong-hieu/) -->
+                <?php elseif ( in_array( $page_slug, array( 've-touchie', 'cau-chuyen-thuong-hieu', 've-chung-toi' ), true ) ) : ?>
+                    <?php
+                    $about_social = function_exists( 'touchie_get_social_links' ) ? touchie_get_social_links() : array();
+                    $shopee_link  = ! empty( $about_social['shopee'] ) ? $about_social['shopee'] : 'https://shopee.vn/touchie.vn?categoryId=100636&entryPoint=ShopByPDP&itemId=52318657722&is_from_login=true';
+                    $fb_link      = ! empty( $about_social['facebook'] ) ? $about_social['facebook'] : 'https://www.facebook.com/touchievietnam';
+                    ?>
+                    <div class="space-y-16 text-[#3D2B1F]">
+
+                        <!-- CHƯƠNG 1: TUYÊN NGÔN THƯƠNG HIỆU & EDITORIAL HERO -->
+                        <section class="relative bg-[#FAF7F2] border border-[#F2ECE4] p-6 sm:p-10 rounded-3xl overflow-hidden">
+                            <div class="touchie-ambient-aura absolute -top-16 right-10 w-72 h-72 rounded-full"></div>
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                                <div class="lg:col-span-7 space-y-4">
+                                    <span class="inline-flex items-center gap-2 px-3 py-1 bg-white rounded-full border border-[#F2ECE4] text-[10px] uppercase tracking-[0.22em] text-[#C85A17] font-semibold">
+                                        ✦ Chương 01 • Triết Lý "Touch of Warmth"
+                                    </span>
+                                    <h2 class="font-luxury text-3xl sm:text-4xl text-[#1C1917] leading-tight">
+                                        Giữa phố thị vội vã, một ngọn lửa nhỏ đủ làm dịu cả ngày dài.
+                                    </h2>
+                                    <p class="text-xs sm:text-sm text-[#6B5344] font-light leading-relaxed">
+                                        <b>Touchie Vietnam</b> khởi nguồn từ một xưởng thủ công nhỏ tại Minh Khai, Hai Bà Trưng, Hà Nội với niềm tin giản dị: hương thơm không cần phải xa xỉ mới có thể thuần khiết. Mỗi hũ nến Touchie được tạo ra như một "cái chạm ấm áp" — giúp bạn khép lại những ồn ào ngoài cánh cửa để trở về với sự tĩnh tại của riêng mình.
+                                    </p>
+                                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-center">
+                                        <div class="bg-white p-3 rounded-2xl border border-[#F2ECE4]">
+                                            <span class="font-luxury text-2xl font-bold text-[#C85A17]">100%</span>
+                                            <p class="text-[10px] text-[#1C1917] font-medium mt-0.5">Sáp Thực Vật</p>
+                                        </div>
+                                        <div class="bg-white p-3 rounded-2xl border border-[#F2ECE4]">
+                                            <span class="font-luxury text-2xl font-bold text-[#C85A17]">15 Giờ</span>
+                                            <p class="text-[10px] text-[#1C1917] font-medium mt-0.5">Thắp Sáng Êm</p>
+                                        </div>
+                                        <div class="bg-white p-3 rounded-2xl border border-[#F2ECE4]">
+                                            <span class="font-luxury text-2xl font-bold text-[#C85A17]">0%</span>
+                                            <p class="text-[10px] text-[#1C1917] font-medium mt-0.5">Paraffin &amp; Chì</p>
+                                        </div>
+                                        <div class="bg-white p-3 rounded-2xl border border-[#F2ECE4]">
+                                            <span class="font-luxury text-2xl font-bold text-[#C85A17]">Thủ Công</span>
+                                            <p class="text-[10px] text-[#1C1917] font-medium mt-0.5">Đổ Tay Hà Nội</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="lg:col-span-5">
+                                    <div class="bg-white p-4 rounded-2xl border border-[#F2ECE4] shadow-md text-center">
+                                        <div class="aspect-square rounded-xl overflow-hidden bg-[#FAF7F2]">
+                                            <img src="<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>" alt="Touchie Artisanal Candle" class="w-full h-full object-cover">
+                                        </div>
+                                        <p class="font-luxury italic text-base text-[#1C1917] mt-3">“Nến thơm và quà tặng ấm áp từ thiên nhiên”</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- CHƯƠNG 2: NGHỆ THUẬT CHẾ TÁC MẺ NHỎ (4 CÔNG ĐOẠN ĐỔ TAY THỦ CÔNG) -->
+                        <section id="craftsmanship" class="scroll-mt-24 space-y-6">
+                            <div class="text-center max-w-2xl mx-auto">
+                                <span class="text-[10px] uppercase tracking-[0.25em] text-[#C85A17] font-semibold">✦ Chương 02 • Small-Batch Craftsmanship</span>
+                                <h2 class="font-luxury text-2xl sm:text-4xl text-[#1C1917] mt-1">4 Công Đoạn Chế Tác Thủ Công</h2>
+                                <p class="text-xs sm:text-sm text-[#6B5344] font-light mt-1.5">
+                                    Chúng tôi không sản xuất đại trà công nghiệp. Từng mẻ nến nhỏ được đổ tay và kiểm định khắt khe qua 4 bước:
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 text-xs">
+                                <div class="bg-[#FAF7F2] p-6 border border-[#F2ECE4] rounded-2xl space-y-2">
+                                    <span class="font-luxury text-3xl text-[#C85A17] font-semibold">01</span>
+                                    <h3 class="font-luxury text-xl text-[#1C1917] font-medium">Phối Sáp Thực Vật</h3>
+                                    <p class="text-[#6B5344] font-light leading-relaxed">
+                                        Kết hợp sáp cọ và sáp đậu nành tự nhiên giúp bề mặt nến đông đặc mịn màng, cháy lâu và tan phẳng đều tới thành cốc.
+                                    </p>
+                                </div>
+                                <div class="bg-[#FAF7F2] p-6 border border-[#F2ECE4] rounded-2xl space-y-2">
+                                    <span class="font-luxury text-3xl text-[#C85A17] font-semibold">02</span>
+                                    <h3 class="font-luxury text-xl text-[#1C1917] font-medium">Pha Tinh Dầu 68°C</h3>
+                                    <p class="text-[#6B5344] font-light leading-relaxed">
+                                        Tinh dầu nhập khẩu được hòa quyện ở đúng ngưỡng nhiệt vàng 65°C – 70°C để bảo toàn trọn vẹn 3 tầng hương đầu, giữa và cuối.
+                                    </p>
+                                </div>
+                                <div class="bg-[#FAF7F2] p-6 border border-[#F2ECE4] rounded-2xl space-y-2">
+                                    <span class="font-luxury text-3xl text-[#C85A17] font-semibold">03</span>
+                                    <h3 class="font-luxury text-xl text-[#1C1917] font-medium">Bấc Cotton Thuần Khiết</h3>
+                                    <p class="text-[#6B5344] font-light leading-relaxed">
+                                        100% bấc sợi bông tự nhiên không lõi chì được căn chỉnh chính tâm bằng tay, đảm bảo ngọn lửa cháy êm và không tỏa khói đen.
+                                    </p>
+                                </div>
+                                <div class="bg-[#FAF7F2] p-6 border border-[#F2ECE4] rounded-2xl space-y-2">
+                                    <span class="font-luxury text-3xl text-[#C85A17] font-semibold">04</span>
+                                    <h3 class="font-luxury text-xl text-[#1C1917] font-medium">Ủ Hương Hũ Hổ Phách</h3>
+                                    <p class="text-[#6B5344] font-light leading-relaxed">
+                                        Nến sau khi rót được ủ tĩnh trong hũ thủy tinh nâu hổ phách dày dặn giúp chống tia UV và khóa chặt hương thơm bền bỉ.
+                                    </p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- CHƯƠNG 3: BẢNG ĐỐI CHIẾU MINH BẠCH (SÁP THỰC VẬT VS PARAFFIN) -->
+                        <section id="clean-promise" class="scroll-mt-24 space-y-6">
+                            <div class="text-center max-w-2xl mx-auto">
+                                <span class="text-[10px] uppercase tracking-[0.25em] text-[#C85A17] font-semibold">✦ Chương 03 • Clean Botanical Standard</span>
+                                <h2 class="font-luxury text-2xl sm:text-4xl text-[#1C1917] mt-1">Vì Sao Touchie Nói Không Với Sáp Paraffin?</h2>
+                                <p class="text-xs sm:text-sm text-[#6B5344] font-light mt-1.5">
+                                    Sự khác biệt rõ rệt giữa một hũ nến thực vật thủ công lành tính và nến công nghiệp giá rẻ trên thị trường:
+                                </p>
+                            </div>
+
+                            <div class="overflow-x-auto border border-[#F2ECE4] rounded-2xl">
+                                <table class="w-full text-left border-collapse text-xs">
+                                    <thead>
+                                        <tr class="bg-[#1C1917] text-white">
+                                            <th class="p-4 font-semibold uppercase tracking-wider">Tiêu Chí Đối Chiếu</th>
+                                            <th class="p-4 font-semibold uppercase tracking-wider text-[#D9822B]">🌿 Nến Thực Vật Touchie Vietnam</th>
+                                            <th class="p-4 font-semibold uppercase tracking-wider text-white/60">⚠️ Nến Sáp Paraffin Công Nghiệp</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-[#F2ECE4]">
+                                        <tr class="bg-white">
+                                            <td class="p-4 font-semibold text-[#1C1917]">Nguồn gốc sáp</td>
+                                            <td class="p-4 text-[#1C1917] font-medium bg-[#FAF7F2]/60">✓ 100% Sáp cọ &amp; Sáp đậu nành thực vật tự nhiên</td>
+                                            <td class="p-4 text-[#6B5344]">✕ Phụ phẩm từ quá trình lọc dầu mỏ</td>
+                                        </tr>
+                                        <tr class="bg-white">
+                                            <td class="p-4 font-semibold text-[#1C1917]">Độ an toàn hô hấp</td>
+                                            <td class="p-4 text-[#1C1917] font-medium bg-[#FAF7F2]/60">✓ Khói sạch, êm dịu, an toàn trong phòng ngủ &amp; máy lạnh</td>
+                                            <td class="p-4 text-[#6B5344]">✕ Dễ sinh muội than đen bám tường và gây cay mắt</td>
+                                        </tr>
+                                        <tr class="bg-white">
+                                            <td class="p-4 font-semibold text-[#1C1917]">Cảm nhận mùi hương</td>
+                                            <td class="p-4 text-[#1C1917] font-medium bg-[#FAF7F2]/60">✓ Tỏa hương 3 tầng tinh tế, thư giãn sâu không đau đầu</td>
+                                            <td class="p-4 text-[#6B5344]">✕ Mùi hương liệu tổng hợp nồng gắt khi đốt lâu</td>
+                                        </tr>
+                                        <tr class="bg-white">
+                                            <td class="p-4 font-semibold text-[#1C1917]">Thời gian thắp sáng</td>
+                                            <td class="p-4 text-[#1C1917] font-medium bg-[#FAF7F2]/60">✓ Nhiệt độ nóng chảy thấp, cháy bền bỉ ~15 giờ / hũ 100gr</td>
+                                            <td class="p-4 text-[#6B5344]">✕ Cháy hao nhanh, dễ bị lõm sâu quanh tim nến</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </section>
+
+                        <!-- CHƯƠNG 4: BA TÂM HỒN MÙI HƯƠNG (GẮN LINK TRỰC TIẾP TỚI SẢN PHẨM ĐANG BÁN) -->
+                        <section id="olfactory-souls" class="scroll-mt-24 space-y-6">
+                            <div class="text-center max-w-2xl mx-auto">
+                                <span class="text-[10px] uppercase tracking-[0.25em] text-[#C85A17] font-semibold">✦ Chương 04 • The Signature Trio</span>
+                                <h2 class="font-luxury text-2xl sm:text-4xl text-[#1C1917] mt-1">Ba Tâm Hồn Mùi Hương Chủ Đạo</h2>
+                                <p class="text-xs sm:text-sm text-[#6B5344] font-light mt-1.5">
+                                    Mỗi mùi hương là một bức tranh ký ức được đóng gói trong chiếc hũ hổ phách 100gr. Bấm vào mùi hương bạn yêu thích để đặt mua ngay:
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <?php foreach ( $products as $key => $prod ) : ?>
+                                    <div class="bg-[#FAF7F2] border border-[#F2ECE4] p-5 rounded-2xl flex flex-col justify-between hover:border-[#C85A17] transition-all">
+                                        <div>
+                                            <a href="<?php echo esc_url( home_url( '/san-pham/' . $key . '/' ) ); ?>" class="block aspect-square rounded-xl overflow-hidden bg-white border border-[#F2ECE4] mb-4">
+                                                <img src="<?php echo esc_url( $prod['image'] ); ?>" alt="<?php echo esc_attr( $prod['name'] ); ?>" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                                            </a>
+                                            <span class="text-[10px] uppercase tracking-widest text-[#C85A17] font-semibold"><?php echo esc_html( $prod['category'] ); ?></span>
+                                            <h3 class="font-luxury text-2xl text-[#1C1917] font-medium mt-0.5">
+                                                <a href="<?php echo esc_url( home_url( '/san-pham/' . $key . '/' ) ); ?>" class="hover:text-[#C85A17]">
+                                                    <?php echo esc_html( $prod['short_name'] ); ?>
+                                                </a>
+                                            </h3>
+                                            <p class="text-xs text-[#6B5344] font-light mt-1.5 leading-relaxed">
+                                                <?php echo esc_html( $prod['desc'] ); ?>
+                                            </p>
+                                            <p class="text-[11px] text-[#1C1917] font-medium mt-3 pt-2 border-t border-[#F2ECE4]">
+                                                ✦ <?php echo esc_html( $prod['tag'] ); ?>
+                                            </p>
+                                        </div>
+
+                                        <div class="mt-4 pt-3 border-t border-[#F2ECE4] space-y-2">
+                                            <div class="flex items-center justify-between">
+                                                <span class="font-luxury text-xl font-bold text-[#1C1917]"><?php echo number_format( $prod['price'], 0, ',', '.' ); ?>₫</span>
+                                                <a href="<?php echo esc_url( home_url( '/san-pham/' . $key . '/' ) ); ?>" class="text-xs font-semibold text-[#C85A17] hover:underline">
+                                                    Xem &amp; Đặt Mua &rarr;
+                                                </a>
+                                            </div>
+                                            <a href="<?php echo esc_url( $shopee_link ); ?>" target="_blank" rel="noopener noreferrer" class="block w-full text-center py-2 px-3 rounded-full bg-[#C85A17] hover:bg-[#B34D10] text-white text-[11px] font-semibold transition-colors">
+                                                🛍️ Mua Trên Gian Hàng Shopee
+                                            </a>
+                                        </div>
+                                    </div>
+                                <?php endforeach; ?>
+                            </div>
+                        </section>
+
+                        <!-- CHƯƠNG 5: TÁI SINH HŨ HỔ PHÁCH (SỐNG XANH CÙNG TOUCHIE) -->
+                        <section id="second-life" class="scroll-mt-24 bg-[#FAF7F2] border border-[#F2ECE4] p-6 sm:p-10 rounded-3xl space-y-6">
+                            <div class="text-center max-w-2xl mx-auto">
+                                <span class="text-[10px] uppercase tracking-[0.25em] text-[#C85A17] font-semibold">✦ Chương 05 • Sustainable Second Life</span>
+                                <h2 class="font-luxury text-2xl sm:text-4xl text-[#1C1917] mt-1">Hành Trình Tái Sinh Của Hũ Thủy Tinh Hổ Phách</h2>
+                                <p class="text-xs sm:text-sm text-[#6B5344] font-light mt-1.5">
+                                    Khi giọt sáp cuối cùng tan hết, chiếc hũ hổ phách Touchie vẫn tiếp tục đồng hành cùng góc sống xanh của bạn. Chỉ cần tráng nước ấm pha chút xà phòng để làm sạch lớp sáp dư:
+                                </p>
+                            </div>
+
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-5 text-xs">
+                                <div class="bg-white p-5 rounded-2xl border border-[#F2ECE4] space-y-2">
+                                    <span class="text-2xl block">🌱</span>
+                                    <h3 class="font-luxury text-xl text-[#1C1917] font-medium">1. Chậu Sen Đá Mini</h3>
+                                    <p class="text-[#6B5344] font-light leading-relaxed">
+                                        Ươm một nhành sen đá hoặc xương rồng nhỏ trên bàn làm việc — sắc nâu hổ phách tôn lên màu xanh mướt cực kỳ ấm mắt.
+                                    </p>
+                                </div>
+                                <div class="bg-white p-5 rounded-2xl border border-[#F2ECE4] space-y-2">
+                                    <span class="text-2xl block">✨</span>
+                                    <h3 class="font-luxury text-xl text-[#1C1917] font-medium">2. Lọ Đựng Cọ &amp; Diêm Gỗ</h3>
+                                    <p class="text-[#6B5344] font-light leading-relaxed">
+                                        Biến thành chiếc lọ đựng cọ trang điểm, bút ký hoặc que diêm dài vintage gọn gàng trên bàn phấn.
+                                    </p>
+                                </div>
+                                <div class="bg-white p-5 rounded-2xl border border-[#F2ECE4] space-y-2">
+                                    <span class="text-2xl block">🍵</span>
+                                    <h3 class="font-luxury text-xl text-[#1C1917] font-medium">3. Hũ Bảo Quản Trà Hoa</h3>
+                                    <p class="text-[#6B5344] font-light leading-relaxed">
+                                        Nắp nhôm đen vặn kín cùng thủy tinh chống nắng giúp bảo quản nụ hoa hồng, hoa cúc sấy khô hoặc hạt cà phê thơm lâu.
+                                    </p>
+                                </div>
+                            </div>
+                        </section>
+
+                        <!-- CHƯƠNG 6: ĐIỂM CHẠM THỰC TẾ & LỜI MỜI KẾT NỐI -->
+                        <section class="bg-[#1C1917] text-white p-8 sm:p-12 rounded-3xl text-center space-y-6">
+                            <span class="text-[10px] uppercase tracking-[0.25em] text-[#D9822B] font-semibold">✦ Chương 06 • Connect With Touchie Vietnam</span>
+                            <h2 class="font-luxury text-3xl sm:text-5xl text-white font-light">
+                                Sẵn sàng tìm kiếm mùi hương dành riêng cho bạn?
+                            </h2>
+                            <p class="text-xs sm:text-sm text-white/75 max-w-xl mx-auto font-light leading-relaxed">
+                                Ghé thăm cửa hàng trực tuyến, đặt mua trên Shopee hoặc liên hệ trực tiếp với xưởng chế tác Touchie Vietnam tại Minh Khai, Hai Bà Trưng, Hà Nội (Hotline/Zalo: <b class="text-white">0385 315 581</b>).
+                            </p>
+                            <div class="flex flex-wrap items-center justify-center gap-3 pt-2 text-xs">
+                                <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="bg-white text-[#1C1917] hover:bg-[#C85A17] hover:text-white uppercase tracking-widest font-semibold px-7 py-3.5 rounded-full transition-colors">
+                                    🕯️ Khám Phá Cửa Hàng
+                                </a>
+                                <a href="<?php echo esc_url( $shopee_link ); ?>" target="_blank" rel="noopener noreferrer" class="bg-[#C85A17] hover:bg-[#B34D10] text-white uppercase tracking-widest font-semibold px-7 py-3.5 rounded-full transition-colors">
+                                    🛍️ Gian Hàng Shopee
+                                </a>
+                                <a href="<?php echo esc_url( $fb_link ); ?>" target="_blank" rel="noopener noreferrer" class="border border-white/25 hover:border-white text-white uppercase tracking-widest font-medium px-6 py-3.5 rounded-full transition-colors">
+                                    Facebook Fanpage
+                                </a>
+                                <a href="<?php echo esc_url( home_url( '/qua-tang-doanh-nghiep/' ) ); ?>" class="border border-white/25 hover:border-white text-white uppercase tracking-widest font-medium px-6 py-3.5 rounded-full transition-colors">
+                                    🎁 Quà Tặng B2B
+                                </a>
+                            </div>
+                        </section>
+
+                    </div>
+
+                <!-- 5. CÁC TRANG NỘI DUNG TIÊU CHUẨN + FORM B2B / LIÊN HỆ -->
                 <?php else : ?>
                     <div class="entry-content touchie-prose text-sm md:text-base text-[#3D2B1F] leading-relaxed space-y-6">
                         <?php

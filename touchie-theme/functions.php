@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'TOUCHIE_VERSION', '1.4.3' );
+define( 'TOUCHIE_VERSION', '1.4.4' );
 define( 'TOUCHIE_DIR', get_template_directory() );
 define( 'TOUCHIE_URI', get_template_directory_uri() );
 
@@ -145,6 +145,18 @@ function touchie_live_site_sync() {
         $cam_nang_page = get_page_by_path( 'cam-nang' );
         if ( $cam_nang_page && ! is_wp_error( $cam_nang_page ) ) {
             update_option( 'page_for_posts', $cam_nang_page->ID );
+        }
+
+        // Ensure /ve-touchie/ (Về Chúng Tôi - Câu Chuyện Thương Hiệu) page exists per SITEMAP.md 2.4
+        $ve_touchie_page = get_page_by_path( 've-touchie' );
+        if ( ! $ve_touchie_page || is_wp_error( $ve_touchie_page ) ) {
+            wp_insert_post( array(
+                'post_title'   => 'Về Chúng Tôi — Câu Chuyện Thương Hiệu Touchie Vietnam',
+                'post_name'    => 've-touchie',
+                'post_status'  => 'publish',
+                'post_type'    => 'page',
+                'post_content' => '<p>Touchie Vietnam — Thương hiệu nến thơm thực vật thủ công và quà tặng tinh tế tại Việt Nam.</p>',
+            ) );
         }
 
         // Sync official Facebook & Shopee URLs in /lien-he/ page content if present

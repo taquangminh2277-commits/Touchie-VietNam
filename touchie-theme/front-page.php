@@ -651,16 +651,50 @@ $scent_meters = array(
     </section>
 
     <!-- 10. CÂU CHUYỆN THƯƠNG HIỆU (BRAND STORY & REVIEWS - Bo tròn 2xl) -->
-    <section id="story" class="py-20 md:py-24 max-w-5xl mx-auto px-4 sm:px-6 text-center scroll-mt-20">
+    <section id="story" class="py-20 md:py-24 max-w-6xl mx-auto px-4 sm:px-6 text-center scroll-mt-20">
         <div id="philosophy"></div>
         <div class="lux-reveal">
-            <span class="text-[11px] uppercase tracking-[0.3em] text-[#6B5344] font-medium">Touchie Vietnam Philosophy</span>
+            <span class="text-[11px] uppercase tracking-[0.3em] text-[#C85A17] font-medium">Touchie Vietnam Story</span>
             <h2 class="text-3xl md:text-5xl font-luxury font-light text-[#1C1917] mt-2 mb-6">
                 "Mỗi ngọn lửa thắp lên là một lời chào bình yên"
             </h2>
             <p class="text-sm md:text-base text-[#6B5344] font-light leading-relaxed max-w-3xl mx-auto">
-                Touchie Vietnam ra đời với mong muốn mang lại những giây phút chậm rãi giữa nhịp sống hối hả. Chúng tôi kiên định sử dụng 100% sáp cọ và sáp đậu nành thiên nhiên, loại bỏ hoàn toàn hóa chất công nghiệp, để mỗi hơi thở trong căn phòng bạn đều là sự thuần khiết vỗ về giác quan.
+                Khởi nguồn từ xưởng chế tác thủ công tại Minh Khai, Hai Bà Trưng, Hà Nội, Touchie Vietnam ra đời với mong muốn mang lại những giây phút chậm rãi giữa nhịp sống hối hả. Chúng tôi kiên định sử dụng 100% sáp cọ và sáp đậu nành thiên nhiên, loại bỏ hoàn toàn hóa chất công nghiệp, để mỗi hơi thở trong căn phòng bạn đều là sự thuần khiết vỗ về giác quan.
             </p>
+        </div>
+
+        <!-- 4 Chỉ Số Uy Tín Thương Hiệu (Brand Metrics) -->
+        <div class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-4 text-center">
+            <div class="lux-reveal lux-stagger-1 bg-white p-5 border border-[#F2ECE4] rounded-2xl shadow-xs">
+                <span class="font-luxury text-3xl sm:text-4xl font-semibold text-[#C85A17]">100%</span>
+                <p class="text-xs font-medium text-[#1C1917] mt-1">Sáp Cọ &amp; Đậu Nành</p>
+                <p class="text-[11px] text-[#6B5344] font-light">Không pha Paraffin dầu mỏ</p>
+            </div>
+            <div class="lux-reveal lux-stagger-2 bg-white p-5 border border-[#F2ECE4] rounded-2xl shadow-xs">
+                <span class="font-luxury text-3xl sm:text-4xl font-semibold text-[#C85A17]">15+ Giờ</span>
+                <p class="text-xs font-medium text-[#1C1917] mt-1">Thắp Sáng Liên Tục</p>
+                <p class="text-[11px] text-[#6B5344] font-light">Bấc cotton không khói đen</p>
+            </div>
+            <div class="lux-reveal lux-stagger-3 bg-white p-5 border border-[#F2ECE4] rounded-2xl shadow-xs">
+                <span class="font-luxury text-3xl sm:text-4xl font-semibold text-[#C85A17]">3 Tầng</span>
+                <p class="text-xs font-medium text-[#1C1917] mt-1">Cấu Trúc Tinh Dầu</p>
+                <p class="text-[11px] text-[#6B5344] font-light">Ủ hương trong hũ hổ phách</p>
+            </div>
+            <div class="lux-reveal lux-stagger-4 bg-white p-5 border border-[#F2ECE4] rounded-2xl shadow-xs">
+                <span class="font-luxury text-3xl sm:text-4xl font-semibold text-[#C85A17]">4.9★</span>
+                <p class="text-xs font-medium text-[#1C1917] mt-1">Khách Hàng Hài Lòng</p>
+                <p class="text-[11px] text-[#6B5344] font-light">Đổi mới 100% nếu nứt vỡ</p>
+            </div>
+        </div>
+
+        <!-- Nút dẫn thẳng tới Trang Về Chúng Tôi (/ve-touchie/) -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+            <a href="<?php echo esc_url( home_url( '/ve-touchie/' ) ); ?>" class="inline-flex items-center justify-center bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-[0.2em] font-medium px-8 py-4 rounded-full transition-colors shadow-sm hover:shadow-md">
+                Khám Phá Câu Chuyện Touchie Vietnam &rarr;
+            </a>
+            <a href="<?php echo esc_url( home_url( '/qua-tang-doanh-nghiep/' ) ); ?>" class="inline-flex items-center justify-center border border-[#1C1917]/40 hover:border-[#C85A17] bg-white text-[#1C1917] hover:text-[#C85A17] text-xs uppercase tracking-[0.2em] font-medium px-7 py-4 rounded-full transition-colors">
+                Dịch Vụ Quà Tặng Doanh Nghiệp B2B
+            </a>
         </div>
 
         <!-- Social Proof Reviews (Bo tròn 2xl mềm mại) -->
