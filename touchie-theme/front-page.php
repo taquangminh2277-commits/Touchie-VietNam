@@ -9,7 +9,9 @@
 
 get_header();
 
-$products = touchie_get_default_products();
+$products    = touchie_get_default_products();
+$social_urls = function_exists( 'touchie_get_social_links' ) ? touchie_get_social_links() : array();
+$shopee_url  = ! empty( $social_urls['shopee'] ) ? $social_urls['shopee'] : 'https://shopee.vn/touchie.vn?categoryId=100636&entryPoint=ShopByPDP&itemId=52318657722&is_from_login=true';
 $scent_meters = array(
     'warm-orange'   => array( 'throw' => '88%', 'warmth' => '95%', 'longevity' => '90%' ),
     'creamy-butter' => array( 'throw' => '96%', 'warmth' => '98%', 'longevity' => '94%' ),
@@ -72,7 +74,7 @@ $scent_meters = array(
                         Khám Phá Mùi Hương
                     </a>
                     <a href="<?php echo esc_url( home_url( '/san-pham/giftset-trio/' ) ); ?>" class="inline-flex items-center justify-center border border-[#1C1917]/40 hover:border-[#C85A17] bg-white/60 hover:bg-white text-[#1C1917] text-xs uppercase tracking-[0.2em] font-medium px-8 py-4 transition-all duration-300 rounded-full">
-                        Đặt Set Quà 399k &rarr;
+                        Đặt Set Quà 324k &rarr;
                     </a>
                 </div>
             </div>
@@ -99,18 +101,23 @@ $scent_meters = array(
                                 <path d="M58 85 C70 60, 40 40, 56 10" stroke="#C5A880" stroke-width="0.9" stroke-linecap="round" opacity="0.4"/>
                             </svg>
 
-                            <img id="hero-showcase-img" src="<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>" alt="Touchie Signature Candle" class="w-full h-full object-cover filter contrast-[1.02] transition-all duration-700 group-hover:scale-105">
+                            <a id="hero-showcase-link" href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" class="w-full h-full block" title="Xem chi tiết sản phẩm">
+                                <img id="hero-showcase-img" src="<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>" alt="Touchie Signature Candle" class="w-full h-full object-cover filter contrast-[1.02] transition-all duration-700 group-hover:scale-105">
+                            </a>
                             
-                            <span id="hero-showcase-badge" class="absolute top-3 left-3 bg-[#1C1917]/90 text-white text-[9px] tracking-widest uppercase px-3 py-1 font-medium rounded-full shadow-sm">
+                            <span id="hero-showcase-badge" class="absolute top-3 left-3 bg-[#1C1917]/90 text-white text-[9px] tracking-widest uppercase px-3 py-1 font-medium rounded-full shadow-sm pointer-events-none">
                                 Signature Scent
                             </span>
                         </div>
 
-                        <!-- Nhãn chú thích bên dưới ảnh -->
+                        <!-- Nhãn chú thích bên dưới ảnh (Bấm vào tên dẫn tới sản phẩm đang bán) -->
                         <div class="pt-4 flex items-center justify-between border-b border-[#F2ECE4] pb-3">
                             <div>
                                 <p class="text-[10px] tracking-widest uppercase text-[#6B5344]">Hũ Thủy Tinh Hổ Phách 100gr</p>
-                                <p id="hero-showcase-title" class="font-luxury text-2xl font-medium text-[#1C1917]">Warm Orange</p>
+                                <a id="hero-showcase-title-link" href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" class="hover:text-[#C85A17] transition-colors inline-flex items-center gap-1.5">
+                                    <span id="hero-showcase-title" class="font-luxury text-2xl font-medium text-[#1C1917] hover:text-[#C85A17]">Warm Orange</span>
+                                    <span class="text-xs text-[#C85A17]">&rarr;</span>
+                                </a>
                             </div>
                             <div class="text-right">
                                 <span class="text-sm font-semibold text-[#C85A17]">120.000₫</span>
@@ -135,6 +142,16 @@ $scent_meters = array(
                             <button type="button" onclick="TouchieApp.previewHeroScent('orchid-veil')" class="hero-scent-pill flex-1 py-1.5 px-2 border border-[#F2ECE4] hover:border-[#8E7C93] text-[#6B5344] rounded-full text-center transition-all">
                                 🪻 Orchid Veil
                             </button>
+                        </div>
+
+                        <!-- Nút Xem Chi Tiết & Mua Trên Shopee ngay trên thẻ Hero -->
+                        <div class="mt-3 pt-2.5 border-t border-[#F2ECE4] grid grid-cols-2 gap-2 text-[11px]">
+                            <a id="hero-showcase-cta" href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" class="py-2 px-3 rounded-full bg-[#1C1917] hover:bg-[#3D2B1F] text-white font-medium text-center transition-colors">
+                                Xem Sản Phẩm &rarr;
+                            </a>
+                            <a href="<?php echo esc_url( $shopee_url ); ?>" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-full bg-[#C85A17] hover:bg-[#B34D10] text-white font-semibold text-center transition-colors">
+                                🛍️ Mua Trên Shopee
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -194,15 +211,21 @@ $scent_meters = array(
     </section>
 
     <!-- 5. DANH MỤC SẢN PHẨM CHỦ LỰC (THE SIGNATURE COLLECTION) -->
-    <section id="collections" class="py-20 max-w-7xl mx-auto px-6">
+    <section id="products" class="py-20 max-w-7xl mx-auto px-6 scroll-mt-20">
+        <div id="collections"></div>
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-[#F2ECE4] pb-6 lux-reveal">
             <div>
                 <span class="text-[11px] uppercase tracking-[0.3em] text-[#6B5344] font-medium">Boutique Collection</span>
                 <h2 class="text-3xl md:text-5xl font-luxury font-normal text-[#1C1917] mt-1">Nến Thơm Hũ Hổ Phách (100gr)</h2>
             </div>
-            <p class="text-xs text-[#6B5344] uppercase tracking-widest mt-2 md:mt-0">
-                3 Mùi Hương Độc Bản • Thời gian đốt 15 giờ
-            </p>
+            <div class="flex flex-wrap items-center gap-4 mt-3 md:mt-0">
+                <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="text-xs uppercase tracking-widest text-[#1C1917] hover:text-[#C85A17] font-semibold">
+                    Xem Cửa Hàng (7 SP) &rarr;
+                </a>
+                <a href="<?php echo esc_url( $shopee_url ); ?>" target="_blank" rel="noopener noreferrer" class="text-xs uppercase tracking-widest text-[#C85A17] hover:underline font-semibold">
+                    🛍️ Gian Hàng Shopee &rarr;
+                </a>
+            </div>
         </div>
 
         <!-- Product Grid 3 Cột Sang Trọng + Hover Chromatic Aura -->
@@ -216,17 +239,17 @@ $scent_meters = array(
                 <div>
                     <!-- Image Container (Bo tròn mềm mại) -->
                     <div class="relative bg-[#FAF7F2] aspect-square overflow-hidden flex items-center justify-center border border-[#F2ECE4]/60 rounded-2xl">
-                        <span class="absolute top-3 left-3 z-10 bg-[#1C1917] text-white text-[9px] uppercase tracking-widest px-3 py-1 font-medium rounded-full shadow-sm">
+                        <span class="absolute top-3 left-3 z-10 bg-[#1C1917] text-white text-[9px] uppercase tracking-widest px-3 py-1 font-medium rounded-full shadow-sm pointer-events-none">
                             <?php echo esc_html( $prod['badge'] ); ?>
                         </span>
 
-                        <a href="<?php echo esc_url( home_url( '/san-pham/' . $key . '/' ) ); ?>" class="w-full h-full block">
+                        <a href="<?php echo esc_url( home_url( '/san-pham/' . $key . '/' ) ); ?>" class="w-full h-full block" title="<?php echo esc_attr( $prod['name'] ); ?>">
                             <img src="<?php echo esc_url( $prod['image'] ); ?>" alt="<?php echo esc_attr( $prod['name'] ); ?>" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
                         </a>
 
                         <!-- Quick View Button Overlay -->
                         <button onclick="TouchieApp.openQuickView('<?php echo esc_attr( $key ); ?>')" class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm text-[#1C1917] text-[11px] uppercase tracking-wider font-medium py-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-[#F2ECE4] hover:bg-[#1C1917] hover:text-white rounded-full shadow-sm">
-                            Xem Chi Tiết Mùi Hương
+                            Xem Nhanh Mùi Hương
                         </button>
                     </div>
 
@@ -246,10 +269,10 @@ $scent_meters = array(
                         
                         <div>
                             <!-- Fragrance Notes Preview (Hộp bo tròn xinh xắn) -->
-                            <div class="mt-4 py-2 border border-[#F2ECE4]/60 bg-[#FAF7F2]/60 rounded-xl text-[11px] text-[#3D2B1F]/80 flex items-center justify-center gap-1.5">
+                            <a href="<?php echo esc_url( home_url( '/san-pham/' . $key . '/' ) ); ?>" class="mt-4 py-2 border border-[#F2ECE4]/60 bg-[#FAF7F2]/60 hover:border-[#C85A17] rounded-xl text-[11px] text-[#3D2B1F]/80 flex items-center justify-center gap-1.5 transition-colors">
                                 <span class="text-[#6B5344]">Tầng hương:</span>
                                 <b class="font-medium text-[#1C1917]"><?php echo esc_html( $prod['tag'] ); ?></b>
-                            </div>
+                            </a>
 
                             <div class="mt-3.5 flex items-center justify-center gap-2">
                                 <span class="font-medium text-lg text-[#1C1917]"><?php echo number_format( $prod['price'], 0, ',', '.' ); ?>₫</span>
@@ -259,9 +282,19 @@ $scent_meters = array(
                     </div>
                 </div>
 
-                <button onclick="TouchieApp.addToCart('<?php echo esc_js( $prod['short_name'] ); ?> (100gr)', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>')" class="mt-5 w-full bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-[0.2em] py-3.5 transition-colors font-medium rounded-full shadow-sm hover:shadow-md">
-                    Thêm Vào Giỏ Hàng
-                </button>
+                <div class="mt-5 space-y-2">
+                    <button onclick="TouchieApp.addToCart('<?php echo esc_js( $prod['short_name'] ); ?> (100gr)', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>')" class="w-full bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-[0.2em] py-3.5 transition-colors font-medium rounded-full shadow-sm hover:shadow-md">
+                        Thêm Vào Giỏ Hàng
+                    </button>
+                    <div class="grid grid-cols-2 gap-2 text-[11px]">
+                        <a href="<?php echo esc_url( home_url( '/san-pham/' . $key . '/' ) ); ?>" class="py-2 px-3 rounded-full border border-[#F2ECE4] hover:border-[#1C1917] text-[#1C1917] font-medium text-center transition-colors">
+                            Chi Tiết Sản Phẩm
+                        </a>
+                        <a href="<?php echo esc_url( $shopee_url ); ?>" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-full border border-[#C85A17]/30 bg-[#FAF7F2] hover:bg-[#C85A17] text-[#C85A17] hover:text-white font-semibold text-center transition-colors">
+                            🛍️ Mua Trên Shopee
+                        </a>
+                    </div>
+                </div>
             </div>
             <?php
             $stagger_idx++;
@@ -293,9 +326,13 @@ $scent_meters = array(
                         <div class="flex items-center justify-between pb-4 border-b border-[#F2ECE4] mb-6">
                             <div>
                                 <span class="text-[10px] uppercase tracking-widest text-[#C85A17] font-medium bg-white px-2.5 py-1 rounded-full border border-[#F2ECE4] inline-block mb-1"><?php echo esc_html( $prod['badge'] ); ?></span>
-                                <h3 class="font-luxury text-2xl text-[#1C1917] font-medium"><?php echo esc_html( $prod['short_name'] ); ?></h3>
+                                <h3 class="font-luxury text-2xl text-[#1C1917] font-medium">
+                                    <a href="<?php echo esc_url( home_url( '/san-pham/' . $key . '/' ) ); ?>" class="hover:text-[#C85A17] transition-colors">
+                                        <?php echo esc_html( $prod['short_name'] ); ?>
+                                    </a>
+                                </h3>
                             </div>
-                            <span class="text-2xl"><?php echo esc_html( $prod['mood_icon'] ); ?></span>
+                            <a href="<?php echo esc_url( home_url( '/san-pham/' . $key . '/' ) ); ?>" class="text-2xl hover:scale-110 transition-transform" title="<?php echo esc_attr( $prod['name'] ); ?>"><?php echo esc_html( $prod['mood_icon'] ); ?></a>
                         </div>
 
                         <div class="space-y-4 text-xs">
@@ -342,9 +379,9 @@ $scent_meters = array(
                     </div>
 
                     <div class="mt-6 pt-4 border-t border-[#F2ECE4] flex items-center justify-between text-xs">
-                        <span class="text-[#6B5344]">Phòng: <b><?php echo esc_html( $prod['room_size'] ); ?></b></span>
-                        <button onclick="TouchieApp.addToCart('<?php echo esc_js( $prod['short_name'] ); ?> (100gr)', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>')" class="text-[#C85A17] hover:underline font-medium inline-flex items-center gap-1">
-                            Chọn Mùi Này <span>&rarr;</span>
+                        <a href="<?php echo esc_url( home_url( '/san-pham/' . $key . '/' ) ); ?>" class="text-[#6B5344] hover:text-[#1C1917] font-medium">Xem chi tiết &rarr;</a>
+                        <button onclick="TouchieApp.addToCart('<?php echo esc_js( $prod['short_name'] ); ?> (100gr)', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>')" class="text-[#C85A17] hover:underline font-semibold inline-flex items-center gap-1">
+                            + Chọn Mùi Này
                         </button>
                     </div>
                 </div>
@@ -418,15 +455,24 @@ $scent_meters = array(
                     <div class="text-4xl sm:text-5xl" id="mood-res-icon">🍊</div>
                     <div class="flex-1">
                         <p class="text-[10px] uppercase tracking-widest text-[#6B5344]">Khuyến nghị dành riêng cho bạn:</p>
-                        <h4 class="font-luxury text-2xl text-[#1C1917] font-medium mt-0.5" id="mood-res-title">Nến Thơm Warm Orange</h4>
+                        <h4 class="font-luxury text-2xl text-[#1C1917] font-medium mt-0.5">
+                            <a id="mood-res-link" href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" class="hover:text-[#C85A17] transition-colors">
+                                <span id="mood-res-title">Nến Thơm Warm Orange</span>
+                            </a>
+                        </h4>
                         <p class="text-xs text-[#6B5344] mt-1 leading-relaxed" id="mood-res-desc">Mùi hương cam chín kết hợp gỗ ấm giúp cân bằng cảm xúc và nạp lại năng lượng.</p>
                     </div>
                 </div>
                 <div class="mt-6 pt-5 border-t border-[#F2ECE4] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                     <span class="font-luxury text-3xl font-bold text-[#1C1917]" id="mood-res-price">120.000₫</span>
-                    <button id="mood-res-btn" onclick="TouchieApp.addSelectedMoodToCart()" class="bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-widest px-8 py-3.5 transition-colors font-medium rounded-full shadow-sm hover:shadow-md">
-                        Thêm Vào Giỏ Hàng Ngay
-                    </button>
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <a id="mood-res-detail-btn" href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" class="border border-[#F2ECE4] hover:border-[#1C1917] text-[#1C1917] text-xs uppercase tracking-widest px-5 py-3.5 transition-colors font-medium rounded-full">
+                            Xem Chi Tiết &rarr;
+                        </a>
+                        <button id="mood-res-btn" onclick="TouchieApp.addSelectedMoodToCart()" class="bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-widest px-7 py-3.5 transition-colors font-medium rounded-full shadow-sm hover:shadow-md">
+                            Thêm Vào Giỏ Hàng Ngay
+                        </button>
+                    </div>
                 </div>
             </div>
 
@@ -451,24 +497,24 @@ $scent_meters = array(
                             <div class="w-full h-2 bg-[#C85A17] mb-4 rounded-full"></div>
                             
                             <div class="grid grid-cols-3 gap-2 py-4 border-y border-[#F2ECE4]/60">
-                                <div class="text-center">
-                                    <div class="w-16 h-16 mx-auto rounded-xl overflow-hidden border border-[#F2ECE4] shadow-sm mb-1.5">
+                                <a href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" class="text-center group/item block">
+                                    <div class="w-16 h-16 mx-auto rounded-xl overflow-hidden border border-[#F2ECE4] group-hover/item:border-[#C85A17] shadow-sm mb-1.5 transition-colors">
                                         <img src="<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>" alt="Warm Orange" class="w-full h-full object-cover">
                                     </div>
-                                    <p class="text-[9px] font-medium text-[#1C1917]">Warm Orange</p>
-                                </div>
-                                <div class="text-center border-x border-[#F2ECE4]/60 px-1">
-                                    <div class="w-16 h-16 mx-auto rounded-xl overflow-hidden border border-[#F2ECE4] shadow-sm mb-1.5">
+                                    <p class="text-[9px] font-medium text-[#1C1917] group-hover/item:text-[#C85A17]">Warm Orange</p>
+                                </a>
+                                <a href="<?php echo esc_url( home_url( '/san-pham/creamy-butter/' ) ); ?>" class="text-center border-x border-[#F2ECE4]/60 px-1 group/item block">
+                                    <div class="w-16 h-16 mx-auto rounded-xl overflow-hidden border border-[#F2ECE4] group-hover/item:border-[#C85A17] shadow-sm mb-1.5 transition-colors">
                                         <img src="<?php echo esc_url( touchie_img( 'creamy-butter.png' ) ); ?>" alt="Creamy Butter" class="w-full h-full object-cover">
                                     </div>
-                                    <p class="text-[9px] font-medium text-[#1C1917]">Creamy Butter</p>
-                                </div>
-                                <div class="text-center">
-                                    <div class="w-16 h-16 mx-auto rounded-xl overflow-hidden border border-[#F2ECE4] shadow-sm mb-1.5">
+                                    <p class="text-[9px] font-medium text-[#1C1917] group-hover/item:text-[#C85A17]">Creamy Butter</p>
+                                </a>
+                                <a href="<?php echo esc_url( home_url( '/san-pham/orchid-veil/' ) ); ?>" class="text-center group/item block">
+                                    <div class="w-16 h-16 mx-auto rounded-xl overflow-hidden border border-[#F2ECE4] group-hover/item:border-[#C85A17] shadow-sm mb-1.5 transition-colors">
                                         <img src="<?php echo esc_url( touchie_img( 'orchid-veil.png' ) ); ?>" alt="Orchid Veil" class="w-full h-full object-cover">
                                     </div>
-                                    <p class="text-[9px] font-medium text-[#1C1917]">Orchid Veil</p>
-                                </div>
+                                    <p class="text-[9px] font-medium text-[#1C1917] group-hover/item:text-[#C85A17]">Orchid Veil</p>
+                                </a>
                             </div>
 
                             <div class="mt-4 flex items-center justify-between text-[10px] text-[#6B5344]">
@@ -477,7 +523,11 @@ $scent_meters = array(
                             </div>
                         </div>
 
-                        <h3 class="font-luxury text-3xl text-[#1C1917] mt-6 font-medium">The Signature Trio Giftset</h3>
+                        <h3 class="font-luxury text-3xl text-[#1C1917] mt-6 font-medium">
+                            <a href="<?php echo esc_url( home_url( '/san-pham/giftset-trio/' ) ); ?>" class="hover:text-[#C85A17] transition-colors">
+                                The Signature Trio Giftset
+                            </a>
+                        </h3>
                         <p class="text-xs text-[#6B5344] mt-1 font-light max-w-md">
                             Hộp cứng nắp gập cao cấp, thắt ruy băng thủ công, trao gửi trọn vẹn 3 sắc thái khứu giác tinh tế.
                         </p>
@@ -528,9 +578,14 @@ $scent_meters = array(
                             </div>
                         </div>
 
-                        <button onclick="TouchieApp.addToCart('Set 3 Hũ The Signature Trio Giftset', 324000, '<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>')" class="bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-[0.2em] px-8 py-4 font-medium transition-colors shadow-md rounded-full hover:shadow-lg">
-                            Thêm Set Quà Vào Giỏ
-                        </button>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <button onclick="TouchieApp.addToCart('Set 3 Hũ The Signature Trio Giftset', 324000, '<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>')" class="bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-[0.2em] px-7 py-4 font-medium transition-colors shadow-md rounded-full hover:shadow-lg">
+                                Thêm Set Quà Vào Giỏ
+                            </button>
+                            <a href="<?php echo esc_url( home_url( '/san-pham/giftset-trio/' ) ); ?>" class="border border-[#1C1917] hover:border-[#C85A17] text-[#1C1917] hover:text-[#C85A17] text-xs uppercase tracking-widest px-5 py-4 font-medium transition-colors rounded-full">
+                                Chi Tiết Set Quà &rarr;
+                            </a>
+                        </div>
                     </div>
                 </div>
 
@@ -596,7 +651,8 @@ $scent_meters = array(
     </section>
 
     <!-- 10. CÂU CHUYỆN THƯƠNG HIỆU (BRAND STORY & REVIEWS - Bo tròn 2xl) -->
-    <section id="philosophy" class="py-20 md:py-24 max-w-5xl mx-auto px-4 sm:px-6 text-center">
+    <section id="story" class="py-20 md:py-24 max-w-5xl mx-auto px-4 sm:px-6 text-center scroll-mt-20">
+        <div id="philosophy"></div>
         <div class="lux-reveal">
             <span class="text-[11px] uppercase tracking-[0.3em] text-[#6B5344] font-medium">Touchie Vietnam Philosophy</span>
             <h2 class="text-3xl md:text-5xl font-luxury font-light text-[#1C1917] mt-2 mb-6">

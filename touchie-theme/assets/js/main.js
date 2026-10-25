@@ -154,10 +154,14 @@
 
         setAmbientScent(scentKey);
 
-        const imgEl   = document.getElementById('hero-showcase-img');
-        const titleEl = document.getElementById('hero-showcase-title');
-        const badgeEl = document.getElementById('hero-showcase-badge');
-        const notesEl = document.getElementById('hero-showcase-notes');
+        const imgEl       = document.getElementById('hero-showcase-img');
+        const titleEl     = document.getElementById('hero-showcase-title');
+        const badgeEl     = document.getElementById('hero-showcase-badge');
+        const notesEl     = document.getElementById('hero-showcase-notes');
+        const linkEl      = document.getElementById('hero-showcase-link');
+        const titleLinkEl = document.getElementById('hero-showcase-title-link');
+        const ctaEl       = document.getElementById('hero-showcase-cta');
+        const prodUrl     = baseSiteUrl + 'san-pham/' + scentKey + '/';
 
         if (imgEl) {
             imgEl.style.opacity = '0.4';
@@ -169,6 +173,9 @@
         if (titleEl) titleEl.textContent = palette.title;
         if (badgeEl) badgeEl.textContent = palette.badge;
         if (notesEl) notesEl.textContent = palette.notes;
+        if (linkEl) linkEl.href = prodUrl;
+        if (titleLinkEl) titleLinkEl.href = prodUrl;
+        if (ctaEl) ctaEl.href = prodUrl;
 
         document.querySelectorAll('.hero-scent-pill').forEach(btn => {
             btn.classList.remove('border-[#C85A17]', 'bg-[#FAF7F2]', 'text-[#1C1917]');
@@ -417,20 +424,26 @@
         const modal = document.getElementById('quickview-modal');
         if (!modal) return;
 
-        const qvTitle  = document.getElementById('qv-title');
-        const qvBadge  = document.getElementById('qv-badge');
-        const qvPrice  = document.getElementById('qv-price');
-        const qvDesc   = document.getElementById('qv-desc');
-        const qvImg    = document.getElementById('qv-img');
-        const btnAdd   = document.getElementById('qv-btn-add');
-        const linkDet  = document.getElementById('qv-link-detail');
+        const qvTitle     = document.getElementById('qv-title');
+        const qvBadge     = document.getElementById('qv-badge');
+        const qvPrice     = document.getElementById('qv-price');
+        const qvDesc      = document.getElementById('qv-desc');
+        const qvImg       = document.getElementById('qv-img');
+        const btnAdd      = document.getElementById('qv-btn-add');
+        const linkDet     = document.getElementById('qv-link-detail');
+        const qvImgLink   = document.getElementById('qv-img-link');
+        const qvTitleLink = document.getElementById('qv-title-link');
 
         if (qvTitle) qvTitle.textContent = data.title;
         if (qvBadge) qvBadge.textContent = data.badge;
         if (qvPrice) qvPrice.textContent = data.price.toLocaleString('vi-VN') + '₫';
         if (qvDesc)  qvDesc.textContent = data.desc;
         if (qvImg)   qvImg.src = data.img;
-        if (linkDet && data.url) linkDet.href = data.url;
+        if (data.url) {
+            if (linkDet)     linkDet.href = data.url;
+            if (qvImgLink)   qvImgLink.href = data.url;
+            if (qvTitleLink) qvTitleLink.href = data.url;
+        }
 
         if (btnAdd) {
             btnAdd.onclick = function() {
@@ -512,10 +525,16 @@
         document.querySelectorAll('.mood-card').forEach(card => card.classList.remove('ring-2', 'ring-[#C85A17]', 'bg-[#F2ECE4]/30'));
 
         const resultBox = document.getElementById('mood-result-box');
-        const icon = document.getElementById('mood-res-icon');
-        const title = document.getElementById('mood-res-title');
-        const desc = document.getElementById('mood-res-desc');
-        const price = document.getElementById('mood-res-price');
+        const icon      = document.getElementById('mood-res-icon');
+        const title     = document.getElementById('mood-res-title');
+        const desc      = document.getElementById('mood-res-desc');
+        const price     = document.getElementById('mood-res-price');
+        const resLink   = document.getElementById('mood-res-link');
+        const detBtn    = document.getElementById('mood-res-detail-btn');
+        const moodUrl   = baseSiteUrl + 'san-pham/' + type + '/';
+
+        if (resLink) resLink.href = moodUrl;
+        if (detBtn)  detBtn.href  = moodUrl;
 
         if (type === 'warm-orange') {
             const card = document.getElementById('mood-card-1');

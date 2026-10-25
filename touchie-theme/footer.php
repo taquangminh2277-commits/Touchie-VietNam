@@ -218,17 +218,23 @@
 
 <!-- 12. QUICKVIEW MODAL -->
 <div id="quickview-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
-    <div class="bg-white max-w-2xl w-full border border-[#F2ECE4] shadow-2xl relative overflow-hidden">
+    <div class="bg-white max-w-2xl w-full border border-[#F2ECE4] shadow-2xl relative overflow-hidden rounded-3xl">
         <button onclick="TouchieApp.closeQuickView()" class="absolute top-4 right-4 text-[#6B5344] hover:text-[#1C1917] text-2xl z-10 w-8 h-8 flex items-center justify-center">&times;</button>
         
         <div class="grid grid-cols-1 md:grid-cols-2">
             <div class="bg-[#FAF7F2] p-8 flex items-center justify-center border-b md:border-b-0 md:border-r border-[#F2ECE4]">
-                <img id="qv-img" src="<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>" alt="Touchie QuickView" class="max-h-64 object-contain">
+                <a id="qv-img-link" href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" class="block">
+                    <img id="qv-img" src="<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>" alt="Touchie QuickView" class="max-h-64 object-contain">
+                </a>
             </div>
 
             <div class="p-8 space-y-4">
                 <span id="qv-badge" class="text-[10px] uppercase tracking-widest text-[#C85A17] font-medium">Bestseller</span>
-                <h3 id="qv-title" class="font-luxury text-3xl text-[#1C1917] font-medium">Warm Orange</h3>
+                <h3 class="font-luxury text-3xl text-[#1C1917] font-medium">
+                    <a id="qv-title-link" href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" class="hover:text-[#C85A17] transition-colors">
+                        <span id="qv-title">Warm Orange</span>
+                    </a>
+                </h3>
                 <p id="qv-price" class="text-xl font-semibold text-[#1C1917]">120.000₫</p>
                 <p id="qv-desc" class="text-xs text-[#6B5344] leading-relaxed font-light">
                     Hương cam vàng mọng nước chín đượm, hòa quyện nhựa thông Siberi và hổ phách ấm nồng. 100% sáp thực vật tự nhiên.
@@ -240,9 +246,19 @@
                     <p>✦ Tỏa hương tốt: <b>Phòng 20 - 30m²</b></p>
                 </div>
 
-                <button id="qv-btn-add" onclick="" class="w-full bg-[#1C1917] hover:bg-[#C85A17] text-white py-3.5 text-xs uppercase tracking-widest font-medium transition-colors">
-                    Thêm Vào Giỏ Hàng
-                </button>
+                <div class="space-y-2">
+                    <button id="qv-btn-add" onclick="" class="w-full bg-[#1C1917] hover:bg-[#C85A17] text-white py-3.5 text-xs uppercase tracking-widest font-medium transition-colors rounded-full">
+                        Thêm Vào Giỏ Hàng
+                    </button>
+                    <div class="grid grid-cols-2 gap-2 text-[11px]">
+                        <a id="qv-link-detail" href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" class="py-2.5 px-3 rounded-full border border-[#F2ECE4] hover:border-[#1C1917] text-[#1C1917] font-medium text-center transition-colors">
+                            Chi Tiết Sản Phẩm
+                        </a>
+                        <a href="<?php echo esc_url( ! empty( $social_links['shopee'] ) ? $social_links['shopee'] : 'https://shopee.vn/touchie.vn?categoryId=100636&entryPoint=ShopByPDP&itemId=52318657722&is_from_login=true' ); ?>" target="_blank" rel="noopener noreferrer" class="py-2.5 px-3 rounded-full bg-[#C85A17] hover:bg-[#B34D10] text-white font-semibold text-center transition-colors">
+                            🛍️ Mua Trên Shopee
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

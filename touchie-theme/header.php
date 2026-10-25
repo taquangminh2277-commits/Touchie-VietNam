@@ -49,10 +49,48 @@
                 </a>
             </div>
 
-            <!-- Ở GIỮA: 4 Mục điều hướng cốt lõi theo Brief (Màu nguyên bản #3D2B1F hover #C85A17) -->
+            <!-- Ở GIỮA: 4 Mục điều hướng cốt lõi theo Brief + Dropdown Sản Phẩm Đang Bán -->
+            <?php $nav_social = function_exists( 'touchie_get_social_links' ) ? touchie_get_social_links() : array(); ?>
             <nav class="flex items-center gap-7 xl:gap-9 touchie-nav-links">
                 <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="nav-link font-medium text-[13px] tracking-wider text-[#3D2B1F] hover:text-[#C85A17] transition-colors relative py-1">Trang Chủ</a>
-                <a href="<?php echo esc_url( home_url( '/#products' ) ); ?>" class="nav-link font-medium text-[13px] tracking-wider text-[#3D2B1F] hover:text-[#C85A17] transition-colors relative py-1">Sản Phẩm</a>
+                
+                <!-- Mục Sản Phẩm có Menu Thả Xuống dẫn thẳng tới từng sản phẩm đang bán -->
+                <div class="relative group py-2">
+                    <a href="<?php echo esc_url( home_url( '/#products' ) ); ?>" class="nav-link font-medium text-[13px] tracking-wider text-[#3D2B1F] hover:text-[#C85A17] transition-colors relative py-1 inline-flex items-center gap-1">
+                        <span>Sản Phẩm</span>
+                        <svg width="10" height="10" class="w-2.5 h-2.5 opacity-70 transition-transform duration-200 group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                    </a>
+                    <div class="absolute left-1/2 -translate-x-1/2 top-full pt-2 w-64 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+                        <div class="bg-white border border-[#F2ECE4] rounded-2xl shadow-xl p-3 space-y-1 text-xs">
+                            <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#FAF7F2] text-[#1C1917] font-semibold border-b border-[#F2ECE4] pb-2.5 mb-1">
+                                <span>🕯️ Tất Cả Sản Phẩm (Cửa Hàng)</span>
+                                <span class="text-[#C85A17]">&rarr;</span>
+                            </a>
+                            <a href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#FAF7F2] text-[#3D2B1F] hover:text-[#C85A17] transition-colors">
+                                <span>🍊 Nến Thơm Warm Orange</span>
+                                <span class="text-[10px] font-medium text-[#6B5344]">120k</span>
+                            </a>
+                            <a href="<?php echo esc_url( home_url( '/san-pham/creamy-butter/' ) ); ?>" class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#FAF7F2] text-[#3D2B1F] hover:text-[#C85A17] transition-colors">
+                                <span>🧁 Nến Thơm Creamy Butter</span>
+                                <span class="text-[10px] font-medium text-[#6B5344]">120k</span>
+                            </a>
+                            <a href="<?php echo esc_url( home_url( '/san-pham/orchid-veil/' ) ); ?>" class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#FAF7F2] text-[#3D2B1F] hover:text-[#C85A17] transition-colors">
+                                <span>🪻 Nến Thơm Orchid Veil</span>
+                                <span class="text-[10px] font-medium text-[#6B5344]">120k</span>
+                            </a>
+                            <a href="<?php echo esc_url( home_url( '/san-pham/giftset-trio/' ) ); ?>" class="flex items-center justify-between px-3 py-2 rounded-xl hover:bg-[#FAF7F2] text-[#3D2B1F] hover:text-[#C85A17] transition-colors">
+                                <span>🎁 Set Quà Tặng 3 Hũ Trio</span>
+                                <span class="text-[10px] font-medium text-[#C85A17]">324k</span>
+                            </a>
+                            <div class="pt-1.5 border-t border-[#F2ECE4]">
+                                <a href="<?php echo esc_url( ! empty( $nav_social['shopee'] ) ? $nav_social['shopee'] : 'https://shopee.vn/touchie.vn?categoryId=100636&entryPoint=ShopByPDP&itemId=52318657722&is_from_login=true' ); ?>" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-[#C85A17] hover:bg-[#B34D10] text-white font-semibold transition-colors">
+                                    <span>🛍️ Mua Trên Gian Hàng Shopee</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
                 <a href="<?php echo esc_url( home_url( '/#care-guide' ) ); ?>" class="nav-link font-medium text-[13px] tracking-wider text-[#3D2B1F] hover:text-[#C85A17] transition-colors relative py-1">Tin Tức</a>
                 <a href="<?php echo esc_url( home_url( '/#story' ) ); ?>" class="nav-link font-medium text-[13px] tracking-wider text-[#3D2B1F] hover:text-[#C85A17] transition-colors relative py-1">Về Chúng Tôi</a>
             </nav>
@@ -148,12 +186,18 @@
                 </a>
                 <button onclick="TouchieApp.toggleMobileNav()" class="text-[#6B5344] hover:text-[#1C1917] text-2xl p-1" aria-label="<?php esc_attr_e( 'Đóng menu', 'touchie-theme' ); ?>">&times;</button>
             </div>
-            <nav class="flex flex-col gap-4 py-6">
+            <nav class="flex flex-col gap-3.5 py-6">
                 <a href="<?php echo esc_url( home_url( '/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17] font-medium">✦ Trang Chủ</a>
-                <a href="<?php echo esc_url( home_url( '/#products' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17] font-medium">✦ Sản Phẩm</a>
-                <a href="<?php echo esc_url( home_url( '/#care-guide' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17] font-medium">✦ Tin Tức</a>
+                <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17] font-medium">✦ Cửa Hàng Sản Phẩm</a>
+                <div class="pl-4 flex flex-col gap-2 text-xs text-[#6B5344] border-l border-[#F2ECE4]">
+                    <a href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="hover:text-[#C85A17]">🍊 Nến Thơm Warm Orange (120k)</a>
+                    <a href="<?php echo esc_url( home_url( '/san-pham/creamy-butter/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="hover:text-[#C85A17]">🧁 Nến Thơm Creamy Butter (120k)</a>
+                    <a href="<?php echo esc_url( home_url( '/san-pham/orchid-veil/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="hover:text-[#C85A17]">🪻 Nến Thơm Orchid Veil (120k)</a>
+                    <a href="<?php echo esc_url( home_url( '/san-pham/giftset-trio/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="hover:text-[#C85A17]">🎁 Set Quà Tặng 3 Hũ (324k)</a>
+                </div>
+                <a href="<?php echo esc_url( home_url( '/#care-guide' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17] font-medium">✦ Tin Tức & Cẩm Nang</a>
                 <a href="<?php echo esc_url( home_url( '/#story' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-sm uppercase tracking-widest text-[#3D2B1F] hover:text-[#C85A17] font-medium">✦ Về Chúng Tôi</a>
-                <div class="border-t border-[#F2ECE4] my-2"></div>
+                <div class="border-t border-[#F2ECE4] my-1.5"></div>
                 <a href="<?php echo esc_url( home_url( '/tra-cuu-don-hang/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-xs uppercase tracking-wider text-[#6B5344] hover:text-[#3D2B1F]">Tra Cứu Đơn Hàng</a>
                 <a href="<?php echo esc_url( home_url( '/lien-he/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="text-xs uppercase tracking-wider text-[#6B5344] hover:text-[#3D2B1F]">Liên Hệ & Hỗ Trợ</a>
             </nav>

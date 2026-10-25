@@ -11,6 +11,8 @@ get_header();
 
 $all_products = touchie_get_all_catalog_products();
 $current_cat  = is_product_category() ? get_queried_object()->slug : '';
+$wc_social    = function_exists( 'touchie_get_social_links' ) ? touchie_get_social_links() : array();
+$shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https://shopee.vn/touchie.vn?categoryId=100636&entryPoint=ShopByPDP&itemId=52318657722&is_from_login=true';
 ?>
 
 <main id="primary" class="site-main py-10 md:py-16 bg-[#FAF7F2]">
@@ -187,6 +189,11 @@ $current_cat  = is_product_category() ? get_queried_object()->slug : '';
                                     ✦ Mua Ngay Bằng VietQR
                                 </button>
                             </div>
+
+                            <!-- Nút Đặt Mua Trên Gian Hàng Shopee Đang Mở Bán -->
+                            <a href="<?php echo esc_url( $shopee_url ); ?>" target="_blank" rel="noopener noreferrer" class="w-full py-3.5 px-6 rounded-full border-2 border-[#C85A17] bg-[#FAF7F2] hover:bg-[#C85A17] text-[#C85A17] hover:text-white text-xs uppercase tracking-[0.15em] font-semibold flex items-center justify-center gap-2 transition-all">
+                                <span>🛍️ Đặt Mua Sản Phẩm Này Trên Gian Hàng Shopee Chính Thức &rarr;</span>
+                            </a>
                         </div>
                     </div>
 
@@ -406,14 +413,19 @@ $current_cat  = is_product_category() ? get_queried_object()->slug : '';
                             </div>
                         </div>
 
-                        <!-- Cụm nút: Chi tiết & Mua ngay (Nút bo tròn full) -->
-                        <div class="mt-5 grid grid-cols-12 gap-2">
-                            <a href="<?php echo esc_url( home_url( '/san-pham/' . $prod['id'] . '/' ) ); ?>" class="col-span-4 border border-[#F2ECE4] hover:border-[#1C1917] text-[#1C1917] text-[11px] uppercase tracking-wider py-3 flex items-center justify-center transition-colors font-medium rounded-full">
-                                Chi Tiết
+                        <!-- Cụm nút: Chi tiết, Mua ngay & Shopee (Nút bo tròn full) -->
+                        <div class="mt-5 space-y-2">
+                            <div class="grid grid-cols-12 gap-2">
+                                <a href="<?php echo esc_url( home_url( '/san-pham/' . $prod['id'] . '/' ) ); ?>" class="col-span-4 border border-[#F2ECE4] hover:border-[#1C1917] text-[#1C1917] text-[11px] uppercase tracking-wider py-3 flex items-center justify-center transition-colors font-medium rounded-full">
+                                    Chi Tiết
+                                </a>
+                                <button type="button" onclick="TouchieApp.addToCart('<?php echo esc_js( $prod['name'] ); ?>', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>')" class="col-span-8 bg-[#1C1917] hover:bg-[#C85A17] text-white text-[11px] uppercase tracking-[0.15em] py-3 transition-colors font-medium rounded-full shadow-sm hover:shadow-md">
+                                    + Mua Ngay
+                                </button>
+                            </div>
+                            <a href="<?php echo esc_url( $shopee_url ); ?>" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-full border border-[#C85A17]/30 bg-[#FAF7F2] hover:bg-[#C85A17] text-[#C85A17] hover:text-white text-[11px] font-semibold text-center block transition-colors">
+                                🛍️ Mua Trên Gian Hàng Shopee
                             </a>
-                            <button type="button" onclick="TouchieApp.addToCart('<?php echo esc_js( $prod['name'] ); ?>', <?php echo esc_js( $prod['price'] ); ?>, '<?php echo esc_url( $prod['image'] ); ?>')" class="col-span-8 bg-[#1C1917] hover:bg-[#C85A17] text-white text-[11px] uppercase tracking-[0.15em] py-3 transition-colors font-medium rounded-full shadow-sm hover:shadow-md">
-                                + Mua Ngay
-                            </button>
                         </div>
                     </article>
                 <?php endforeach; ?>
