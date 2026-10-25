@@ -163,7 +163,7 @@ $scent_meters = array(
             <div class="text-center max-w-2xl mx-auto mb-12 lux-reveal">
                 <h2 class="text-2xl md:text-4xl font-luxury font-normal text-[#1C1917]">NẾN TOUCHIE MANG LẠI ĐIỀU GÌ?</h2>
                 <p class="text-xs md:text-sm text-[#6B5344] font-light mt-2 leading-relaxed">
-                    Mỗi hũ nến Touchie là sự kết tinh khắt khe giữa nguồn sáp cọ tự nhiên và nghệ thuật đổ tay thủ công mang trọn xúc cảm ấm áp.
+                    Mỗi hũ nến Touchie là sự kết tinh giữa nguồn sáp cọ tự nhiên và mùi hương được lựa chọn tỉ mỉ, sáng tạo theo mùa — mang trọn xúc cảm ấm áp.
                 </p>
             </div>
 
