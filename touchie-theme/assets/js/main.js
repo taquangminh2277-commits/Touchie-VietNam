@@ -24,7 +24,7 @@
             secondary: 'rgba(200, 90, 23, 0.14)',
             title: 'Warm Orange',
             badge: '🍊 Mùi hương được thương nhất',
-            notes: 'Cam Chín Mọng • Quế Thanh • Hổ Phách Ấm',
+            notes: 'Cam Vàng • Quế Thanh • Gỗ Thông',
             img: baseThemeUrl + '/assets/images/warm-orange.png'
         },
         'creamy-butter': {
@@ -32,7 +32,7 @@
             secondary: 'rgba(217, 130, 43, 0.15)',
             title: 'Creamy Butter',
             badge: '🧁 Ngọt ngào êm ái',
-            notes: 'Bơ Tươi • Kem Béo • Hạnh Nhân',
+            notes: 'Bơ Tươi • Vani • Hạnh Nhân',
             img: baseThemeUrl + '/assets/images/creamy-butter.png'
         },
         'orchid-veil': {
@@ -40,7 +40,7 @@
             secondary: 'rgba(197, 168, 128, 0.15)',
             title: 'Orchid Veil',
             badge: '🪻 Thanh yên dịu mát',
-            notes: 'Sương Mai Thanh Khiết • Hoa Lan Tím • Đàn Hương',
+            notes: 'Sương Mai • Hoa Phong Lan • Gỗ Đàn Hương',
             img: baseThemeUrl + '/assets/images/orchid-veil.png'
         }
     };
@@ -51,7 +51,7 @@
             title: 'Nến Thơm Warm Orange (100gr)',
             badge: '🍊 Được thương nhất',
             price: 120000,
-            desc: 'Thơm mùi cam chín mọng vừa bóc vỏ, quyện nốt quế thanh và hổ phách ấm sực. Thắp lên là thấy bao nhiêu mệt mỏi ngoài kia dịu lại ngay!',
+            desc: 'Sự kết hợp mộc mạc giữa hương cam vàng tươi mát, chút quế ấm dịu và gỗ thông tự nhiên — mang lại cảm giác ấm cúng, thư thái và làm mới không gian sống của bạn.',
             img: baseThemeUrl + '/assets/images/warm-orange.png',
             url: baseSiteUrl + 'san-pham/warm-orange/'
         },
@@ -59,7 +59,7 @@
             title: 'Nến Thơm Creamy Butter (100gr)',
             badge: '🧁 Ngọt ngào êm ái',
             price: 120000,
-            desc: 'Thơm ngậy vị bơ tươi và kem béo bồng bềnh, điểm xuyết hạnh nhân nướng giòn tan. Cực kỳ hợp để tự thưởng cho mình một giấc ngủ thật sâu.',
+            desc: 'Hòa quyện ngọt ngào giữa bơ tươi béo ngậy, vani êm dịu và hạnh nhân bùi thơm — mang lại cảm giác vỗ về, ấm áp như được cuộn tròn trong chiếc chăn êm.',
             img: baseThemeUrl + '/assets/images/creamy-butter.png',
             url: baseSiteUrl + 'san-pham/creamy-butter/'
         },
@@ -67,7 +67,7 @@
             title: 'Nến Thơm Orchid Veil (100gr)',
             badge: '🪻 Thanh yên dịu mát',
             price: 120000,
-            desc: 'Trong trẻo mùi sương mai sớm cùng hoa lan tím và gỗ đàn hương tĩnh lặng. Người bạn đồng hành tuyệt vời khi bạn đọc sách hay làm việc.',
+            desc: 'Nốt sương mai thanh mát kết hợp cùng hoa phong lan dịu dàng trên nền gỗ đàn hương trầm ấm — giúp không gian trở nên yên ả, tinh tế và thanh lọc tâm trí.',
             img: baseThemeUrl + '/assets/images/orchid-veil.png',
             url: baseSiteUrl + 'san-pham/orchid-veil/'
         },
@@ -75,7 +75,7 @@
             title: 'Hộp Quà 3 Hũ Thương Mến (Trio Giftset)',
             badge: '🎁 Tặng thiệp & Freeship',
             price: 324000,
-            desc: 'Gói trọn cả 3 hũ nến thơm trong chiếc hộp cứng thắt nơ xinh xắn, kèm lọ diêm gỗ dài và tấm thiệp tụi mình viết tay theo lời nhắn của bạn.',
+            desc: 'Hộp quà cao cấp gồm trọn bộ 3 mùi hương nến thơm Touchie (Cam ấm, Bơ béo, Lan gỗ), tặng kèm lọ diêm gỗ dài vintage và thiệp thảo mộc viết tay — món quà tinh tế trao gửi cảm xúc trọn vẹn.',
             img: baseThemeUrl + '/assets/images/warm-orange.png',
             url: baseSiteUrl + 'san-pham/giftset-trio/'
         },

@@ -234,13 +234,13 @@
                 </h3>
                 <p id="qv-price" class="text-xl font-semibold text-[#1C1917]">120.000₫</p>
                 <p id="qv-desc" class="text-xs text-[#6B5344] leading-relaxed font-normal">
-                    Thơm mùi cam chín mọng vừa bóc vỏ, quyện nốt quế thanh và hổ phách ấm sực. Thắp lên là thấy bao nhiêu mệt mỏi ngoài kia dịu lại ngay!
+                    Sự kết hợp mộc mạc giữa hương cam vàng tươi mát, chút quế ấm dịu và gỗ thông tự nhiên — mang lại cảm giác ấm cúng, thư thái và làm mới không gian sống của bạn.
                 </p>
 
                 <div class="py-2 border-y border-[#F2ECE4] text-xs space-y-1.5 text-[#3D2B1F]">
                     <p>🕯️ Khối lượng: <b>100gr (Hũ thủy tinh nâu hổ phách)</b></p>
                     <p>🔥 Thời gian thắp ấm: <b>~15 giờ liên tục</b></p>
-                    <p>🏡 Thơm dịu vừa vặn: <b>Phòng 15 - 25m²</b></p>
+                    <p>🏡 Thơm dịu vừa vặn: <b>Phòng 20 - 60m²</b></p>
                 </div>
 
                 <div class="space-y-2">
