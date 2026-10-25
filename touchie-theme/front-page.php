@@ -175,7 +175,7 @@ $scent_meters = array(
                         <div class="w-12 h-12 rounded-full bg-[#F2ECE4] flex items-center justify-center text-[#C85A17] mb-5">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                         </div>
-                        <h3 class="font-luxury text-xl sm:text-2xl text-[#1C1917] font-medium">100% Sáp Thực Vật</h3>
+                        <h3 class="font-luxury text-xl sm:text-2xl text-[#1C1917] font-medium">100% SÁP THỰC VẬT</h3>
                         <p class="text-xs sm:text-[13px] text-[#6B5344] font-light mt-3 leading-relaxed">Sáp cọ & sáp đậu nành thuần khiết. Không pha paraffin, không muội than hay benzen độc hại khi thắp.</p>
                     </div>
                 </div>
@@ -186,7 +186,7 @@ $scent_meters = array(
                         <div class="w-12 h-12 rounded-full bg-[#F2ECE4] flex items-center justify-center text-[#C85A17] mb-5">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         </div>
-                        <h3 class="font-luxury text-xl sm:text-2xl text-[#1C1917] font-medium">15 Giờ Thắp Sáng Êm</h3>
+                        <h3 class="font-luxury text-xl sm:text-2xl text-[#1C1917] font-medium">15 GIỜ THẮP SÁNG LIÊN TỤC</h3>
                         <p class="text-xs sm:text-[13px] text-[#6B5344] font-light mt-3 leading-relaxed">Bấc cotton dệt sợi tự nhiên giúp ngọn lửa êm dịu, sáp tan chảy phẳng phiu không bao giờ bị lõm hố.</p>
                     </div>
                 </div>
@@ -197,7 +197,7 @@ $scent_meters = array(
                         <div class="w-12 h-12 rounded-full bg-[#F2ECE4] flex items-center justify-center text-[#C85A17] mb-5">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         </div>
-                        <h3 class="font-luxury text-xl sm:text-2xl text-[#1C1917] font-medium">Đổ Tay Tại Việt Nam</h3>
+                        <h3 class="font-luxury text-xl sm:text-2xl text-[#1C1917] font-medium">ĐỔ TAY TẠI VIỆT NAM</h3>
                         <p class="text-xs sm:text-[13px] text-[#6B5344] font-light mt-3 leading-relaxed">Từng mẻ nến được nghệ nhân chăm chút thủ công, bảo tồn trọn vẹn hương thơm và vẻ đẹp mộc mạc.</p>
                     </div>
                 </div>
