@@ -46,7 +46,7 @@ $scent_meters = array(
                 </h1>
 
                 <p class="text-sm md:text-base text-[#6B5344] max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
-                    Được đổ tay thủ công từ 100% sáp cọ và sáp đậu nành thiên nhiên. Sự hòa quyện tinh tế giữa tinh dầu cao cấp nhập khẩu và thảo mộc thuần Việt — đưa không gian sống của bạn chạm tới sự thư thái tuyệt đối.
+                    Được làm từ sáp cọ và sáp đậu nành thiên nhiên, Touchie là sự hòa quyện tinh tế giữa tinh dầu cao cấp và bao bì trẻ trung — vừa giúp trang trí vừa mang lại trải nghiệm thư giãn cho không gian sống của bạn.
                 </p>
 
                 <!-- 3 Thẻ cam kết nhanh (Pill Tags) chuẩn 100% ảnh tham khảo & Brief khách hàng -->
