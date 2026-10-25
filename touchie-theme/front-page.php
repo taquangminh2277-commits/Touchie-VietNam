@@ -395,6 +395,15 @@ $scent_meters = array(
 
     <!-- 7. TÌM HƯƠNG THEO TÂM TRẠNG (INTERACTIVE MOOD MATCHER) -->
     <section id="scent-matcher" class="py-20 md:py-24 bg-[#F2ECE4]/40 border-b border-[#F2ECE4] relative overflow-hidden">
+        <style>
+            .mood-card, #mood-card-1, #mood-card-2, #mood-card-3 {
+                border-radius: 16px !important;
+                overflow: hidden !important;
+            }
+            .mood-card.ring-2 {
+                border-radius: 16px !important;
+            }
+        </style>
         <div class="touchie-ambient-aura absolute -bottom-24 left-1/3 w-[26rem] h-[26rem] rounded-full"></div>
 
         <div class="max-w-6xl mx-auto px-4 sm:px-6 text-center relative z-10">
@@ -411,7 +420,7 @@ $scent_meters = array(
             <!-- 3 Lựa chọn tâm trạng 1 chạm (Bo tròn 2xl mềm mại) -->
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 mt-10 text-left">
                 
-                <div onclick="TouchieApp.selectMood('warm-orange')" id="mood-card-1" class="lux-reveal lux-stagger-1 mood-card cursor-pointer bg-white p-6 sm:p-7 border-2 border-[#F2ECE4] hover:border-[#C85A17] transition-all shadow-sm flex flex-col justify-between h-full rounded-2xl">
+                <div onclick="TouchieApp.selectMood('warm-orange')" id="mood-card-1" style="border-radius: 16px !important;" class="lux-reveal lux-stagger-1 mood-card cursor-pointer bg-white p-6 sm:p-7 border-2 border-[#F2ECE4] hover:border-[#C85A17] transition-all shadow-sm flex flex-col justify-between h-full rounded-2xl">
                     <div>
                         <div class="text-3xl mb-3">🍊</div>
                         <h3 class="font-luxury text-xl text-[#1C1917] font-medium">Hôm nay hơi đuối sức...</h3>
@@ -423,7 +432,7 @@ $scent_meters = array(
                     </div>
                 </div>
 
-                <div onclick="TouchieApp.selectMood('creamy-butter')" id="mood-card-2" class="lux-reveal lux-stagger-2 mood-card cursor-pointer bg-white p-6 sm:p-7 border-2 border-[#F2ECE4] hover:border-[#D9822B] transition-all shadow-sm flex flex-col justify-between h-full rounded-2xl">
+                <div onclick="TouchieApp.selectMood('creamy-butter')" id="mood-card-2" style="border-radius: 16px !important;" class="lux-reveal lux-stagger-2 mood-card cursor-pointer bg-white p-6 sm:p-7 border-2 border-[#F2ECE4] hover:border-[#D9822B] transition-all shadow-sm flex flex-col justify-between h-full rounded-2xl">
                     <div>
                         <div class="text-3xl mb-3">🧁</div>
                         <h3 class="font-luxury text-xl text-[#1C1917] font-medium">Muốn được vỗ về ngọt ngào...</h3>
@@ -435,7 +444,7 @@ $scent_meters = array(
                     </div>
                 </div>
 
-                <div onclick="TouchieApp.selectMood('orchid-veil')" id="mood-card-3" class="lux-reveal lux-stagger-3 mood-card cursor-pointer bg-white p-6 sm:p-7 border-2 border-[#F2ECE4] hover:border-[#8E7C93] transition-all shadow-sm flex flex-col justify-between h-full rounded-2xl">
+                <div onclick="TouchieApp.selectMood('orchid-veil')" id="mood-card-3" style="border-radius: 16px !important;" class="lux-reveal lux-stagger-3 mood-card cursor-pointer bg-white p-6 sm:p-7 border-2 border-[#F2ECE4] hover:border-[#8E7C93] transition-all shadow-sm flex flex-col justify-between h-full rounded-2xl">
                     <div>
                         <div class="text-3xl mb-3">🪻</div>
                         <h3 class="font-luxury text-xl text-[#1C1917] font-medium">Chỉ muốn một góc thật yên tĩnh...</h3>

@@ -618,10 +618,11 @@
         }
 
         if (payMethod === 'vietqr') {
-            const bankId = 'MB';
-            const accountNo = '0385315581';
+            const bankId = (typeof touchieData !== 'undefined' && touchieData.bankId) ? touchieData.bankId : 'ACB';
+            const accountNo = (typeof touchieData !== 'undefined' && touchieData.bankAccount) ? touchieData.bankAccount : '27258741';
+            const accountHolder = (typeof touchieData !== 'undefined' && touchieData.bankHolder) ? encodeURIComponent(touchieData.bankHolder) : 'DOAN%20NGOC%20MINH%20CHAU';
             const desc = encodeURIComponent(`TOUCHIE ${finalOrderId} ${phone}`);
-            const qrUrl = `https://img.vietqr.io/image/${bankId}-${accountNo}-compact.png?amount=${totalAmount}&addInfo=${desc}&accountName=TOUCHIE%20VIETNAM`;
+            const qrUrl = `https://img.vietqr.io/image/${bankId}-${accountNo}-compact.png?amount=${totalAmount}&addInfo=${desc}&accountName=${accountHolder}`;
             if (popQrImg) popQrImg.src = qrUrl;
             if (popQrBox) popQrBox.style.display = 'block';
         } else {

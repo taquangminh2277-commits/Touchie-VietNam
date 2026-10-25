@@ -276,6 +276,11 @@
             <p class="text-[11px] text-[#6B5344] mb-2">Bạn mở ứng dụng ngân hàng quét mã VietQR dưới đây nhé:</p>
             <img id="popup-qr-img" src="" alt="Mã VietQR" class="w-48 h-48 mx-auto shadow-sm border border-white object-contain rounded-xl">
             <p id="popup-amount" class="text-base font-bold text-[#C85A17] mt-2 font-luxury text-2xl">120.000₫</p>
+            <div class="mt-3 pt-2.5 border-t border-[#F2ECE4] text-[11px] text-[#3D2B1F] space-y-0.5 text-left bg-white p-2.5 rounded-xl border border-[#F2ECE4]">
+                <p>🏦 Ngân hàng: <b>ACB (Á Châu)</b></p>
+                <p>💳 Số tài khoản: <b class="text-[#C85A17] tracking-wider font-mono text-xs">27258741</b></p>
+                <p>👤 Chủ tài khoản: <b>DOAN NGOC MINH CHAU</b></p>
+            </div>
         </div>
 
         <p class="text-[11px] text-[#6B5344] font-normal">Tụi mình sẽ gọi hoặc nhắn Zalo xác nhận đơn và gói nến thật xinh gửi tới bạn ngay nhé!</p>

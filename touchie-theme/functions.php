@@ -10,8 +10,11 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'TOUCHIE_VERSION', '1.4.7' );
+define( 'TOUCHIE_VERSION', '1.4.8' );
 define( 'TOUCHIE_ADMIN_EMAIL', 'touchie.vn@gmail.com' );
+define( 'TOUCHIE_BANK_ID', 'ACB' );
+define( 'TOUCHIE_BANK_ACCOUNT', '27258741' );
+define( 'TOUCHIE_BANK_HOLDER', 'DOAN NGOC MINH CHAU' );
 define( 'TOUCHIE_DIR', get_template_directory() );
 define( 'TOUCHIE_URI', get_template_directory_uri() );
 
@@ -330,6 +333,9 @@ function touchie_scripts() {
         'isWc'        => class_exists( 'WooCommerce' ),
         'currency'    => '₫',
         'socialLinks' => touchie_get_social_links(),
+        'bankId'      => TOUCHIE_BANK_ID,
+        'bankAccount' => TOUCHIE_BANK_ACCOUNT,
+        'bankHolder'  => TOUCHIE_BANK_HOLDER,
     ) );
 }
 add_action( 'wp_enqueue_scripts', 'touchie_scripts' );
@@ -1142,7 +1148,7 @@ function touchie_render_admin_orders_page() {
                 <p style="margin: 6px 0 0; font-size: 28px; font-weight: 700; color: #008a20;"><?php echo number_format( $total_revenue, 0, ',', '.' ); ?>₫</p>
             </div>
             <div style="background: #fff; border: 1px solid #c3c4c7; border-left: 4px solid #2271b1; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
-                <span style="font-size: 12px; color: #646970; text-transform: uppercase; font-weight: 600;">Quét mã VietQR (MB Bank)</span>
+                <span style="font-size: 12px; color: #646970; text-transform: uppercase; font-weight: 600;">Quét mã VietQR (ACB)</span>
                 <p style="margin: 6px 0 0; font-size: 28px; font-weight: 700; color: #2271b1;"><?php echo number_format( $count_vietqr ); ?> <span style="font-size: 13px; font-weight: normal; color: #646970;">đơn</span></p>
             </div>
             <div style="background: #fff; border: 1px solid #c3c4c7; border-left: 4px solid #dba617; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">

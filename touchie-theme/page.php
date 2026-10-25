@@ -215,7 +215,7 @@ $products = touchie_get_default_products();
 
                     $amount  = max( 10000, min( 50000000, $amount ) );
                     $qr_memo = rawurlencode( 'TOUCHIE ' . $ord_id );
-                    $qr_src  = "https://img.vietqr.io/image/MB-0385315581-compact.png?amount={$amount}&addInfo={$qr_memo}&accountName=TOUCHIE%20VIETNAM";
+                    $qr_src  = "https://img.vietqr.io/image/ACB-27258741-compact.png?amount={$amount}&addInfo={$qr_memo}&accountName=DOAN%20NGOC%20MINH%20CHAU";
                     ?>
                     <div class="max-w-xl mx-auto text-center space-y-6">
                         <div class="w-14 h-14 rounded-full bg-[#C85A17]/10 text-[#C85A17] flex items-center justify-center mx-auto text-2xl font-bold">
@@ -235,6 +235,11 @@ $products = touchie_get_default_products();
                                 <img id="thankyou-qr-img" src="<?php echo esc_url( $qr_src ); ?>" alt="Mã thanh toán VietQR" class="w-56 h-56 mx-auto bg-white p-2 border border-[#F2ECE4] shadow-sm object-contain rounded-xl">
                                 <p class="font-luxury text-3xl font-bold text-[#C85A17]"><?php echo number_format( $amount, 0, ',', '.' ); ?>₫</p>
                                 <p class="text-[11px] text-[#6B5344]">Nội dung chuyển khoản tự động: <b>TOUCHIE <?php echo esc_html( $ord_id ); ?></b></p>
+                                <div class="pt-3 border-t border-[#F2ECE4] text-xs text-[#3D2B1F] space-y-1">
+                                    <p>🏦 Ngân hàng: <b>ACB (Ngân hàng Á Châu)</b></p>
+                                    <p>💳 Số tài khoản: <b class="text-[#C85A17] tracking-wider font-mono text-sm">27258741</b></p>
+                                    <p>👤 Chủ tài khoản: <b>DOAN NGOC MINH CHAU</b></p>
+                                </div>
                             </div>
                         <?php endif; ?>
 
