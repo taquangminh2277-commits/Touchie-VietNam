@@ -191,14 +191,14 @@ $scent_meters = array(
                     </div>
                 </div>
 
-                <!-- Trụ Cột 3: ĐỔ TAY TẠI VIỆT NAM -->
+                <!-- Trụ Cột 3: HƯƠNG THƠM ĐƯỢC CHỌN LỰA TỈ MỈ -->
                 <div class="lux-reveal lux-stagger-3 lux-card-glow bg-[#FAF7F2]/60 p-7 sm:p-8 border border-[#F2ECE4] flex flex-col justify-between h-full rounded-2xl shadow-sm hover:shadow-md transition-shadow">
                     <div>
                         <div class="w-12 h-12 rounded-full bg-[#F2ECE4] flex items-center justify-center text-[#C85A17] mb-5">
                             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                         </div>
-                        <h3 class="font-luxury text-xl sm:text-2xl text-[#1C1917] font-medium">ĐỔ TAY TẠI VIỆT NAM</h3>
-                        <p class="text-xs sm:text-[13px] text-[#6B5344] font-light mt-3 leading-relaxed">Từng mẻ nến được nghệ nhân chăm chút thủ công, bảo tồn trọn vẹn hương thơm và vẻ đẹp mộc mạc.</p>
+                        <h3 class="font-luxury text-xl sm:text-2xl text-[#1C1917] font-medium">HƯƠNG THƠM ĐƯỢC CHỌN LỰA TỈ MỈ</h3>
+                        <p class="text-xs sm:text-[13px] text-[#6B5344] font-light mt-3 leading-relaxed">Mỗi mùi hương đều mang những đặc điểm riêng, phù hợp với những khách hàng “khó tính” và “có gu” nhất.</p>
                     </div>
                 </div>
 
