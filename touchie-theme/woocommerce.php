@@ -207,20 +207,30 @@ $current_cat  = is_product_category() ? get_queried_object()->slug : '';
 
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
                     <?php
-                    $cross_keys = array( 'diem-go-dai-vintage', 'bo-phu-kien-cham-soc-nen', 'giftset-trio' );
-                    if ( $prod_slug === 'giftset-trio' ) {
-                        $cross_keys = array( 'diem-go-dai-vintage', 'bo-phu-kien-cham-soc-nen', 'combo-2-hu-tu-chon' );
+                    // Gợi ý mua kèm chuẩn 100% các nến thơm và combo có sẵn ảnh thật theo Brief
+                    $cross_keys = array( 'warm-orange', 'creamy-butter', 'combo-2-hu-tu-chon' );
+                    if ( $prod_slug === 'warm-orange' ) {
+                        $cross_keys = array( 'creamy-butter', 'orchid-veil', 'combo-2-hu-tu-chon' );
+                    } elseif ( $prod_slug === 'creamy-butter' ) {
+                        $cross_keys = array( 'warm-orange', 'orchid-veil', 'combo-2-hu-tu-chon' );
+                    } elseif ( $prod_slug === 'orchid-veil' ) {
+                        $cross_keys = array( 'warm-orange', 'creamy-butter', 'combo-2-hu-tu-chon' );
+                    } elseif ( $prod_slug === 'giftset-trio' ) {
+                        $cross_keys = array( 'warm-orange', 'creamy-butter', 'combo-2-hu-tu-chon' );
+                    } elseif ( $prod_slug === 'combo-2-hu-tu-chon' ) {
+                        $cross_keys = array( 'warm-orange', 'creamy-butter', 'giftset-trio' );
                     }
+
                     foreach ( $cross_keys as $ckey ) :
                         if ( ! isset( $all_products[ $ckey ] ) ) {
                             continue;
                         }
                         $cprod = $all_products[ $ckey ];
                         ?>
-                        <div class="bg-white border border-[#F2ECE4] p-5 flex flex-col justify-between hover:border-[#C5A880] transition-all">
+                        <div class="bg-white border border-[#F2ECE4] p-5 flex flex-col justify-between hover:border-[#C5A880] transition-all rounded-2xl shadow-xs">
                             <div>
                                 <div class="flex items-center gap-4">
-                                    <a href="<?php echo esc_url( home_url( '/san-pham/' . $cprod['id'] . '/' ) ); ?>" class="w-20 h-20 bg-[#FAF7F2] border border-[#F2ECE4] shrink-0 overflow-hidden">
+                                    <a href="<?php echo esc_url( home_url( '/san-pham/' . $cprod['id'] . '/' ) ); ?>" class="w-20 h-20 bg-[#FAF7F2] border border-[#F2ECE4] shrink-0 overflow-hidden rounded-xl">
                                         <img src="<?php echo esc_url( $cprod['image'] ); ?>" alt="<?php echo esc_attr( $cprod['name'] ); ?>" class="w-full h-full object-cover">
                                     </a>
                                     <div>
@@ -242,7 +252,7 @@ $current_cat  = is_product_category() ? get_queried_object()->slug : '';
                             </div>
                             <div class="mt-4 pt-3 border-t border-[#F2ECE4] flex items-center justify-between gap-2">
                                 <a href="<?php echo esc_url( home_url( '/san-pham/' . $cprod['id'] . '/' ) ); ?>" class="text-[11px] uppercase tracking-wider text-[#6B5344] hover:text-[#1C1917]">Xem chi tiết</a>
-                                <button type="button" onclick="TouchieApp.addToCart('<?php echo esc_js( $cprod['name'] ); ?>', <?php echo esc_js( $cprod['price'] ); ?>, '<?php echo esc_url( $cprod['image'] ); ?>')" class="bg-[#1C1917] hover:bg-[#C85A17] text-white text-[11px] uppercase tracking-wider px-4 py-2 transition-colors">
+                                <button type="button" onclick="TouchieApp.addToCart('<?php echo esc_js( $cprod['name'] ); ?>', <?php echo esc_js( $cprod['price'] ); ?>, '<?php echo esc_url( $cprod['image'] ); ?>')" class="bg-[#1C1917] hover:bg-[#C85A17] text-white text-[11px] uppercase tracking-wider px-4 py-2 transition-colors rounded-full">
                                     + Mua Kèm
                                 </button>
                             </div>

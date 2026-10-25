@@ -92,7 +92,7 @@
             badge: 'Mới',
             price: 129000,
             desc: 'Bộ dụng cụ chăm sóc nến bằng thép không gỉ sơn tĩnh điện đen nhám: gồm Kéo cắt bấc, Chuông chụp tắt lửa không khói và Khay đặt.',
-            img: baseThemeUrl + '/assets/images/warm-orange-mockup.png',
+            img: baseThemeUrl + '/assets/images/warm-orange.png',
             url: baseSiteUrl + 'san-pham/bo-phu-kien-cham-soc-nen/'
         },
         'diem-go-dai-vintage': {

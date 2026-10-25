@@ -223,7 +223,7 @@
         
         <div class="grid grid-cols-1 md:grid-cols-2">
             <div class="bg-[#FAF7F2] p-8 flex items-center justify-center border-b md:border-b-0 md:border-r border-[#F2ECE4]">
-                <img id="qv-img" src="<?php echo esc_url( touchie_img( 'warm-orange-mockup.png' ) ); ?>" alt="Touchie QuickView" class="max-h-64 object-contain">
+                <img id="qv-img" src="<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>" alt="Touchie QuickView" class="max-h-64 object-contain">
             </div>
 
             <div class="p-8 space-y-4">
