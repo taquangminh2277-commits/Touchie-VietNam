@@ -505,8 +505,7 @@ $scent_meters = array(
     <section id="care-guide" class="py-20 md:py-24 bg-[#FAF7F2] border-b border-[#F2ECE4]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <div class="text-center max-w-2xl mx-auto mb-14 lux-reveal">
-                <span class="text-[11px] uppercase tracking-[0.3em] text-[#C85A17] font-medium">Boutique Ritual</span>
-                <h2 class="text-3xl md:text-5xl font-luxury font-normal text-[#1C1917] mt-2">Nghệ Thuật Chăm Sóc Nến</h2>
+                <h2 class="text-3xl md:text-5xl font-luxury font-normal text-[#1C1917]">Nghệ Thuật Chăm Sóc Nến</h2>
                 <p class="text-xs md:text-sm text-[#6B5344] mt-2 font-light">
                     Để hũ nến luôn tỏa hương thơm thuần khiết và kéo dài tuổi thọ đốt đến giọt sáp cuối cùng.
                 </p>
