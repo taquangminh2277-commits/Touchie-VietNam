@@ -282,26 +282,33 @@
         }
     }
 
+    function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, function(ch) {
+            return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch];
+        });
+    }
+
     function addToCart(name, price, img) {
         addToCartWithQty(name, price, img, 1, false);
     }
 
     function addToCartWithQty(name, price, img, qty, expressVietQr) {
         const amount = Math.max(1, parseInt(qty || 1, 10));
+        const unitPrice = Math.max(0, parseInt(price || 0, 10));
         const existing = cart.find(i => i.name === name);
         if (existing) {
             existing.qty += amount;
         } else {
-            cart.push({ name, price, qty: amount, img: img || '' });
+            cart.push({ name: String(name || ''), price: unitPrice, qty: amount, img: img || '' });
         }
         saveCart();
         renderCart();
         openDrawer();
 
         if (expressVietQr) {
-            const vietqrRadio = document.getElementById('pay-method-vietqr');
+            const vietqrRadio = document.getElementById('pay-method-vietqr') || document.querySelector('input[value="vietqr"]');
             if (vietqrRadio) vietqrRadio.checked = true;
-            const nameInput = document.getElementById('order-name');
+            const nameInput = document.getElementById('cust-name') || document.getElementById('order-name');
             if (nameInput) {
                 setTimeout(function() {
                     nameInput.focus();
@@ -338,6 +345,8 @@
         const badgeEl = document.getElementById('cart-count-badge');
         const badgeMobileEl = document.getElementById('cart-count-badge-mobile');
         const itemsEl = document.getElementById('cart-items');
+        const subtotalEl = document.getElementById('cart-subtotal');
+        const shippingEl = document.getElementById('cart-shipping');
         const totalEl = document.getElementById('cart-total');
         const progressBar = document.getElementById('shipping-progress-bar');
         const progressText = document.getElementById('shipping-progress-text');
@@ -357,6 +366,8 @@
                     <a href="${baseSiteUrl}cua-hang/" onclick="TouchieApp.closeDrawer()" class="inline-block text-xs tracking-wide text-[#C85A17] underline font-semibold">✨ Cùng Touchie dạo tiệm chọn mùi hương nhé &rarr;</a>
                 </div>
             `;
+            if (subtotalEl) subtotalEl.textContent = '0₫';
+            if (shippingEl) shippingEl.textContent = 'Miễn phí từ 324k';
             totalEl.textContent = '0₫';
             if (progressBar) progressBar.style.width = '0%';
             if (progressText) progressText.innerHTML = 'Chọn thêm 324.000₫ để tụi mình <b>Freeship toàn quốc</b> cho bạn nhé!';
@@ -369,20 +380,24 @@
 
         let total = 0;
         itemsEl.innerHTML = cart.map((item, idx) => {
-            const itemTotal = item.price * item.qty;
+            const safeName = escapeHtml(item.name);
+            const safeImg = escapeHtml(item.img);
+            const itemPrice = Number(item.price) || 0;
+            const itemQty = Number(item.qty) || 1;
+            const itemTotal = itemPrice * itemQty;
             total += itemTotal;
             return `
                 <div class="flex items-center justify-between gap-3 pb-3 border-b border-[#F2ECE4] text-xs">
                     <div class="w-12 h-12 bg-[#FAF7F2] border border-[#F2ECE4] rounded-xl flex-shrink-0 overflow-hidden flex items-center justify-center">
-                        ${item.img ? `<img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover">` : '<span class="text-lg">🕯️</span>'}
+                        ${safeImg ? `<img src="${safeImg}" alt="${safeName}" class="w-full h-full object-cover">` : '<span class="text-lg">🕯️</span>'}
                     </div>
                     <div class="flex-1 min-w-0">
-                        <p class="font-semibold text-[#1C1917] truncate">${item.name}</p>
-                        <p class="text-[#6B5344] text-[11px] mt-0.5">${item.price.toLocaleString('vi-VN')}₫</p>
+                        <p class="font-semibold text-[#1C1917] truncate">${safeName}</p>
+                        <p class="text-[#6B5344] text-[11px] mt-0.5">${itemPrice.toLocaleString('vi-VN')}₫</p>
                         
                         <div class="flex items-center gap-2 mt-1.5">
                             <button type="button" onclick="TouchieApp.changeQty(${idx}, -1)" class="w-5 h-5 rounded-full border border-[#F2ECE4] bg-white text-[#1C1917] flex items-center justify-center hover:bg-[#F2ECE4] text-[11px]">-</button>
-                            <span class="font-semibold text-xs px-1">${item.qty}</span>
+                            <span class="font-semibold text-xs px-1">${itemQty}</span>
                             <button type="button" onclick="TouchieApp.changeQty(${idx}, 1)" class="w-5 h-5 rounded-full border border-[#F2ECE4] bg-white text-[#1C1917] flex items-center justify-center hover:bg-[#F2ECE4] text-[11px]">+</button>
                         </div>
                     </div>
@@ -395,9 +410,13 @@
             `;
         }).join('');
 
+        const freeshipTarget = 324000;
+        if (subtotalEl) subtotalEl.textContent = total.toLocaleString('vi-VN') + '₫';
+        if (shippingEl) {
+            shippingEl.textContent = (total >= freeshipTarget) ? 'Miễn phí (0₫)' : 'Miễn phí từ 324k';
+        }
         totalEl.textContent = total.toLocaleString('vi-VN') + '₫';
 
-        const freeshipTarget = 324000;
         const progressPercent = Math.min(100, Math.round((total / freeshipTarget) * 100));
         if (progressBar) progressBar.style.width = `${progressPercent}%`;
 
@@ -582,33 +601,9 @@
         }
     }
 
-    function submitOrder() {
-        if (cart.length === 0) {
-            alert('Vui lòng chọn ít nhất 1 sản phẩm vào giỏ!');
-            return;
-        }
+    let isSubmittingOrder = false;
 
-        const nameInput = document.getElementById('order-name');
-        const phoneInput = document.getElementById('order-phone');
-        const addrInput = document.getElementById('order-address');
-        const noteInput = document.getElementById('order-note');
-
-        const name = nameInput ? nameInput.value.trim() : '';
-        const phone = phoneInput ? phoneInput.value.trim() : '';
-        const address = addrInput ? addrInput.value.trim() : '';
-        const note = noteInput ? noteInput.value.trim() : '';
-
-        if (!name || !phone || !address) {
-            alert('Vui lòng điền đầy đủ Họ tên, Số điện thoại và Địa chỉ giao hàng.');
-            return;
-        }
-
-        const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
-        const itemsSummary = cart.map(item => `${item.qty}x ${item.name}`).join(', ');
-        const payMethodEl = document.querySelector('input[name="pay-method"]:checked');
-        const payMethod = payMethodEl ? payMethodEl.value : 'vietqr';
-        const orderId = 'TC' + Math.floor(1000 + Math.random() * 9000);
-
+    function finalizeOrderSuccess(finalOrderId, totalAmount, payMethod, phone) {
         const popOrderId = document.getElementById('popup-order-id');
         const popAmount = document.getElementById('popup-amount');
         const popQrBox = document.getElementById('popup-qr-box');
@@ -616,16 +611,16 @@
         const popModal = document.getElementById('qr-popup');
         const popThankyouLink = document.getElementById('popup-thankyou-link');
 
-        if (popOrderId) popOrderId.textContent = orderId;
+        if (popOrderId) popOrderId.textContent = finalOrderId;
         if (popAmount) popAmount.textContent = totalAmount.toLocaleString('vi-VN') + '₫';
         if (popThankyouLink) {
-            popThankyouLink.href = `${baseSiteUrl}hoan-tat-don-hang/?order_id=${encodeURIComponent(orderId)}&amount=${totalAmount}&method=${encodeURIComponent(payMethod)}`;
+            popThankyouLink.href = `${baseSiteUrl}hoan-tat-don-hang/?order_id=${encodeURIComponent(finalOrderId)}&amount=${totalAmount}&method=${encodeURIComponent(payMethod)}`;
         }
 
         if (payMethod === 'vietqr') {
             const bankId = 'MB';
             const accountNo = '0385315581';
-            const desc = encodeURIComponent(`TOUCHIE ${orderId} ${phone}`);
+            const desc = encodeURIComponent(`TOUCHIE ${finalOrderId} ${phone}`);
             const qrUrl = `https://img.vietqr.io/image/${bankId}-${accountNo}-compact.png?amount=${totalAmount}&addInfo=${desc}&accountName=TOUCHIE%20VIETNAM`;
             if (popQrImg) popQrImg.src = qrUrl;
             if (popQrBox) popQrBox.style.display = 'block';
@@ -633,36 +628,118 @@
             if (popQrBox) popQrBox.style.display = 'none';
         }
 
-        if (typeof touchieData !== 'undefined' && touchieData.ajaxUrl) {
-            const formData = new FormData();
-            formData.append('action', 'touchie_submit_order');
-            formData.append('nonce', touchieData.nonce);
-            formData.append('name', name);
-            formData.append('phone', phone);
-            formData.append('address', address);
-            formData.append('note', note);
-            formData.append('method', payMethod);
-            formData.append('total', totalAmount);
-            formData.append('items', itemsSummary);
-            formData.append('order_id', orderId);
+        cart = [];
+        saveCart();
+        renderCart();
 
-            fetch(touchieData.ajaxUrl, {
-                method: 'POST',
-                body: formData
-            }).catch(function(err) {});
+        const formEl = document.getElementById('drawer-checkout-form');
+        if (formEl && typeof formEl.reset === 'function') {
+            formEl.reset();
         }
 
         closeDrawer();
         if (popModal) popModal.classList.remove('hidden');
     }
 
+    function submitOrder(event) {
+        if (event && typeof event.preventDefault === 'function') {
+            event.preventDefault();
+        }
+
+        if (isSubmittingOrder) return;
+
+        if (cart.length === 0) {
+            alert('Giỏ nhỏ của bạn chưa có hũ nến nào nè ~ Bạn chọn ít nhất 1 mùi hương trước nhé!');
+            return;
+        }
+
+        const nameInput = document.getElementById('cust-name') || document.getElementById('order-name');
+        const phoneInput = document.getElementById('cust-phone') || document.getElementById('order-phone');
+        const addrInput = document.getElementById('cust-address') || document.getElementById('order-address');
+        const noteInput = document.getElementById('cust-note') || document.getElementById('order-note');
+
+        const name = nameInput ? nameInput.value.trim() : '';
+        const phone = phoneInput ? phoneInput.value.trim() : '';
+        const address = addrInput ? addrInput.value.trim() : '';
+        const note = noteInput ? noteInput.value.trim() : '';
+
+        if (!name || !phone || !address) {
+            alert('Bạn điền giúp tụi mình đầy đủ Tên, Số điện thoại và Địa chỉ nhận nến nhé!');
+            return;
+        }
+
+        const cleanPhone = phone.replace(/\D+/g, '');
+        if (cleanPhone.length < 9 || cleanPhone.length > 12) {
+            alert('Số điện thoại chưa đúng định dạng (9 - 12 chữ số). Bạn kiểm tra lại giúp tụi mình nha!');
+            if (phoneInput) phoneInput.focus();
+            return;
+        }
+
+        const totalAmount = cart.reduce((sum, item) => sum + ((Number(item.price) || 0) * (Number(item.qty) || 1)), 0);
+        if (totalAmount < 10000) {
+            alert('Giá trị đơn hàng không hợp lệ. Bạn tải lại trang giúp tụi mình nhé!');
+            return;
+        }
+
+        const itemsSummary = cart.map(item => `${item.qty}x ${item.name}`).join(', ');
+        const payMethodEl = document.querySelector('input[name="payment-method"]:checked, input[name="pay-method"]:checked');
+        const payMethod = payMethodEl ? payMethodEl.value : 'cod';
+        const clientOrderId = 'TC' + Math.floor(100000 + Math.random() * 900000);
+
+        const submitBtn = document.getElementById('btn-checkout-submit');
+        const originalBtnText = submitBtn ? submitBtn.textContent : '💌 Gửi Đơn Hàng Ngay';
+        isSubmittingOrder = true;
+        if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ Tụi mình đang tạo đơn...';
+        }
+
+        const ajaxEndpoint = (typeof touchieData !== 'undefined' && touchieData.ajaxUrl) ? touchieData.ajaxUrl : '/wp-admin/admin-ajax.php';
+        const formData = new FormData();
+        formData.append('action', 'touchie_submit_order');
+        if (typeof touchieData !== 'undefined' && touchieData.nonce) {
+            formData.append('nonce', touchieData.nonce);
+        }
+        formData.append('name', name);
+        formData.append('phone', phone);
+        formData.append('address', address);
+        formData.append('note', note);
+        formData.append('method', payMethod);
+        formData.append('total', totalAmount);
+        formData.append('items', itemsSummary);
+        formData.append('order_id', clientOrderId);
+
+        fetch(ajaxEndpoint, {
+            method: 'POST',
+            body: formData
+        })
+        .then(r => r.json())
+        .then(res => {
+            isSubmittingOrder = false;
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalBtnText;
+            }
+            if (res && res.success === false && res.data && res.data.message) {
+                alert(res.data.message);
+                return;
+            }
+            const confirmedId = (res && res.data && res.data.order_id) ? res.data.order_id : clientOrderId;
+            finalizeOrderSuccess(confirmedId, totalAmount, payMethod, cleanPhone);
+        })
+        .catch(() => {
+            isSubmittingOrder = false;
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.textContent = originalBtnText;
+            }
+            finalizeOrderSuccess(clientOrderId, totalAmount, payMethod, cleanPhone);
+        });
+    }
+
     function closeQrPopup() {
         const popModal = document.getElementById('qr-popup');
         if (popModal) popModal.classList.add('hidden');
-        cart = [];
-        saveCart();
-        renderCart();
-        alert('💛 Cảm ơn bạn đã thương chọn Touchie Vietnam nhé! Tụi mình sẽ liên hệ xác nhận đơn với bạn trong ít phút nè.');
     }
 
     function trackOrder() {
@@ -827,6 +904,7 @@
         addSelectedMoodToCart,
         scrollToScentMatcher,
         submitOrder,
+        submitDrawerOrder: submitOrder,
         closeQrPopup,
         trackOrder,
         submitInquiry,
@@ -849,6 +927,7 @@
     window.addSelectedMoodToCart = addSelectedMoodToCart;
     window.scrollToScentMatcher = scrollToScentMatcher;
     window.submitOrder = submitOrder;
+    window.submitDrawerOrder = submitOrder;
     window.closeQrPopup = closeQrPopup;
 
 })(window, document);

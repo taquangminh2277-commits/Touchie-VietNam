@@ -198,9 +198,22 @@ $products = touchie_get_default_products();
                 <!-- 3. TRANG HOÀN TẤT ĐƠN HÀNG & MÃ VIETQR (/hoan-tat-don-hang/) -->
                 <?php elseif ( $page_slug === 'hoan-tat-don-hang' ) : ?>
                     <?php
-                    $ord_id  = isset( $_GET['order_id'] ) ? sanitize_text_field( $_GET['order_id'] ) : 'TC2026';
+                    $ord_id  = isset( $_GET['order_id'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_GET['order_id'] ) ) ) : 'TC2026';
                     $amount  = isset( $_GET['amount'] ) ? intval( $_GET['amount'] ) : 324000;
-                    $method  = isset( $_GET['method'] ) ? sanitize_text_field( $_GET['method'] ) : 'vietqr';
+                    $method  = isset( $_GET['method'] ) ? sanitize_text_field( wp_unslash( $_GET['method'] ) ) : 'vietqr';
+
+                    $saved_orders = get_option( 'touchie_express_orders', array() );
+                    if ( is_array( $saved_orders ) && isset( $saved_orders[ $ord_id ] ) ) {
+                        $saved_order = $saved_orders[ $ord_id ];
+                        if ( ! empty( $saved_order['total'] ) ) {
+                            $amount = intval( $saved_order['total'] );
+                        }
+                        if ( ! empty( $saved_order['method'] ) ) {
+                            $method = ( strpos( strtolower( $saved_order['method'] ), 'cod' ) !== false ) ? 'cod' : 'vietqr';
+                        }
+                    }
+
+                    $amount  = max( 10000, min( 50000000, $amount ) );
                     $qr_memo = rawurlencode( 'TOUCHIE ' . $ord_id );
                     $qr_src  = "https://img.vietqr.io/image/MB-0385315581-compact.png?amount={$amount}&addInfo={$qr_memo}&accountName=TOUCHIE%20VIETNAM";
                     ?>

@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'TOUCHIE_VERSION', '1.4.5' );
+define( 'TOUCHIE_VERSION', '1.4.6' );
 define( 'TOUCHIE_DIR', get_template_directory() );
 define( 'TOUCHIE_URI', get_template_directory_uri() );
 
@@ -585,27 +585,67 @@ function touchie_get_all_catalog_products() {
 }
 
 /**
- * Handle Fast Express Order AJAX
+ * Lightweight Per-IP Rate Limiter for Public AJAX Endpoints (Cache-Safe)
+ */
+function touchie_check_ajax_rate_limit( $action_key, $max_requests = 10, $window_seconds = 60 ) {
+    $ip  = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '0.0.0.0';
+    $key = 'touchie_rl_' . md5( $action_key . '_' . $ip );
+    $cnt = (int) get_transient( $key );
+    if ( $cnt >= $max_requests ) {
+        return false;
+    }
+    set_transient( $key, $cnt + 1, $window_seconds );
+    return true;
+}
+
+/**
+ * Handle Fast Express Order AJAX (Cache-Safe, Collision-Free & Validated)
  */
 function touchie_ajax_submit_order() {
-    check_ajax_referer( 'touchie_order_nonce', 'nonce' );
-
-    $name     = isset( $_POST['name'] ) ? sanitize_text_field( $_POST['name'] ) : '';
-    $phone    = isset( $_POST['phone'] ) ? sanitize_text_field( $_POST['phone'] ) : '';
-    $address  = isset( $_POST['address'] ) ? sanitize_text_field( $_POST['address'] ) : '';
-    $note     = isset( $_POST['note'] ) ? sanitize_textarea_field( $_POST['note'] ) : '';
-    $method   = isset( $_POST['method'] ) ? sanitize_text_field( $_POST['method'] ) : 'vietqr';
-    $total    = isset( $_POST['total'] ) ? intval( $_POST['total'] ) : 0;
-    $items    = isset( $_POST['items'] ) ? sanitize_text_field( $_POST['items'] ) : 'Nến thơm Touchie Vietnam';
-    $req_id   = isset( $_POST['order_id'] ) ? sanitize_text_field( $_POST['order_id'] ) : '';
-
-    if ( empty( $name ) || empty( $phone ) || empty( $address ) ) {
-        wp_send_json_error( array( 'message' => 'Vui lòng cung cấp đầy đủ thông tin giao hàng.' ) );
+    if ( ! touchie_check_ajax_rate_limit( 'submit_order', 10, 60 ) ) {
+        wp_send_json_error( array( 'message' => 'Bạn thao tác hơi nhanh, vui lòng đợi vài giây rồi thử lại nhé!' ) );
     }
 
-    $order_id = ! empty( $req_id ) ? $req_id : 'TC' . wp_rand( 1000, 9999 );
+    $name     = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
+    $phone    = isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '';
+    $address  = isset( $_POST['address'] ) ? sanitize_text_field( wp_unslash( $_POST['address'] ) ) : '';
+    $note     = isset( $_POST['note'] ) ? sanitize_textarea_field( wp_unslash( $_POST['note'] ) ) : '';
+    $method   = isset( $_POST['method'] ) ? sanitize_text_field( wp_unslash( $_POST['method'] ) ) : 'vietqr';
+    $method   = in_array( $method, array( 'cod', 'vietqr' ), true ) ? $method : 'cod';
+    $total    = isset( $_POST['total'] ) ? intval( $_POST['total'] ) : 0;
+    $items    = isset( $_POST['items'] ) ? sanitize_text_field( wp_unslash( $_POST['items'] ) ) : 'Nến thơm Touchie Vietnam';
+    $req_id   = isset( $_POST['order_id'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_POST['order_id'] ) ) ) : '';
 
-    if ( class_exists( 'WC_Order' ) ) {
+    $clean_phone = preg_replace( '/[^0-9]/', '', $phone );
+    if ( empty( $name ) || strlen( $clean_phone ) < 9 || strlen( $clean_phone ) > 12 || empty( $address ) ) {
+        wp_send_json_error( array( 'message' => 'Bạn vui lòng kiểm tra lại Họ tên, Số điện thoại (9–11 số) và Địa chỉ nhận hàng nhé!' ) );
+    }
+
+    if ( $total < 10000 || $total > 50000000 ) {
+        wp_send_json_error( array( 'message' => 'Tổng giá trị đơn hàng không hợp lệ. Bạn vui lòng chọn lại sản phẩm vào giỏ nhé!' ) );
+    }
+
+    $saved_orders = get_option( 'touchie_express_orders', array() );
+    if ( ! is_array( $saved_orders ) ) {
+        $saved_orders = array();
+    }
+
+    // Generate collision-free Order ID so existing orders can never be overwritten
+    $order_id = ( ! empty( $req_id ) && preg_match( '/^TC[0-9]{4,8}$/', $req_id ) && ! isset( $saved_orders[ $req_id ] ) && $req_id !== 'TC2026' && $req_id !== 'TC1001' )
+        ? $req_id
+        : 'TC' . wp_rand( 1000, 9999 );
+
+    $attempts = 0;
+    while ( isset( $saved_orders[ $order_id ] ) || $order_id === 'TC2026' || $order_id === 'TC1001' ) {
+        $order_id = 'TC' . wp_rand( 10000, 99999 );
+        $attempts++;
+        if ( $attempts > 20 ) {
+            $order_id = 'TC' . substr( (string) time(), -5 ) . wp_rand( 10, 99 );
+            break;
+        }
+    }
+
+    if ( class_exists( 'WC_Order' ) && function_exists( 'wc_create_order' ) ) {
         try {
             $wc_order = wc_create_order();
             $wc_order->set_address( array(
@@ -618,24 +658,20 @@ function touchie_ajax_submit_order() {
                 'phone'      => $phone,
                 'address_1'  => $address,
             ), 'shipping' );
-            $wc_order->set_customer_note( $note . ' | Mã tham chiếu: ' . $order_id . ' | SP: ' . $items );
+            $wc_order->set_customer_note( trim( $note . ' | Mã tham chiếu: ' . $order_id . ' | SP: ' . $items, ' |' ) );
             $wc_order->set_payment_method( $method === 'vietqr' ? 'bacs' : 'cod' );
             $wc_order->set_payment_method_title( $method === 'vietqr' ? 'Chuyển khoản VietQR' : 'Thanh toán COD' );
             $wc_order->set_total( $total );
-            $wc_order->calculate_totals();
+            $wc_order->save();
             $wc_order->update_status( 'processing', __( 'Khách đặt đơn nhanh từ theme Touchie Vietnam', 'touchie-theme' ) );
         } catch ( Exception $e ) {
-            // Fallback gracefully
+            // Fallback gracefully to express order log
         }
     }
 
     // Store in express order log for instant lookup on /tra-cuu-don-hang/
-    $saved_orders = get_option( 'touchie_express_orders', array() );
-    if ( ! is_array( $saved_orders ) ) {
-        $saved_orders = array();
-    }
-    $saved_orders[ strtoupper( $order_id ) ] = array(
-        'order_id' => strtoupper( $order_id ),
+    $saved_orders[ $order_id ] = array(
+        'order_id' => $order_id,
         'name'     => $name,
         'phone'    => $phone,
         'address'  => $address,
@@ -653,9 +689,11 @@ function touchie_ajax_submit_order() {
     update_option( 'touchie_express_orders', $saved_orders, false );
 
     wp_send_json_success( array(
-        'order_id'     => strtoupper( $order_id ),
-        'redirect_url' => home_url( '/hoan-tat-don-hang/?order_id=' . rawurlencode( strtoupper( $order_id ) ) . '&amount=' . $total . '&method=' . rawurlencode( $method ) ),
-        'message'      => 'Đặt hàng thành công! Đội ngũ Touchie sẽ liên hệ với bạn trong ít phút.',
+        'order_id'     => $order_id,
+        'total'        => $total,
+        'method'       => $method,
+        'redirect_url' => home_url( '/hoan-tat-don-hang/?order_id=' . rawurlencode( $order_id ) . '&amount=' . $total . '&method=' . rawurlencode( $method ) ),
+        'message'      => 'Yay! Tụi mình đã nhận được đơn hàng và sẽ liên hệ với bạn trong ít phút nhé.',
     ) );
 }
 add_action( 'wp_ajax_touchie_submit_order', 'touchie_ajax_submit_order' );
@@ -774,18 +812,21 @@ add_action( 'wp_ajax_nopriv_touchie_track_order', 'touchie_ajax_track_order' );
  * Handle B2B Quote & Contact Form Inquiries AJAX (/qua-tang-doanh-nghiep/ & /lien-he/)
  */
 function touchie_ajax_submit_inquiry() {
-    check_ajax_referer( 'touchie_order_nonce', 'nonce' );
+    if ( ! touchie_check_ajax_rate_limit( 'submit_inquiry', 10, 60 ) ) {
+        wp_send_json_error( array( 'message' => 'Bạn gửi hơi nhanh, vui lòng đợi vài giây rồi thử lại nhé!' ) );
+    }
 
-    $type    = isset( $_POST['inquiry_type'] ) ? sanitize_text_field( $_POST['inquiry_type'] ) : 'contact';
-    $name    = isset( $_POST['name'] ) ? sanitize_text_field( $_POST['name'] ) : '';
-    $phone   = isset( $_POST['phone'] ) ? sanitize_text_field( $_POST['phone'] ) : '';
-    $email   = isset( $_POST['email'] ) ? sanitize_email( $_POST['email'] ) : '';
-    $company = isset( $_POST['company'] ) ? sanitize_text_field( $_POST['company'] ) : '';
-    $qty     = isset( $_POST['quantity'] ) ? sanitize_text_field( $_POST['quantity'] ) : '';
-    $message = isset( $_POST['message'] ) ? sanitize_textarea_field( $_POST['message'] ) : '';
+    $type    = isset( $_POST['inquiry_type'] ) ? sanitize_text_field( wp_unslash( $_POST['inquiry_type'] ) ) : 'contact';
+    $name    = isset( $_POST['name'] ) ? sanitize_text_field( wp_unslash( $_POST['name'] ) ) : '';
+    $phone   = isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '';
+    $email   = isset( $_POST['email'] ) ? sanitize_email( wp_unslash( $_POST['email'] ) ) : '';
+    $company = isset( $_POST['company'] ) ? sanitize_text_field( wp_unslash( $_POST['company'] ) ) : '';
+    $qty     = isset( $_POST['quantity'] ) ? sanitize_text_field( wp_unslash( $_POST['quantity'] ) ) : '';
+    $message = isset( $_POST['message'] ) ? sanitize_textarea_field( wp_unslash( $_POST['message'] ) ) : '';
 
-    if ( empty( $name ) || empty( $phone ) ) {
-        wp_send_json_error( array( 'message' => 'Vui lòng điền Họ tên và Số điện thoại liên hệ.' ) );
+    $clean_phone = preg_replace( '/[^0-9]/', '', $phone );
+    if ( empty( $name ) || strlen( $clean_phone ) < 9 ) {
+        wp_send_json_error( array( 'message' => 'Bạn vui lòng điền đầy đủ Tên và Số điện thoại (9–11 số) nhé!' ) );
     }
 
     $inquiries = get_option( 'touchie_inquiries_log', array() );

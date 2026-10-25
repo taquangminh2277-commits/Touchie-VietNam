@@ -195,14 +195,15 @@
                 <input type="text" id="cust-name" required placeholder="Tên thương mến của bạn *" class="w-full px-3.5 py-2.5 text-xs border border-[#F2ECE4] rounded-xl focus:outline-none focus:border-[#C85A17]">
                 <input type="tel" id="cust-phone" required placeholder="Số điện thoại nhận nến thơm *" class="w-full px-3.5 py-2.5 text-xs border border-[#F2ECE4] rounded-xl focus:outline-none focus:border-[#C85A17]">
                 <input type="text" id="cust-address" required placeholder="Địa chỉ tụi mình gửi nến tới bạn *" class="w-full px-3.5 py-2.5 text-xs border border-[#F2ECE4] rounded-xl focus:outline-none focus:border-[#C85A17]">
+                <input type="text" id="cust-note" placeholder="Lời nhắn viết thiệp tay hoặc ghi chú giao hàng (nếu có)" class="w-full px-3.5 py-2.5 text-xs border border-[#F2ECE4] rounded-xl focus:outline-none focus:border-[#C85A17]">
                 
                 <div class="grid grid-cols-2 gap-2 pt-1 text-[11px]">
                     <label class="flex items-center gap-1.5 p-2 border border-[#F2ECE4] rounded-xl cursor-pointer hover:border-[#C85A17]">
-                        <input type="radio" name="payment-method" value="cod" checked class="text-[#C85A17]">
+                        <input type="radio" id="pay-method-cod" name="payment-method" value="cod" checked class="text-[#C85A17]">
                         <span>Nhận hàng trả tiền</span>
                     </label>
                     <label class="flex items-center gap-1.5 p-2 border border-[#F2ECE4] rounded-xl cursor-pointer hover:border-[#C85A17]">
-                        <input type="radio" name="payment-method" value="vietqr" class="text-[#C85A17]">
+                        <input type="radio" id="pay-method-vietqr" name="payment-method" value="vietqr" class="text-[#C85A17]">
                         <span>Quét mã VietQR</span>
                     </label>
                 </div>
@@ -279,7 +280,11 @@
 
         <p class="text-[11px] text-[#6B5344] font-normal">Tụi mình sẽ gọi hoặc nhắn Zalo xác nhận đơn và gói nến thật xinh gửi tới bạn ngay nhé!</p>
 
-        <button onclick="TouchieApp.closeQrPopup()" class="w-full bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs tracking-wide py-3.5 transition-colors font-semibold rounded-full">
+        <a id="popup-thankyou-link" href="<?php echo esc_url( home_url( '/hoan-tat-don-hang/' ) ); ?>" class="block text-xs text-[#C85A17] hover:underline font-semibold">
+            Xem trang xác nhận đơn hàng chi tiết &rarr;
+        </a>
+
+        <button type="button" onclick="TouchieApp.closeQrPopup()" class="w-full bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs tracking-wide py-3.5 transition-colors font-semibold rounded-full">
             💛 Xong Rồi Nè, Cảm Ơn Touchie!
         </button>
     </div>
