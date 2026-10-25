@@ -50,7 +50,7 @@
         'warm-orange': {
             title: 'Nến Thơm Warm Orange (100gr)',
             badge: 'Best Seller',
-            price: 149000,
+            price: 120000,
             desc: 'Hương cam vàng mọng nước chín đượm, hòa quyện hương thông Siberi thanh mát và hổ phách ấm nồng. Thích hợp xua tan áp lực và làm mới không gian.',
             img: baseThemeUrl + '/assets/images/warm-orange.png',
             url: baseSiteUrl + 'san-pham/warm-orange/'
@@ -58,7 +58,7 @@
         'creamy-butter': {
             title: 'Nến Thơm Creamy Butter (100gr)',
             badge: 'Gourmand Sweet',
-            price: 149000,
+            price: 120000,
             desc: 'Vị béo ngậy ngọt dịu của bơ hạt mỡ kết hợp vani Madagascar và hạnh nhân nướng. Êm ái, ấm cúng và vỗ về cảm xúc như bước vào tiệm bánh.',
             img: baseThemeUrl + '/assets/images/creamy-butter.png',
             url: baseSiteUrl + 'san-pham/creamy-butter/'
@@ -66,7 +66,7 @@
         'orchid-veil': {
             title: 'Nến Thơm Orchid Veil (100gr)',
             badge: 'Floral & Sandalwood',
-            price: 149000,
+            price: 120000,
             desc: 'Hương phong lan dại thanh khiết, quả lê tươi mọng kết hợp gỗ đàn hương Mysore trầm lắng. Tinh tế, thanh lọc tâm trí và thích hợp cho góc thiền/làm việc.',
             img: baseThemeUrl + '/assets/images/orchid-veil.png',
             url: baseSiteUrl + 'san-pham/orchid-veil/'
@@ -74,7 +74,7 @@
         'giftset-trio': {
             title: 'The Signature Trio Giftset (3 Hũ 100gr)',
             badge: 'Tiết kiệm 20% + Freeship',
-            price: 399000,
+            price: 324000,
             desc: 'Trọn bộ 3 mùi hương Signature trong hộp quà cứng cao cấp kèm diêm gỗ dài vintage, thiệp thảo mộc viết tay và miễn phí vận chuyển toàn quốc.',
             img: baseThemeUrl + '/assets/images/warm-orange.png',
             url: baseSiteUrl + 'san-pham/giftset-trio/'
@@ -82,7 +82,7 @@
         'combo-2-hu-tu-chon': {
             title: 'Combo 2 Hũ Nến Thơm Tự Chọn',
             badge: 'Tiết kiệm 19k',
-            price: 279000,
+            price: 216000,
             desc: 'Combo tiết kiệm gồm 02 hũ nến thơm 100gr tùy chọn mùi hương (Warm Orange, Creamy Butter hoặc Orchid Veil), tặng kèm diêm dài vintage.',
             img: baseThemeUrl + '/assets/images/creamy-butter.png',
             url: baseSiteUrl + 'san-pham/combo-2-hu-tu-chon/'
@@ -107,7 +107,7 @@
 
     let selectedMoodProduct = {
         name: 'Nến Thơm Warm Orange (100gr)',
-        price: 149000,
+        price: 120000,
         img: baseThemeUrl + '/assets/images/warm-orange.png'
     };
 
@@ -321,9 +321,9 @@
 
     function addBundle(type) {
         if (type === 2) {
-            addToCart('Combo 2 Hũ Nến Tự Chọn (Tiết kiệm 19k)', 279000, baseThemeUrl + '/assets/images/creamy-butter.png');
+            addToCart('Combo 2 Hũ Nến Tự Chọn (Tiết kiệm 19k)', 216000, baseThemeUrl + '/assets/images/creamy-butter.png');
         } else if (type === 3) {
-            addToCart('Set 3 Hũ The Signature Trio Giftset', 399000, baseThemeUrl + '/assets/images/warm-orange.png');
+            addToCart('Set 3 Hũ The Signature Trio Giftset', 324000, baseThemeUrl + '/assets/images/warm-orange.png');
         }
     }
 
@@ -352,7 +352,7 @@
             `;
             totalEl.textContent = '0₫';
             if (progressBar) progressBar.style.width = '0%';
-            if (progressText) progressText.innerHTML = 'Thêm 399.000₫ để nhận <b>Freeship toàn quốc</b>';
+            if (progressText) progressText.innerHTML = 'Thêm 324.000₫ để nhận <b>Freeship toàn quốc</b>';
             if (shippingBadge) {
                 shippingBadge.textContent = 'Chưa đạt';
                 shippingBadge.className = 'font-semibold text-[#C85A17]';
@@ -390,7 +390,7 @@
 
         totalEl.textContent = total.toLocaleString('vi-VN') + '₫';
 
-        const freeshipTarget = 399000;
+        const freeshipTarget = 324000;
         const progressPercent = Math.min(100, Math.round((total / freeshipTarget) * 100));
         if (progressBar) progressBar.style.width = `${progressPercent}%`;
 
@@ -523,24 +523,24 @@
             if (icon) icon.textContent = '🍊';
             if (title) title.textContent = 'Nến Thơm Warm Orange (100gr)';
             if (desc) desc.textContent = 'Cam vàng ngọt mọng kết hợp gỗ thông và hổ phách — tiếp thêm nguồn năng lượng tích cực và ấm áp cho ngày mới.';
-            if (price) price.textContent = '149.000₫';
-            selectedMoodProduct = { name: 'Nến Thơm Warm Orange (100gr)', price: 149000, img: baseThemeUrl + '/assets/images/warm-orange.png' };
+            if (price) price.textContent = '120.000₫';
+            selectedMoodProduct = { name: 'Nến Thơm Warm Orange (100gr)', price: 120000, img: baseThemeUrl + '/assets/images/warm-orange.png' };
         } else if (type === 'creamy-butter') {
             const card = document.getElementById('mood-card-2');
             if (card) card.classList.add('ring-2', 'ring-[#C85A17]', 'bg-[#F2ECE4]/30');
             if (icon) icon.textContent = '🧁';
             if (title) title.textContent = 'Nến Thơm Creamy Butter (100gr)';
             if (desc) desc.textContent = 'Vani béo mịn và bánh nướng tươi — ôm ấp vỗ về tâm trí, đưa bạn vào giấc ngủ êm đềm như một cái ôm ấm.';
-            if (price) price.textContent = '149.000₫';
-            selectedMoodProduct = { name: 'Nến Thơm Creamy Butter (100gr)', price: 149000, img: baseThemeUrl + '/assets/images/creamy-butter.png' };
+            if (price) price.textContent = '120.000₫';
+            selectedMoodProduct = { name: 'Nến Thơm Creamy Butter (100gr)', price: 120000, img: baseThemeUrl + '/assets/images/creamy-butter.png' };
         } else if (type === 'orchid-veil') {
             const card = document.getElementById('mood-card-3');
             if (card) card.classList.add('ring-2', 'ring-[#C85A17]', 'bg-[#F2ECE4]/30');
             if (icon) icon.textContent = '🪻';
             if (title) title.textContent = 'Nến Thơm Orchid Veil (100gr)';
             if (desc) desc.textContent = 'Hoa lan tím đan xen gỗ đàn hương Mysore sâu lắng — tạo không gian tĩnh tại thuần khiết để làm việc sâu hoặc thư giãn.';
-            if (price) price.textContent = '149.000₫';
-            selectedMoodProduct = { name: 'Nến Thơm Orchid Veil (100gr)', price: 149000, img: baseThemeUrl + '/assets/images/orchid-veil.png' };
+            if (price) price.textContent = '120.000₫';
+            selectedMoodProduct = { name: 'Nến Thơm Orchid Veil (100gr)', price: 120000, img: baseThemeUrl + '/assets/images/orchid-veil.png' };
         }
 
         if (resultBox) {
@@ -744,6 +744,39 @@
         });
     }
 
+    let channelToastTimer = null;
+
+    function notifyPendingChannel(channelName) {
+        const toastEl = document.getElementById('touchie-channel-toast');
+        const titleEl = document.getElementById('channel-toast-title');
+        const descEl  = document.getElementById('channel-toast-desc');
+
+        if (titleEl) {
+            titleEl.textContent = 'Kênh ' + (channelName || 'Mạng Xã Hội') + ' Đang Cập Nhật';
+        }
+        if (descEl) {
+            descEl.textContent = 'Kênh ' + (channelName || 'này') + ' của Touchie Vietnam sẽ sớm ra mắt. Quý khách có thể kết nối ngay qua Facebook Fanpage hoặc đặt mua trực tiếp trên Gian hàng Shopee chính thức!';
+        }
+
+        if (toastEl) {
+            toastEl.classList.remove('hidden');
+            if (channelToastTimer) clearTimeout(channelToastTimer);
+            channelToastTimer = setTimeout(function() {
+                toastEl.classList.add('hidden');
+            }, 6500);
+        }
+    }
+
+    function closeChannelToast() {
+        const toastEl = document.getElementById('touchie-channel-toast');
+        if (toastEl) {
+            toastEl.classList.add('hidden');
+        }
+        if (channelToastTimer) {
+            clearTimeout(channelToastTimer);
+        }
+    }
+
     // Auto-initialize on DOM ready
     document.addEventListener('DOMContentLoaded', function() {
         initCandlelightMode();
@@ -777,7 +810,9 @@
         submitOrder,
         closeQrPopup,
         trackOrder,
-        submitInquiry
+        submitInquiry,
+        notifyPendingChannel,
+        closeChannelToast
     };
 
     window.TouchieApp = TouchieApp;

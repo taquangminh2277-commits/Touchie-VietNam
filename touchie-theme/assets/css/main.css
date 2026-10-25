@@ -484,7 +484,8 @@ body.candlelight-mode .candlelight-toggle-btn {
 #cart-drawer.hidden, 
 #mobile-nav-drawer.hidden, 
 #quickview-modal.hidden, 
-#qr-popup.hidden {
+#qr-popup.hidden,
+#touchie-channel-toast.hidden {
   display: none !important;
 }
 

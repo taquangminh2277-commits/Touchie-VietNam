@@ -1,71 +1,122 @@
 <?php
 /**
  * Touchie Vietnam Footer Template
+ * Colors: Original Luxury Boutique Palette (Dark Charcoal #1C1917, White Text, Terracotta/Mocha Accents)
+ * Content: 100% Chuẩn xác theo nội dung ảnh và Brief của khách hàng
  *
  * @package Touchie_Theme
- * @version 1.3.0
+ * @version 1.5.3
  */
 ?>
 
-<!-- 14. BOUTIQUE FOOTER -->
+<!-- 14. BOUTIQUE FOOTER (MÀU ĐEN CŨ NGUYÊN BẢN #1C1917 + NỘI DUNG CHUẨN ẢNH VÀ BRIEF) -->
 <footer id="colophon" class="touchie-footer bg-[#1C1917] text-white/80 py-16 px-6 border-t border-[#1C1917]">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 text-xs font-light">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 lg:gap-16 text-xs leading-relaxed">
         
-        <!-- Cột 1: Thông tin thương hiệu -->
+        <!-- CỘT 1 (BÊN TRÁI): Logo Touchie + Slogan trong ngoặc kép + Đoạn văn chuẩn ảnh -->
         <div class="space-y-4">
-            <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="inline-block py-1">
-                <img src="<?php echo esc_url( touchie_img( 'touchie-logo-light.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="44" style="height: 44px !important; max-height: 44px !important; width: auto !important; max-width: 180px !important; object-fit: contain !important;" class="h-11 w-auto object-contain">
+            <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="inline-block py-1 group">
+                <img src="<?php echo esc_url( touchie_img( 'touchie-logo-light.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="44" style="height: 44px !important; max-height: 44px !important; width: auto !important; max-width: 180px !important; object-fit: contain !important;" class="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
             </a>
-            <p class="text-white/60 leading-relaxed">
-                Thương hiệu nến thơm thực vật & giải pháp quà tặng khứu giác cao cấp. Tự hào sản xuất thủ công tại Việt Nam từ 100% sáp cọ và đậu nành tự nhiên, an toàn sức khỏe.
+            
+            <!-- Slogan in serif italic quotes chuẩn 100% ảnh -->
+            <p class="font-serif italic text-base sm:text-lg text-[#D8C7B4] tracking-wide" style="font-family: 'Cormorant Garamond', Georgia, serif;">
+                “Nến thơm và quà tặng”
             </p>
-            <div class="pt-1 flex flex-wrap items-center gap-3 text-white/70">
-                <a href="<?php echo esc_url( home_url( '/ve-touchie/' ) ); ?>" class="hover:text-white underline">Về Touchie Vietnam</a>
-                <span>•</span>
-                <a href="<?php echo esc_url( home_url( '/cam-nang/' ) ); ?>" class="hover:text-white underline">Cẩm Nang Nến Thơm</a>
+            
+            <!-- Đoạn văn mô tả chuẩn 100% ảnh -->
+            <p class="text-white/70 text-xs sm:text-[13px] leading-relaxed max-w-sm">
+                Thương hiệu nến thơm thực vật thủ công, mang đến những cái chạm cảm xúc ấm áp và bình yên cho không gian sống của bạn.
+            </p>
+        </div>
+
+        <!-- CỘT 2 (Ở GIỮA): Thông Tin Liên Hệ & Địa Chỉ Chuẩn Brief -->
+        <div class="space-y-4">
+            <h4 class="text-xs uppercase tracking-[0.2em] text-white font-semibold pb-1 border-b border-white/10 inline-block">Thông Tin Liên Hệ</h4>
+            <div class="space-y-3 text-[13px] text-white/80">
+                <p class="flex items-start gap-2.5">
+                    <span>📞</span>
+                    <span>SĐT: <a href="tel:+84385315581" class="font-bold text-white hover:text-[#C85A17] transition-colors">+84 38 531 5581</a></span>
+                </p>
+                <p class="flex items-start gap-2.5">
+                    <span>✉️</span>
+                    <span>Email: <a href="mailto:touchie.vn@gmail.com" class="text-white hover:text-[#C85A17] transition-colors">touchie.vn@gmail.com</a></span>
+                </p>
+                <p class="flex items-start gap-2.5">
+                    <span>📍</span>
+                    <span>Địa chỉ: <strong class="font-medium text-white">Minh Khai, Hai Bà Trưng, Hà Nội</strong></span>
+                </p>
+                <p class="flex items-start gap-2.5 text-xs text-white/50 pt-1">
+                    <span>🕒</span>
+                    <span>Giờ mở cửa: 08:30 - 21:30 hàng ngày</span>
+                </p>
             </div>
         </div>
 
-        <!-- Cột 2: Danh mục sản phẩm -->
-        <div class="space-y-3">
-            <h4 class="text-xs uppercase tracking-widest text-white font-medium">Danh mục sản phẩm</h4>
-            <ul class="space-y-2 text-white/60">
-                <li><a href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" class="hover:text-white transition-colors">Nến thơm Warm Orange 100gr</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/san-pham/creamy-butter/' ) ); ?>" class="hover:text-white transition-colors">Nến thơm Creamy Butter 100gr</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/san-pham/orchid-veil/' ) ); ?>" class="hover:text-white transition-colors">Nến thơm Orchid Veil 100gr</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/san-pham/giftset-trio/' ) ); ?>" class="hover:text-white transition-colors">The Signature Trio Giftset (399k)</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/danh-muc/phu-kien-nen/' ) ); ?>" class="hover:text-white transition-colors">Phụ kiện chăm sóc nến</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="hover:text-white transition-colors">Xem tất cả cửa hàng &rarr;</a></li>
-            </ul>
-        </div>
+        <!-- CỘT 3 (BÊN PHẢI): Text "Trang Chính Thức" & 5 Nút Mạng Xã Hội -->
+        <?php $social_links = function_exists( 'touchie_get_social_links' ) ? touchie_get_social_links() : array(); ?>
+        <div class="space-y-4">
+            <h4 class="text-xs uppercase tracking-[0.2em] text-white font-semibold pb-1 border-b border-white/10 inline-block">Trang Chính Thức</h4>
+            <p class="text-xs text-white/60">Kết nối và đặt mua sản phẩm qua các kênh:</p>
+            <div class="flex flex-wrap gap-2 pt-1">
+                <!-- 1. Facebook Fanpage (Chính thức) -->
+                <a href="<?php echo esc_url( ! empty( $social_links['facebook'] ) ? $social_links['facebook'] : 'https://www.facebook.com/touchievietnam' ); ?>" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-[#C85A17] hover:border-[#C85A17] transition-all duration-300 text-xs font-medium border border-white/15 text-white inline-flex items-center gap-1.5" title="Facebook Fanpage Touchie Vietnam">
+                    <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    <span>Facebook</span>
+                </a>
 
-        <!-- Cột 3: Cam kết & Chính sách -->
-        <div class="space-y-3">
-            <h4 class="text-xs uppercase tracking-widest text-white font-medium">Hỗ trợ & Chính sách</h4>
-            <ul class="space-y-2 text-white/60">
-                <li><a href="<?php echo esc_url( home_url( '/tra-cuu-don-hang/' ) ); ?>" class="text-[#C85A17] hover:text-white font-medium transition-colors">✦ Tra cứu tiến trình đơn hàng</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/chinh-sach-doi-tra/' ) ); ?>" class="hover:text-white transition-colors">Đổi mới 100% nếu nứt vỡ khi vận chuyển</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/chinh-sach-giao-hang/' ) ); ?>" class="hover:text-white transition-colors">Chính sách giao hàng & Hỏa tốc 2H</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/chinh-sach-bao-mat/' ) ); ?>" class="hover:text-white transition-colors">Chính sách bảo mật thông tin</a></li>
-                <li><a href="<?php echo esc_url( home_url( '/dieu-khoan-dich-vu/' ) ); ?>" class="hover:text-white transition-colors">Điều khoản dịch vụ & mua bán</a></li>
-            </ul>
-        </div>
+                <!-- 2. Instagram (Hỗ trợ gắn link qua Customizer hoặc bật thông báo Concierge) -->
+                <?php if ( ! empty( $social_links['instagram'] ) ) : ?>
+                    <a href="<?php echo esc_url( $social_links['instagram'] ); ?>" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-[#C85A17] hover:border-[#C85A17] transition-all duration-300 text-xs font-medium border border-white/15 text-white inline-flex items-center gap-1.5" title="Instagram Touchie Vietnam">
+                        <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        <span>Instagram</span>
+                    </a>
+                <?php else : ?>
+                    <button type="button" onclick="TouchieApp.notifyPendingChannel('Instagram')" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-[#C85A17] hover:border-[#C85A17] transition-all duration-300 text-xs font-medium border border-white/15 text-white inline-flex items-center gap-1.5 cursor-pointer" title="Instagram Touchie Vietnam">
+                        <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                        <span>Instagram</span>
+                    </button>
+                <?php endif; ?>
 
-        <!-- Cột 4: Hotline & Xưởng thủ công -->
-        <div class="space-y-3">
-            <h4 class="text-xs uppercase tracking-widest text-white font-medium">Liên hệ chúng tôi</h4>
-            <p class="text-white/60">Xưởng thủ công: Hà Nội, Việt Nam</p>
-            <p class="text-white/60">Hotline / Zalo: <a href="tel:0385315581" class="text-white font-medium hover:underline">0385 315 581</a></p>
-            <p class="text-white/60">Email: <a href="mailto:touchie.vn@gmail.com" class="text-white hover:underline">touchie.vn@gmail.com</a></p>
-            <p class="text-white/60"><a href="<?php echo esc_url( home_url( '/qua-tang-doanh-nghiep/' ) ); ?>" class="hover:text-white underline">Dịch vụ Quà tặng Doanh nghiệp (B2B)</a></p>
-            <p class="text-white/60"><a href="<?php echo esc_url( home_url( '/lien-he/' ) ); ?>" class="text-[#C85A17] hover:underline font-medium">Xem bản đồ & gửi yêu cầu &rarr;</a></p>
+                <!-- 3. Website -->
+                <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-[#C85A17] hover:border-[#C85A17] transition-all duration-300 text-xs font-medium border border-white/15 text-white inline-flex items-center gap-1.5" title="Website Touchie.vn">
+                    <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 000 18M12.5 3a17 17 0 010 18"/></svg>
+                    <span>Website</span>
+                </a>
+
+                <!-- 4. Shopee (Gian hàng chính thức đang mở bán - Nút cam nổi bật) -->
+                <a href="<?php echo esc_url( ! empty( $social_links['shopee'] ) ? $social_links['shopee'] : 'https://shopee.vn/touchie.vn?categoryId=100636&entryPoint=ShopByPDP&itemId=52318657722&is_from_login=true' ); ?>" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-[#C85A17] text-white hover:bg-[#B34D10] font-bold transition-all duration-300 text-xs inline-flex items-center gap-1.5 shadow-sm" title="Đặt mua tại Gian hàng Shopee chính thức Touchie Vietnam">
+                    <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19.9 8.2h-3.4C16.1 5.3 14.3 3 12 3s-4.1 2.3-4.5 5.2H4.1c-.6 0-1.1.5-1.1 1.1l1.4 11.2c.1.9.9 1.5 1.8 1.5h11.6c.9 0 1.7-.6 1.8-1.5l1.4-11.2c0-.6-.5-1.1-1.1-1.1zm-7.9-3.7c1.4 0 2.6 1.6 3 3.7H9c.4-2.1 1.6-3.7 3-3.7zm-1.8 11.1c-.7-.3-1-.7-1-1.2 0-.8.7-1.4 1.8-1.4.9 0 1.7.4 1.9.9l-1 .5c-.2-.3-.5-.4-.9-.4-.4 0-.7.2-.7.5 0 .2.1.4.5.5l.8.3c1 .4 1.4.9 1.4 1.6 0 .9-.7 1.5-1.9 1.5-1.1 0-1.9-.5-2.2-1.2l1-.5c.2.4.6.7 1.2.7.5 0 .8-.2.8-.6 0-.3-.2-.5-.6-.6l-.8-.3z"/></svg>
+                    <span>Shopee</span>
+                </a>
+
+                <!-- 5. TikTok (Hỗ trợ gắn link qua Customizer hoặc bật thông báo Concierge) -->
+                <?php if ( ! empty( $social_links['tiktok'] ) ) : ?>
+                    <a href="<?php echo esc_url( $social_links['tiktok'] ); ?>" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-[#C85A17] hover:border-[#C85A17] transition-all duration-300 text-xs font-medium border border-white/15 text-white inline-flex items-center gap-1.5" title="Kênh TikTok Touchie Vietnam">
+                        <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 00-.88-.06A6.34 6.34 0 003.15 15.7 6.34 6.34 0 009.5 22.05a6.33 6.33 0 006.33-6.33V9.17a8.28 8.28 0 004.88 1.57V7.3a4.85 4.85 0 01-1.12-.61z"/></svg>
+                        <span>TikTok</span>
+                    </a>
+                <?php else : ?>
+                    <button type="button" onclick="TouchieApp.notifyPendingChannel('TikTok')" class="px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-[#C85A17] hover:border-[#C85A17] transition-all duration-300 text-xs font-medium border border-white/15 text-white inline-flex items-center gap-1.5 cursor-pointer" title="Kênh TikTok Touchie Vietnam">
+                        <svg width="14" height="14" class="w-3.5 h-3.5 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64c.298-.002.595.042.88.13V9.4a6.33 6.33 0 00-.88-.06A6.34 6.34 0 003.15 15.7 6.34 6.34 0 009.5 22.05a6.33 6.33 0 006.33-6.33V9.17a8.28 8.28 0 004.88 1.57V7.3a4.85 4.85 0 01-1.12-.61z"/></svg>
+                        <span>TikTok</span>
+                    </button>
+                <?php endif; ?>
+            </div>
         </div>
 
     </div>
 
-    <div class="max-w-7xl mx-auto mt-12 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-white/40 text-[11px] gap-4">
-        <p>Copyright &copy; <?php echo date( 'Y' ); ?> <?php bloginfo( 'name' ); ?>. All rights reserved.</p>
-        <p>Artisanal Botanical Candles Handcrafted in Vietnam.</p>
+    <!-- Dòng Copyright chuẩn 100% ảnh tham khảo -->
+    <div class="max-w-7xl mx-auto mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-white/50 text-xs gap-3">
+        <p>© 2026 Touchie Vietnam. Nến thơm và quà tặng ấm áp.</p>
+        <div class="flex items-center gap-4 text-white/40 text-[11px]">
+            <a href="<?php echo esc_url( home_url( '/tra-cuu-don-hang/' ) ); ?>" class="hover:text-white transition-colors">Tra cứu đơn hàng</a>
+            <span>•</span>
+            <a href="<?php echo esc_url( home_url( '/chinh-sach-doi-tra/' ) ); ?>" class="hover:text-white transition-colors">Chính sách đổi trả</a>
+            <span>•</span>
+            <a href="<?php echo esc_url( home_url( '/chinh-sach-bao-mat/' ) ); ?>" class="hover:text-white transition-colors">Bảo mật thông tin</a>
+        </div>
     </div>
 </footer>
 
@@ -91,7 +142,7 @@
         <!-- Free Shipping Progress Bar -->
         <div class="px-6 py-3 bg-[#F2ECE4]/50 border-b border-[#F2ECE4] text-xs">
             <div class="flex items-center justify-between text-[11px] text-[#3D2B1F] font-light mb-1.5">
-                <span id="shipping-progress-text">Thêm 399.000₫ để nhận <b>Freeship toàn quốc</b></span>
+                <span id="shipping-progress-text">Thêm 324.000₫ để nhận <b>Freeship toàn quốc</b></span>
                 <span id="shipping-badge" class="font-semibold text-[#C85A17]">Chưa đạt</span>
             </div>
             <div class="w-full bg-[#F2ECE4] h-1.5 rounded-full overflow-hidden">
@@ -99,124 +150,144 @@
             </div>
         </div>
 
-        <!-- Drawer Body: Danh sách món & Form đặt hàng -->
-        <div class="p-6 overflow-y-auto flex-1 space-y-6">
-            
-            <!-- Cart Items Container -->
-            <div id="cart-items" class="space-y-4">
-                <!-- Dynamic Items via JS -->
-            </div>
-
-            <!-- Combo Pack Quick Selector -->
-            <div class="bg-[#FAF7F2] p-4 border border-[#F2ECE4] space-y-2">
-                <p class="text-[11px] uppercase tracking-wider font-semibold text-[#1C1917]">Gói Ưu Đãi Phổ Biến:</p>
-                <div class="grid grid-cols-2 gap-2 text-xs">
-                    <button type="button" onclick="TouchieApp.addBundle(2)" class="p-2 border border-[#F2ECE4] bg-white hover:border-[#C85A17] text-left">
-                        <span class="block font-medium text-[#1C1917]">Combo 2 Hũ</span>
-                        <span class="block text-[11px] text-[#C85A17] font-semibold">279.000₫ (-19k)</span>
-                    </button>
-                    <button type="button" onclick="TouchieApp.addBundle(3)" class="p-2 border border-[#C85A17] bg-[#C85A17]/5 hover:bg-[#C85A17]/10 text-left">
-                        <span class="block font-medium text-[#1C1917]">Set 3 Hũ + Hộp Quà</span>
-                        <span class="block text-[11px] text-[#C85A17] font-semibold">399.000₫ (Freeship)</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Form Thông tin Giao hàng Nhanh -->
-            <div class="border-t border-[#F2ECE4] pt-5 space-y-3">
-                <p class="text-xs uppercase tracking-widest font-semibold text-[#1C1917]">Thông tin giao hàng nhanh</p>
-                <input type="text" id="order-name" required placeholder="Họ và tên người nhận *" class="w-full border border-[#F2ECE4] p-3 text-xs bg-[#FAF7F2] focus:outline-none focus:border-[#1C1917]">
-                <input type="tel" id="order-phone" required placeholder="Số điện thoại nhận hàng *" class="w-full border border-[#F2ECE4] p-3 text-xs bg-[#FAF7F2] focus:outline-none focus:border-[#1C1917]">
-                <input type="text" id="order-address" required placeholder="Địa chỉ giao hàng chi tiết (Số nhà, đường, phường, quận/huyện) *" class="w-full border border-[#F2ECE4] p-3 text-xs bg-[#FAF7F2] focus:outline-none focus:border-[#1C1917]">
-                <textarea id="order-note" rows="2" placeholder="Nội dung viết thiệp quà tặng (hoặc dặn dò giao hàng)..." class="w-full border border-[#F2ECE4] p-3 text-xs bg-[#FAF7F2] focus:outline-none focus:border-[#1C1917]"></textarea>
-
-                <div class="space-y-2 pt-2">
-                    <label class="flex items-center gap-2.5 text-xs text-[#1C1917] cursor-pointer p-2 border border-[#F2ECE4] hover:bg-[#F2ECE4]/20">
-                        <input type="radio" id="pay-method-vietqr" name="pay-method" value="vietqr" checked class="accent-[#C85A17]">
-                        <span>Chuyển khoản VietQR (Tự động sinh mã chính xác)</span>
-                    </label>
-                    <label class="flex items-center gap-2.5 text-xs text-[#1C1917] cursor-pointer p-2 border border-[#F2ECE4] hover:bg-[#F2ECE4]/20">
-                        <input type="radio" id="pay-method-cod" name="pay-method" value="cod" class="accent-[#C85A17]">
-                        <span>Thanh toán khi nhận hàng (COD tận nhà)</span>
-                    </label>
-                </div>
-            </div>
-
+        <!-- Cart Items List -->
+        <div id="cart-items" class="p-6 overflow-y-auto flex-1 space-y-4">
+            <!-- Rendered by JS -->
         </div>
 
-        <!-- Drawer Footer: Tổng tiền & Nút chốt -->
-        <div class="p-6 border-t border-[#F2ECE4] bg-[#FAF7F2] space-y-3">
-            <div class="flex items-center justify-between text-sm">
-                <span class="text-[#6B5344] font-light">Tổng thanh toán:</span>
-                <span id="cart-total" class="font-luxury text-2xl font-bold text-[#1C1917]">0₫</span>
+        <!-- Upsell Quick-Add Bundle Options -->
+        <div class="p-4 bg-[#FAF7F2] border-t border-[#F2ECE4] text-xs space-y-2">
+            <div class="flex items-center justify-between text-[11px] text-[#6B5344] font-medium">
+                <span>Gợi ý ưu đãi độc quyền:</span>
+                <span class="text-[#C85A17]">Tiết kiệm thêm</span>
             </div>
-            <button type="button" onclick="TouchieApp.submitOrder()" class="w-full bg-[#1C1917] hover:bg-[#C85A17] text-white py-4 text-xs uppercase tracking-[0.2em] font-medium transition-colors shadow-md">
-                Xác Nhận Đặt Hàng Ngay
-            </button>
+            <div class="grid grid-cols-2 gap-2">
+                <button type="button" onclick="TouchieApp.addBundle(2)" class="p-2 bg-white border border-[#F2ECE4] hover:border-[#C85A17] rounded text-left transition-colors">
+                    <span class="block font-medium text-[#1C1917]">Combo 2 Hũ Tự Chọn</span>
+                    <span class="text-[10px] text-[#C85A17] font-semibold">216.000₫</span>
+                </button>
+                <button type="button" onclick="TouchieApp.addBundle(3)" class="p-2 bg-white border border-[#F2ECE4] hover:border-[#C85A17] rounded text-left transition-colors">
+                    <span class="block font-medium text-[#1C1917]">Combo 3 Hũ 3 Hương</span>
+                    <span class="text-[10px] text-[#C85A17] font-semibold">324.000₫ (Freeship)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Drawer Footer: Subtotal & Checkout -->
+        <div class="p-6 border-t border-[#F2ECE4] bg-white space-y-4">
+            <div class="space-y-1.5 text-xs text-[#6B5344]">
+                <div class="flex justify-between">
+                    <span>Tạm tính</span>
+                    <span id="cart-subtotal" class="font-medium text-[#1C1917]">0₫</span>
+                </div>
+                <div class="flex justify-between">
+                    <span>Vận chuyển</span>
+                    <span id="cart-shipping" class="text-[#C85A17]">Tính khi thanh toán</span>
+                </div>
+                <div class="flex justify-between text-base font-semibold text-[#1C1917] pt-2 border-t border-[#F2ECE4]">
+                    <span>Tổng thanh toán</span>
+                    <span id="cart-total" class="font-luxury text-xl text-[#C85A17]">0₫</span>
+                </div>
+            </div>
+
+            <!-- One-Step Checkout Form Inside Drawer -->
+            <form id="drawer-checkout-form" onsubmit="TouchieApp.submitDrawerOrder(event)" class="space-y-2.5 pt-2">
+                <input type="text" id="cust-name" required placeholder="Họ và tên của bạn *" class="w-full px-3 py-2 text-xs border border-[#F2ECE4] rounded focus:outline-none focus:border-[#C85A17]">
+                <input type="tel" id="cust-phone" required placeholder="Số điện thoại nhận hàng *" class="w-full px-3 py-2 text-xs border border-[#F2ECE4] rounded focus:outline-none focus:border-[#C85A17]">
+                <input type="text" id="cust-address" required placeholder="Địa chỉ giao hàng chi tiết *" class="w-full px-3 py-2 text-xs border border-[#F2ECE4] rounded focus:outline-none focus:border-[#C85A17]">
+                
+                <div class="grid grid-cols-2 gap-2 pt-1 text-[11px]">
+                    <label class="flex items-center gap-1.5 p-2 border border-[#F2ECE4] rounded cursor-pointer hover:border-[#C85A17]">
+                        <input type="radio" name="payment-method" value="cod" checked class="text-[#C85A17]">
+                        <span>Thanh toán COD</span>
+                    </label>
+                    <label class="flex items-center gap-1.5 p-2 border border-[#F2ECE4] rounded cursor-pointer hover:border-[#C85A17]">
+                        <input type="radio" name="payment-method" value="vietqr" class="text-[#C85A17]">
+                        <span>Chuyển khoản VietQR</span>
+                    </label>
+                </div>
+
+                <button type="submit" id="btn-checkout-submit" class="w-full bg-[#1C1917] hover:bg-[#C85A17] text-white py-3 text-xs uppercase tracking-widest font-medium transition-colors duration-300 mt-2 shadow-sm">
+                    Đặt Hàng Ngay
+                </button>
+            </form>
         </div>
 
     </div>
 </div>
 
-<!-- 12. QUICK VIEW MODAL (XEM CHI TIẾT SẢN PHẨM) -->
-<div id="quickview-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4" role="dialog" aria-modal="true">
+<!-- 12. QUICKVIEW MODAL -->
+<div id="quickview-modal" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
     <div class="bg-white max-w-2xl w-full border border-[#F2ECE4] shadow-2xl relative overflow-hidden">
-        <button onclick="TouchieApp.closeQuickView()" class="absolute top-4 right-4 text-[#6B5344] hover:text-[#1C1917] text-2xl z-10" aria-label="<?php esc_attr_e( 'Đóng xem nhanh', 'touchie-theme' ); ?>">&times;</button>
+        <button onclick="TouchieApp.closeQuickView()" class="absolute top-4 right-4 text-[#6B5344] hover:text-[#1C1917] text-2xl z-10 w-8 h-8 flex items-center justify-center">&times;</button>
         
         <div class="grid grid-cols-1 md:grid-cols-2">
             <div class="bg-[#FAF7F2] p-8 flex items-center justify-center border-b md:border-b-0 md:border-r border-[#F2ECE4]">
-                <img id="qv-img" src="<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>" alt="Product Quick View" class="max-h-64 object-contain">
+                <img id="qv-img" src="<?php echo esc_url( touchie_img( 'warm-orange-mockup.png' ) ); ?>" alt="Touchie QuickView" class="max-h-64 object-contain">
             </div>
 
             <div class="p-8 space-y-4">
-                <span id="qv-badge" class="text-[10px] uppercase tracking-widest text-[#C85A17] font-medium">Signature Scent</span>
+                <span id="qv-badge" class="text-[10px] uppercase tracking-widest text-[#C85A17] font-medium">Bestseller</span>
                 <h3 id="qv-title" class="font-luxury text-3xl text-[#1C1917] font-medium">Warm Orange</h3>
-                <p id="qv-price" class="text-xl font-semibold text-[#1C1917]">149.000₫</p>
+                <p id="qv-price" class="text-xl font-semibold text-[#1C1917]">120.000₫</p>
                 <p id="qv-desc" class="text-xs text-[#6B5344] leading-relaxed font-light">
-                    Cam chín mọng hòa quyện nhựa thông Siberi và hổ phách ấm nồng. 100% sáp cọ tự nhiên.
+                    Hương cam vàng mọng nước chín đượm, hòa quyện nhựa thông Siberi và hổ phách ấm nồng. 100% sáp thực vật tự nhiên.
                 </p>
 
                 <div class="py-2 border-y border-[#F2ECE4] text-xs space-y-1.5 text-[#3D2B1F]">
-                    <p>✦ Chất lượng: <b>100% Sáp thực vật & Tinh dầu IFRA</b></p>
-                    <p>✦ Bảo hành: <b>Đổi mới 100% nếu nứt vỡ khi giao</b></p>
+                    <p>✦ Trọng lượng: <b>100gr (Hũ hổ phách nắp nhôm)</b></p>
+                    <p>✦ Thời gian cháy: <b>~15 giờ liên tục</b></p>
+                    <p>✦ Tỏa hương tốt: <b>Phòng 20 - 30m²</b></p>
                 </div>
 
-                <div class="flex gap-2">
-                    <a id="qv-link-detail" href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" class="border border-[#F2ECE4] hover:border-[#1C1917] text-[#1C1917] px-4 py-3.5 text-xs uppercase tracking-wider font-medium transition-colors">
-                        Chi Tiết
-                    </a>
-                    <button id="qv-btn-add" type="button" class="flex-1 bg-[#1C1917] hover:bg-[#C85A17] text-white py-3.5 text-xs uppercase tracking-widest font-medium transition-colors">
-                        Thêm Vào Giỏ Hàng
-                    </button>
-                </div>
+                <button id="qv-btn-add" onclick="" class="w-full bg-[#1C1917] hover:bg-[#C85A17] text-white py-3.5 text-xs uppercase tracking-widest font-medium transition-colors">
+                    Thêm Vào Giỏ Hàng
+                </button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- 13. POPUP QUÉT MÃ VIETQR HOÀN TẤT ĐƠN HÀNG -->
-<div id="qr-popup" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4" role="dialog" aria-modal="true">
+<div id="qr-popup" class="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm hidden flex items-center justify-center p-4">
     <div class="bg-white max-w-sm w-full p-8 border border-[#F2ECE4] shadow-2xl text-center space-y-4">
         <span class="text-3xl block text-[#C85A17]">✦</span>
         <h3 class="font-luxury text-3xl text-[#1C1917] font-medium">Đặt Hàng Thành Công!</h3>
         <p class="text-xs text-[#6B5344]">Mã đơn hàng: <span id="popup-order-id" class="font-bold text-[#1C1917]">TC2026</span></p>
 
         <div id="popup-qr-box" class="bg-[#FAF7F2] p-4 border border-[#F2ECE4]">
-            <p class="text-[11px] text-[#6B5344] mb-2">Mở app ngân hàng quét mã thanh toán:</p>
-            <img id="popup-qr-img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Crect width='200' height='200' fill='%23FAF7F2'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23C5A880' font-size='12' font-family='sans-serif'%3ETouchie VietQR%3C/text%3E%3C/svg%3E" alt="Mã VietQR" class="w-48 h-48 mx-auto shadow-sm border border-white object-contain">
-            <p id="popup-amount" class="font-luxury text-2xl font-bold text-[#C85A17] mt-2">149.000₫</p>
+            <p class="text-[11px] text-[#6B5344] mb-2">Mở ứng dụng ngân hàng quét mã VietQR:</p>
+            <img id="popup-qr-img" src="" alt="Mã VietQR" class="w-48 h-48 mx-auto shadow-sm border border-white object-contain">
+            <p id="popup-amount" class="text-base font-bold text-[#C85A17] mt-2 font-luxury text-2xl">120.000₫</p>
         </div>
 
         <p class="text-[11px] text-[#6B5344] font-light">Chuyên viên tư vấn Touchie Vietnam sẽ liên hệ xác nhận đơn hàng với bạn trong ít phút.</p>
 
-        <div class="space-y-2">
-            <button onclick="TouchieApp.closeQrPopup()" type="button" class="w-full bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-widest py-3.5 transition-colors font-medium">
-                Đã Hoàn Tất & Xác Nhận
-            </button>
-            <a id="popup-thankyou-link" href="<?php echo esc_url( home_url( '/hoan-tat-don-hang/' ) ); ?>" class="block text-[11px] text-[#C85A17] hover:underline font-medium">
-                Mở trang chi tiết xác nhận đơn hàng &rarr;
-            </a>
+        <button onclick="TouchieApp.closeQrPopup()" class="w-full bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-widest py-3.5 transition-colors font-medium">
+            Đã Hoàn Tất &amp; Xác Nhận
+        </button>
+    </div>
+</div>
+
+<!-- 15. THÔNG BÁO CONCIERGE KÊNH ĐANG CẬP NHẬT (INSTAGRAM / TIKTOK) -->
+<div id="touchie-channel-toast" class="fixed bottom-5 right-5 z-50 max-w-sm w-[calc(100%-2.5rem)] bg-[#1C1917] text-white p-5 rounded-2xl shadow-2xl border border-white/15 hidden">
+    <div class="flex items-start justify-between gap-3">
+        <div>
+            <span class="text-[10px] uppercase tracking-[0.2em] text-[#D9822B] font-semibold">✦ Touchie Vietnam Concierge</span>
+            <h4 id="channel-toast-title" class="font-luxury text-xl text-white mt-0.5">Kênh Đang Hoàn Thiện</h4>
         </div>
+        <button type="button" onclick="TouchieApp.closeChannelToast()" class="text-white/60 hover:text-white text-xl leading-none p-1">&times;</button>
+    </div>
+    <p id="channel-toast-desc" class="text-xs text-white/75 mt-2 leading-relaxed font-light">
+        Kênh này hiện đang được cập nhật nội dung. Quý khách vui lòng kết nối qua Fanpage Facebook hoặc đặt mua trực tiếp tại Gian hàng Shopee chính thức!
+    </p>
+    <div class="mt-4 pt-3 border-t border-white/10 flex flex-wrap items-center gap-2 text-xs">
+        <a href="<?php echo esc_url( ! empty( $social_links['facebook'] ) ? $social_links['facebook'] : 'https://www.facebook.com/touchievietnam' ); ?>" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 px-3 rounded-full bg-white/10 hover:bg-white/20 text-white font-medium transition-colors">
+            Mở Facebook &rarr;
+        </a>
+        <a href="<?php echo esc_url( ! empty( $social_links['shopee'] ) ? $social_links['shopee'] : 'https://shopee.vn/touchie.vn?categoryId=100636&entryPoint=ShopByPDP&itemId=52318657722&is_from_login=true' ); ?>" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 px-3 rounded-full bg-[#C85A17] hover:bg-[#B34D10] text-white font-bold transition-colors">
+            Gian Hàng Shopee &rarr;
+        </a>
     </div>
 </div>
 

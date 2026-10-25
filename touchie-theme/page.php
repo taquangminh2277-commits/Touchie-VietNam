@@ -289,8 +289,28 @@ $products = touchie_get_default_products();
 
                     <!-- FORM LIÊN HỆ TRỰC TIẾP (/lien-he/) -->
                     <?php if ( $page_slug === 'lien-he' ) : ?>
-                        <div class="mt-12 pt-10 border-t border-[#F2ECE4]">
-                            <div class="bg-[#FAF7F2] border border-[#F2ECE4] p-6 sm:p-10">
+                        <?php $contact_social = function_exists( 'touchie_get_social_links' ) ? touchie_get_social_links() : array(); ?>
+                        <div class="mt-10 pt-8 border-t border-[#F2ECE4]">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10 text-xs">
+                                <a href="<?php echo esc_url( ! empty( $contact_social['facebook'] ) ? $contact_social['facebook'] : 'https://www.facebook.com/touchievietnam' ); ?>" target="_blank" rel="noopener noreferrer" class="p-5 bg-[#FAF7F2] border border-[#F2ECE4] hover:border-[#C85A17] rounded-2xl flex items-center justify-between transition-all shadow-xs">
+                                    <div>
+                                        <span class="text-[10px] uppercase tracking-widest text-[#6B5344]">Fanpage Chính Thức</span>
+                                        <h3 class="font-luxury text-xl text-[#1C1917] font-medium mt-0.5">Facebook Touchie Vietnam</h3>
+                                        <p class="text-[11px] text-[#6B5344] mt-0.5">facebook.com/touchievietnam</p>
+                                    </div>
+                                    <span class="text-[#C85A17] font-semibold">&rarr;</span>
+                                </a>
+                                <a href="<?php echo esc_url( ! empty( $contact_social['shopee'] ) ? $contact_social['shopee'] : 'https://shopee.vn/touchie.vn?categoryId=100636&entryPoint=ShopByPDP&itemId=52318657722&is_from_login=true' ); ?>" target="_blank" rel="noopener noreferrer" class="p-5 bg-[#FAF7F2] border border-[#C85A17]/40 hover:border-[#C85A17] rounded-2xl flex items-center justify-between transition-all shadow-xs">
+                                    <div>
+                                        <span class="text-[10px] uppercase tracking-widest text-[#C85A17] font-semibold">Gian Hàng Đang Mở Bán</span>
+                                        <h3 class="font-luxury text-xl text-[#1C1917] font-medium mt-0.5">Shopee Touchie.vn</h3>
+                                        <p class="text-[11px] text-[#6B5344] mt-0.5">Đặt hàng nhanh kèm ưu đãi voucher Shopee</p>
+                                    </div>
+                                    <span class="bg-[#C85A17] text-white px-3 py-1.5 rounded-full text-[11px] font-semibold">Mở Shopee &rarr;</span>
+                                </a>
+                            </div>
+
+                            <div class="bg-[#FAF7F2] border border-[#F2ECE4] p-6 sm:p-10 rounded-2xl">
                                 <div class="text-center max-w-xl mx-auto mb-8">
                                     <span class="text-[10px] uppercase tracking-[0.25em] text-[#C85A17] font-semibold">Direct Customer Care</span>
                                     <h2 class="font-luxury text-2xl sm:text-4xl text-[#1C1917] mt-1">Gửi Tin Nhắn Cho Touchie Vietnam</h2>

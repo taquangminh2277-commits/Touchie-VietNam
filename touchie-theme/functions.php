@@ -10,9 +10,107 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'TOUCHIE_VERSION', '1.4.1' );
+define( 'TOUCHIE_VERSION', '1.4.2' );
 define( 'TOUCHIE_DIR', get_template_directory() );
 define( 'TOUCHIE_URI', get_template_directory_uri() );
+
+/**
+ * Centralized Official Social & E-Commerce Channel Links
+ * Configurable via WP-Admin -> Appearance -> Customize -> Kênh Chính Thức & Shopee
+ */
+function touchie_get_social_links() {
+    return array(
+        'facebook'  => trim( (string) get_theme_mod( 'touchie_social_facebook', 'https://www.facebook.com/touchievietnam' ) ),
+        'instagram' => trim( (string) get_theme_mod( 'touchie_social_instagram', '' ) ),
+        'tiktok'    => trim( (string) get_theme_mod( 'touchie_social_tiktok', '' ) ),
+        'shopee'    => trim( (string) get_theme_mod( 'touchie_social_shopee', 'https://shopee.vn/touchie.vn?categoryId=100636&entryPoint=ShopByPDP&itemId=52318657722&is_from_login=true' ) ),
+        'website'   => home_url( '/' ),
+        'zalo'      => trim( (string) get_theme_mod( 'touchie_social_zalo', 'https://zalo.me/0385315581' ) ),
+    );
+}
+
+/**
+ * Register WP Customizer Panel for Official Channels (Facebook, Instagram, TikTok, Shopee, Zalo)
+ */
+function touchie_customize_register_social( $wp_customize ) {
+    $wp_customize->add_section( 'touchie_social_section', array(
+        'title'       => __( 'Kênh Chính Thức & Shopee (Touchie)', 'touchie-theme' ),
+        'description' => __( 'Quản lý đường dẫn Facebook, Instagram, TikTok, Shopee và Zalo trên toàn website. Để trống nếu kênh chưa muốn gắn link.', 'touchie-theme' ),
+        'priority'    => 30,
+    ) );
+
+    $channels = array(
+        'touchie_social_facebook' => array(
+            'label'   => __( '1. Link Facebook Fanpage', 'touchie-theme' ),
+            'default' => 'https://www.facebook.com/touchievietnam',
+        ),
+        'touchie_social_instagram' => array(
+            'label'   => __( '2. Link Instagram (Để trống nếu chưa gắn)', 'touchie-theme' ),
+            'default' => '',
+        ),
+        'touchie_social_tiktok' => array(
+            'label'   => __( '3. Link TikTok (Để trống nếu chưa gắn)', 'touchie-theme' ),
+            'default' => '',
+        ),
+        'touchie_social_shopee' => array(
+            'label'   => __( '4. Link Gian Hàng Shopee Chính Thức', 'touchie-theme' ),
+            'default' => 'https://shopee.vn/touchie.vn?categoryId=100636&entryPoint=ShopByPDP&itemId=52318657722&is_from_login=true',
+        ),
+        'touchie_social_zalo' => array(
+            'label'   => __( '5. Link Zalo CSKH', 'touchie-theme' ),
+            'default' => 'https://zalo.me/0385315581',
+        ),
+    );
+
+    foreach ( $channels as $setting_id => $cfg ) {
+        $wp_customize->add_setting( $setting_id, array(
+            'default'           => $cfg['default'],
+            'sanitize_callback' => 'esc_url_raw',
+            'transport'         => 'refresh',
+        ) );
+
+        $wp_customize->add_control( $setting_id, array(
+            'label'   => $cfg['label'],
+            'section' => 'touchie_social_section',
+            'type'    => 'url',
+        ) );
+    }
+}
+add_action( 'customize_register', 'touchie_customize_register_social' );
+
+/**
+ * Output Organization JSON-LD Schema with Official Connected Channels (sameAs)
+ */
+function touchie_output_organization_schema() {
+    $links   = touchie_get_social_links();
+    $same_as = array();
+
+    foreach ( array( 'facebook', 'shopee', 'instagram', 'tiktok' ) as $key ) {
+        if ( ! empty( $links[ $key ] ) ) {
+            $same_as[] = esc_url_raw( $links[ $key ] );
+        }
+    }
+
+    $schema = array(
+        '@context'     => 'https://schema.org',
+        '@type'        => 'Organization',
+        'name'         => 'Touchie Vietnam',
+        'alternateName'=> 'Touchie Vietnam — Nến thơm và quà tặng',
+        'url'          => home_url( '/' ),
+        'logo'         => touchie_img( 'touchie-logo-dark.png' ),
+        'contactPoint' => array(
+            '@type'             => 'ContactPoint',
+            'telephone'         => '+84-38-531-5581',
+            'contactType'       => 'customer service',
+            'areaServed'        => 'VN',
+            'availableLanguage' => array( 'Vietnamese' ),
+        ),
+        'sameAs'       => array_values( array_unique( $same_as ) ),
+    );
+
+    echo '<script type="application/ld+json">' . wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+}
+add_action( 'wp_head', 'touchie_output_organization_schema', 20 );
 
 /**
  * Ensure Permalinks and Rewrite Rules adhere 100% to SITEMAP.md
@@ -47,6 +145,23 @@ function touchie_live_site_sync() {
         $cam_nang_page = get_page_by_path( 'cam-nang' );
         if ( $cam_nang_page && ! is_wp_error( $cam_nang_page ) ) {
             update_option( 'page_for_posts', $cam_nang_page->ID );
+        }
+
+        // Sync official Facebook & Shopee URLs in /lien-he/ page content if present
+        $lien_he_page = get_page_by_path( 'lien-he' );
+        if ( $lien_he_page && ! is_wp_error( $lien_he_page ) ) {
+            $lh_content = $lien_he_page->post_content;
+            $lh_updated = str_replace(
+                array( 'https://facebook.com/touchie.vn', 'facebook.com/touchie.vn', 'https://shopee.vn"' ),
+                array( 'https://www.facebook.com/touchievietnam', 'facebook.com/touchievietnam', 'https://shopee.vn/touchie.vn?categoryId=100636&entryPoint=ShopByPDP&itemId=52318657722&is_from_login=true"' ),
+                $lh_content
+            );
+            if ( $lh_updated !== $lh_content ) {
+                wp_update_post( array(
+                    'ID'           => $lien_he_page->ID,
+                    'post_content' => $lh_updated,
+                ) );
+            }
         }
 
         flush_rewrite_rules( false );
@@ -195,12 +310,13 @@ function touchie_scripts() {
 
     // 6. Localize Script for AJAX and Dynamic URLs
     wp_localize_script( 'touchie-main-js', 'touchieData', array(
-        'ajaxUrl'   => admin_url( 'admin-ajax.php' ),
-        'nonce'     => wp_create_nonce( 'touchie_order_nonce' ),
-        'themeUrl'  => TOUCHIE_URI,
-        'siteUrl'   => home_url( '/' ),
-        'isWc'      => class_exists( 'WooCommerce' ),
-        'currency'  => '₫',
+        'ajaxUrl'     => admin_url( 'admin-ajax.php' ),
+        'nonce'       => wp_create_nonce( 'touchie_order_nonce' ),
+        'themeUrl'    => TOUCHIE_URI,
+        'siteUrl'     => home_url( '/' ),
+        'isWc'        => class_exists( 'WooCommerce' ),
+        'currency'    => '₫',
+        'socialLinks' => touchie_get_social_links(),
     ) );
 }
 add_action( 'wp_enqueue_scripts', 'touchie_scripts' );
@@ -240,8 +356,8 @@ function touchie_get_all_catalog_products() {
             'scent_group'    => 'wood',
             'price_group'    => 'under200',
             'badge'          => 'Best Seller',
-            'price'          => 149000,
-            'regular_price'  => 199000,
+            'price'          => 120000,
+            'regular_price'  => 150000,
             'image'          => touchie_img( 'warm-orange.png' ),
             'gallery'        => array( touchie_img( 'warm-orange.png' ), touchie_img( 'warm-orange-mockup.png' ) ),
             'desc'           => 'Hương cam vàng mọng nước chín đượm, hòa quyện hương thông Siberi thanh mát và hổ phách ấm nồng. Thích hợp xua tan áp lực và làm mới không gian.',
@@ -272,8 +388,8 @@ function touchie_get_all_catalog_products() {
             'scent_group'    => 'gourmand',
             'price_group'    => 'under200',
             'badge'          => 'Ngọt Dịu',
-            'price'          => 149000,
-            'regular_price'  => 199000,
+            'price'          => 120000,
+            'regular_price'  => 150000,
             'image'          => touchie_img( 'creamy-butter.png' ),
             'gallery'        => array( touchie_img( 'creamy-butter.png' ), touchie_img( 'warm-orange-mockup.png' ) ),
             'desc'           => 'Vị béo ngậy ngọt dịu của bơ hạt mỡ kết hợp vani Madagascar và hạnh nhân nướng. Êm ái, ấm cúng và vỗ về cảm xúc như bước vào tiệm bánh.',
@@ -304,8 +420,8 @@ function touchie_get_all_catalog_products() {
             'scent_group'    => 'floral',
             'price_group'    => 'under200',
             'badge'          => 'Thư Giãn',
-            'price'          => 149000,
-            'regular_price'  => 199000,
+            'price'          => 120000,
+            'regular_price'  => 150000,
             'image'          => touchie_img( 'orchid-veil.png' ),
             'gallery'        => array( touchie_img( 'orchid-veil.png' ), touchie_img( 'warm-orange-mockup.png' ) ),
             'desc'           => 'Hương phong lan dại thanh khiết, quả lê tươi mọng kết hợp gỗ đàn hương Mysore trầm lắng. Tinh tế, thanh lọc tâm trí và thích hợp cho góc thiền/làm việc.',
@@ -335,9 +451,9 @@ function touchie_get_all_catalog_products() {
             'cat_label'      => 'Set Quà Tặng Cao Cấp',
             'scent_group'    => 'wood gourmand floral',
             'price_group'    => '200to500',
-            'badge'          => 'Tiết kiệm 20% + Freeship',
-            'price'          => 399000,
-            'regular_price'  => 499000,
+            'badge'          => 'Giảm 10% + Freeship',
+            'price'          => 324000,
+            'regular_price'  => 450000,
             'image'          => touchie_img( 'warm-orange.png' ),
             'gallery'        => array( touchie_img( 'warm-orange.png' ), touchie_img( 'creamy-butter.png' ), touchie_img( 'orchid-veil.png' ) ),
             'desc'           => 'Hộp quà tặng cao cấp gồm trọn bộ 3 mùi hương Signature (Warm Orange, Creamy Butter, Orchid Veil), tặng kèm lọ diêm gỗ dài vintage, thiệp thảo mộc viết tay và miễn phí vận chuyển toàn quốc.',
@@ -367,9 +483,9 @@ function touchie_get_all_catalog_products() {
             'cat_label'      => 'Combo Tiết Kiệm',
             'scent_group'    => 'wood gourmand floral',
             'price_group'    => '200to500',
-            'badge'          => 'Tiết kiệm 19k',
-            'price'          => 279000,
-            'regular_price'  => 398000,
+            'badge'          => 'Tiết kiệm 10%',
+            'price'          => 216000,
+            'regular_price'  => 300000,
             'image'          => touchie_img( 'creamy-butter.png' ),
             'gallery'        => array( touchie_img( 'creamy-butter.png' ), touchie_img( 'warm-orange.png' ), touchie_img( 'orchid-veil.png' ) ),
             'desc'           => 'Combo tiết kiệm gồm 02 hũ nến thơm 100gr tùy chọn mùi hương (Warm Orange, Creamy Butter hoặc Orchid Veil). Giải pháp hoàn hảo để luân phiên mùi hương cho phòng khách và phòng ngủ.',
@@ -629,7 +745,7 @@ function touchie_ajax_track_order() {
             'address'  => 'Khu vực giao: Nội thành Hà Nội',
             'items'    => '01x The Signature Trio Giftset (3 Hũ 100gr + Hộp quà & Diêm dài)',
             'method'   => 'Chuyển khoản VietQR (Đã xác nhận)',
-            'total'    => 399000,
+            'total'    => 324000,
             'status'   => 'Đang vận chuyển (Dự kiến giao trong 24h)',
             'date'     => current_time( 'd/m/Y H:i' ),
         ) );

@@ -62,7 +62,7 @@ get_header();
                     <div class="space-y-1.5 text-center sm:text-left">
                         <span class="text-[10px] uppercase tracking-widest text-[#C85A17] font-semibold">Artisanal Botanical Candles</span>
                         <h3 class="font-luxury text-2xl text-[#1C1917] font-medium">Trải Nghiệm Mùi Hương Tự Nhiên Cùng Touchie</h3>
-                        <p class="text-xs text-[#6B5344] font-light">100% sáp cọ & đậu nành thực vật, tinh dầu chuẩn IFRA an toàn sức khỏe.</p>
+                        <p class="text-xs text-[#6B5344] font-light">100% sáp cọ & đậu nành thực vật, tinh dầu thực vật dịu nhẹ an toàn sức khỏe.</p>
                     </div>
                     <div class="flex flex-wrap justify-center gap-3 shrink-0">
                         <a href="<?php echo esc_url( home_url( '/quay-chon-huong/' ) ); ?>" class="border border-[#1C1917] text-[#1C1917] hover:bg-[#1C1917] hover:text-white text-xs uppercase tracking-wider px-5 py-3 transition-colors font-medium">
