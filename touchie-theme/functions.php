@@ -10,7 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'TOUCHIE_VERSION', '1.4.6' );
+define( 'TOUCHIE_VERSION', '1.4.7' );
+define( 'TOUCHIE_ADMIN_EMAIL', 'touchie.vn@gmail.com' );
 define( 'TOUCHIE_DIR', get_template_directory() );
 define( 'TOUCHIE_URI', get_template_directory_uri() );
 
@@ -688,6 +689,9 @@ function touchie_ajax_submit_order() {
     }
     update_option( 'touchie_express_orders', $saved_orders, false );
 
+    // Send instant notification email to admin
+    touchie_send_order_email( $saved_orders[ $order_id ] );
+
     wp_send_json_success( array(
         'order_id'     => $order_id,
         'total'        => $total,
@@ -833,7 +837,7 @@ function touchie_ajax_submit_inquiry() {
     if ( ! is_array( $inquiries ) ) {
         $inquiries = array();
     }
-    $inquiries[] = array(
+    $new_inquiry = array(
         'type'    => $type,
         'name'    => $name,
         'phone'   => $phone,
@@ -843,8 +847,12 @@ function touchie_ajax_submit_inquiry() {
         'message' => $message,
         'date'    => current_time( 'd/m/Y H:i' ),
     );
+    $inquiries[] = $new_inquiry;
     // Keep most recent 200 inquiries without autoloading
     update_option( 'touchie_inquiries_log', array_slice( $inquiries, -200 ), false );
+
+    // Send instant notification email to admin
+    touchie_send_inquiry_email( $new_inquiry );
 
     $reply_msg = $type === 'b2b'
         ? 'Cảm ơn Quý đối tác! Yêu cầu nhận mẫu thử & báo giá B2B đã được ghi nhận. Chuyên viên B2B Touchie Vietnam sẽ liên hệ qua SĐT/Zalo ' . esc_html( $phone ) . ' trong vòng 2 giờ.'
@@ -854,3 +862,544 @@ function touchie_ajax_submit_inquiry() {
 }
 add_action( 'wp_ajax_touchie_submit_inquiry', 'touchie_ajax_submit_inquiry' );
 add_action( 'wp_ajax_nopriv_touchie_submit_inquiry', 'touchie_ajax_submit_inquiry' );
+
+/**
+ * HTML Email Content Type Callback
+ */
+function touchie_mail_content_type_html() {
+    return 'text/html';
+}
+
+/**
+ * Send Instant Order Email Notification to Admin
+ */
+function touchie_send_order_email( $order ) {
+    $to = defined( 'TOUCHIE_ADMIN_EMAIL' ) ? TOUCHIE_ADMIN_EMAIL : 'touchie.vn@gmail.com';
+    $order_id = isset( $order['order_id'] ) ? $order['order_id'] : 'TC';
+    $name     = isset( $order['name'] ) ? $order['name'] : 'Khách hàng';
+    $phone    = isset( $order['phone'] ) ? $order['phone'] : '';
+    $clean_phone = preg_replace( '/[^0-9]/', '', $phone );
+    $address  = isset( $order['address'] ) ? $order['address'] : '';
+    $note     = isset( $order['note'] ) ? $order['note'] : '';
+    $items    = isset( $order['items'] ) ? $order['items'] : '';
+    $method   = isset( $order['method'] ) ? $order['method'] : '';
+    $total    = isset( $order['total'] ) ? intval( $order['total'] ) : 0;
+    $date     = isset( $order['date'] ) ? $order['date'] : current_time( 'd/m/Y H:i' );
+
+    $subject = sprintf( '[Touchie Vietnam] 🕯️ Đơn hàng mới: #%s - %s (%s₫ - %s)', $order_id, $name, number_format( $total, 0, ',', '.' ), $method );
+
+    $admin_url = admin_url( 'admin.php?page=touchie-orders' );
+    $note_html = ! empty( $note ) ? '<tr><td style="color: #6B5344; padding: 6px 0; vertical-align: top;">Lời nhắn / Thiệp:</td><td style="color: #C85A17; font-weight: 600;">' . esc_html( $note ) . '</td></tr>' : '';
+
+    $body = '<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"></head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif; background-color: #FAF7F2; margin: 0; padding: 24px; color: #1C1917;">
+  <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 16px; border: 1px solid #F2ECE4; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+    <div style="background: #1C1917; color: #ffffff; padding: 24px; text-align: center;">
+      <h1 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: 1px; color: #ffffff;">TOUCHIE VIETNAM</h1>
+      <p style="margin: 6px 0 0; font-size: 13px; color: #D4AF37;">✨ Có Đơn Hàng Mới Cần Gói Nến!</p>
+    </div>
+    <div style="padding: 24px; font-size: 14px; line-height: 1.6;">
+      <div style="background: #FAF7F2; border-left: 4px solid #C85A17; padding: 12px 16px; border-radius: 4px; margin-bottom: 20px;">
+        <p style="margin: 0; font-size: 16px; font-weight: bold; color: #C85A17;">Mã đơn: #' . esc_html( $order_id ) . ' &bull; ' . number_format( $total, 0, ',', '.' ) . '₫ (' . esc_html( $method ) . ')</p>
+        <p style="margin: 4px 0 0; font-size: 12px; color: #6B5344;">Thời gian đặt: ' . esc_html( $date ) . '</p>
+      </div>
+
+      <h3 style="font-size: 15px; margin: 0 0 10px; color: #1C1917; border-bottom: 1px solid #F2ECE4; padding-bottom: 6px;">👤 Thông tin khách hàng</h3>
+      <table style="width: 100%; font-size: 13px; margin-bottom: 20px; border-collapse: collapse;">
+        <tr><td style="width: 120px; color: #6B5344; padding: 6px 0;">Họ và tên:</td><td><strong>' . esc_html( $name ) . '</strong></td></tr>
+        <tr><td style="color: #6B5344; padding: 6px 0;">Số điện thoại:</td><td><a href="tel:' . esc_attr( $phone ) . '" style="color: #C85A17; font-weight: bold; text-decoration: none;">' . esc_html( $phone ) . '</a> &bull; <a href="https://zalo.me/' . esc_attr( $clean_phone ) . '" target="_blank" style="color: #0068FF; text-decoration: none; font-weight: 600;">[Nhắn Zalo]</a></td></tr>
+        <tr><td style="color: #6B5344; padding: 6px 0;">Địa chỉ giao:</td><td><strong>' . esc_html( $address ) . '</strong></td></tr>
+        ' . $note_html . '
+      </table>
+
+      <h3 style="font-size: 15px; margin: 0 0 10px; color: #1C1917; border-bottom: 1px solid #F2ECE4; padding-bottom: 6px;">🛍️ Chi tiết đơn hàng</h3>
+      <table style="width: 100%; font-size: 13px; margin-bottom: 20px; border-collapse: collapse;">
+        <tr><td style="width: 120px; color: #6B5344; padding: 6px 0;">Sản phẩm:</td><td><strong>' . esc_html( $items ) . '</strong></td></tr>
+        <tr><td style="color: #6B5344; padding: 6px 0;">Hình thức:</td><td><span style="background: #FAF7F2; padding: 2px 8px; border-radius: 4px; border: 1px solid #F2ECE4; font-weight: 600;">' . esc_html( $method ) . '</span></td></tr>
+        <tr><td style="color: #6B5344; padding: 6px 0;">Tổng thanh toán:</td><td><strong style="color: #C85A17; font-size: 18px;">' . number_format( $total, 0, ',', '.' ) . '₫</strong></td></tr>
+      </table>
+
+      <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #F2ECE4;">
+        <a href="' . esc_url( $admin_url ) . '" style="display: inline-block; background: #C85A17; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 13px; padding: 12px 24px; border-radius: 9999px;">📦 Vào Quản Trị Đơn Hàng WP-Admin &rarr;</a>
+      </div>
+    </div>
+    <div style="background: #FAF7F2; padding: 12px; text-align: center; font-size: 11px; color: #6B5344;">
+      Touchie Vietnam &bull; Nến thơm thủ công nghệ thuật &bull; Hotline: 0385 315 581
+    </div>
+  </div>
+</body>
+</html>';
+
+    $headers = array(
+        'Content-Type: text/html; charset=UTF-8',
+        'From: Touchie Vietnam <no-reply@touchie.vn>',
+    );
+
+    add_filter( 'wp_mail_content_type', 'touchie_mail_content_type_html' );
+    @wp_mail( $to, $subject, $body, $headers );
+    remove_filter( 'wp_mail_content_type', 'touchie_mail_content_type_html' );
+}
+
+/**
+ * Send Instant Inquiry / B2B Email Notification to Admin
+ */
+function touchie_send_inquiry_email( $inquiry ) {
+    $to = defined( 'TOUCHIE_ADMIN_EMAIL' ) ? TOUCHIE_ADMIN_EMAIL : 'touchie.vn@gmail.com';
+    $type    = isset( $inquiry['type'] ) && $inquiry['type'] === 'b2b' ? 'B2B Quà Tặng Doanh Nghiệp' : 'Liên Hệ Tư Vấn';
+    $name    = isset( $inquiry['name'] ) ? $inquiry['name'] : 'Khách hàng';
+    $phone   = isset( $inquiry['phone'] ) ? $inquiry['phone'] : '';
+    $clean_phone = preg_replace( '/[^0-9]/', '', $phone );
+    $email   = isset( $inquiry['email'] ) ? $inquiry['email'] : '';
+    $company = isset( $inquiry['company'] ) ? $inquiry['company'] : '';
+    $qty     = isset( $inquiry['qty'] ) ? $inquiry['qty'] : '';
+    $message = isset( $inquiry['message'] ) ? $inquiry['message'] : '';
+    $date    = isset( $inquiry['date'] ) ? $inquiry['date'] : current_time( 'd/m/Y H:i' );
+
+    $subject = sprintf( '[Touchie Vietnam] 💬 Tin nhắn mới (%s): %s (%s)', $type, $name, $phone );
+    $admin_url = admin_url( 'admin.php?page=touchie-inquiries' );
+
+    $extra_b2b = '';
+    if ( ! empty( $company ) ) {
+        $extra_b2b .= '<tr><td style="color: #6B5344; padding: 6px 0;">Công ty / Tổ chức:</td><td><strong>' . esc_html( $company ) . '</strong></td></tr>';
+    }
+    if ( ! empty( $qty ) ) {
+        $extra_b2b .= '<tr><td style="color: #6B5344; padding: 6px 0;">Số lượng dự kiến:</td><td><strong style="color: #C85A17;">' . esc_html( $qty ) . ' set</strong></td></tr>';
+    }
+
+    $body = '<!DOCTYPE html>
+<html>
+<head><meta charset="utf-8"></head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, Helvetica, Arial, sans-serif; background-color: #FAF7F2; margin: 0; padding: 24px; color: #1C1917;">
+  <div style="max-width: 600px; margin: 0 auto; background: #ffffff; border-radius: 16px; border: 1px solid #F2ECE4; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+    <div style="background: #1C1917; color: #ffffff; padding: 24px; text-align: center;">
+      <h1 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: 1px; color: #ffffff;">TOUCHIE VIETNAM</h1>
+      <p style="margin: 6px 0 0; font-size: 13px; color: #D4AF37;">💬 Yêu Cầu Tin Nhắn Mới Từ Website</p>
+    </div>
+    <div style="padding: 24px; font-size: 14px; line-height: 1.6;">
+      <div style="background: #FAF7F2; border-left: 4px solid #C85A17; padding: 12px 16px; border-radius: 4px; margin-bottom: 20px;">
+        <p style="margin: 0; font-size: 15px; font-weight: bold; color: #C85A17;">Phân loại: ' . esc_html( $type ) . '</p>
+        <p style="margin: 4px 0 0; font-size: 12px; color: #6B5344;">Thời gian gửi: ' . esc_html( $date ) . '</p>
+      </div>
+
+      <table style="width: 100%; font-size: 13px; margin-bottom: 20px; border-collapse: collapse;">
+        <tr><td style="width: 130px; color: #6B5344; padding: 6px 0;">Họ và tên:</td><td><strong>' . esc_html( $name ) . '</strong></td></tr>
+        <tr><td style="color: #6B5344; padding: 6px 0;">Số điện thoại:</td><td><a href="tel:' . esc_attr( $phone ) . '" style="color: #C85A17; font-weight: bold; text-decoration: none;">' . esc_html( $phone ) . '</a> &bull; <a href="https://zalo.me/' . esc_attr( $clean_phone ) . '" target="_blank" style="color: #0068FF; text-decoration: none; font-weight: 600;">[Nhắn Zalo]</a></td></tr>
+        ' . ( ! empty( $email ) ? '<tr><td style="color: #6B5344; padding: 6px 0;">Email:</td><td><a href="mailto:' . esc_attr( $email ) . '" style="color: #1C1917; text-decoration: none;">' . esc_html( $email ) . '</a></td></tr>' : '' ) . '
+        ' . $extra_b2b . '
+        <tr><td style="color: #6B5344; padding: 6px 0; vertical-align: top;">Lời nhắn:</td><td style="background: #FAF7F2; padding: 10px; border-radius: 8px; border: 1px solid #F2ECE4;">' . nl2br( esc_html( $message ) ) . '</td></tr>
+      </table>
+
+      <div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #F2ECE4;">
+        <a href="' . esc_url( $admin_url ) . '" style="display: inline-block; background: #C85A17; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 13px; padding: 12px 24px; border-radius: 9999px;">💬 Xem Danh Sách Tin Nhắn WP-Admin &rarr;</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>';
+
+    $headers = array(
+        'Content-Type: text/html; charset=UTF-8',
+        'From: Touchie Vietnam <no-reply@touchie.vn>',
+    );
+
+    add_filter( 'wp_mail_content_type', 'touchie_mail_content_type_html' );
+    @wp_mail( $to, $subject, $body, $headers );
+    remove_filter( 'wp_mail_content_type', 'touchie_mail_content_type_html' );
+}
+
+/**
+ * Register Admin Menu for Touchie Orders & Inquiries
+ */
+function touchie_register_admin_menu() {
+    $orders = get_option( 'touchie_express_orders', array() );
+    $count = is_array( $orders ) ? count( $orders ) : 0;
+    $badge = $count > 0 ? sprintf( ' <span class="update-plugins count-%d"><span class="plugin-count">%d</span></span>', $count, $count ) : '';
+
+    add_menu_page(
+        'Đơn Hàng Touchie',
+        '📦 Đơn Hàng' . $badge,
+        'manage_options',
+        'touchie-orders',
+        'touchie_render_admin_orders_page',
+        'dashicons-cart',
+        26
+    );
+
+    add_submenu_page(
+        'touchie-orders',
+        'Tất Cả Đơn Hàng',
+        '📦 Tất Cả Đơn Hàng',
+        'manage_options',
+        'touchie-orders',
+        'touchie_render_admin_orders_page'
+    );
+
+    add_submenu_page(
+        'touchie-orders',
+        'Tin Nhắn & B2B',
+        '💬 Tin Nhắn & B2B',
+        'manage_options',
+        'touchie-inquiries',
+        'touchie_render_admin_inquiries_page'
+    );
+}
+add_action( 'admin_menu', 'touchie_register_admin_menu' );
+
+/**
+ * Render Admin Orders Management Page
+ */
+function touchie_render_admin_orders_page() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_die( 'Bạn không có quyền truy cập trang này.' );
+    }
+
+    // Handle Status Update
+    if ( isset( $_POST['touchie_update_status_nonce'] ) && wp_verify_nonce( $_POST['touchie_update_status_nonce'], 'touchie_update_status' ) ) {
+        $target_id  = isset( $_POST['order_id'] ) ? sanitize_text_field( wp_unslash( $_POST['order_id'] ) ) : '';
+        $new_status = isset( $_POST['order_status'] ) ? sanitize_text_field( wp_unslash( $_POST['order_status'] ) ) : '';
+        $orders     = get_option( 'touchie_express_orders', array() );
+        if ( is_array( $orders ) && isset( $orders[ $target_id ] ) ) {
+            $orders[ $target_id ]['status'] = $new_status;
+            update_option( 'touchie_express_orders', $orders, false );
+            echo '<div class="notice notice-success is-dismissible"><p><strong>✅ Đã cập nhật trạng thái đơn #' . esc_html( $target_id ) . ' thành "' . esc_html( $new_status ) . '"! Khách tra cứu trên /tra-cuu-don-hang/ sẽ thấy ngay.</strong></p></div>';
+        }
+    }
+
+    // Handle Order Deletion
+    if ( isset( $_GET['action'] ) && $_GET['action'] === 'delete' && isset( $_GET['order_id'] ) ) {
+        $target_id = sanitize_text_field( wp_unslash( $_GET['order_id'] ) );
+        if ( isset( $_GET['_wpnonce'] ) && wp_verify_nonce( $_GET['_wpnonce'], 'touchie_delete_order_' . $target_id ) ) {
+            $orders = get_option( 'touchie_express_orders', array() );
+            if ( is_array( $orders ) && isset( $orders[ $target_id ] ) ) {
+                unset( $orders[ $target_id ] );
+                update_option( 'touchie_express_orders', $orders, false );
+                echo '<div class="notice notice-success is-dismissible"><p><strong>🗑️ Đã xóa đơn hàng #' . esc_html( $target_id ) . ' khỏi hệ thống.</strong></p></div>';
+            }
+        }
+    }
+
+    $orders = get_option( 'touchie_express_orders', array() );
+    if ( ! is_array( $orders ) ) {
+        $orders = array();
+    }
+
+    // Calculate Summary Stats
+    $total_orders  = count( $orders );
+    $total_revenue = 0;
+    $count_vietqr  = 0;
+    $count_cod     = 0;
+    foreach ( $orders as $ord ) {
+        $tot = isset( $ord['total'] ) ? intval( $ord['total'] ) : 0;
+        $total_revenue += $tot;
+        $m = isset( $ord['method'] ) ? strtolower( $ord['method'] ) : '';
+        if ( strpos( $m, 'vietqr' ) !== false || strpos( $m, 'chuyển khoản' ) !== false ) {
+            $count_vietqr++;
+        } else {
+            $count_cod++;
+        }
+    }
+
+    // Search Filtering
+    $search_query = isset( $_GET['s'] ) ? trim( sanitize_text_field( wp_unslash( $_GET['s'] ) ) ) : '';
+    $filtered_orders = array_reverse( $orders ); // Newest first
+
+    if ( ! empty( $search_query ) ) {
+        $filtered_orders = array_filter( $filtered_orders, function( $o ) use ( $search_query ) {
+            $sq = mb_strtolower( $search_query, 'UTF-8' );
+            return (
+                ( isset( $o['order_id'] ) && mb_stripos( $o['order_id'], $sq ) !== false ) ||
+                ( isset( $o['name'] ) && mb_stripos( $o['name'], $sq ) !== false ) ||
+                ( isset( $o['phone'] ) && mb_stripos( $o['phone'], $sq ) !== false ) ||
+                ( isset( $o['address'] ) && mb_stripos( $o['address'], $sq ) !== false ) ||
+                ( isset( $o['items'] ) && mb_stripos( $o['items'], $sq ) !== false )
+            );
+        } );
+    }
+
+    $standard_statuses = array(
+        'Chờ xác nhận',
+        'Đang đóng gói tại xưởng Hà Nội',
+        'Đang vận chuyển (Giao trong 24h)',
+        'Đã giao thành công',
+        'Đã hủy'
+    );
+    ?>
+    <div class="wrap" style="max-width: 1300px;">
+        <h1 class="wp-heading-inline" style="font-size: 24px; font-weight: 600; color: #1C1917; margin-bottom: 16px;">
+            📦 Quản Trị Đơn Hàng Touchie Vietnam
+        </h1>
+
+        <!-- Stats Overview Cards -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; margin: 20px 0;">
+            <div style="background: #fff; border: 1px solid #c3c4c7; border-left: 4px solid #C85A17; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                <span style="font-size: 12px; color: #646970; text-transform: uppercase; font-weight: 600;">Tổng số đơn hàng</span>
+                <p style="margin: 6px 0 0; font-size: 28px; font-weight: 700; color: #1C1917;"><?php echo number_format( $total_orders ); ?></p>
+            </div>
+            <div style="background: #fff; border: 1px solid #c3c4c7; border-left: 4px solid #008a20; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                <span style="font-size: 12px; color: #646970; text-transform: uppercase; font-weight: 600;">Doanh số ghi nhận</span>
+                <p style="margin: 6px 0 0; font-size: 28px; font-weight: 700; color: #008a20;"><?php echo number_format( $total_revenue, 0, ',', '.' ); ?>₫</p>
+            </div>
+            <div style="background: #fff; border: 1px solid #c3c4c7; border-left: 4px solid #2271b1; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                <span style="font-size: 12px; color: #646970; text-transform: uppercase; font-weight: 600;">Quét mã VietQR (MB Bank)</span>
+                <p style="margin: 6px 0 0; font-size: 28px; font-weight: 700; color: #2271b1;"><?php echo number_format( $count_vietqr ); ?> <span style="font-size: 13px; font-weight: normal; color: #646970;">đơn</span></p>
+            </div>
+            <div style="background: #fff; border: 1px solid #c3c4c7; border-left: 4px solid #dba617; border-radius: 8px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+                <span style="font-size: 12px; color: #646970; text-transform: uppercase; font-weight: 600;">Nhận hàng trả tiền (COD)</span>
+                <p style="margin: 6px 0 0; font-size: 28px; font-weight: 700; color: #b26e00;"><?php echo number_format( $count_cod ); ?> <span style="font-size: 13px; font-weight: normal; color: #646970;">đơn</span></p>
+            </div>
+        </div>
+
+        <!-- Search Bar & Email Target Info -->
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; background: #fff; padding: 12px 16px; border: 1px solid #c3c4c7; border-radius: 6px;">
+            <form method="get" style="display: flex; gap: 8px; align-items: center;">
+                <input type="hidden" name="page" value="touchie-orders">
+                <input type="search" name="s" value="<?php echo esc_attr( $search_query ); ?>" placeholder="Tìm mã đơn, SĐT, tên khách..." style="width: 280px; height: 34px;">
+                <button type="submit" class="button button-primary">🔍 Tìm Kiếm</button>
+                <?php if ( ! empty( $search_query ) ) : ?>
+                    <a href="<?php echo esc_url( admin_url( 'admin.php?page=touchie-orders' ) ); ?>" class="button">Đặt lại</a>
+                <?php endif; ?>
+            </form>
+            <div style="font-size: 12px; color: #646970;">
+                📧 Email nhận đơn tức thì: <strong style="color: #C85A17;"><?php echo esc_html( defined( 'TOUCHIE_ADMIN_EMAIL' ) ? TOUCHIE_ADMIN_EMAIL : 'touchie.vn@gmail.com' ); ?></strong>
+            </div>
+        </div>
+
+        <!-- Orders Table -->
+        <div style="background: #fff; border: 1px solid #c3c4c7; border-radius: 6px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+            <table class="wp-list-table widefat fixed striped table-view-list" style="border: none;">
+                <thead>
+                    <tr>
+                        <th style="width: 105px;">Mã Đơn</th>
+                        <th style="width: 125px;">Thời Gian</th>
+                        <th style="width: 190px;">Khách Hàng</th>
+                        <th>Địa Chỉ & Ghi Chú</th>
+                        <th>Sản Phẩm Đặt</th>
+                        <th style="width: 130px;">Tổng Tiền</th>
+                        <th style="width: 220px;">Trạng Thái Tra Cứu</th>
+                        <th style="width: 100px; text-align: center;">Thao Tác</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if ( empty( $filtered_orders ) ) : ?>
+                        <tr>
+                            <td colspan="8" style="text-align: center; padding: 30px; color: #646970;">
+                                🕯️ Chưa có đơn hàng nào được ghi nhận.
+                            </td>
+                        </tr>
+                    <?php else : ?>
+                        <?php foreach ( $filtered_orders as $ord ) :
+                            $oid   = isset( $ord['order_id'] ) ? $ord['order_id'] : '';
+                            $name  = isset( $ord['name'] ) ? $ord['name'] : 'Khách hàng';
+                            $phone = isset( $ord['phone'] ) ? $ord['phone'] : '';
+                            $clean = preg_replace( '/[^0-9]/', '', $phone );
+                            $addr  = isset( $ord['address'] ) ? $ord['address'] : '';
+                            $note  = isset( $ord['note'] ) ? $ord['note'] : '';
+                            $items = isset( $ord['items'] ) ? $ord['items'] : '';
+                            $tot   = isset( $ord['total'] ) ? intval( $ord['total'] ) : 0;
+                            $stat  = isset( $ord['status'] ) ? $ord['status'] : 'Đang đóng gói tại xưởng Hà Nội';
+                            $meth  = isset( $ord['method'] ) ? $ord['method'] : '';
+                            $date  = isset( $ord['date'] ) ? $ord['date'] : '';
+
+                            $is_vietqr = ( strpos( strtolower( $meth ), 'vietqr' ) !== false || strpos( strtolower( $meth ), 'chuyển khoản' ) !== false );
+                        ?>
+                            <tr>
+                                <td>
+                                    <strong style="color: #C85A17; font-size: 14px;">#<?php echo esc_html( $oid ); ?></strong>
+                                </td>
+                                <td style="font-size: 12px; color: #646970;">
+                                    <?php echo esc_html( $date ); ?>
+                                </td>
+                                <td>
+                                    <strong style="font-size: 13px;"><?php echo esc_html( $name ); ?></strong>
+                                    <div style="margin-top: 4px; font-size: 12px;">
+                                        <a href="tel:<?php echo esc_attr( $phone ); ?>" style="text-decoration: none; font-weight: 600; color: #C85A17;">
+                                            📞 <?php echo esc_html( $phone ); ?>
+                                        </a>
+                                        <?php if ( ! empty( $clean ) ) : ?>
+                                            &bull; <a href="https://zalo.me/<?php echo esc_attr( $clean ); ?>" target="_blank" style="color: #0068FF; text-decoration: none; font-weight: 600;">[Zalo]</a>
+                                        <?php endif; ?>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div style="font-size: 12px; line-height: 1.4; color: #1C1917;">
+                                        📍 <?php echo esc_html( $addr ); ?>
+                                    </div>
+                                    <?php if ( ! empty( $note ) ) : ?>
+                                        <div style="margin-top: 5px; font-size: 11px; background: #FAF7F2; padding: 4px 8px; border-radius: 4px; border-left: 2px solid #C85A17; color: #6B5344;">
+                                            💌 <em><?php echo esc_html( $note ); ?></em>
+                                        </div>
+                                    <?php endif; ?>
+                                </td>
+                                <td>
+                                    <span style="font-size: 12px; font-weight: 600; color: #1C1917;">
+                                        <?php echo esc_html( $items ); ?>
+                                    </span>
+                                </td>
+                                <td>
+                                    <strong style="font-size: 15px; color: #C85A17;">
+                                        <?php echo number_format( $tot, 0, ',', '.' ); ?>₫
+                                    </strong>
+                                    <div style="margin-top: 2px;">
+                                        <span style="display: inline-block; font-size: 10px; font-weight: 600; padding: 2px 6px; border-radius: 9999px; background: <?php echo $is_vietqr ? '#e7f3fe; color: #185abc;' : '#fff8e5; color: #8a5700;'; ?>">
+                                            <?php echo $is_vietqr ? '💳 VietQR' : '💵 COD'; ?>
+                                        </span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <form method="post" style="display: flex; gap: 4px; align-items: center;">
+                                        <?php wp_nonce_field( 'touchie_update_status', 'touchie_update_status_nonce' ); ?>
+                                        <input type="hidden" name="order_id" value="<?php echo esc_attr( $oid ); ?>">
+                                        <select name="order_status" style="font-size: 12px; height: 30px; max-width: 165px;">
+                                            <?php foreach ( $standard_statuses as $st_opt ) : ?>
+                                                <option value="<?php echo esc_attr( $st_opt ); ?>" <?php selected( $stat, $st_opt ); ?>>
+                                                    <?php echo esc_html( $st_opt ); ?>
+                                                </option>
+                                            <?php endforeach; ?>
+                                            <?php if ( ! in_array( $stat, $standard_statuses, true ) ) : ?>
+                                                <option value="<?php echo esc_attr( $stat ); ?>" selected><?php echo esc_html( $stat ); ?></option>
+                                            <?php endif; ?>
+                                        </select>
+                                        <button type="submit" class="button button-small" title="Lưu trạng thái">Lưu</button>
+                                    </form>
+                                </td>
+                                <td style="text-align: center;">
+                                    <a href="<?php echo esc_url( home_url( '/tra-cuu-don-hang/?query=' . rawurlencode( $oid ) ) ); ?>" target="_blank" class="button button-small" title="Mở trang tra cứu">
+                                        👁️
+                                    </a>
+                                    <a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?page=touchie-orders&action=delete&order_id=' . rawurlencode( $oid ) ), 'touchie_delete_order_' . $oid ) ); ?>" onclick="return confirm('Bạn có chắc muốn xóa đơn này khỏi hệ thống?');" class="button button-small" style="color: #b32d2e;" title="Xóa đơn">
+                                        🗑️
+                                    </a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <?php
+}
+
+/**
+ * Render Admin Inquiries Page (B2B & Contact Forms)
+ */
+function touchie_render_admin_inquiries_page() {
+    if ( ! current_user_can( 'manage_options' ) ) {
+        wp_die( 'Bạn không có quyền truy cập trang này.' );
+    }
+
+    // Handle Deletion
+    if ( isset( $_GET['action'] ) && $_GET['action'] === 'delete' && isset( $_GET['inquiry_id'] ) ) {
+        $target_id = intval( $_GET['inquiry_id'] );
+        if ( isset( $_GET['_wpnonce'] ) && wp_verify_nonce( $_GET['_wpnonce'], 'touchie_delete_inquiry_' . $target_id ) ) {
+            $inquiries = get_option( 'touchie_inquiries_log', array() );
+            if ( is_array( $inquiries ) && isset( $inquiries[ $target_id ] ) ) {
+                unset( $inquiries[ $target_id ] );
+                update_option( 'touchie_inquiries_log', array_values( $inquiries ), false );
+                echo '<div class="notice notice-success is-dismissible"><p><strong>🗑️ Đã xóa tin nhắn yêu cầu thành công.</strong></p></div>';
+            }
+        }
+    }
+
+    $inquiries = get_option( 'touchie_inquiries_log', array() );
+    if ( ! is_array( $inquiries ) ) {
+        $inquiries = array();
+    }
+    $inquiries_reversed = array_reverse( $inquiries, true );
+    ?>
+    <div class="wrap" style="max-width: 1200px;">
+        <h1 class="wp-heading-inline" style="font-size: 24px; font-weight: 600; color: #1C1917; margin-bottom: 16px;">
+            💬 Danh Sách Yêu Cầu B2B & Tin Nhắn Liên Hệ
+        </h1>
+
+        <div style="background: #fff; border: 1px solid #c3c4c7; border-radius: 6px; overflow: hidden; margin-top: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.05);">
+            <table class="wp-list-table widefat fixed striped table-view-list" style="border: none;">
+                <thead>
+                    <tr>
+                        <th style="width: 140px;">Phân Loại</th>
+                        <th style="width: 125px;">Thời Gian</th>
+                        <th style="width: 200px;">Khách Hàng</th>
+                        <th style="width: 200px;">Doanh Nghiệp / SL</th>
+                        <th>Nội Dung Yêu Cầu</th>
+                        <th style="width: 70px; text-align: center;">Xóa</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php if ( empty( $inquiries_reversed ) ) : ?>
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 30px; color: #646970;">
+                                💬 Chưa có tin nhắn hoặc yêu cầu B2B nào.
+                            </td>
+                        </tr>
+                    <?php else : ?>
+                        <?php foreach ( $inquiries_reversed as $idx => $inq ) :
+                            $type    = isset( $inq['type'] ) && $inq['type'] === 'b2b' ? 'B2B Quà Tặng' : 'Liên Hệ';
+                            $is_b2b  = ( isset( $inq['type'] ) && $inq['type'] === 'b2b' );
+                            $name    = isset( $inq['name'] ) ? $inq['name'] : '';
+                            $phone   = isset( $inq['phone'] ) ? $inq['phone'] : '';
+                            $clean   = preg_replace( '/[^0-9]/', '', $phone );
+                            $email   = isset( $inq['email'] ) ? $inq['email'] : '';
+                            $company = isset( $inq['company'] ) ? $inq['company'] : '';
+                            $qty     = isset( $inq['qty'] ) ? $inq['qty'] : '';
+                            $message = isset( $inq['message'] ) ? $inq['message'] : '';
+                            $date    = isset( $inq['date'] ) ? $inq['date'] : '';
+                        ?>
+                            <tr>
+                                <td>
+                                    <span style="display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 9999px; background: <?php echo $is_b2b ? '#e7f3fe; color: #185abc;' : '#f1f1f1; color: #444;'; ?>">
+                                        <?php echo esc_html( $type ); ?>
+                                    </span>
+                                </td>
+                                <td style="font-size: 12px; color: #646970;">
+                                    <?php echo esc_html( $date ); ?>
+                                </td>
+                                <td>
+                                    <strong><?php echo esc_html( $name ); ?></strong>
+                                    <div style="margin-top: 3px; font-size: 12px;">
+                                        <a href="tel:<?php echo esc_attr( $phone ); ?>" style="color: #C85A17; font-weight: 600; text-decoration: none;">
+                                            📞 <?php echo esc_html( $phone ); ?>
+                                        </a>
+                                        <?php if ( ! empty( $clean ) ) : ?>
+                                            &bull; <a href="https://zalo.me/<?php echo esc_attr( $clean ); ?>" target="_blank" style="color: #0068FF; text-decoration: none; font-weight: 600;">[Zalo]</a>
+                                        <?php endif; ?>
+                                    </div>
+                                    <?php if ( ! empty( $email ) ) : ?>
+                                        <div style="font-size: 11px; color: #646970; margin-top: 2px;">
+                                            ✉️ <?php echo esc_html( $email ); ?>
+                                        </div>
+                                    <?php endif; ?>
+                                </td>
+                                <td>
+                                    <?php if ( ! empty( $company ) ) : ?>
+                                        <strong style="color: #1C1917;"><?php echo esc_html( $company ); ?></strong>
+                                    <?php endif; ?>
+                                    <?php if ( ! empty( $qty ) ) : ?>
+                                        <div style="font-size: 12px; color: #C85A17; font-weight: 600; margin-top: 2px;">
+                                            Số lượng: <?php echo esc_html( $qty ); ?> set
+                                        </div>
+                                    <?php endif; ?>
+                                    <?php if ( empty( $company ) && empty( $qty ) ) : ?>
+                                        <span style="color: #8c8f94;">—</span>
+                                    <?php endif; ?>
+                                </td>
+                                <td>
+                                    <div style="font-size: 13px; line-height: 1.5; color: #1C1917;">
+                                        <?php echo nl2br( esc_html( $message ) ); ?>
+                                    </div>
+                                </td>
+                                <td style="text-align: center;">
+                                    <a href="<?php echo esc_url( wp_nonce_url( admin_url( 'admin.php?page=touchie-inquiries&action=delete&inquiry_id=' . $idx ), 'touchie_delete_inquiry_' . $idx ) ); ?>" onclick="return confirm('Bạn có chắc muốn xóa tin nhắn này?');" class="button button-small" style="color: #b32d2e;">
+                                        🗑️
+                                    </a>
+                                </td>
+                            </tr>
+                        <?php endforeach; ?>
+                    <?php endif; ?>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <?php
+}
