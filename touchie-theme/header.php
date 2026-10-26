@@ -77,6 +77,14 @@
         font-weight: inherit !important;
         letter-spacing: inherit !important;
       }
+      .touchie-quote-h2 {
+        font-family: 'Montserrat', sans-serif !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.02em !important;
+        font-size: clamp(1.05rem, 2.05vw, 1.72rem) !important;
+        white-space: nowrap !important;
+        line-height: 1.35 !important;
+      }
     </style>
 
 </head>

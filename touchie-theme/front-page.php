@@ -561,7 +561,7 @@ $scent_meters = array(
         <div id="philosophy"></div>
         <div class="lux-reveal">
             <span class="text-[11px] uppercase tracking-[0.3em] text-[#C85A17] font-medium">Touchie Vietnam Story</span>
-            <h2 class="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-luxury font-extrabold text-[#1C1917] mt-2 mb-6 tracking-tight md:whitespace-nowrap" style="font-family: 'Montserrat', sans-serif !important; font-weight: 800 !important; font-size: clamp(1.2rem, 2.75vw, 2.35rem) !important; letter-spacing: -0.02em !important;">
+            <h2 class="touchie-quote-h2 font-luxury font-extrabold text-[#1C1917] mt-2 mb-6 tracking-tight" style="font-family: 'Montserrat', sans-serif !important; font-weight: 800 !important; font-size: clamp(1.05rem, 2.05vw, 1.72rem) !important; letter-spacing: -0.02em !important; white-space: nowrap !important; line-height: 1.35 !important;">
                 "Mỗi ngọn lửa thắp lên là một lời chào bình yên"
             </h2>
             <p class="text-sm md:text-base text-[#6B5344] font-light leading-relaxed max-w-3xl mx-auto">
