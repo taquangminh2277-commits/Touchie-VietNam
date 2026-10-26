@@ -37,8 +37,10 @@
       .font-title,
       .page-title,
       .product-title,
-      .entry-title {
+      .entry-title,
+      .section-title {
         font-family: 'Montserrat', sans-serif !important;
+        color: #3D2B1F !important;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
       }
@@ -85,6 +87,7 @@
       .touchie-quote-h2 {
         font-family: 'Montserrat', sans-serif !important;
         font-weight: 800 !important;
+        color: #3D2B1F !important;
         letter-spacing: -0.02em !important;
         font-size: clamp(0.95rem, 1.85vw, 1.55rem) !important;
         white-space: nowrap !important;
