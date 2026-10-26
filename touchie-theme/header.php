@@ -5,7 +5,7 @@
  * Colors: Original Touchie Signature Boutique Palette (Cream #FAF7F2, Border #F2ECE4, Accent #C85A17, Dark #3D2B1F)
  *
  * @package Touchie_Theme
- * @version 1.5.8
+ * @version 1.5.9
  */
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?> class="scroll-smooth">
