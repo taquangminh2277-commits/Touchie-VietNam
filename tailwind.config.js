@@ -3,7 +3,8 @@ export default {
   content: [
     './touchie-theme/**/*.php',
     './touchie-theme/assets/js/**/*.js',
-    './index.html'
+    './index.html',
+    './dist/**/*.html'
   ],
   theme: {
     extend: {
@@ -24,8 +25,9 @@ export default {
         }
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-        display: ['"Fraunces"', 'Georgia', 'serif'],
+        serif: ['"Montserrat"', 'sans-serif'],
+        display: ['"Montserrat"', 'sans-serif'],
+        title: ['"Montserrat"', 'sans-serif'],
         sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif']
       },
       boxShadow: {

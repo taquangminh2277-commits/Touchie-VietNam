@@ -41,7 +41,7 @@ $scent_meters = array(
                     </button>
                 </div>
 
-                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-luxury font-black text-[#1C1917] leading-[1.08] tracking-tight">
+                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-luxury font-black text-[#1C1917] leading-[1.08] tracking-tight" style="font-family: 'Montserrat', sans-serif !important; font-weight: 900 !important;">
                     Chạm vào bình yên <span class="font-extrabold text-[#C85A17]">sau một ngày dài</span>.
                 </h1>
 
@@ -161,7 +161,7 @@ $scent_meters = array(
     <section class="py-16 md:py-20 bg-white border-b border-[#F2ECE4]">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-12 lux-reveal">
-                <h2 class="text-2xl md:text-4xl font-luxury font-extrabold text-[#1C1917] tracking-tight">NẾN TOUCHIE MANG LẠI ĐIỀU GÌ?</h2>
+                <h2 class="text-2xl md:text-4xl font-luxury font-extrabold text-[#1C1917] tracking-tight" style="font-family: 'Montserrat', sans-serif !important; font-weight: 800 !important;">NẾN TOUCHIE MANG LẠI ĐIỀU GÌ?</h2>
                 <p class="text-xs md:text-sm text-[#6B5344] font-light mt-2 leading-relaxed">
                     Mỗi hũ nến Touchie là sự kết tinh giữa nguồn sáp cọ tự nhiên và mùi hương được lựa chọn tỉ mỉ, sáng tạo theo mùa — mang trọn xúc cảm ấm áp.
                 </p>
@@ -211,7 +211,7 @@ $scent_meters = array(
         <div id="collections"></div>
         <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-[#F2ECE4] pb-6 lux-reveal">
             <div>
-                <h2 class="text-3xl md:text-5xl font-luxury font-extrabold text-[#1C1917] tracking-tight">BỘ SƯU TẬP MINI 100GR</h2>
+                <h2 class="text-3xl md:text-5xl font-luxury font-extrabold text-[#1C1917] tracking-tight" style="font-family: 'Montserrat', sans-serif !important; font-weight: 800 !important;">BỘ SƯU TẬP MINI 100GR</h2>
             </div>
             <div class="flex flex-wrap items-center gap-4 mt-3 md:mt-0">
                 <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="text-xs uppercase tracking-widest text-[#1C1917] hover:text-[#C85A17] font-semibold">
@@ -302,7 +302,7 @@ $scent_meters = array(
     <section id="fragrance-pyramid" class="py-20 bg-white border-y border-[#F2ECE4]">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center max-w-2xl mx-auto mb-16 lux-reveal">
-                <h2 class="text-3xl md:text-5xl font-luxury font-extrabold text-[#1C1917] tracking-tight">THÁP 3 TẦNG HƯƠNG CHI TIẾT</h2>
+                <h2 class="text-3xl md:text-5xl font-luxury font-extrabold text-[#1C1917] tracking-tight" style="font-family: 'Montserrat', sans-serif !important; font-weight: 800 !important;">THÁP 3 TẦNG HƯƠNG CHI TIẾT</h2>
                 <p class="text-xs md:text-sm text-[#6B5344] mt-3 font-light leading-relaxed">
                     Tương tự nghệ thuật nước hoa cao cấp, mỗi hũ nến Touchie giải phóng từng lớp hương tinh tế theo thời gian thắp sáng.
                 </p>
@@ -444,7 +444,7 @@ $scent_meters = array(
 
                 <!-- Cột Phải: Thông điệp Quà Tặng Doanh Nghiệp & Cá Nhân -->
                 <div class="lg:col-span-6 space-y-6 lux-reveal lux-stagger-2">
-                    <h2 class="text-3xl md:text-5xl font-luxury font-extrabold text-[#1C1917] leading-tight tracking-tight">
+                    <h2 class="text-3xl md:text-5xl font-luxury font-bold text-[#1C1917] leading-tight tracking-tight" style="font-family: 'Montserrat', sans-serif !important; font-weight: 700 !important;">
                         Giải pháp quà tặng tinh tế cho cá nhân & doanh nghiệp.
                     </h2>
                     <p class="text-sm text-[#6B5344] leading-relaxed font-light">
@@ -504,7 +504,7 @@ $scent_meters = array(
     <section id="care-guide" class="py-20 md:py-24 bg-[#FAF7F2] border-b border-[#F2ECE4]">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <div class="text-center max-w-2xl mx-auto mb-14 lux-reveal">
-                <h2 class="text-3xl md:text-5xl font-luxury font-extrabold text-[#1C1917] tracking-tight">Nghệ Thuật Chăm Sóc Nến</h2>
+                <h2 class="text-3xl md:text-5xl font-luxury font-extrabold text-[#1C1917] tracking-tight" style="font-family: 'Montserrat', sans-serif !important; font-weight: 800 !important;">Nghệ Thuật Chăm Sóc Nến</h2>
                 <p class="text-xs md:text-sm text-[#6B5344] mt-2 font-light">
                     Để hũ nến luôn tỏa hương thơm thuần khiết và kéo dài tuổi thọ đốt đến giọt sáp cuối cùng.
                 </p>
@@ -561,7 +561,7 @@ $scent_meters = array(
         <div id="philosophy"></div>
         <div class="lux-reveal">
             <span class="text-[11px] uppercase tracking-[0.3em] text-[#C85A17] font-medium">Touchie Vietnam Story</span>
-            <h2 class="text-3xl md:text-5xl font-luxury font-extrabold text-[#1C1917] mt-2 mb-6 tracking-tight">
+            <h2 class="text-3xl md:text-5xl font-luxury font-extrabold text-[#1C1917] mt-2 mb-6 tracking-tight" style="font-family: 'Montserrat', sans-serif !important; font-weight: 800 !important;">
                 "Mỗi ngọn lửa thắp lên là một lời chào bình yên"
             </h2>
             <p class="text-sm md:text-base text-[#6B5344] font-light leading-relaxed max-w-3xl mx-auto">
