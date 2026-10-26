@@ -584,7 +584,7 @@ body.candlelight-mode .candlelight-toggle-btn {
 .touchie-quote-h2 {
   font-family: 'Montserrat', sans-serif !important;
   font-weight: 800 !important;
-  font-size: clamp(1.05rem, 2.05vw, 1.72rem) !important;
+  font-size: clamp(0.95rem, 1.85vw, 1.55rem) !important;
   white-space: nowrap !important;
   letter-spacing: -0.02em !important;
 }

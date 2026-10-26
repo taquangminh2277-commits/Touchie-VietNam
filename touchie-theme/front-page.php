@@ -561,8 +561,8 @@ $scent_meters = array(
         <div id="philosophy"></div>
         <div class="lux-reveal">
             <span class="text-[11px] uppercase tracking-[0.3em] text-[#C85A17] font-medium">Touchie Vietnam Story</span>
-            <h2 class="touchie-quote-h2 font-luxury font-extrabold text-[#1C1917] mt-2 mb-6 tracking-tight" style="font-family: 'Montserrat', sans-serif !important; font-weight: 800 !important; font-size: clamp(1.05rem, 2.05vw, 1.72rem) !important; letter-spacing: -0.02em !important; white-space: nowrap !important; line-height: 1.35 !important;">
-                "Mỗi ngọn lửa thắp lên là một lời chào bình yên"
+            <h2 class="touchie-quote-h2 font-luxury font-extrabold text-[#1C1917] mt-2 mb-6 tracking-tight text-center" style="font-family: 'Montserrat', sans-serif !important; font-weight: 800 !important; font-size: clamp(0.95rem, 1.85vw, 1.55rem) !important; letter-spacing: -0.02em !important; white-space: nowrap !important; line-height: 1.35 !important;">
+                <span style="white-space: nowrap !important; display: inline-block !important;">"Mỗi ngọn lửa thắp lên là một lời chào bình yên"</span>
             </h2>
             <p class="text-sm md:text-base text-[#6B5344] font-light leading-relaxed max-w-3xl mx-auto">
                 Khởi nguồn từ xưởng chế tác thủ công tại Minh Khai, Hai Bà Trưng, Hà Nội, Touchie Vietnam ra đời với mong muốn mang lại những giây phút chậm rãi giữa nhịp sống hối hả. Chúng tôi kiên định sử dụng 100% sáp cọ và sáp đậu nành thiên nhiên, loại bỏ hoàn toàn hóa chất công nghiệp, để mỗi hơi thở trong căn phòng bạn đều là sự thuần khiết vỗ về giác quan.

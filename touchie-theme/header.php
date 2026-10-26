@@ -10,6 +10,11 @@
 ?><!DOCTYPE html>
 <html <?php language_attributes(); ?> class="scroll-smooth">
 <head>
+    <!-- Disable Browser Cache for Instant Fresh Renders -->
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+  
     <meta charset="<?php bloginfo( 'charset' ); ?>">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="profile" href="https://gmpg.org/xfn/11">
@@ -81,7 +86,7 @@
         font-family: 'Montserrat', sans-serif !important;
         font-weight: 800 !important;
         letter-spacing: -0.02em !important;
-        font-size: clamp(1.05rem, 2.05vw, 1.72rem) !important;
+        font-size: clamp(0.95rem, 1.85vw, 1.55rem) !important;
         white-space: nowrap !important;
         line-height: 1.35 !important;
       }
