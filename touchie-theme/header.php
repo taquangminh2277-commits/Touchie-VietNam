@@ -23,6 +23,62 @@
     <link rel="apple-touch-icon" sizes="180x180" href="<?php echo esc_url( get_template_directory_uri() . '/assets/images/apple-touch-icon.png?v=2' ); ?>">
 
     <?php wp_head(); ?>
+
+    <!-- Touchie Montserrat Bold & Super Bold Typography Engine -->
+    <style id="touchie-montserrat-typography">
+      h1, h2, h3, h4, h5, h6,
+      .font-luxury,
+      .font-display,
+      .font-title,
+      .page-title,
+      .product-title,
+      .entry-title {
+        font-family: 'Montserrat', sans-serif !important;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      
+      h1,
+      h1.font-luxury,
+      .page-title,
+      .font-superbold {
+        font-family: 'Montserrat', sans-serif !important;
+        font-weight: 900 !important;
+        letter-spacing: -0.025em !important;
+      }
+      
+      h2,
+      h2.font-luxury,
+      .section-title {
+        font-family: 'Montserrat', sans-serif !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.02em !important;
+      }
+      
+      h3,
+      h3.font-luxury,
+      h4,
+      .product-card-title,
+      .card-title {
+        font-family: 'Montserrat', sans-serif !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.01em !important;
+      }
+
+      .font-black, h1.font-black, span.font-black { font-weight: 900 !important; }
+      .font-extrabold, h2.font-extrabold, span.font-extrabold { font-weight: 800 !important; }
+      .font-bold, h3.font-bold, span.font-bold { font-weight: 700 !important; }
+
+      h1 a, h2 a, h3 a, h4 a,
+      h1 span:not([class*="font-"]),
+      h2 span:not([class*="font-"]),
+      h3 span:not([class*="font-"]) {
+        font-family: inherit !important;
+        font-weight: inherit !important;
+        letter-spacing: inherit !important;
+      }
+    </style>
+
 </head>
 <body <?php body_class( 'touchie-body touchie-cursor-stage' ); ?>>
 <?php wp_body_open(); ?>

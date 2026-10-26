@@ -109,6 +109,62 @@
       background: #5E4A42;
     }
   </style>
+
+    <!-- Touchie Montserrat Bold & Super Bold Typography Engine -->
+    <style id="touchie-montserrat-typography">
+      h1, h2, h3, h4, h5, h6,
+      .font-luxury,
+      .font-display,
+      .font-title,
+      .page-title,
+      .product-title,
+      .entry-title {
+        font-family: 'Montserrat', sans-serif !important;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      
+      h1,
+      h1.font-luxury,
+      .page-title,
+      .font-superbold {
+        font-family: 'Montserrat', sans-serif !important;
+        font-weight: 900 !important;
+        letter-spacing: -0.025em !important;
+      }
+      
+      h2,
+      h2.font-luxury,
+      .section-title {
+        font-family: 'Montserrat', sans-serif !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.02em !important;
+      }
+      
+      h3,
+      h3.font-luxury,
+      h4,
+      .product-card-title,
+      .card-title {
+        font-family: 'Montserrat', sans-serif !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.01em !important;
+      }
+
+      .font-black, h1.font-black, span.font-black { font-weight: 900 !important; }
+      .font-extrabold, h2.font-extrabold, span.font-extrabold { font-weight: 800 !important; }
+      .font-bold, h3.font-bold, span.font-bold { font-weight: 700 !important; }
+
+      h1 a, h2 a, h3 a, h4 a,
+      h1 span:not([class*="font-"]),
+      h2 span:not([class*="font-"]),
+      h3 span:not([class*="font-"]) {
+        font-family: inherit !important;
+        font-weight: inherit !important;
+        letter-spacing: inherit !important;
+      }
+    </style>
+
 </head>
 <body class="selection:bg-boutique-gold selection:text-white antialiased">
 
@@ -240,8 +296,8 @@
       
       <!-- Cột Trái: Text Typography Sang Trọng -->
       <div class="lg:col-span-7 text-center lg:text-left space-y-6">
-        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-luxury font-light text-boutique-dark leading-[1.08]">
-          Nghệ thuật khứu giác & những cái chạm <span class="italic font-normal text-boutique-terracotta">ấm áp</span>.
+        <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-luxury font-black text-boutique-dark leading-[1.08] tracking-tight">
+          Nghệ thuật khứu giác & những cái chạm <span class="font-extrabold text-boutique-terracotta">ấm áp</span>.
         </h1>
 
         <p class="text-sm md:text-base text-boutique-mocha max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
@@ -296,7 +352,7 @@
             <div class="pt-4 flex items-center justify-between">
               <div>
                 <p class="text-[10px] tracking-widest uppercase text-boutique-mocha">Hũ Thủy Tinh Hổ Phách 100gr</p>
-                <p class="font-luxury text-xl font-medium text-boutique-dark">Warm Orange</p>
+                <p class="font-luxury text-xl font-bold text-boutique-dark">Warm Orange</p>
               </div>
               <div class="text-right">
                 <span class="text-xs font-semibold text-boutique-terracotta">120.000₫</span>
@@ -326,7 +382,7 @@
           <div class="w-12 h-12 rounded-full bg-boutique-sand/60 flex items-center justify-center text-boutique-terracotta mb-3">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
           </div>
-          <h3 class="font-luxury text-xl text-boutique-dark">100% Sáp Thực Vật</h3>
+          <h3 class="font-luxury text-xl text-boutique-dark font-bold">100% Sáp Thực Vật</h3>
           <p class="text-xs text-boutique-mocha font-light mt-2 leading-relaxed">Sáp cọ & sáp đậu nành thiên nhiên. Không paraffin, không tạo khói độc hại khi thắp.</p>
         </div>
 
@@ -334,7 +390,7 @@
           <div class="w-12 h-12 rounded-full bg-boutique-sand/60 flex items-center justify-center text-boutique-terracotta mb-3">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           </div>
-          <h3 class="font-luxury text-xl text-boutique-dark">15 Giờ Cháy Tỏa Êm</h3>
+          <h3 class="font-luxury text-xl text-boutique-dark font-bold">15 Giờ Cháy Tỏa Êm</h3>
           <p class="text-xs text-boutique-mocha font-light mt-2 leading-relaxed">Bấc cotton thuần khiết giúp ngọn lửa êm dịu, sáp tan chảy phẳng phiu không bao giờ bị lõm hũ.</p>
         </div>
 
@@ -342,7 +398,7 @@
           <div class="w-12 h-12 rounded-full bg-boutique-sand/60 flex items-center justify-center text-boutique-terracotta mb-3">
             <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M14.828 14.828a4 4 0 01-5.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           </div>
-          <h3 class="font-luxury text-xl text-boutique-dark">HƯƠNG THƠM ĐƯỢC CHỌN LỰA TỈ MỈ</h3>
+          <h3 class="font-luxury text-xl text-boutique-dark font-bold">HƯƠNG THƠM ĐƯỢC CHỌN LỰA TỈ MỈ</h3>
           <p class="text-xs text-boutique-mocha font-light mt-2 leading-relaxed">Mỗi mùi hương đều mang những đặc điểm riêng, phù hợp với những khách hàng “khó tính” và “có gu” nhất.</p>
         </div>
 
@@ -354,7 +410,7 @@
   <section id="collections" class="py-20 max-w-7xl mx-auto px-6">
     <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 border-b border-boutique-sand pb-6">
       <div>
-        <h2 class="text-3xl md:text-5xl font-luxury font-normal text-boutique-dark">BỘ SƯU TẬP MINI 100GR</h2>
+        <h2 class="text-3xl md:text-5xl font-luxury font-extrabold text-boutique-dark tracking-tight">BỘ SƯU TẬP MINI 100GR</h2>
       </div>
       <p class="text-xs text-boutique-mocha uppercase tracking-widest mt-2 md:mt-0">
         3 Mùi Hương Độc Bản • Thời gian đốt 15 giờ
@@ -384,7 +440,7 @@
           <!-- Product Details -->
           <div class="mt-5 text-center">
             <span class="text-[10px] uppercase tracking-[0.25em] text-boutique-terracotta font-medium">Citrus & Wood</span>
-            <h3 class="font-luxury text-2xl text-boutique-dark mt-1 font-medium">WARM ORANGE</h3>
+            <h3 class="font-luxury text-2xl text-boutique-dark mt-1 font-bold">WARM ORANGE</h3>
             <p class="text-xs text-boutique-mocha mt-1 font-light line-clamp-2">
               Sự kết hợp mộc mạc giữa hương cam vàng tươi mát, chút quế ấm dịu và gỗ thông tự nhiên.
             </p>
@@ -428,7 +484,7 @@
           <!-- Product Details -->
           <div class="mt-5 text-center">
             <span class="text-[10px] uppercase tracking-[0.25em] text-boutique-amber font-medium">Gourmand & Vanilla</span>
-            <h3 class="font-luxury text-2xl text-boutique-dark mt-1 font-medium">CREAMY BUTTER</h3>
+            <h3 class="font-luxury text-2xl text-boutique-dark mt-1 font-bold">CREAMY BUTTER</h3>
             <p class="text-xs text-boutique-mocha mt-1 font-light line-clamp-2">
               Hòa quyện ngọt ngào giữa bơ tươi béo ngậy, vani êm dịu và hạnh nhân bùi thơm.
             </p>
@@ -472,7 +528,7 @@
           <!-- Product Details -->
           <div class="mt-5 text-center">
             <span class="text-[10px] uppercase tracking-[0.25em] text-boutique-lavender font-medium">Floral & Sandalwood</span>
-            <h3 class="font-luxury text-2xl text-boutique-dark mt-1 font-medium">ORCHID VEIL</h3>
+            <h3 class="font-luxury text-2xl text-boutique-dark mt-1 font-bold">ORCHID VEIL</h3>
             <p class="text-xs text-boutique-mocha mt-1 font-light line-clamp-2">
               Hoa phong lan tím thanh khiết đan xen gỗ đàn hương trầm lắng, thanh lọc tâm trí.
             </p>
@@ -503,7 +559,7 @@
   <section id="fragrance-pyramid" class="py-20 bg-white border-y border-boutique-sand">
     <div class="max-w-7xl mx-auto px-6">
       <div class="text-center max-w-2xl mx-auto mb-16">
-        <h2 class="text-3xl md:text-5xl font-luxury font-normal text-boutique-dark">THÁP 3 TẦNG HƯƠNG CHI TIẾT</h2>
+        <h2 class="text-3xl md:text-5xl font-luxury font-extrabold text-boutique-dark tracking-tight">THÁP 3 TẦNG HƯƠNG CHI TIẾT</h2>
         <p class="text-xs md:text-sm text-boutique-mocha mt-3 font-light leading-relaxed">
           Tương tự nghệ thuật nước hoa cao cấp, mỗi hũ nến Touchie giải phóng từng lớp hương tinh tế theo thời gian thắp sáng.
         </p>
@@ -516,7 +572,7 @@
           <div class="flex items-center justify-between pb-4 border-b border-boutique-sand mb-6">
             <div>
               <span class="text-[10px] uppercase tracking-widest text-boutique-terracotta font-medium">Signature Scent</span>
-              <h3 class="font-luxury text-2xl text-boutique-dark font-medium">Warm Orange</h3>
+              <h3 class="font-luxury text-2xl text-boutique-dark font-bold">Warm Orange</h3>
             </div>
             <span class="text-xs font-serif italic text-boutique-mocha">Ấm áp & Tươi mới</span>
           </div>
@@ -552,7 +608,7 @@
           <div class="flex items-center justify-between pb-4 border-b border-boutique-sand mb-6">
             <div>
               <span class="text-[10px] uppercase tracking-widest text-boutique-amber font-medium">Gourmand Scent</span>
-              <h3 class="font-luxury text-2xl text-boutique-dark font-medium">Creamy Butter</h3>
+              <h3 class="font-luxury text-2xl text-boutique-dark font-bold">Creamy Butter</h3>
             </div>
             <span class="text-xs font-serif italic text-boutique-mocha">Ngọt ngào & Vỗ về</span>
           </div>
@@ -588,7 +644,7 @@
           <div class="flex items-center justify-between pb-4 border-b border-boutique-sand mb-6">
             <div>
               <span class="text-[10px] uppercase tracking-widest text-boutique-lavender font-medium">Floral Scent</span>
-              <h3 class="font-luxury text-2xl text-boutique-dark font-medium">Orchid Veil</h3>
+              <h3 class="font-luxury text-2xl text-boutique-dark font-bold">Orchid Veil</h3>
             </div>
             <span class="text-xs font-serif italic text-boutique-mocha">Thanh khiết & Tĩnh tại</span>
           </div>
@@ -667,7 +723,7 @@
               </div>
             </div>
 
-            <h3 class="font-luxury text-3xl text-boutique-dark mt-6 font-medium">Set quà Combo 3 mùi hương</h3>
+            <h3 class="font-luxury text-3xl text-boutique-dark mt-6 font-bold">Set quà Combo 3 mùi hương</h3>
             <p class="text-xs text-boutique-mocha mt-1 font-light max-w-md">
               Hộp cứng nắp gập cao cấp, thắt ruy băng thủ công, trao gửi trọn vẹn 3 sắc thái khứu giác tinh tế.
             </p>
@@ -676,7 +732,7 @@
 
         <!-- Cột Phải: Thông điệp Quà Tặng Doanh Nghiệp & Cá Nhân -->
         <div class="lg:col-span-6 space-y-6">
-          <h2 class="text-3xl md:text-5xl font-luxury font-light text-boutique-dark leading-tight">
+          <h2 class="text-3xl md:text-5xl font-luxury font-extrabold text-boutique-dark leading-tight tracking-tight">
             Giải pháp quà tặng tinh tế cho cá nhân & doanh nghiệp.
           </h2>
           <p class="text-sm text-boutique-mocha leading-relaxed font-light">
@@ -712,7 +768,7 @@
             <div>
               <p class="text-[11px] text-boutique-mocha uppercase tracking-wider">Combo 3 hũ (Giảm 10% + Freeship)</p>
               <div class="flex items-baseline gap-2">
-                <span class="font-luxury text-4xl font-semibold text-boutique-dark">324.000₫</span>
+                <span class="font-luxury text-4xl font-extrabold text-boutique-dark">324.000₫</span>
                 <span class="text-xs text-boutique-mocha line-through">450.000₫</span>
               </div>
             </div>
@@ -731,7 +787,7 @@
   <section id="care-guide" class="py-20 md:py-24 bg-boutique-bg border-b border-boutique-sand">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
       <div class="text-center max-w-2xl mx-auto mb-14">
-        <h2 class="text-3xl md:text-5xl font-luxury font-normal text-boutique-dark">Nghệ Thuật Chăm Sóc Nến</h2>
+        <h2 class="text-3xl md:text-5xl font-luxury font-extrabold text-boutique-dark tracking-tight">Nghệ Thuật Chăm Sóc Nến</h2>
         <p class="text-xs md:text-sm text-boutique-mocha mt-2 font-light">
           Để hũ nến luôn tỏa hương thơm thuần khiết và kéo dài tuổi thọ đốt đến giọt sáp cuối cùng.
         </p>
@@ -742,7 +798,7 @@
         <div class="bg-white p-6 sm:p-7 border border-boutique-sand flex flex-col justify-between h-full hover:shadow-md transition-shadow rounded-2xl">
           <div>
             <span class="font-luxury text-3xl text-boutique-terracotta">01</span>
-            <h3 class="font-luxury text-lg text-boutique-dark mt-2 font-medium">Cắt Ngắn Bấc Nến</h3>
+            <h3 class="font-luxury text-lg text-boutique-dark mt-2 font-bold">Cắt Ngắn Bấc Nến</h3>
             <p class="text-xs text-boutique-mocha font-light mt-2 leading-relaxed">
               Trước mỗi lần thắp, hãy cắt bấc nến còn khoảng 0.5cm để ngọn lửa cháy êm, không tỏa khói đen và giữ sáp sạch sẽ.
             </p>
@@ -752,7 +808,7 @@
         <div class="bg-white p-6 sm:p-7 border border-boutique-sand flex flex-col justify-between h-full hover:shadow-md transition-shadow rounded-2xl">
           <div>
             <span class="font-luxury text-3xl text-boutique-terracotta">02</span>
-            <h3 class="font-luxury text-lg text-boutique-dark mt-2 font-medium">Đốt Đủ 1 - 2 Tiếng</h3>
+            <h3 class="font-luxury text-lg text-boutique-dark mt-2 font-bold">Đốt Đủ 1 - 2 Tiếng</h3>
             <p class="text-xs text-boutique-mocha font-light mt-2 leading-relaxed">
               Ở lần đốt đầu tiên, hãy giữ nến cháy tối thiểu 1 tiếng để lớp sáp bề mặt tan đều tới thành cốc, chống hiện tượng tạo hố (tunneling).
             </p>
@@ -762,7 +818,7 @@
         <div class="bg-white p-6 sm:p-7 border border-boutique-sand flex flex-col justify-between h-full hover:shadow-md transition-shadow rounded-2xl">
           <div>
             <span class="font-luxury text-3xl text-boutique-terracotta">03</span>
-            <h3 class="font-luxury text-lg text-boutique-dark mt-2 font-medium">Đậy Nắp Tắt Lửa</h3>
+            <h3 class="font-luxury text-lg text-boutique-dark mt-2 font-bold">Đậy Nắp Tắt Lửa</h3>
             <p class="text-xs text-boutique-mocha font-light mt-2 leading-relaxed">
               Tránh thổi trực tiếp làm bay tàn bấc vào sáp. Hãy dùng chuông dập hoặc đậy nắp hũ lại để ngọn lửa tự tắt nhẹ nhàng.
             </p>
@@ -772,7 +828,7 @@
         <div class="bg-white p-6 sm:p-7 border border-boutique-sand flex flex-col justify-between h-full hover:shadow-md transition-shadow rounded-2xl">
           <div>
             <span class="font-luxury text-3xl text-boutique-terracotta">04</span>
-            <h3 class="font-luxury text-lg text-boutique-dark mt-2 font-medium">Bảo Quản Hổ Phách</h3>
+            <h3 class="font-luxury text-lg text-boutique-dark mt-2 font-bold">Bảo Quản Hổ Phách</h3>
             <p class="text-xs text-boutique-mocha font-light mt-2 leading-relaxed">
               Đậy kín nắp khi sáp đã nguội và để nơi thoáng mát. Hũ thủy tinh hổ phách sẽ bảo quản trọn vẹn tinh dầu khỏi ánh sáng.
             </p>
@@ -786,7 +842,7 @@
   <!-- ==================== 10. CÂU CHUYỆN THƯƠNG HIỆU (BRAND STORY & SUSTAINABILITY) ==================== -->
   <section id="philosophy" class="py-20 md:py-24 max-w-5xl mx-auto px-4 sm:px-6 text-center">
     <span class="text-[11px] uppercase tracking-[0.3em] text-boutique-mocha font-medium">Touchie Vietnam Philosophy</span>
-    <h2 class="text-3xl md:text-5xl font-luxury font-light text-boutique-dark mt-2 mb-6">
+    <h2 class="text-3xl md:text-5xl font-luxury font-extrabold text-boutique-dark mt-2 mb-6 tracking-tight">
       "Mỗi ngọn lửa thắp lên là một lời chào bình yên"
     </h2>
     <p class="text-sm md:text-base text-boutique-mocha font-light leading-relaxed max-w-3xl mx-auto">
@@ -829,7 +885,7 @@
         <div class="flex items-center gap-3">
           <img src="src/assets/images/touchie-logo-dark.png" alt="Touchie Vietnam" class="h-8 w-auto object-contain">
           <div class="border-l border-boutique-sand pl-3">
-            <h3 id="cart-title" class="font-luxury text-xl text-boutique-dark font-medium">Giỏ Hàng Của Bạn</h3>
+            <h3 id="cart-title" class="font-luxury text-xl text-boutique-dark font-bold">Giỏ Hàng Của Bạn</h3>
             <p class="text-[10px] text-boutique-mocha uppercase tracking-wider">Touchie Vietnam Boutique</p>
           </div>
         </div>
@@ -919,7 +975,7 @@
 
         <div class="p-8 space-y-4">
           <span id="qv-badge" class="text-[10px] uppercase tracking-widest text-boutique-terracotta font-medium">Signature Scent</span>
-          <h3 id="qv-title" class="font-luxury text-3xl text-boutique-dark font-medium">Warm Orange</h3>
+          <h3 id="qv-title" class="font-luxury text-3xl text-boutique-dark font-bold">Warm Orange</h3>
           <p id="qv-price" class="text-xl font-semibold text-boutique-dark">120.000₫</p>
           <p id="qv-desc" class="text-xs text-boutique-mocha leading-relaxed font-light">
             Sự kết hợp mộc mạc giữa hương cam vàng tươi mát, chút quế ấm dịu và gỗ thông tự nhiên — mang lại cảm giác ấm cúng, thư thái và làm mới không gian sống của bạn.

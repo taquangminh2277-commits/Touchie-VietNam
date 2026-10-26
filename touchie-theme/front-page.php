@@ -112,7 +112,7 @@ $scent_meters = array(
                             <div>
                                 <p class="text-[10px] tracking-widest uppercase text-[#6B5344]">Hũ Thủy Tinh Hổ Phách 100gr</p>
                                 <a id="hero-showcase-title-link" href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" class="hover:text-[#C85A17] transition-colors inline-flex items-center gap-1.5">
-                                    <span id="hero-showcase-title" class="font-luxury text-2xl font-medium text-[#1C1917] hover:text-[#C85A17]">Warm Orange</span>
+                                    <span id="hero-showcase-title" class="font-luxury text-2xl font-bold text-[#1C1917] hover:text-[#C85A17]">Warm Orange</span>
                                     <span class="text-xs text-[#C85A17]">&rarr;</span>
                                 </a>
                             </div>
@@ -480,7 +480,7 @@ $scent_meters = array(
                         <div>
                             <p class="text-[11px] text-[#6B5344] uppercase tracking-wider">Giá ưu đãi trọn set quà</p>
                             <div class="flex items-baseline gap-2">
-                                <span class="font-luxury text-4xl font-semibold text-[#1C1917]">324.000₫</span>
+                                <span class="font-luxury text-4xl font-extrabold text-[#1C1917]">324.000₫</span>
                                 <span class="text-xs text-[#6B5344] line-through">499.000₫</span>
                             </div>
                         </div>

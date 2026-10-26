@@ -91,7 +91,7 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
                                 <span class="text-xs text-[#D9822B]">★★★★★ <span class="text-[#6B5344]">(4.9/5 • Đã bán 350+)</span></span>
                             </div>
 
-                            <h1 class="font-luxury text-3xl sm:text-5xl text-[#1C1917] font-medium leading-tight">
+                            <h1 class="font-luxury text-3xl sm:text-5xl text-[#1C1917] font-extrabold leading-tight tracking-tight">
                                 <?php echo esc_html( $prod['name'] ); ?>
                             </h1>
 
@@ -114,7 +114,7 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
                             <!-- BẢNG PHÂN TẦNG MÙI HƯƠNG (FRAGRANCE PYRAMID - SITEMAP 2.3.2 - Bo tròn 2xl) -->
                             <div class="bg-[#FAF7F2] border border-[#F2ECE4] p-5 space-y-3.5 rounded-2xl">
                                 <div class="flex items-center justify-between border-b border-[#F2ECE4] pb-2.5">
-                                    <h2 class="font-luxury text-xl text-[#1C1917] font-medium">Bảng Phân Tầng Mùi Hương (Fragrance Pyramid)</h2>
+                                    <h2 class="font-luxury text-xl text-[#1C1917] font-extrabold tracking-tight">Bảng Phân Tầng Mùi Hương (Fragrance Pyramid)</h2>
                                     <span class="text-[11px] text-[#C85A17] font-medium bg-white px-2.5 py-0.5 rounded-full border border-[#F2ECE4]"><?php echo esc_html( $prod['tag'] ); ?></span>
                                 </div>
 
@@ -139,7 +139,7 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
 
                             <!-- THÔNG SỐ KỸ THUẬT (TECHNICAL SPECS - SITEMAP 2.3.3 - Bo tròn 2xl) -->
                             <div class="border border-[#F2ECE4] p-5 bg-white rounded-2xl">
-                                <h3 class="font-luxury text-lg text-[#1C1917] font-medium mb-3 pb-2 border-b border-[#F2ECE4]">Thông Số Kỹ Thuật Chi Tiết</h3>
+                                <h3 class="font-luxury text-lg text-[#1C1917] font-bold mb-3 pb-2 border-b border-[#F2ECE4]">Thông Số Kỹ Thuật Chi Tiết</h3>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-y-2.5 gap-x-6 text-xs text-[#3D2B1F]">
                                     <div class="flex justify-between border-b border-[#F2ECE4]/60 pb-1.5">
                                         <span class="text-[#6B5344]">Trọng lượng / Quy cách:</span>
@@ -205,7 +205,7 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
                 <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8">
                     <div>
                         <span class="text-[11px] uppercase tracking-[0.25em] text-[#C85A17] font-medium">Complete Your Ritual</span>
-                        <h2 class="font-luxury text-2xl sm:text-4xl text-[#1C1917] mt-1">Gợi Ý Mua Kèm & Combo Tiết Kiệm</h2>
+                        <h2 class="font-luxury text-2xl sm:text-4xl text-[#1C1917] mt-1 font-extrabold tracking-tight">Gợi Ý Mua Kèm & Combo Tiết Kiệm</h2>
                     </div>
                     <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="text-xs uppercase tracking-widest text-[#1C1917] hover:text-[#C85A17] font-medium mt-2 sm:mt-0">
                         Xem toàn bộ cửa hàng &rarr;
@@ -242,7 +242,7 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
                                     </a>
                                     <div>
                                         <span class="text-[10px] uppercase tracking-wider text-[#C85A17] font-semibold"><?php echo esc_html( $cprod['badge'] ); ?></span>
-                                        <h3 class="font-luxury text-lg text-[#1C1917] font-medium leading-snug">
+                                        <h3 class="font-luxury text-lg text-[#1C1917] font-bold leading-snug">
                                             <a href="<?php echo esc_url( home_url( '/san-pham/' . $cprod['id'] . '/' ) ); ?>" class="hover:text-[#C85A17]">
                                                 <?php echo esc_html( $cprod['short_name'] ); ?>
                                             </a>
@@ -279,7 +279,7 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
                 <span class="text-[11px] uppercase tracking-[0.25em] text-[#C85A17] font-medium bg-[#F2ECE4] px-3.5 py-1 rounded-full border border-[#F2ECE4]">
                     Artisanal Candles & Gifting Collection
                 </span>
-                <h1 class="font-luxury text-3xl sm:text-5xl text-[#1C1917] mt-3 mb-4">
+                <h1 class="font-luxury text-3xl sm:text-5xl text-[#1C1917] font-extrabold mt-3 mb-4 tracking-tight">
                     <?php
                     if ( is_product_category() ) {
                         $cat_titles = array(
@@ -392,7 +392,7 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
                                 <span class="text-[10px] uppercase tracking-[0.22em] text-[#C85A17] font-medium">
                                     <?php echo esc_html( $prod['cat_label'] ); ?>
                                 </span>
-                                <h2 class="font-luxury text-2xl text-[#1C1917] mt-1 font-medium">
+                                <h2 class="font-luxury text-2xl text-[#1C1917] mt-1 font-bold">
                                     <a href="<?php echo esc_url( home_url( '/san-pham/' . $prod['id'] . '/' ) ); ?>" class="hover:text-[#C85A17] transition-colors">
                                         <?php echo esc_html( $prod['short_name'] ); ?>
                                     </a>
