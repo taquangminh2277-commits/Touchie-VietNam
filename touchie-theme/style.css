@@ -4,7 +4,7 @@ Theme URI: https://touchie.vn
 Author: Touchie Vietnam Boutique
 Author URI: https://touchie.vn
 Description: Luxury artisanal scented candles boutique theme for Touchie Vietnam. Highly optimized for mobile responsiveness, sub-second performance, and seamless WooCommerce integration.
-Version: 1.6.2
+Version: 1.5.8
 Tested up to: 6.7
 Requires at least: 6.0
 Requires PHP: 7.4
@@ -79,7 +79,7 @@ Tags: e-commerce, custom-colors, custom-menu, featured-images, flexible-header, 
   --touchie-accent-green: #059669;   /* Botanical Herbal Green */
 
   /* Typography */
-  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-serif: 'Cormorant Garamond', 'Times New Roman', serif;
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
 
   /* Spacing & Radii */

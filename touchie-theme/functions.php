@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'TOUCHIE_VERSION', '1.6.2' );
+define( 'TOUCHIE_VERSION', '1.5.8' );
 define( 'TOUCHIE_ADMIN_EMAIL', 'touchie.vn@gmail.com' );
 define( 'TOUCHIE_BANK_ID', 'ACB' );
 define( 'TOUCHIE_BANK_ACCOUNT', '27258741' );
@@ -288,10 +288,10 @@ add_action( 'widgets_init', 'touchie_widgets_init' );
  * Enqueue scripts and styles.
  */
 function touchie_scripts() {
-    // 1. Google Fonts: Fraunces (Soft Rounded Serif), Quicksand (Cute Rounded Sans) & Plus Jakarta Sans
+    // 1. Google Fonts: Cormorant Garamond (Editorial Serif), Montserrat (Bold Headings), Plus Jakarta Sans & Quicksand
     wp_enqueue_style(
         'touchie-google-fonts',
-        'https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap',
+        'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap',
         array(),
         null
     );

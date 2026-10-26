@@ -20,7 +20,7 @@
             </a>
             
             <!-- Slogan in serif italic quotes chuẩn 100% ảnh -->
-            <p class="font-serif italic text-base sm:text-lg text-[#D8C7B4] tracking-wide" style="font-family: 'Cormorant Garamond', Georgia, serif;">
+            <p class="font-serif italic text-base sm:text-lg text-[#D8C7B4] tracking-wide" style="font-family: 'Cormorant Garamond', 'Times New Roman', serif; font-style: italic;">
                 “Nến thơm và quà tặng”
             </p>
             
