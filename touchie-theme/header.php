@@ -40,9 +40,52 @@
       .entry-title,
       .section-title {
         font-family: 'Montserrat', sans-serif !important;
-        color: #3D2B1F !important;
+        color: #3D2B1F;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+      }
+      
+      /* Default dark brown for headings on standard light background */
+      h1:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      h2:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      h3:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      h4:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      h5:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      h6:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      .font-luxury:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      .font-display:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      .font-title:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      .page-title:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      .product-title:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      .entry-title:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      .section-title:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]) {
+        color: #3D2B1F !important;
+      }
+
+      /* High-contrast overrides for dark containers & footer */
+      footer h1, footer h2, footer h3, footer h4, footer h5, footer h6,
+      .touchie-footer h1, .touchie-footer h2, .touchie-footer h3, .touchie-footer h4, .touchie-footer h5, .touchie-footer h6,
+      #colophon h1, #colophon h2, #colophon h3, #colophon h4, #colophon h5, #colophon h6,
+      .bg-\[\#1C1917\] h1, .bg-\[\#1C1917\] h2, .bg-\[\#1C1917\] h3, .bg-\[\#1C1917\] h4, .bg-\[\#1C1917\] h5, .bg-\[\#1C1917\] h6,
+      .bg-black h1, .bg-black h2, .bg-black h3, .bg-black h4, .bg-black h5, .bg-black h6,
+      h1.text-white, h2.text-white, h3.text-white, h4.text-white, h5.text-white, h6.text-white,
+      [class*="text-white"] {
+        color: #FFFFFF !important;
+      }
+
+      /* Candlelight night mode override */
+      body.candlelight-mode h1,
+      body.candlelight-mode h2,
+      body.candlelight-mode h3,
+      body.candlelight-mode h4,
+      body.candlelight-mode h5,
+      body.candlelight-mode h6,
+      body.candlelight-mode .font-luxury,
+      body.candlelight-mode .font-display,
+      body.candlelight-mode .section-title,
+      body.candlelight-mode .product-title,
+      body.candlelight-mode .touchie-quote-h2 {
+        color: #FAF7F2 !important;
       }
       
       h1,

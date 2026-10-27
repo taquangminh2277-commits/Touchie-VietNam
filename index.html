@@ -121,9 +121,52 @@
       .entry-title,
       .section-title {
         font-family: 'Montserrat', sans-serif !important;
-        color: #3D2B1F !important;
+        color: #3D2B1F;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
+      }
+      
+      /* Default dark brown for headings on standard light background */
+      h1:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      h2:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      h3:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      h4:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      h5:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      h6:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      .font-luxury:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      .font-display:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      .font-title:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      .page-title:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      .product-title:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      .entry-title:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      .section-title:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]) {
+        color: #3D2B1F !important;
+      }
+
+      /* High-contrast overrides for dark containers & footer */
+      footer h1, footer h2, footer h3, footer h4, footer h5, footer h6,
+      .touchie-footer h1, .touchie-footer h2, .touchie-footer h3, .touchie-footer h4, .touchie-footer h5, .touchie-footer h6,
+      #colophon h1, #colophon h2, #colophon h3, #colophon h4, #colophon h5, #colophon h6,
+      .bg-\[\#1C1917\] h1, .bg-\[\#1C1917\] h2, .bg-\[\#1C1917\] h3, .bg-\[\#1C1917\] h4, .bg-\[\#1C1917\] h5, .bg-\[\#1C1917\] h6,
+      .bg-black h1, .bg-black h2, .bg-black h3, .bg-black h4, .bg-black h5, .bg-black h6,
+      h1.text-white, h2.text-white, h3.text-white, h4.text-white, h5.text-white, h6.text-white,
+      [class*="text-white"] {
+        color: #FFFFFF !important;
+      }
+
+      /* Candlelight night mode override */
+      body.candlelight-mode h1,
+      body.candlelight-mode h2,
+      body.candlelight-mode h3,
+      body.candlelight-mode h4,
+      body.candlelight-mode h5,
+      body.candlelight-mode h6,
+      body.candlelight-mode .font-luxury,
+      body.candlelight-mode .font-display,
+      body.candlelight-mode .section-title,
+      body.candlelight-mode .product-title,
+      body.candlelight-mode .touchie-quote-h2 {
+        color: #FAF7F2 !important;
       }
       
       h1,
@@ -1037,26 +1080,26 @@
 
       <!-- CỘT 2 (Ở GIỮA): Thông Tin Liên Hệ & Địa Chỉ Chuẩn Brief -->
       <div class="space-y-4">
-        <h4 class="text-xs uppercase tracking-[0.2em] text-white font-semibold pb-1 border-b border-white/10 inline-block">Thông Tin Liên Hệ</h4>
+        <h4 class="text-xs uppercase tracking-[0.2em] text-white font-semibold pb-1 border-b border-white/20 inline-block" style="color: #FFFFFF !important;">Thông Tin Liên Hệ</h4>
         <div class="space-y-3 text-[13px] text-white/80">
           <p class="flex items-start gap-2.5">
             <span>📞</span>
-            <span>SĐT: <a href="tel:+84385315581" class="font-bold text-white hover:text-[#C85A17] transition-colors">+84 38 531 5581</a></span>
+            <span>SĐT: <a href="tel:+84385315581" class="font-bold text-white hover:text-[#C85A17] transition-colors" style="color: #FFFFFF !important;">+84 38 531 5581</a></span>
           </p>
           <p class="flex items-start gap-2.5">
             <span>✉️</span>
-            <span>Email: <a href="mailto:touchie.vn@gmail.com" class="text-white hover:text-[#C85A17] transition-colors">touchie.vn@gmail.com</a></span>
+            <span>Email: <a href="mailto:touchie.vn@gmail.com" class="text-white hover:text-[#C85A17] transition-colors" style="color: #FFFFFF !important;">touchie.vn@gmail.com</a></span>
           </p>
           <p class="flex items-start gap-2.5">
             <span>📍</span>
-            <span>Địa chỉ: <strong class="font-medium text-white">Minh Khai, Hai Bà Trưng, Hà Nội</strong></span>
+            <span>Địa chỉ: <strong class="font-medium text-white" style="color: #FFFFFF !important;">Minh Khai, Hai Bà Trưng, Hà Nội</strong></span>
           </p>
         </div>
       </div>
 
       <!-- CỘT 3 (BÊN PHẢI): Text "Trang Chính Thức" & 5 Nút Mạng Xã Hội -->
       <div class="space-y-4">
-        <h4 class="text-xs uppercase tracking-[0.2em] text-white font-semibold pb-1 border-b border-white/10 inline-block">Trang Chính Thức</h4>
+        <h4 class="text-xs uppercase tracking-[0.2em] text-white font-semibold pb-1 border-b border-white/20 inline-block" style="color: #FFFFFF !important;">Trang Chính Thức</h4>
         <p class="text-xs text-white/60">Kết nối và đặt mua sản phẩm qua các kênh:</p>
         <div class="flex flex-wrap gap-2 pt-1">
           <!-- Facebook -->

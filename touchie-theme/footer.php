@@ -32,19 +32,19 @@
 
         <!-- CỘT 2 (Ở GIỮA): Thông Tin Liên Hệ & Địa Chỉ Chuẩn Brief -->
         <div class="space-y-4">
-            <h4 class="text-xs uppercase tracking-[0.2em] text-white font-semibold pb-1 border-b border-white/10 inline-block">Thông Tin Liên Hệ</h4>
+            <h4 class="text-xs uppercase tracking-[0.2em] text-white font-semibold pb-1 border-b border-white/20 inline-block" style="color: #FFFFFF !important;">Thông Tin Liên Hệ</h4>
             <div class="space-y-3 text-[13px] text-white/80">
                 <p class="flex items-start gap-2.5">
                     <span>📞</span>
-                    <span>SĐT: <a href="tel:+84385315581" class="font-bold text-white hover:text-[#C85A17] transition-colors">+84 38 531 5581</a></span>
+                    <span>SĐT: <a href="tel:+84385315581" class="font-bold text-white hover:text-[#C85A17] transition-colors" style="color: #FFFFFF !important;">+84 38 531 5581</a></span>
                 </p>
                 <p class="flex items-start gap-2.5">
                     <span>✉️</span>
-                    <span>Email: <a href="mailto:touchie.vn@gmail.com" class="text-white hover:text-[#C85A17] transition-colors">touchie.vn@gmail.com</a></span>
+                    <span>Email: <a href="mailto:touchie.vn@gmail.com" class="text-white hover:text-[#C85A17] transition-colors" style="color: #FFFFFF !important;">touchie.vn@gmail.com</a></span>
                 </p>
                 <p class="flex items-start gap-2.5">
                     <span>📍</span>
-                    <span>Địa chỉ: <strong class="font-medium text-white">Minh Khai, Hai Bà Trưng, Hà Nội</strong></span>
+                    <span>Địa chỉ: <strong class="font-medium text-white" style="color: #FFFFFF !important;">Minh Khai, Hai Bà Trưng, Hà Nội</strong></span>
                 </p>
             </div>
         </div>
@@ -52,7 +52,7 @@
         <!-- CỘT 3 (BÊN PHẢI): Text "Trang Chính Thức" & 5 Nút Mạng Xã Hội -->
         <?php $social_links = function_exists( 'touchie_get_social_links' ) ? touchie_get_social_links() : array(); ?>
         <div class="space-y-4">
-            <h4 class="text-xs uppercase tracking-[0.2em] text-white font-semibold pb-1 border-b border-white/10 inline-block">Trang Chính Thức</h4>
+            <h4 class="text-xs uppercase tracking-[0.2em] text-white font-semibold pb-1 border-b border-white/20 inline-block" style="color: #FFFFFF !important;">Trang Chính Thức</h4>
             <p class="text-xs text-white/60">Kết nối và đặt mua sản phẩm qua các kênh:</p>
             <div class="flex flex-wrap gap-2 pt-1">
                 <!-- 1. Facebook Fanpage (Chính thức) -->
@@ -299,7 +299,7 @@
     <div class="flex items-start justify-between gap-3">
         <div>
             <span class="text-xs tracking-wide text-[#D9822B] font-semibold">💌 Nhắn nhỏ từ Touchie Vietnam</span>
-            <h4 id="channel-toast-title" class="font-luxury text-xl text-white mt-0.5">Tụi mình đang dọn nhà mới nè ~</h4>
+            <h4 id="channel-toast-title" class="font-luxury text-xl text-white mt-0.5" style="color: #FFFFFF !important;">Tụi mình đang dọn nhà mới nè ~</h4>
         </div>
         <button type="button" onclick="TouchieApp.closeChannelToast()" class="text-white/60 hover:text-white text-xl leading-none p-1">&times;</button>
     </div>
