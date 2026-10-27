@@ -734,7 +734,7 @@
                 submitBtn.disabled = false;
                 submitBtn.textContent = originalBtnText;
             }
-            finalizeOrderSuccess(clientOrderId, totalAmount, payMethod, cleanPhone);
+            alert('⚠️ Kết nối mạng bị gián đoạn nên đơn hàng chưa thể gửi đi. Quý khách vui lòng thử bấm "Gửi Đơn Hàng Ngay" lần nữa, hoặc nhắn Zalo 0385 315 581 để tụi mình hỗ trợ ngay nhé!');
         });
     }
 

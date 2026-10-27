@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'TOUCHIE_VERSION', '1.6.6' );
+define( 'TOUCHIE_VERSION', '1.6.7' );
 define( 'TOUCHIE_ADMIN_EMAIL', 'touchie.vn@gmail.com' );
 define( 'TOUCHIE_BANK_ID', 'ACB' );
 define( 'TOUCHIE_BANK_ACCOUNT', '27258741' );
@@ -750,6 +750,10 @@ function touchie_mask_order_pii( $ord ) {
  * Handle Order Tracking AJAX (/tra-cuu-don-hang/)
  */
 function touchie_ajax_track_order() {
+    if ( ! touchie_check_ajax_rate_limit( 'track_order', 20, 60 ) ) {
+        wp_send_json_error( array( 'message' => 'Bạn thao tác tra cứu hơi nhanh, vui lòng đợi 1 phút rồi thử lại nhé!' ) );
+    }
+
     $query = isset( $_POST['query'] ) ? trim( sanitize_text_field( $_POST['query'] ) ) : '';
     if ( empty( $query ) ) {
         wp_send_json_error( array( 'message' => 'Vui lòng nhập Mã đơn hàng (VD: TC2026) hoặc Số điện thoại đặt hàng.' ) );
@@ -958,8 +962,12 @@ function touchie_send_order_email( $order ) {
     );
 
     add_filter( 'wp_mail_content_type', 'touchie_mail_content_type_html' );
-    @wp_mail( $to, $subject, $body, $headers );
+    $mail_sent = wp_mail( $to, $subject, $body, $headers );
     remove_filter( 'wp_mail_content_type', 'touchie_mail_content_type_html' );
+
+    if ( ! $mail_sent ) {
+        error_log( sprintf( '[Touchie Vietnam] Không thể gửi email thông báo đơn #%s tới %s. Vui lòng kiểm tra cấu hình SMTP.', $order_id, $to ) );
+    }
 }
 
 /**
@@ -1025,8 +1033,12 @@ function touchie_send_inquiry_email( $inquiry ) {
     );
 
     add_filter( 'wp_mail_content_type', 'touchie_mail_content_type_html' );
-    @wp_mail( $to, $subject, $body, $headers );
+    $mail_sent = wp_mail( $to, $subject, $body, $headers );
     remove_filter( 'wp_mail_content_type', 'touchie_mail_content_type_html' );
+
+    if ( ! $mail_sent ) {
+        error_log( sprintf( '[Touchie Vietnam] Không thể gửi email thông báo tin nhắn (%s từ %s) tới %s. Vui lòng kiểm tra cấu hình SMTP.', $type, $name, $to ) );
+    }
 }
 
 /**

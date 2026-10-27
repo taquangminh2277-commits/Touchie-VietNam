@@ -114,9 +114,7 @@
         letter-spacing: -0.01em !important;
       }
 
-      .font-black, h1.font-black, span.font-black { font-weight: 900 !important; }
-      .font-extrabold, h2.font-extrabold, span.font-extrabold { font-weight: 800 !important; }
-      .font-bold, h3.font-bold, span.font-bold { font-weight: 700 !important; }
+
 
       h1 a, h2 a, h3 a, h4 a,
       h1 span:not([class*="font-"]),
