@@ -62,8 +62,7 @@ footer h1, footer h2, footer h3, footer h4, footer h5, footer h6,
 #colophon h1, #colophon h2, #colophon h3, #colophon h4, #colophon h5, #colophon h6,
 .bg-\[\#1C1917\] h1, .bg-\[\#1C1917\] h2, .bg-\[\#1C1917\] h3, .bg-\[\#1C1917\] h4, .bg-\[\#1C1917\] h5, .bg-\[\#1C1917\] h6,
 .bg-black h1, .bg-black h2, .bg-black h3, .bg-black h4, .bg-black h5, .bg-black h6,
-h1.text-white, h2.text-white, h3.text-white, h4.text-white, h5.text-white, h6.text-white,
-[class*="text-white"] {
+h1.text-white, h2.text-white, h3.text-white, h4.text-white, h5.text-white, h6.text-white {
   color: #FFFFFF !important;
 }
 
