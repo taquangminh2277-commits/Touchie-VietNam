@@ -1,6 +1,6 @@
 /* ==========================================================================
    Touchie Vietnam — Holiday Edition 2026 (Curated Christmas Overlay)
-   Version: 1.7.0
+   Version: 1.7.2
    Zero-bleed: Loaded ONLY when touchie_is_christmas_mode() === true.
    Scoped strictly under body.touchie-xmas (supports Light Day & Default Night).
    ========================================================================== */
@@ -365,6 +365,9 @@ body.touchie-xmas.candlelight-mode .text-\[\#5E4A42\] {
 body.touchie-xmas.candlelight-mode .text-\[\#C85A17\] {
   color: #E5A94C !important;
 }
+body.touchie-xmas.candlelight-mode .text-\[\#D9822B\] {
+  color: #F5B95A !important;
+}
 body.touchie-xmas.candlelight-mode .border-\[\#F2ECE4\],
 body.touchie-xmas.candlelight-mode .border-\[\#F2ECE4\]\/60,
 body.touchie-xmas.candlelight-mode .border-\[\#F2ECE4\]\/70,
@@ -377,6 +380,26 @@ body.touchie-xmas.candlelight-mode .bg-\[\#1C1917\] {
 }
 body.touchie-xmas.candlelight-mode .bg-\[\#1C1917\]:hover {
   background-color: #A63131 !important;
+}
+/* Keep full-width dark sections & comparison table headers rich midnight velvet (prevent burgundy bleed) */
+body.touchie-xmas.candlelight-mode section.bg-\[\#1C1917\],
+body.touchie-xmas.candlelight-mode section.bg-\[\#1C1917\]:hover,
+body.touchie-xmas.candlelight-mode .touchie-about-cta,
+body.touchie-xmas.candlelight-mode .touchie-about-cta:hover,
+body.touchie-xmas.candlelight-mode thead tr.bg-\[\#1C1917\],
+body.touchie-xmas.candlelight-mode thead tr.bg-\[\#1C1917\]:hover {
+  background-color: #1A1F2B !important;
+  border: 1px solid rgba(232, 213, 183, 0.24) !important;
+  color: #FAF7F2 !important;
+}
+body.touchie-xmas.candlelight-mode .touchie-about-cta a.bg-white {
+  background-color: #E8D5B7 !important;
+  color: #14171D !important;
+  border-color: #E8D5B7 !important;
+}
+body.touchie-xmas.candlelight-mode .touchie-about-cta a.bg-white:hover {
+  background-color: #FFFFFF !important;
+  color: #14171D !important;
 }
 body.touchie-xmas.candlelight-mode .bg-\[\#C85A17\] {
   background-color: #E8D5B7 !important;
@@ -421,10 +444,12 @@ body.touchie-xmas.candlelight-mode input::placeholder,
 body.touchie-xmas.candlelight-mode textarea::placeholder {
   color: #8E97A8 !important;
 }
-/* CRITICAL: Keep VietQR code scan box pure white so banking apps scan 100% reliably */
-body.touchie-xmas.candlelight-mode #popup-qr-img {
+/* CRITICAL: Keep VietQR code scan boxes pure white so banking apps scan 100% reliably */
+body.touchie-xmas.candlelight-mode #popup-qr-img,
+body.touchie-xmas.candlelight-mode #thankyou-qr-img {
   background-color: #FFFFFF !important;
-  padding: 6px;
+  border-color: #FFFFFF !important;
+  padding: 8px !important;
 }
 body.touchie-xmas.candlelight-mode .bg-\[\#FFF8E5\] {
   background-color: rgba(229, 169, 76, 0.14) !important;

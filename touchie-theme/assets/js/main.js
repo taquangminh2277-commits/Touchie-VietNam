@@ -51,7 +51,7 @@
             title: 'Nến Thơm Warm Orange (100gr)',
             badge: '🍊 Được thương nhất',
             price: 120000,
-            desc: 'Sự kết hợp mộc mạc giữa hương cam vàng tươi mát, chút quế ấm dịu và gỗ thông tự nhiên — mang lại cảm giác ấm cúng, thư thái và làm mới không gian sống của bạn.',
+            desc: 'Sự kết hợp ấm áp giữa hương cam chín mọng, gỗ ấm mộc mạc và hổ phách dịu nhẹ — mang lại cảm giác thư thái, cân bằng và làm mới không gian sống của bạn.',
             img: baseThemeUrl + '/assets/images/warm-orange.png',
             url: baseSiteUrl + 'san-pham/warm-orange/'
         },
@@ -589,7 +589,7 @@
             if (card) card.classList.add('ring-2', 'ring-[#C85A17]', 'bg-[#F2ECE4]/30');
             if (icon) icon.textContent = '🍊';
             if (title) title.textContent = 'Nến Thơm Warm Orange (100gr)';
-            if (desc) desc.textContent = 'Thơm mùi cam chín mọng vừa bóc vỏ, quyện nốt quế thanh và hổ phách ấm sực — xua tan mệt mỏi và nạp lại năng lượng ấm áp cho bạn!';
+            if (desc) desc.textContent = 'Thơm mùi cam chín mọng vừa bóc vỏ, quyện nốt gỗ ấm mộc mạc và hổ phách dịu êm — xua tan mệt mỏi và nạp lại năng lượng ấm áp cho bạn!';
             if (price) price.textContent = '120.000₫';
             selectedMoodProduct = { name: 'Nến Thơm Warm Orange (100gr)', price: 120000, img: baseThemeUrl + '/assets/images/warm-orange.png' };
         } else if (type === 'creamy-butter') {
@@ -799,9 +799,12 @@
             method: 'POST',
             body: formData
         })
-        .then(r => r.json())
+        .then(r => {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+        })
         .then(res => {
-            if (btnEl) btnEl.textContent = 'Tra Cứu Ngay';
+            if (btnEl) btnEl.textContent = '🔍 Xem Đơn Ngay';
             if (res && res.success && res.data) {
                 const d = res.data;
                 document.getElementById('track-res-id').textContent = d.order_id || query;
@@ -820,7 +823,11 @@
             }
         })
         .catch(() => {
-            if (btnEl) btnEl.textContent = 'Tra Cứu Ngay';
+            if (btnEl) btnEl.textContent = '🔍 Xem Đơn Ngay';
+            if (errBox) {
+                errBox.textContent = '⚠️ Kết nối tra cứu đang gián đoạn. Bạn vui lòng bấm thử lại sau vài giây hoặc nhắn Zalo 0385 315 581 để tụi mình kiểm tra đơn giúp bạn ngay nhé!';
+                errBox.classList.remove('hidden');
+            }
         });
     }
 
@@ -833,6 +840,7 @@
         }
 
         let feedbackEl = null;
+        let formEl = null;
 
         if (type === 'b2b') {
             formData.append('name', (document.getElementById('b2b-name') || {}).value || '');
@@ -841,32 +849,48 @@
             formData.append('quantity', (document.getElementById('b2b-qty') || {}).value || '');
             formData.append('message', (document.getElementById('b2b-message') || {}).value || '');
             feedbackEl = document.getElementById('b2b-form-feedback');
+            formEl = document.getElementById('b2b-quote-form');
         } else {
             formData.append('name', (document.getElementById('contact-name') || {}).value || '');
             formData.append('phone', (document.getElementById('contact-phone') || {}).value || '');
             formData.append('email', (document.getElementById('contact-email') || {}).value || '');
             formData.append('message', (document.getElementById('contact-message') || {}).value || '');
             feedbackEl = document.getElementById('contact-form-feedback');
+            formEl = document.getElementById('contact-direct-form');
         }
 
         const ajaxEndpoint = (typeof touchieData !== 'undefined' && touchieData.ajaxUrl) ? touchieData.ajaxUrl : '/wp-admin/admin-ajax.php';
+        const showFeedback = (msg, isError) => {
+            if (!feedbackEl) return;
+            feedbackEl.textContent = msg;
+            feedbackEl.classList.remove('hidden', 'border-red-400', 'text-red-700', 'border-[#C85A17]');
+            if (isError) {
+                feedbackEl.classList.add('border-red-400', 'text-red-700');
+            } else {
+                feedbackEl.classList.add('border-[#C85A17]');
+            }
+        };
 
         fetch(ajaxEndpoint, {
             method: 'POST',
             body: formData
         })
-        .then(r => r.json())
+        .then(r => {
+            if (!r.ok) throw new Error('HTTP ' + r.status);
+            return r.json();
+        })
         .then(res => {
-            if (feedbackEl) {
-                feedbackEl.textContent = (res && res.data && res.data.message) ? res.data.message : 'Đã gửi yêu cầu thành công! Touchie Vietnam sẽ phản hồi bạn sớm nhất.';
-                feedbackEl.classList.remove('hidden');
+            if (res && res.success) {
+                showFeedback((res.data && res.data.message) ? res.data.message : 'Đã gửi yêu cầu thành công! Touchie Vietnam sẽ phản hồi bạn sớm nhất.', false);
+                if (formEl && typeof formEl.reset === 'function') {
+                    formEl.reset();
+                }
+            } else {
+                showFeedback((res && res.data && res.data.message) ? res.data.message : '⚠️ Yêu cầu chưa gửi được. Bạn vui lòng kiểm tra lại thông tin hoặc nhắn Zalo 0385 315 581 nhé!', true);
             }
         })
         .catch(() => {
-            if (feedbackEl) {
-                feedbackEl.textContent = 'Đã ghi nhận thông tin! Chuyên viên Touchie sẽ liên hệ với bạn ngay.';
-                feedbackEl.classList.remove('hidden');
-            }
+            showFeedback('⚠️ Không thể gửi yêu cầu lúc này do gián đoạn kết nối. Bạn vui lòng thử gửi lại hoặc nhắn Zalo/Hotline 0385 315 581 để tụi mình hỗ trợ ngay nhé!', true);
         });
     }
 

@@ -15,7 +15,15 @@ get_header();
         <header class="page-header text-center mb-16 pb-8 border-b border-[#F2ECE4]">
             <span class="text-[11px] uppercase tracking-[0.3em] text-[#C85A17] font-medium">Chuyên Mục Lưu Trữ</span>
             <h1 class="page-title text-4xl sm:text-5xl font-luxury text-[#1C1917] mt-2">
-                <?php the_archive_title(); ?>
+                <?php
+                if ( is_category() ) {
+                    single_cat_title();
+                } elseif ( is_tag() ) {
+                    single_tag_title();
+                } else {
+                    the_archive_title();
+                }
+                ?>
             </h1>
             <?php the_archive_description( '<div class="archive-description text-xs md:text-sm text-[#6B5344] max-w-lg mx-auto mt-3 font-light">', '</div>' ); ?>
         </header>

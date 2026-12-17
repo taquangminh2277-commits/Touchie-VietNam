@@ -106,7 +106,7 @@
                         <div class="pt-4 text-center">
                             <p class="text-[10px] tracking-widest uppercase text-[#C85A17] font-medium">Hũ Thủy Tinh Hổ Phách 100gr</p>
                             <h2 class="font-luxury text-2xl text-[#1C1917] mt-0.5">Warm Orange</h2>
-                            <p class="text-xs font-serif text-[#6B5344] mt-1">Cam Chín • Quế Thanh • Hổ Phách</p>
+                            <p class="text-xs font-serif text-[#6B5344] mt-1">Cam Chín • Gỗ Ấm • Hổ Phách</p>
                         </div>
                     </div>
                 </div>

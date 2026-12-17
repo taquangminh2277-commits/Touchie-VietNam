@@ -254,7 +254,7 @@
                 </h3>
                 <p id="qv-price" class="text-xl font-semibold text-[#1C1917]">120.000₫</p>
                 <p id="qv-desc" class="text-xs text-[#6B5344] leading-relaxed font-normal">
-                    Sự kết hợp mộc mạc giữa hương cam vàng tươi mát, chút quế ấm dịu và gỗ thông tự nhiên — mang lại cảm giác ấm cúng, thư thái và làm mới không gian sống của bạn.
+                    Sự kết hợp ấm áp giữa hương cam chín mọng, gỗ ấm mộc mạc và hổ phách dịu nhẹ — mang lại cảm giác thư thái, cân bằng và làm mới không gian sống của bạn.
                 </p>
 
                 <div class="py-2 border-y border-[#F2ECE4] text-xs space-y-1.5 text-[#3D2B1F]">

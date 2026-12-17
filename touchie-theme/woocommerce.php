@@ -9,10 +9,13 @@
 
 get_header();
 
-$all_products = touchie_get_all_catalog_products();
-$current_cat  = is_product_category() ? get_queried_object()->slug : '';
-$wc_social    = function_exists( 'touchie_get_social_links' ) ? touchie_get_social_links() : array();
-$shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https://shopee.vn/touchie.vn?categoryId=100636&entryPoint=ShopByPDP&itemId=52318657722&is_from_login=true';
+$all_products     = touchie_get_all_catalog_products();
+$visible_products = function_exists( 'touchie_get_visible_shop_products' ) ? touchie_get_visible_shop_products() : $all_products;
+$freeship_min     = defined( 'TOUCHIE_FREESHIP_THRESHOLD' ) ? TOUCHIE_FREESHIP_THRESHOLD : 324000;
+$freeship_fmt     = number_format( $freeship_min, 0, ',', '.' ) . '₫';
+$current_cat      = is_product_category() ? get_queried_object()->slug : '';
+$wc_social        = function_exists( 'touchie_get_social_links' ) ? touchie_get_social_links() : array();
+$shopee_url       = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https://shopee.vn/touchie.vn?categoryId=100636&entryPoint=ShopByPDP&itemId=52318657722&is_from_login=true';
 ?>
 
 <main id="primary" class="site-main py-10 md:py-16 bg-[#FAF7F2]">
@@ -26,6 +29,25 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
             $prod      = isset( $all_products[ $prod_slug ] ) ? $all_products[ $prod_slug ] : $all_products['warm-orange'];
             $gallery   = ! empty( $prod['gallery'] ) ? $prod['gallery'] : array( $prod['image'] );
             ?>
+
+            <?php if ( ! empty( $prod['hidden_in_shop'] ) ) : ?>
+                <div class="max-w-xl mx-auto text-center bg-white border border-[#F2ECE4] p-8 sm:p-12 rounded-3xl shadow-sm space-y-4">
+                    <span class="text-4xl block">🕯️</span>
+                    <span class="text-xs tracking-wide text-[#C85A17] font-semibold uppercase">Đang cập nhật hình ảnh thực tế</span>
+                    <h1 class="font-luxury text-2xl sm:text-4xl text-[#3D2B1F] font-extrabold"><?php echo esc_html( $prod['name'] ); ?></h1>
+                    <p class="text-xs sm:text-sm text-[#6B5344] leading-relaxed">
+                        Sản phẩm này đang được Touchie tạm ẩn khỏi cửa hàng để cập nhật bộ ảnh chụp thực tế mới nhất. Trong lúc chờ đợi, mời bạn khám phá các hũ nến thơm và hộp quà đang sẵn hàng nhé!
+                    </p>
+                    <div class="pt-2 flex flex-wrap items-center justify-center gap-3">
+                        <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-widest px-7 py-3.5 rounded-full font-semibold transition-colors">
+                            Xem Cửa Hàng Nến Thơm &rarr;
+                        </a>
+                        <a href="https://zalo.me/0385315581" target="_blank" rel="noopener" class="border border-[#F2ECE4] hover:border-[#C85A17] text-[#1C1917] text-xs px-6 py-3.5 rounded-full font-semibold transition-colors">
+                            💬 Hỏi Tư Vấn Qua Zalo
+                        </a>
+                    </div>
+                </div>
+            <?php else : ?>
 
             <!-- 1. BREADCRUMB -->
             <nav aria-label="Breadcrumb" class="mb-8 text-xs text-[#6B5344] flex flex-wrap items-center gap-2 uppercase tracking-wider">
@@ -76,7 +98,7 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
                             </div>
                             <div class="flex items-center gap-2.5">
                                 <span class="text-[#C85A17] font-bold">✓</span>
-                                <span><b>Freeship toàn quốc</b> cho đơn từ 399.000₫ (Hỏa tốc 2H Hà Nội)</span>
+                                <span><b>Freeship toàn quốc</b> cho đơn từ <?php echo esc_html( $freeship_fmt ); ?> (Hỏa tốc 2H Hà Nội)</span>
                             </div>
                         </div>
                     </div>
@@ -267,6 +289,7 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
                     <?php endforeach; ?>
                 </div>
             </section>
+            <?php endif; ?>
 
         <?php else : ?>
             
@@ -300,28 +323,49 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
             </div>
 
             <!-- 2. SITEMAP CATEGORY TABS (LỌC THEO DÒNG SẢN PHẨM) -->
+            <?php
+            $cat_counts = array(
+                'nen-hu-don'      => 0,
+                'set-qua-tang'    => 0,
+                'combo-tiet-kiem' => 0,
+                'phu-kien-nen'    => 0,
+            );
+            foreach ( $visible_products as $vp ) {
+                if ( isset( $vp['cat_slug'], $cat_counts[ $vp['cat_slug'] ] ) ) {
+                    $cat_counts[ $vp['cat_slug'] ]++;
+                }
+            }
+            ?>
             <div class="mb-6 border-b border-[#F2ECE4] pb-4">
                 <div class="flex items-center justify-center flex-wrap gap-2 sm:gap-3 text-xs uppercase tracking-wider font-medium">
                     <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" 
                        class="px-4 py-2.5 rounded-full border transition-all duration-200 <?php echo empty( $current_cat ) ? 'bg-[#1C1917] text-white border-[#1C1917] shadow-sm' : 'bg-white text-[#6B5344] border-[#F2ECE4] hover:border-[#1C1917] hover:text-[#1C1917]'; ?>">
-                        Tất Cả Sản Phẩm (<?php echo count( $all_products ); ?>)
+                        Tất Cả Sản Phẩm (<?php echo count( $visible_products ); ?>)
                     </a>
+                    <?php if ( $cat_counts['nen-hu-don'] > 0 ) : ?>
                     <a href="<?php echo esc_url( home_url( '/danh-muc/nen-hu-don/' ) ); ?>" 
                        class="px-4 py-2.5 rounded-full border transition-all duration-200 <?php echo $current_cat === 'nen-hu-don' ? 'bg-[#1C1917] text-white border-[#1C1917] shadow-sm' : 'bg-white text-[#6B5344] border-[#F2ECE4] hover:border-[#1C1917] hover:text-[#1C1917]'; ?>">
-                        Nến Hũ Đơn 100gr (3)
+                        Nến Hũ Đơn 100gr (<?php echo intval( $cat_counts['nen-hu-don'] ); ?>)
                     </a>
+                    <?php endif; ?>
+                    <?php if ( $cat_counts['set-qua-tang'] > 0 ) : ?>
                     <a href="<?php echo esc_url( home_url( '/danh-muc/set-qua-tang/' ) ); ?>" 
                        class="px-4 py-2.5 rounded-full border transition-all duration-200 <?php echo $current_cat === 'set-qua-tang' ? 'bg-[#1C1917] text-white border-[#1C1917] shadow-sm' : 'bg-white text-[#6B5344] border-[#F2ECE4] hover:border-[#1C1917] hover:text-[#1C1917]'; ?>">
-                        Set Quà Tặng (1)
+                        Set Quà Tặng (<?php echo intval( $cat_counts['set-qua-tang'] ); ?>)
                     </a>
+                    <?php endif; ?>
+                    <?php if ( $cat_counts['combo-tiet-kiem'] > 0 ) : ?>
                     <a href="<?php echo esc_url( home_url( '/danh-muc/combo-tiet-kiem/' ) ); ?>" 
                        class="px-4 py-2.5 rounded-full border transition-all duration-200 <?php echo $current_cat === 'combo-tiet-kiem' ? 'bg-[#1C1917] text-white border-[#1C1917] shadow-sm' : 'bg-white text-[#6B5344] border-[#F2ECE4] hover:border-[#1C1917] hover:text-[#1C1917]'; ?>">
-                        Combo Tiết Kiệm (1)
+                        Combo Tiết Kiệm (<?php echo intval( $cat_counts['combo-tiet-kiem'] ); ?>)
                     </a>
+                    <?php endif; ?>
+                    <?php if ( $cat_counts['phu-kien-nen'] > 0 ) : ?>
                     <a href="<?php echo esc_url( home_url( '/danh-muc/phu-kien-nen/' ) ); ?>" 
                        class="px-4 py-2.5 rounded-full border transition-all duration-200 <?php echo $current_cat === 'phu-kien-nen' ? 'bg-[#1C1917] text-white border-[#1C1917] shadow-sm' : 'bg-white text-[#6B5344] border-[#F2ECE4] hover:border-[#1C1917] hover:text-[#1C1917]'; ?>">
-                        Phụ Kiện Nến (2)
+                        Phụ Kiện Nến (<?php echo intval( $cat_counts['phu-kien-nen'] ); ?>)
                     </a>
+                    <?php endif; ?>
                 </div>
             </div>
 
@@ -360,13 +404,17 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
             </div>
 
             <!-- 4. LƯỚI SẢN PHẨM BOUTIQUE (3 CỘT CHUẨN RESPONSIVE - SITEMAP 2.2 - Bo tròn [24px]) -->
+            <?php
+            $rendered_shop_cards = 0;
+            ?>
             <div id="touchie-shop-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                 <?php
-                foreach ( $all_products as $key => $prod ) :
+                foreach ( $visible_products as $key => $prod ) :
                     // If viewing a specific category archive, filter server-side by cat_slug
                     if ( ! empty( $current_cat ) && $prod['cat_slug'] !== $current_cat ) {
                         continue;
                     }
+                    $rendered_shop_cards++;
                     ?>
                     <article class="touchie-shop-card group bg-white border border-[#F2ECE4] p-5 sm:p-6 flex flex-col justify-between h-full hover:border-[#C85A17]/50 hover:shadow-xl transition-all duration-300 rounded-[24px]"
                              data-scent="<?php echo esc_attr( $prod['scent_group'] ); ?>"
@@ -431,6 +479,17 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
                 <?php endforeach; ?>
             </div>
 
+            <?php if ( 0 === $rendered_shop_cards ) : ?>
+                <div class="text-center py-12 bg-white border border-[#F2ECE4] mt-6 p-8 rounded-2xl space-y-3">
+                    <span class="text-3xl block">🕯️</span>
+                    <h2 class="font-luxury text-2xl text-[#3D2B1F] font-bold">Danh mục này đang được cập nhật ảnh thực tế</h2>
+                    <p class="text-xs sm:text-sm text-[#6B5344] max-w-md mx-auto">Touchie đang hoàn thiện bộ ảnh chụp thật cho dòng sản phẩm này. Trong lúc chờ, mời bạn khám phá bộ sưu tập nến thơm &amp; set quà đang sẵn hàng nhé!</p>
+                    <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="inline-block mt-2 bg-[#1C1917] text-white text-xs uppercase tracking-widest px-6 py-3 rounded-full hover:bg-[#C85A17] transition-colors font-semibold">
+                        Khám Phá Tất Cả Sản Phẩm &rarr;
+                    </a>
+                </div>
+            <?php endif; ?>
+
             <!-- Thông báo khi bộ lọc không khớp -->
             <div id="shop-empty-filter" class="hidden text-center py-12 bg-white border border-[#F2ECE4] mt-6 p-8 rounded-2xl">
                 <p class="text-sm text-[#6B5344]">Không có sản phẩm nào khớp với bộ lọc hiện tại.</p>
@@ -443,7 +502,7 @@ $shopee_url   = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'https:
             <div class="mt-12 bg-white border border-[#F2ECE4] p-6 rounded-2xl shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-4 text-center text-xs text-[#3D2B1F]">
                 <div class="flex items-center justify-center gap-2">
                     <span class="text-[#C85A17]">✦</span>
-                    <span><b>Freeship toàn quốc</b> từ 399.000₫</span>
+                    <span><b>Freeship toàn quốc</b> từ <?php echo esc_html( $freeship_fmt ); ?></span>
                 </div>
                 <div class="flex items-center justify-center gap-2 border-y sm:border-y-0 sm:border-x border-[#F2ECE4] py-2 sm:py-0">
                     <span class="text-[#C85A17]">✦</span>

@@ -106,7 +106,33 @@ $products = touchie_get_default_products();
                 <!-- 3. TRANG HOÀN TẤT ĐƠN HÀNG & MÃ VIETQR (/hoan-tat-don-hang/) -->
                 <?php elseif ( $page_slug === 'hoan-tat-don-hang' ) : ?>
                     <?php
-                    $ord_id  = isset( $_GET['order_id'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_GET['order_id'] ) ) ) : 'TC2026';
+                    $raw_ord_id      = isset( $_GET['order_id'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_GET['order_id'] ) ) ) : '';
+                    $has_valid_order = ( '' !== $raw_ord_id && (bool) preg_match( '/^TC[0-9]{4,8}$/', $raw_ord_id ) );
+                    ?>
+                    <?php if ( ! $has_valid_order ) : ?>
+                        <div class="max-w-xl mx-auto text-center space-y-6 py-4">
+                            <div class="w-14 h-14 rounded-full bg-[#C85A17]/10 text-[#C85A17] flex items-center justify-center mx-auto text-2xl font-bold">
+                                🕯️
+                            </div>
+                            <div class="space-y-2">
+                                <span class="text-xs tracking-wide text-[#C85A17] font-semibold uppercase">Xác Nhận Đơn Hàng Touchie</span>
+                                <h2 class="font-luxury text-2xl sm:text-3xl text-[#1C1917]">Chưa Có Thông Tin Đơn Hàng Mới</h2>
+                                <p class="text-xs sm:text-sm text-[#6B5344] leading-relaxed">
+                                    Trang này dùng để hiển thị xác nhận đơn hàng &amp; mã thanh toán VietQR ngay sau khi bạn hoàn tất đặt hàng tại Touchie Vietnam. Nếu bạn đã đặt hàng trước đó, hãy dùng chức năng tra cứu đơn nhé!
+                                </p>
+                            </div>
+                            <div class="flex flex-col sm:flex-row justify-center gap-3 pt-2">
+                                <a href="<?php echo esc_url( home_url( '/tra-cuu-don-hang/' ) ); ?>" class="border border-[#1C1917] text-[#1C1917] hover:bg-[#1C1917] hover:text-white text-xs tracking-wide px-6 py-3.5 transition-colors font-semibold rounded-full">
+                                    🔍 Tra Cứu Đơn Hàng
+                                </a>
+                                <a href="<?php echo esc_url( home_url( '/cua-hang/' ) ); ?>" class="bg-[#C85A17] hover:bg-[#AF4B0E] text-white text-xs tracking-wide px-6 py-3.5 transition-colors font-semibold rounded-full">
+                                    Dạo Cửa Hàng Nến Thơm &rarr;
+                                </a>
+                            </div>
+                        </div>
+                    <?php else : ?>
+                    <?php
+                    $ord_id  = $raw_ord_id;
                     $amount  = isset( $_GET['amount'] ) ? intval( $_GET['amount'] ) : 324000;
                     $method  = isset( $_GET['method'] ) ? sanitize_text_field( wp_unslash( $_GET['method'] ) ) : 'vietqr';
 
@@ -169,6 +195,7 @@ $products = touchie_get_default_products();
                             </a>
                         </div>
                     </div>
+                    <?php endif; ?>
 
                 <!-- 4. TRANG VỀ CHÚNG TÔI — CÂU CHUYỆN THƯƠNG HIỆU 6 CHƯƠNG (/ve-touchie/ & /cau-chuyen-thuong-hieu/) -->
                 <?php elseif ( in_array( $page_slug, array( 've-touchie', 'cau-chuyen-thuong-hieu', 've-chung-toi' ), true ) ) : ?>
@@ -194,21 +221,21 @@ $products = touchie_get_default_products();
                                         <b>Touchie Vietnam</b> bắt đầu từ một góc xưởng thủ công nhỏ ấm cúng tại Minh Khai, Hai Bà Trưng, Hà Nội với một mong ước thật giản dị: gửi tới bạn một "cái chạm ấm áp" mỗi tối về nhà. Tụi mình tin rằng bạn xứng đáng có một khoảng lặng thơm dịu, lành tính để gác lại hết những lo toan ngoài cánh cửa.
                                     </p>
                                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 text-center">
-                                        <div class="bg-white p-3 rounded-2xl border border-[#F2ECE4]">
-                                            <span class="font-luxury text-2xl font-bold text-[#C85A17]">100%</span>
-                                            <p class="text-[11px] text-[#1C1917] font-semibold mt-0.5">Sáp Thực Vật</p>
+                                        <div class="bg-white p-3 rounded-2xl border border-[#F2ECE4] flex flex-col items-center justify-center">
+                                            <span class="font-luxury text-xl sm:text-2xl font-bold text-[#C85A17] whitespace-nowrap">100%</span>
+                                            <p class="text-[11px] text-[#1C1917] font-semibold mt-1">Sáp Thực Vật</p>
                                         </div>
-                                        <div class="bg-white p-3 rounded-2xl border border-[#F2ECE4]">
-                                            <span class="font-luxury text-2xl font-bold text-[#C85A17]">15 Giờ</span>
-                                            <p class="text-[11px] text-[#1C1917] font-semibold mt-0.5">Thắp Ấm Dịu Êm</p>
+                                        <div class="bg-white p-3 rounded-2xl border border-[#F2ECE4] flex flex-col items-center justify-center">
+                                            <span class="font-luxury text-xl sm:text-2xl font-bold text-[#C85A17] whitespace-nowrap">15 Giờ</span>
+                                            <p class="text-[11px] text-[#1C1917] font-semibold mt-1">Thắp Ấm Dịu Êm</p>
                                         </div>
-                                        <div class="bg-white p-3 rounded-2xl border border-[#F2ECE4]">
-                                            <span class="font-luxury text-2xl font-bold text-[#C85A17]">0%</span>
-                                            <p class="text-[11px] text-[#1C1917] font-semibold mt-0.5">Paraffin &amp; Chì</p>
+                                        <div class="bg-white p-3 rounded-2xl border border-[#F2ECE4] flex flex-col items-center justify-center">
+                                            <span class="font-luxury text-xl sm:text-2xl font-bold text-[#C85A17] whitespace-nowrap">0%</span>
+                                            <p class="text-[11px] text-[#1C1917] font-semibold mt-1">Paraffin &amp; Chì</p>
                                         </div>
-                                        <div class="bg-white p-3 rounded-2xl border border-[#F2ECE4]">
-                                            <span class="font-luxury text-2xl font-bold text-[#C85A17]">Đổ Tay</span>
-                                            <p class="text-[11px] text-[#1C1917] font-semibold mt-0.5">Tỉ Mẩn Tại Hà Nội</p>
+                                        <div class="bg-white p-3 rounded-2xl border border-[#F2ECE4] flex flex-col items-center justify-center">
+                                            <span class="font-luxury text-xl sm:text-2xl font-bold text-[#C85A17] whitespace-nowrap">Đổ Tay</span>
+                                            <p class="text-[11px] text-[#1C1917] font-semibold mt-1">Tỉ Mẩn Tại Hà Nội</p>
                                         </div>
                                     </div>
                                 </div>
@@ -394,7 +421,7 @@ $products = touchie_get_default_products();
                         </section>
 
                         <!-- CHƯƠNG 6: ĐIỂM CHẠM THỰC TẾ & LỜI MỜI KẾT NỐI -->
-                        <section class="bg-[#1C1917] text-white p-8 sm:p-12 rounded-3xl text-center space-y-6">
+                        <section class="touchie-about-cta bg-[#1C1917] text-white p-8 sm:p-12 rounded-3xl text-center space-y-6">
                             <span class="text-xs tracking-wide text-[#D9822B] font-semibold">💌 Chương 06 • Làm Bạn Cùng Touchie Nhé</span>
                             <h2 class="font-luxury text-3xl sm:text-5xl text-white font-normal">
                                 Cùng Touchie chọn một hũ nến hợp với bạn tối nay nha!

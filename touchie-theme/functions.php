@@ -10,7 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'TOUCHIE_VERSION', '1.7.1' );
+define( 'TOUCHIE_VERSION', '1.7.2' );
+define( 'TOUCHIE_FREESHIP_THRESHOLD', 324000 );
 define( 'TOUCHIE_ADMIN_EMAIL', 'touchie.vn@gmail.com' );
 define( 'TOUCHIE_BANK_ID', 'ACB' );
 define( 'TOUCHIE_BANK_ACCOUNT', '27258741' );
@@ -64,6 +65,10 @@ function touchie_customize_register_social( $wp_customize ) {
             'label'   => __( '5. Link Zalo CSKH', 'touchie-theme' ),
             'default' => 'https://zalo.me/0385315581',
         ),
+        'touchie_hub_webhook_url' => array(
+            'label'   => __( '6. Webhook Touchie Hub (Tùy chọn — để trống để tắt)', 'touchie-theme' ),
+            'default' => '',
+        ),
     );
 
     foreach ( $channels as $setting_id => $cfg ) {
@@ -81,6 +86,29 @@ function touchie_customize_register_social( $wp_customize ) {
     }
 }
 add_action( 'customize_register', 'touchie_customize_register_social' );
+
+/**
+ * Resolve optional Touchie Omnichannel Hub Webhook URL from WP Customizer (empty = disabled)
+ */
+function touchie_get_hub_webhook_url() {
+    $configured = trim( (string) get_theme_mod( 'touchie_hub_webhook_url', '' ) );
+    return trim( (string) apply_filters( 'touchie_hub_webhook_url', $configured ) );
+}
+
+/**
+ * Strip English "Category:" / "Tag:" / "Author:" archive prefixes for clean Vietnamese headings
+ */
+function touchie_clean_archive_title( $title ) {
+    if ( is_category() ) {
+        return single_cat_title( '', false );
+    } elseif ( is_tag() ) {
+        return single_tag_title( '', false );
+    } elseif ( is_author() ) {
+        return get_the_author();
+    }
+    return $title;
+}
+add_filter( 'get_the_archive_title', 'touchie_clean_archive_title' );
 
 /**
  * Seasonal Holiday Edition Controls (1-Click Enable / Disable in WP Customizer)
@@ -541,20 +569,20 @@ function touchie_get_all_catalog_products() {
             'regular_price'  => 150000,
             'image'          => touchie_img( 'warm-orange.png' ),
             'gallery'        => array( touchie_img( 'warm-orange.png' ) ),
-            'desc'           => 'Sự kết hợp mộc mạc giữa hương cam vàng tươi mát, chút quế ấm dịu và gỗ thông tự nhiên — mang lại cảm giác ấm cúng, thư thái và làm mới không gian sống của bạn.',
-            'top_note'       => 'Cam vàng',
+            'desc'           => 'Sự kết hợp ấm áp giữa hương cam chín mọng, gỗ ấm mộc mạc và hổ phách dịu nhẹ — mang lại cảm giác thư thái, cân bằng và làm mới không gian sống của bạn.',
+            'top_note'       => 'Cam chín',
             'top_desc'       => 'Hương cam chín mọng tươi mát, đánh thức năng lượng tích cực ngay khi vừa thắp.',
-            'heart_note'     => 'Quế thanh',
-            'heart_desc'     => 'Nốt quế dịu nhẹ, tạo cảm giác ấm cúng và an yên khắp căn phòng.',
-            'base_note'      => 'Gỗ thông',
-            'base_desc'      => 'Hương gỗ mộc mạc lắng đọng, lưu giữ sự bình yên bền lâu.',
+            'heart_note'     => 'Gỗ ấm',
+            'heart_desc'     => 'Nốt gỗ mộc mạc dịu êm, tạo cảm giác ấm cúng và an yên khắp căn phòng.',
+            'base_note'      => 'Hổ phách',
+            'base_desc'      => 'Hương hổ phách trầm lắng lưu giữ hơi ấm bền lâu trong không gian.',
             'weight'         => '100gr (Hũ thủy tinh hổ phách nắp nhôm đen)',
             'wax_type'       => '100% Sáp cọ & Sáp đậu nành thực vật',
             'wick_type'      => 'Sợi cotton tự nhiên không chì',
             'burn_time'      => '~15 giờ liên tục',
             'room_size'      => '20 - 60m²',
             'scent_strength' => '4/5',
-            'tag'            => 'Cam Vàng • Quế Thanh • Gỗ Thông',
+            'tag'            => 'Cam Chín • Gỗ Ấm • Hổ Phách',
             'mood_key'       => 'Cần Xua Tan Áp Lực',
             'mood_icon'      => '🍊',
         ),
@@ -638,11 +666,11 @@ function touchie_get_all_catalog_products() {
             'image'          => touchie_img( 'warm-orange.png' ),
             'gallery'        => array( touchie_img( 'warm-orange.png' ), touchie_img( 'creamy-butter.png' ), touchie_img( 'orchid-veil.png' ) ),
             'desc'           => 'Hộp quà cao cấp gồm trọn bộ 3 mùi hương nến thơm Touchie (Cam ấm, Bơ béo, Lan gỗ), tặng kèm lọ diêm gỗ dài vintage và thiệp thảo mộc viết tay — món quà tinh tế trao gửi cảm xúc trọn vẹn.',
-            'top_note'       => 'Cam vàng • Bơ tươi • Sương mai',
+            'top_note'       => 'Cam chín • Bơ tươi • Sương mai',
             'top_desc'       => 'Trải nghiệm đủ 3 cung bậc mở đầu: Sảng khoái, Ngọt ngào và Thanh khiết.',
-            'heart_note'     => 'Quế thanh • Vani • Hoa phong lan',
+            'heart_note'     => 'Gỗ ấm • Vani • Hoa phong lan',
             'heart_desc'       => 'Linh hoạt thay đổi mùi hương theo từng thời điểm trong ngày.',
-            'base_note'      => 'Gỗ thông • Hạnh nhân • Gỗ đàn hương',
+            'base_note'      => 'Hổ phách • Hạnh nhân • Gỗ đàn hương',
             'base_desc'      => 'Lưu hương bền bỉ, món quà tinh tế cho mọi dịp đặc biệt.',
             'weight'         => '3 x 100gr (Tổng 300gr sáp thực vật)',
             'wax_type'       => '100% Sáp cọ & Sáp đậu nành thực vật',
@@ -674,7 +702,7 @@ function touchie_get_all_catalog_products() {
             'top_desc'       => 'Ghi chú mùi hương bạn chọn trong giỏ hàng (VD: 1 Warm Orange + 1 Creamy Butter).',
             'heart_note'     => 'Sáp thực vật thiên nhiên tỏa hương đồng đều',
             'heart_desc'     => 'Phối hợp hoàn hảo giữa nốt hương ban ngày (tập trung) và ban đêm (ngủ sâu).',
-            'base_note'      => 'Gỗ thông • Vani • Đàn hương',
+            'base_note'      => 'Hổ phách • Hạnh nhân • Gỗ đàn hương',
             'base_desc'      => 'Tặng kèm diêm dài vintage và thiệp cảm ơn trong mỗi đơn hàng.',
             'weight'         => '2 x 100gr (Tổng 200gr sáp thực vật)',
             'wax_type'       => '100% Sáp cọ & Sáp đậu nành thực vật',
@@ -688,6 +716,7 @@ function touchie_get_all_catalog_products() {
         ),
         'bo-phu-kien-cham-soc-nen' => array(
             'id'             => 'bo-phu-kien-cham-soc-nen',
+            'hidden_in_shop' => true, // Tạm ẩn khỏi cửa hàng cho tới khi có ảnh chụp sản phẩm thật
             'name'           => 'Bộ Phụ Kiện Chăm Sóc Nến 3 Món (Đen Nhám)',
             'short_name'     => 'Bộ Phụ Kiện Nến 3 Món',
             'sub_title'      => 'Kéo Cắt Bấc • Chuông Dập Lửa • Khay Đựng',
@@ -720,6 +749,7 @@ function touchie_get_all_catalog_products() {
         ),
         'diem-go-dai-vintage' => array(
             'id'             => 'diem-go-dai-vintage',
+            'hidden_in_shop' => true, // Tạm ẩn khỏi cửa hàng cho tới khi có ảnh chụp sản phẩm thật
             'name'           => 'Lọ Diêm Gỗ Dài Vintage Touchie (50 Que)',
             'short_name'     => 'Lọ Diêm Dài Vintage',
             'sub_title'      => 'Que Gỗ Thông Dài 10cm Trong Lọ Thủy Tinh Nút Bần',
@@ -751,6 +781,16 @@ function touchie_get_all_catalog_products() {
             'mood_icon'      => '🔥',
         ),
     );
+}
+
+/**
+ * Return storefront-visible catalog products (excludes items flagged hidden_in_shop)
+ */
+function touchie_get_visible_shop_products() {
+    $all = touchie_get_all_catalog_products();
+    return array_filter( $all, function( $item ) {
+        return empty( $item['hidden_in_shop'] );
+    } );
 }
 
 /**
@@ -860,8 +900,8 @@ function touchie_ajax_submit_order() {
     // Send instant notification email to admin
     touchie_send_order_email( $saved_orders[ $order_id ] );
 
-    // Push order to Touchie Omnichannel Hub (Non-blocking webhook)
-    $hub_webhook_url = apply_filters( 'touchie_hub_webhook_url', 'https://retailer-michel-knowing-nursery.trycloudflare.com/api/webhooks/woocommerce' );
+    // Push order to Touchie Omnichannel Hub (Optional — configured in WP Customizer)
+    $hub_webhook_url = touchie_get_hub_webhook_url();
     if ( ! empty( $hub_webhook_url ) ) {
         wp_remote_post( $hub_webhook_url, array(
             'blocking'    => false,
@@ -1656,7 +1696,7 @@ function touchie_render_admin_inquiries_page() {
 function touchie_push_wc_order_to_hub( $order_id ) {
     $order = wc_get_order( $order_id );
     if ( ! $order ) return;
-    $hub_webhook_url = apply_filters( 'touchie_hub_webhook_url', 'https://retailer-michel-knowing-nursery.trycloudflare.com/api/webhooks/woocommerce' );
+    $hub_webhook_url = touchie_get_hub_webhook_url();
     if ( empty( $hub_webhook_url ) ) return;
 
     $line_items = array();
