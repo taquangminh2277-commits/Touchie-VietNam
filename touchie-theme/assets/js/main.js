@@ -24,7 +24,7 @@
             secondary: 'rgba(200, 90, 23, 0.14)',
             title: 'Warm Orange',
             badge: '🍊 Mùi hương được thương nhất',
-            notes: 'Cam Vàng • Quế Thanh • Gỗ Thông',
+            notes: 'Cam Chín • Gỗ Ấm • Hổ Phách',
             img: baseThemeUrl + '/assets/images/warm-orange.png'
         },
         'creamy-butter': {
@@ -116,20 +116,49 @@
        ====================================================================== */
 
     function updateCandlelightLabels(isNight) {
+        const isXmas = document.body.classList.contains('touchie-xmas');
+        document.querySelectorAll('.touchie-flame-badge').forEach(el => {
+            el.textContent = isNight ? '☀️' : '🕯️';
+        });
         document.querySelectorAll('.candlelight-label').forEach(el => {
-            el.textContent = isNight ? '☀️ Bật đèn sáng lại' : 'Thắp nến nhỏ';
+            if (isXmas) {
+                el.textContent = isNight ? 'Bật Sáng Ban Ngày' : 'Đêm Nến Giáng Sinh';
+            } else {
+                el.textContent = isNight ? 'Bật đèn sáng lại' : 'Thắp nến nhỏ';
+            }
         });
     }
 
     function toggleCandlelightMode() {
         const isNight = document.body.classList.toggle('candlelight-mode');
+        const isXmas = document.body.classList.contains('touchie-xmas');
+        if (isXmas) {
+            document.body.classList.toggle('touchie-xmas-night', isNight);
+        }
         updateCandlelightLabels(isNight);
         try {
-            localStorage.setItem('touchie_candlelight_mode', isNight ? '1' : '0');
+            if (isXmas) {
+                localStorage.setItem('touchie_xmas_night_mode', isNight ? '1' : '0');
+            } else {
+                localStorage.setItem('touchie_candlelight_mode', isNight ? '1' : '0');
+            }
         } catch (e) {}
     }
 
     function initCandlelightMode() {
+        const isXmas = document.body.classList.contains('touchie-xmas');
+        if (isXmas) {
+            let isNight = document.body.classList.contains('touchie-xmas-night');
+            try {
+                const savedXmas = localStorage.getItem('touchie_xmas_night_mode');
+                if (savedXmas === '0') isNight = false;
+                else if (savedXmas === '1') isNight = true;
+            } catch (e) {}
+            document.body.classList.toggle('candlelight-mode', isNight);
+            document.body.classList.toggle('touchie-xmas-night', isNight);
+            updateCandlelightLabels(isNight);
+            return;
+        }
         try {
             const saved = localStorage.getItem('touchie_candlelight_mode');
             if (saved === '1') {

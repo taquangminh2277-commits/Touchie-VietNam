@@ -1,0 +1,22 @@
+{
+  "current": "Default",
+  "presets": {
+    "Default": {
+      "color_cream_bg": "#FAF7F2",
+      "color_espresso_dark": "#3D2B1F",
+      "color_terracotta_accent": "#C85A17",
+      "slogan_text": "Nến thơm và quà tặng",
+      "announcement_text": "✦ MIỄN PHÍ VẬN CHUYỂN TOÀN QUỐC CHO COMBO 3 HŨ (TỪ 324.000₫) ✦ TẶNG DIÊM DÀI VINTAGE & THIỆP THẢO MỘC ✦",
+      "hotline_phone": "+84 38 531 5581",
+      "contact_email": "touchie.vn@gmail.com",
+      "store_address": "Khu đô thị Vạn Phúc, TP. Thủ Đức, TP.HCM",
+      "facebook_url": "https://www.facebook.com/touchievietnam",
+      "shopee_url": "https://shopee.vn/touchie.vn",
+      "tiktok_url": "https://www.tiktok.com/@touchie.vn",
+      "instagram_url": "https://www.instagram.com/touchie.vn",
+      "bank_name": "ACB",
+      "bank_account_number": "27258741",
+      "bank_account_holder": "DOAN NGOC MINH CHAU"
+    }
+  }
+}

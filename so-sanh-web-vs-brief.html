@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bảng So Sánh: Web Anh Em Đã Làm vs. Brief Của Khách | Touchie Vietnam</title>
+  <!-- Google Fonts: Cả 2 bộ font (Web hiện tại + Brief khách) để đối chiếu trực tiếp -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=DM+Serif+Display:ital@0;1&family=Montserrat:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            cormorant: ['"Cormorant Garamond"', 'serif'],
+            dmserif: ['"DM Serif Display"', 'serif'],
+            montserrat: ['"Montserrat"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #F8F6F3;
+      color: #1F1B18;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .badge-diff {
+      background-color: #FEE2E2;
+      color: #991B1B;
+      border: 1px solid #FCA5A5;
+    }
+    .badge-adjust {
+      background-color: #FEF3C7;
+      color: #92400E;
+      border: 1px solid #FCD34D;
+    }
+    .badge-bonus {
+      background-color: #DCFCE7;
+      color: #166534;
+      border: 1px solid #86EFAC;
+    }
+    .table-row-hover:hover {
+      background-color: #FDFBF7;
+    }
+    @media print {
+      .no-print { display: none !important; }
+    }
+  </style>
+</head>
+<body class="antialiased pb-20">
+
+  <!-- TOP STICKY BAR -->
+  <header class="sticky top-0 z-40 bg-[#1C1917] text-[#FAF7F2] border-b border-white/10 shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <span class="px-2.5 py-1 rounded bg-[#C85A17] text-white text-xs font-bold tracking-wider uppercase">BMAD Party Mode</span>
+        <h1 class="text-sm sm:text-base font-semibold tracking-tight truncate">
+          So Sánh Đối Chiếu: <span class="text-[#C5A880]">Web Anh Em Đã Làm (v1.4)</span> vs. <span class="text-[#F0E7DE]">Brief Của Khách (AIDA Soft Mocha)</span>
+        </h1>
+      </div>
+      <div class="no-print flex items-center gap-2 text-xs">
+        <a href="index.html" target="_blank" class="px-3 py-1.5 rounded bg-white/10 hover:bg-white/20 text-white transition">
+          🔗 Mở Web Hiện Tại (index.html)
+        </a>
+        <button onclick="window.print()" class="px-3 py-1.5 rounded bg-[#C8A89B] text-[#1C1917] font-semibold hover:opacity-90 transition">
+          🖨️ In / Lưu PDF
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 pt-8 space-y-10">
+
+    <!-- 1. TỔNG QUAN NHANH (3 KPI CARDS) -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Độ lệch định vị & Giá</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold badge-diff">Khác biệt lớn</span>
+        </div>
+        <p class="text-xl font-bold text-stone-900 mt-2">Luxury Boutique vs. Giá Rẻ Xinh Xắn</p>
+        <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+          Web anh em làm theo hướng <b>Flagship Cao Cấp (149k/hũ, Set 399k)</b>. Brief khách muốn <b>Tiệm nến giá rẻ ấm cúng (120k/hũ, Combo 3 hũ giảm 10% còn 324k)</b>.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Độ lệch Mùi hương & Ảnh</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold badge-diff">Lệch mùi số 3</span>
+        </div>
+        <p class="text-xl font-bold text-stone-900 mt-2">Orchid Veil vs. Pure Flower</p>
+        <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+          2 mùi đầu giống nhau (<i>Warm Orange, Creamy Butter</i>). Mùi thứ 3 trên web đang là <b>Orchid Veil</b>, còn trong PDF & Brief khách là <b>Pure Flower (Lavender | Rose | Jasmine)</b>.
+        </p>
+      </div>
+
+      <div class="bg-white rounded-xl p-5 border border-stone-200 shadow-sm">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-stone-500">Tính năng Web AE vượt trội</span>
+          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold badge-bonus">+6 Tính năng xịn</span>
+        </div>
+        <p class="text-xl font-bold text-stone-900 mt-2">Giỏ hàng + VietQR + Thắp Nến Đêm</p>
+        <p class="text-xs text-stone-600 mt-1.5 leading-relaxed">
+          Brief khách chỉ mới dừng ở landing page tĩnh mô hình AIDA. Web anh em đã có sẵn <b>Giỏ hàng trượt, Tự sinh mã VietQR, Chế độ Thắp Nến Đêm 60fps & Chọn mùi theo tâm trạng</b>.
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. TRỰC QUAN BẢNG MÀU & FONT CHỮ (NHÌN BẰNG MẮT THƯỜNG) -->
+    <section class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+      <div class="bg-stone-900 text-white px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <h2 class="text-base font-bold">🎨 So Sánh Trực Quan: Bảng Màu & Font Chữ</h2>
+          <p class="text-xs text-stone-400">Đặt 2 hệ màu và 2 cặp font cạnh nhau để thấy ngay sự khác biệt về cảm xúc thị giác</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-stone-200">
+        <!-- Cột Trái: Web AE Đã Làm -->
+        <div class="p-6 space-y-5 bg-[#FAF7F2]">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-[#1C1917] text-[#FAF7F2] text-xs font-semibold">1. WEB ANH EM ĐÃ LÀM (The Candleholic Luxury)</span>
+            <span class="text-xs text-stone-500">Độ tương phản cao, sang trọng</span>
+          </div>
+
+          <!-- Swatches Web AE -->
+          <div class="grid grid-cols-5 gap-2 text-center text-[11px]">
+            <div>
+              <div class="h-14 rounded-lg border border-stone-300 shadow-inner" style="background:#FAF7F2"></div>
+              <p class="font-bold mt-1.5">#FAF7F2</p>
+              <p class="text-stone-500">Warm Ivory</p>
+            </div>
+            <div>
+              <div class="h-14 rounded-lg border border-stone-300 shadow-inner" style="background:#F2ECE4"></div>
+              <p class="font-bold mt-1.5">#F2ECE4</p>
+              <p class="text-stone-500">Beige Sand</p>
+            </div>
+            <div>
+              <div class="h-14 rounded-lg border border-stone-300 shadow-inner" style="background:#C5A880"></div>
+              <p class="font-bold mt-1.5">#C5A880</p>
+              <p class="text-stone-500">Luxury Gold</p>
+            </div>
+            <div>
+              <div class="h-14 rounded-lg border border-stone-300 shadow-inner" style="background:#C85A17"></div>
+              <p class="font-bold mt-1.5">#C85A17</p>
+              <p class="text-stone-500">Terracotta CTA</p>
+            </div>
+            <div>
+              <div class="h-14 rounded-lg border border-stone-300 shadow-inner" style="background:#1C1917"></div>
+              <p class="font-bold mt-1.5">#1C1917</p>
+              <p class="text-stone-500">Charcoal Dark</p>
+            </div>
+          </div>
+
+          <!-- Font Specimen Web AE -->
+          <div class="p-4 rounded-xl bg-white border border-[#F2ECE4] space-y-2">
+            <p class="text-[11px] uppercase tracking-widest text-[#C85A17] font-semibold">Font hiện tại: Cormorant Garamond + Plus Jakarta Sans</p>
+            <p class="font-cormorant text-3xl text-[#1C1917] leading-tight">
+              Chạm vào bình yên <span class="italic text-[#C85A17]">sau một ngày dài</span>.
+            </p>
+            <p class="text-xs text-[#6B5344] leading-relaxed">
+              Được đổ tay thủ công từ 100% sáp cọ và sáp đậu nành thiên nhiên. Phong cách boutique thanh lịch, sắc nét, cao cấp.
+            </p>
+          </div>
+        </div>
+
+        <!-- Cột Phải: Brief Khách (Soft Mocha) -->
+        <div class="p-6 space-y-5 bg-[#F0E7DE]">
+          <div class="flex items-center justify-between">
+            <span class="px-3 py-1 rounded-full bg-[#5E4A42] text-[#F0E7DE] text-xs font-semibold">2. BRIEF CỦA KHÁCH (Soft Mocha Ấm Cúng)</span>
+            <span class="text-xs text-[#5E4A42]">Trầm ấm, pastel nâu sữa, mềm mại</span>
+          </div>
+
+          <!-- Swatches Brief Khách -->
+          <div class="grid grid-cols-5 gap-2 text-center text-[11px] text-[#5E4A42]">
+            <div>
+              <div class="h-14 rounded-lg border border-[#A58E80] shadow-inner" style="background:#F0E7DE"></div>
+              <p class="font-bold mt-1.5">#F0E7DE</p>
+              <p class=" opacity-80">Porcelain</p>
+            </div>
+            <div>
+              <div class="h-14 rounded-lg border border-[#A58E80] shadow-inner" style="background:#D8C7B4"></div>
+              <p class="font-bold mt-1.5">#D8C7B4</p>
+              <p class="opacity-80">Oat</p>
+            </div>
+            <div>
+              <div class="h-14 rounded-lg border border-[#A58E80] shadow-inner" style="background:#C8A89B"></div>
+              <p class="font-bold mt-1.5">#C8A89B</p>
+              <p class="opacity-80">Blush Taupe</p>
+            </div>
+            <div>
+              <div class="h-14 rounded-lg border border-[#A58E80] shadow-inner" style="background:#A58E80"></div>
+              <p class="font-bold mt-1.5">#A58E80</p>
+              <p class="opacity-80">Taupe</p>
+            </div>
+            <div>
+              <div class="h-14 rounded-lg border border-[#5E4A42] shadow-inner" style="background:#5E4A42"></div>
+              <p class="font-bold mt-1.5">#5E4A42</p>
+              <p class="opacity-80">Truffle</p>
+            </div>
+          </div>
+
+          <!-- Font Specimen Brief Khách -->
+          <div class="p-4 rounded-2xl bg-[#F0E7DE] border-2 border-[#D8C7B4] space-y-2">
+            <p class="text-[11px] uppercase tracking-wider text-[#A58E80] font-montserrat font-semibold">Font Brief & PDF: DM Serif Display + Montserrat</p>
+            <p class="font-dmserif text-2xl sm:text-3xl text-[#5E4A42] leading-tight">
+              Bộ Sưu Tập Thu Đông
+            </p>
+            <p class="font-montserrat text-xs text-[#A58E80] leading-relaxed">
+              Chiết xuất từ sáp đậu nành và sáp cọ lành tính, mỗi hũ nến nhỏ đều mang tới những trải nghiệm tuyệt đối hoàn hảo cho tiết trời thu đông.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. BỘ LỌC BẢNG SO SÁNH CHI TIẾT -->
+    <section class="space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl font-bold text-stone-900">📋 Bảng So Sánh Chi Tiết Từng Hạng Mục (16 Điểm Đối Chiếu)</h2>
+          <p class="text-xs text-stone-600 mt-0.5">Bấm vào các nút bên phải để lọc nhanh những điểm bạn muốn xem</p>
+        </div>
+
+        <!-- Filter Buttons -->
+        <div class="no-print flex flex-wrap gap-2 text-xs font-medium">
+          <button onclick="filterRows('all')" id="btn-all" class="filter-btn px-3.5 py-2 rounded-lg bg-stone-900 text-white shadow-sm transition">
+            Tất cả (16)
+          </button>
+          <button onclick="filterRows('diff')" id="btn-diff" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-red-700 border border-red-200 hover:bg-red-50 transition">
+            🔴 Lệch rõ / Cần chú ý (9)
+          </button>
+          <button onclick="filterRows('adjust')" id="btn-adjust" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-amber-800 border border-amber-200 hover:bg-amber-50 transition">
+            🟡 Khác bố cục nhẹ (4)
+          </button>
+          <button onclick="filterRows('bonus')" id="btn-bonus" class="filter-btn px-3.5 py-2 rounded-lg bg-white text-emerald-800 border border-emerald-200 hover:bg-emerald-50 transition">
+            🟢 Web AE làm dư / Xịn hơn (3)
+          </button>
+        </div>
+      </div>
+
+      <!-- MASTER COMPARISON TABLE -->
+      <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-stone-900 text-white text-xs uppercase tracking-wider">
+                <th class="py-4 px-4 w-12 text-center">#</th>
+                <th class="py-4 px-4 w-48">Hạng Mục / Trang</th>
+                <th class="py-4 px-5 w-[34%] bg-[#292524] text-[#E7E5E4]">💻 Web Anh Em Đã Làm (`index.html` & WP v1.4)</th>
+                <th class="py-4 px-5 w-[34%] bg-[#5E4A42] text-[#F0E7DE]">📝 Brief Của Khách (+ File PDF Thiết Kế Gốc)</th>
+                <th class="py-4 px-4 w-44 text-center">Mức Độ & Đánh Giá</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-stone-200 text-xs sm:text-[13px] leading-relaxed">
+
+              <!-- ROW 1: Định vị & Phong cách -->
+              <tr class="comp-row table-row-hover" data-status="diff">
+                <td class="py-4 px-4 font-bold text-stone-400 text-center">01</td>
+                <td class="py-4 px-4 font-bold text-stone-900">
+                  Định vị thương hiệu & Phong cách
+                </td>
+                <td class="py-4 px-5 text-stone-700">
+                  <b>Boutique Nghệ Thuật Khứu Giác Cao Cấp</b> (phong cách <i>The Candleholic / Aesop</i>). Tông giọng sang trọng, chuyên nghiệp, nhắm tới cả khách lẻ cao cấp & quà tặng doanh nghiệp B2B.
+                </td>
+                <td class="py-4 px-5 text-stone-800 bg-[#F0E7DE]/35">
+                  <b>Cửa hàng nến thơm giá rẻ, ấm cúng, xinh xắn</b>. Giọng văn mềm mại, nữ tính, gần gũi, thiết kế đơn giản (bo góc tròn, thẻ tag nhỏ xinh).
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold badge-diff">🔴 Khác định vị</span>
+                  <p class="text-[11px] text-stone-500 mt-1">Sang chảnh vs. Dễ thương bình dân</p>
+                </td>
+              </tr>
+
+              <!-- ROW 2: Bảng màu -->
+              <tr class="comp-row table-row-hover" data-status="diff">
+                <td class="py-4 px-4 font-bold text-stone-400 text-center">02</td>
+                <td class="py-4 px-4 font-bold text-stone-900">
+                  Bảng màu (Color Palette)
+                </td>
+                <td class="py-4 px-5 text-stone-700">
+                  Nền Kem ngà <code>#FAF7F2</code>, Cát <code>#F2ECE4</code>, Chữ & Nút Đen than <code>#1C1917</code>, Điểm nhấn Cam đất rực <code>#C85A17</code>, Vàng kim <code>#C5A880</code>.
+                </td>
+                <td class="py-4 px-5 text-stone-800 bg-[#F0E7DE]/35">
+                  Bộ màu <b>Soft Mocha</b> chỉ định rõ:<br>
+                  • Nền chính: <code>#F0E7DE</code> (Porcelain)<br>
+                  • Nền phụ/Khung: <code>#D8C7B4</code> (Oat)<br>
+                  • Màu nhấn: <code>#C8A89B</code> (Blush Taupe)<br>
+                  • Chữ phụ: <code>#A58E80</code> | Chữ chính/CTA: <code>#5E4A42</code>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold badge-diff">🔴 Lệch mã màu</span>
+                  <p class="text-[11px] text-stone-500 mt-1">Khách yêu cầu chính xác 5 mã hex</p>
+                </td>
+              </tr>
+
+              <!-- ROW 3: Font chữ -->
+              <tr class="comp-row table-row-hover" data-status="adjust">
+                <td class="py-4 px-4 font-bold text-stone-400 text-center">03</td>
+                <td class="py-4 px-4 font-bold text-stone-900">
+                  Font chữ (Typography)
+                </td>
+                <td class="py-4 px-5 text-stone-700">
+                  • Tiêu đề: <b>Cormorant Garamond</b> & <b>Fraunces</b><br>
+                  • Nội dung: <b>Plus Jakarta Sans</b><br>
+                  • Logo: Ảnh PNG font <b>Funky Bird</b>
+                </td>
+                <td class="py-4 px-5 text-stone-800 bg-[#F0E7DE]/35">
+                  • Tiêu đề: <b>DM Serif Display</b> (trong PDF gốc trang 5)<br>
+                  • Nội dung: <b>Montserrat</b><br>
+                  • Logo: Font <b>Funky Bird</b> (<code>Touchie</code> 30px <code>#5E4A42</code>, <code>Vietnam</code> 15px <code>#C8A89B</code>)
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold badge-adjust">🟡 Khác font chữ</span>
+                  <p class="text-[11px] text-stone-500 mt-1">Logo giống nhau, khác font tiêu đề/body</p>
+                </td>
+              </tr>
+
+              <!-- ROW 4: Cấu trúc luồng trang -->
+              <tr class="comp-row table-row-hover" data-status="adjust">
+                <td class="py-4 px-4 font-bold text-stone-400 text-center">04</td>
+                <td class="py-4 px-4 font-bold text-stone-900">
+                  Mô hình luồng trang (Page Flow)
+                </td>
+                <td class="py-4 px-5 text-stone-700">
+                  <b>10 Sections dài kiểu E-commerce Flagship:</b><br>
+                  Topbar → Header → Hero → 4 Trụ cột → Grid 3 Sản phẩm → Tháp 3 Tầng Hương → Mood Matcher → Set Quà 399k → Cẩm nang đốt nến → Câu chuyện & Review → Footer.
+                </td>
+                <td class="py-4 px-5 text-stone-800 bg-[#F0E7DE]/35">
+                  <b>4 Bước cô đọng chuẩn mô hình AIDA:</b><br>
+                  • <b>Header</b> cố định<br>
+                  • <b>A (Attention):</b> Hero BST Thu Đông<br>
+                  • <b>I (Interest):</b> Công dụng từng loại nến (theo 3 ảnh PDF)<br>
+                  • <b>D (Desire):</b> 3 sản phẩm 120k + So sánh Combo vs Mua lẻ<br>
+                  • <b>A (Action):</b> Footer 3 cột
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold badge-adjust">🟡 Dài vs. Tinh gọn</span>
+                  <p class="text-[11px] text-stone-500 mt-1">Web AE nhiều mục hơn gấp đôi</p>
+                </td>
+              </tr>
+
+              <!-- ROW 5: Header -->
+              <tr class="comp-row table-row-hover" data-status="adjust">
+                <td class="py-4 px-4 font-bold text-stone-400 text-center">05</td>
+                <td class="py-4 px-4 font-bold text-stone-900">
+                  PHẦN 0: Header & Menu điều hướng
+                </td>
+                <td class="py-4 px-5 text-stone-700">
+                  • <b>Logo ở giữa</b>, menu chia 2 bên:<br>
+                  Trái: <i>Cửa Hàng, 3 Tầng Hương, Chọn Mùi Hương</i><br>
+                  Phải: <i>Cẩm Nang, Quà Doanh Nghiệp, Liên Hệ</i> + Icon Tìm kiếm, Tài khoản, Giỏ hàng.<br>
+                  • Có thêm thanh thông báo Freeship đơn 399k ở trên cùng.
+                </td>
+                <td class="py-4 px-5 text-stone-800 bg-[#F0E7DE]/35">
+                  • <b>Bên trái:</b> Logo Touchie<br>
+                  • <b>Ở giữa (4 mục):</b> <i>"Trang Chủ", "Sản Phẩm", "Tin Tức", "Về Chúng Tôi"</i><br>
+                  • <b>Bên phải:</b> Icon Tìm kiếm + Icon Giỏ hàng.
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold badge-adjust">🟡 Khác vị trí & chữ</span>
+                  <p class="text-[11px] text-stone-500 mt-1">Logo giữa vs. Logo trái; 6 mục vs. 4 mục</p>
+                </td>
+              </tr>
+
+              <!-- ROW 6: Bước 1 - Hero Section -->
+              <tr class="comp-row table-row-hover" data-status="diff">
+                <td class="py-4 px-4 font-bold text-stone-400 text-center">06</td>
+                <td class="py-4 px-4 font-bold text-stone-900">
+                  BƯỚC 1 (Attention): Hero Banner trang đầu
+                </td>
+                <td class="py-4 px-5 text-stone-700">
+                  • <b>Title:</b> <i>"Nghệ thuật khứu giác & những cái chạm ấm áp"</i> (bản WP: <i>"Chạm vào bình yên sau một ngày dài"</i>).<br>
+                  • <b>Ảnh phải:</b> 1 ảnh hũ <i>Warm Orange</i> (có nút bấm chuyển xem từng mùi trên bản WP).<br>
+                  • <b>Nút CTA:</b> <i>"Khám Phá Bộ Sưu Tập"</i> + <i>"Set Quà Tặng Trio"</i>.
+                </td>
+                <td class="py-4 px-5 text-stone-800 bg-[#F0E7DE]/35">
+                  • <b>Chủ đề:</b> Chương trình <b>"Bộ Sưu Tập Thu Đông"</b><br>
+                  • <b>Mô tả bắt buộc:</b> <i>“Chiết xuất từ sáp đậu nành và sáp cọ lành tính, mỗi hũ nến nhỏ đều mang tới những trải nghiệm tuyệt đối hoàn hảo cho tiết trời thu đông”</i><br>
+                  • <b>Ảnh:</b> Trưng bày <b>ảnh 3 sản phẩm chính</b> cùng lúc.<br>
+                  • <b>Nút CTA:</b> <i>“Đặt Hàng Ngay”</i>.
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold badge-diff">🔴 Lệch nội dung Hero</span>
+                  <p class="text-[11px] text-stone-500 mt-1">Khách có câu quote & chiến dịch Thu Đông cụ thể</p>
+                </td>
+              </tr>
+
+              <!-- ROW 7: Bước 2 - Trang Công Dụng -->
+              <tr class="comp-row table-row-hover" data-status="diff">
+                <td class="py-4 px-4 font-bold text-stone-400 text-center">07</td>
+                <td class="py-4 px-4 font-bold text-stone-900">
+                  BƯỚC 2 (Interest): Trang Công Dụng Nến
+                </td>
+                <td class="py-4 px-5 text-stone-700">
+                  Chia làm 2 phần mang tính học thuật:<br>
+                  1. <b>4 Trụ Cột Chất Lượng:</b> 100% Sáp thực vật, Tinh dầu IFRA, 15h cháy, Đổ tay.<br>
+                  2. <b>Tháp 3 Tầng Hương:</b> Top / Heart / Base notes như nước hoa.
+                </td>
+                <td class="py-4 px-5 text-stone-800 bg-[#F0E7DE]/35">
+                  Thiết kế dựa theo <b>bố cục 3 ảnh trong folder Touchie (Trang 1, 2, 3 của PDF)</b>:<br>
+                  • Các <b>thẻ pill bo tròn</b>: <i>"Thơm lâu", "Tiết kiệm", "Dịu nhẹ"</i><br>
+                  • Khung chia đôi <b>THU ĐÔNG Set</b>: <i>"Natural fragrance can calm your mind. Suitable for use at night when you want to sleep"</i> + 4 icon thảo mộc vẽ nét<br>
+                  • Có nút <b>Mua Hàng Nhanh</b> ở từng mục.
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold badge-diff">🔴 Lệch layout mẫu</span>
+                  <p class="text-[11px] text-stone-500 mt-1">Khách gửi 3 ảnh mẫu cụ thể để làm theo</p>
+                </td>
+              </tr>
+
+              <!-- ROW 8: Danh mục 3 sản phẩm & Tên mùi số 3 -->
+              <tr class="comp-row table-row-hover" data-status="diff">
+                <td class="py-4 px-4 font-bold text-stone-400 text-center">08</td>
+                <td class="py-4 px-4 font-bold text-stone-900">
+                  BƯỚC 3.1 (Desire): Tên & Nốt hương 3 Sản Phẩm
+                </td>
+                <td class="py-4 px-5 text-stone-700">
+                  1. <b>Warm Orange</b> (Cam Vàng • Nhựa Thông • Hổ Phách)<br>
+                  2. <b>Creamy Butter</b> (Sữa Tươi • Bơ • Vani Ngọt)<br>
+                  3. <b class="text-red-600">Orchid Veil</b> (Quả Lê • Phong Lan Tím • Đàn Hương)
+                </td>
+                <td class="py-4 px-5 text-stone-800 bg-[#F0E7DE]/35">
+                  Theo đúng 3 ảnh nhãn trong PDF (Trang 7, 8, 9):<br>
+                  1. <b>Warm Orange</b> (<i>Honey | Wood | Dry Orange | Amber</i> - 100gr)<br>
+                  2. <b class="text-emerald-800">Pure Flower</b> (<i>Lavender | Rose | Jasmine</i> - 100gr)<br>
+                  3. <b>Creamy Butter</b> (<i>Fresh Butter | Rich Cream | Almond</i> - 100gr)
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold badge-diff">🔴 Sai tên mùi số 3</span>
+                  <p class="text-[11px] text-stone-500 mt-1">Web ghi Orchid Veil, PDF khách là Pure Flower</p>
+                </td>
+              </tr>
+
+              <!-- ROW 9: Giá bán lẻ 1 hũ -->
+              <tr class="comp-row table-row-hover" data-status="diff">
+                <td class="py-4 px-4 font-bold text-stone-400 text-center">09</td>
+                <td class="py-4 px-4 font-bold text-stone-900">
+                  BƯỚC 3.1 (Desire): Giá bán lẻ từng hũ
+                </td>
+                <td class="py-4 px-5 text-stone-700">
+                  Giá gốc gạch ngang <code>199.000₫</code> → Giá bán <b class="text-red-600">149.000₫ / hũ</b>.
+                </td>
+                <td class="py-4 px-5 text-stone-800 bg-[#F0E7DE]/35">
+                  Giá gốc gạch ngang <code>150.000 VNĐ</code> → Giá giảm còn <b class="text-emerald-800">120.000 VNĐ / hũ</b>.
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold badge-diff">🔴 Lệch giá bán</span>
+                  <p class="text-[11px] text-stone-500 mt-1">Chênh nhau 29.000đ/hũ</p>
+                </td>
+              </tr>
+
+              <!-- ROW 10: Bước 3.2 - Combo 3 hũ & Bảng đối lập -->
+              <tr class="comp-row table-row-hover" data-status="diff">
+                <td class="py-4 px-4 font-bold text-stone-400 text-center">10</td>
+                <td class="py-4 px-4 font-bold text-stone-900">
+                  BƯỚC 3.2 (Desire): Highlight Combo 3 Hũ & So sánh Mua lẻ
+                </td>
+                <td class="py-4 px-5 text-stone-700">
+                  • Đang trình bày thành <b>"The Signature Trio Giftset"</b> (Hộp quà cứng, ruy băng, diêm dài, thiệp).<br>
+                  • Giá bán: <b>399.000₫</b> (gạch ngang 447.000₫).<br>
+                  • <b class="text-red-600">Chưa có bảng đặt cạnh nhau</b> để so sánh sự đối lập giữa Mua Lẻ và Mua Combo.
+                </td>
+                <td class="py-4 px-5 text-stone-800 bg-[#F0E7DE]/35">
+                  • <b>Combo 3 hũ 3 hương: Giảm 10% + Freeship</b> (tức 3 × 120k = 360k → giảm 10% còn <b>324.000 VNĐ + Freeship</b>).<br>
+                  • <b>Bắt buộc có bố cục đối lập đặt cạnh nhau:</b><br>
+                  &nbsp;&nbsp;— <i>Bên Mua Lẻ:</i> Đắt hơn, mất phí ship, chỉ thử được 1 mùi.<br>
+                  &nbsp;&nbsp;— <i>Bên Mua Combo:</i> Giảm 10%, Freeship, có đủ 3 mùi + Nút <b>Mua Nhanh</b>.
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold badge-diff">🔴 Thiếu bảng đối lập</span>
+                  <p class="text-[11px] text-stone-500 mt-1">Khách nhấn mạnh hiệu ứng so sánh trực diện</p>
+                </td>
+              </tr>
+
+              <!-- ROW 11: Bước 4 - Footer Trái & Giữa -->
+              <tr class="comp-row table-row-hover" data-status="diff">
+                <td class="py-4 px-4 font-bold text-stone-400 text-center">11</td>
+                <td class="py-4 px-4 font-bold text-stone-900">
+                  BƯỚC 4 (Action): Footer — Logo, Slogan & Địa chỉ
+                </td>
+                <td class="py-4 px-5 text-stone-700">
+                  • Chia <b>4 cột</b> (Logo + Danh mục SP + Chính sách + Liên hệ).<br>
+                  • Slogan dưới logo là đoạn văn dài.<br>
+                  • SĐT: <code>0385 315 581</code> | Email: <code>touchie.vn@gmail.com</code> (khớp!).<br>
+                  • Địa chỉ chỉ ghi chung chung: <b class="text-red-600">"Hà Nội, Việt Nam"</b>.
+                </td>
+                <td class="py-4 px-5 text-stone-800 bg-[#F0E7DE]/35">
+                  • Chia <b>3 cột</b> rõ ràng:<br>
+                  • <b>Bên trái:</b> Logo Touchie + dòng chữ ngắn ở dưới: <b>“Nến thơm và quà tặng”</b>.<br>
+                  • <b>Ở giữa:</b><br>
+                  &nbsp;&nbsp;— SĐT: <code>+84 38 531 5581</code><br>
+                  &nbsp;&nbsp;— Email: <code>touchie.vn@gmail.com</code><br>
+                  &nbsp;&nbsp;— Địa chỉ: <b>Minh Khai, Hai Bà Trưng, Hà Nội</b>
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold badge-diff">🔴 Thiếu địa chỉ cụ thể</span>
+                  <p class="text-[11px] text-stone-500 mt-1">Cần bổ sung "Minh Khai, Hai Bà Trưng, Hà Nội"</p>
+                </td>
+              </tr>
+
+              <!-- ROW 12: Bước 4 - Footer Phải (Kênh Social/TMĐT) -->
+              <tr class="comp-row table-row-hover" data-status="diff">
+                <td class="py-4 px-4 font-bold text-stone-400 text-center">12</td>
+                <td class="py-4 px-4 font-bold text-stone-900">
+                  BƯỚC 4 (Action): Footer — Cột Phải (5 Nút Kênh Chính Thức)
+                </td>
+                <td class="py-4 px-5 text-stone-700">
+                  Trong <code>index.html</code> hiện tại <b class="text-red-600">chưa có nhóm 5 nút mạng xã hội & sàn TMĐT</b> ở cột phải Footer.
+                </td>
+                <td class="py-4 px-5 text-stone-800 bg-[#F0E7DE]/35">
+                  <b>Bên phải Footer:</b><br>
+                  • Text tiêu đề: <b>“Trang chính thức”</b><br>
+                  • 5 Button gồm: <b>Facebook, Instagram, Website, Shopee, TikTok</b>.
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold badge-diff">🔴 Đang thiếu 5 nút</span>
+                  <p class="text-[11px] text-stone-500 mt-1">Khách bán kèm Shopee & TikTok Shop</p>
+                </td>
+              </tr>
+
+              <!-- ROW 13: Các mục phụ trên trang -->
+              <tr class="comp-row table-row-hover" data-status="adjust">
+                <td class="py-4 px-4 font-bold text-stone-400 text-center">13</td>
+                <td class="py-4 px-4 font-bold text-stone-900">
+                  Cẩm nang đốt nến & Đánh giá khách hàng
+                </td>
+                <td class="py-4 px-5 text-stone-700">
+                  Có nguyên Section <b>4 Bước Chăm Sóc Nến</b> (Cắt bấc, đốt 1-2h...) và <b>2 Feedback 5 sao</b> của khách hàng.
+                </td>
+                <td class="py-4 px-5 text-stone-800 bg-[#F0E7DE]/35">
+                  Không yêu cầu trong brief trang chủ, chỉ có mục <b>"Tin Tức"</b> và <b>"Về Chúng Tôi"</b> trên thanh Header.
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold badge-adjust">🟡 Web AE làm thêm</span>
+                  <p class="text-[11px] text-stone-500 mt-1">Giữ lại hoặc gom vào mục Tin Tức đều tốt</p>
+                </td>
+              </tr>
+
+              <!-- ROW 14: Giỏ hàng & VietQR -->
+              <tr class="comp-row table-row-hover" data-status="bonus">
+                <td class="py-4 px-4 font-bold text-stone-400 text-center">14</td>
+                <td class="py-4 px-4 font-bold text-stone-900">
+                  Giỏ hàng trượt (Drawer Cart) & Thanh toán VietQR
+                </td>
+                <td class="py-4 px-5 text-stone-700">
+                  <b>Hoạt động thật 100%:</b> Bấm mua là mở ngăn kéo giỏ hàng, cộng trừ số lượng, thanh tiến trình Freeship, điền SĐT/địa chỉ và <b>tự động sinh mã QR ngân hàng MB (0385315581) đúng số tiền</b>.
+                </td>
+                <td class="py-4 px-5 text-stone-800 bg-[#F0E7DE]/35">
+                  Khách chỉ mới mô tả các nút bấm <i>"Đặt Hàng Ngay", "Mua Hàng Nhanh"</i> và icon giỏ hàng, chưa nghĩ tới luồng thanh toán.
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold badge-bonus">🟢 Vũ khí ăn tiền</span>
+                  <p class="text-[11px] text-stone-500 mt-1">Show cho khách xem chắc chắn mê!</p>
+                </td>
+              </tr>
+
+              <!-- ROW 15: Trắc nghiệm chọn mùi -->
+              <tr class="comp-row table-row-hover" data-status="bonus">
+                <td class="py-4 px-4 font-bold text-stone-400 text-center">15</td>
+                <td class="py-4 px-4 font-bold text-stone-900">
+                  Trắc nghiệm chọn mùi (Interactive Mood Matcher) & QuickView
+                </td>
+                <td class="py-4 px-5 text-stone-700">
+                  Khách bấm chọn tâm trạng (<i>Cần xua tan áp lực / Cần vỗ về ngọt ngào / Cần tĩnh lặng</i>) → Web tự gợi ý hũ nến phù hợp + Popup xem nhanh sản phẩm.
+                </td>
+                <td class="py-4 px-5 text-stone-800 bg-[#F0E7DE]/35">
+                  Chưa có trong brief của khách.
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold badge-bonus">🟢 Giá trị cộng thêm</span>
+                  <p class="text-[11px] text-stone-500 mt-1">Giúp khách dễ chọn giữa 3 mùi hương</p>
+                </td>
+              </tr>
+
+              <!-- ROW 16: Hiệu ứng ánh sáng v1.4 -->
+              <tr class="comp-row table-row-hover" data-status="bonus">
+                <td class="py-4 px-4 font-bold text-stone-400 text-center">16</td>
+                <td class="py-4 px-4 font-bold text-stone-900">
+                  Hiệu ứng "Thắp Nến Đêm" & Làn Hương (Bản WP v1.4)
+                </td>
+                <td class="py-4 px-5 text-stone-700">
+                  Nút bật/tắt <b>Candlelight Mode</b> biến web thành không gian thắp nến ban đêm ấm áp, có đốm lửa hổ phách bay lên và hào quang đổi màu theo từng hũ nến.
+                </td>
+                <td class="py-4 px-5 text-stone-800 bg-[#F0E7DE]/35">
+                  Trong PDF trang 2 khách có câu: <i>"Suitable for use at night when you want to sleep"</i> (Thích hợp dùng ban đêm khi muốn ngủ), nhưng chỉ là ảnh tĩnh.
+                </td>
+                <td class="py-4 px-4 text-center">
+                  <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-semibold badge-bonus">🟢 Điểm chạm cảm xúc</span>
+                  <p class="text-[11px] text-stone-500 mt-1">Khớp hoàn hảo với ý "dùng ban đêm" của khách</p>
+                </td>
+              </tr>
+
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ĐỐI CHIẾU SƠ ĐỒ BỐ CỤC TỪNG TRANG (AIDA VISUAL MAP) -->
+    <section class="bg-white rounded-2xl border border-stone-200 shadow-sm p-6 space-y-6">
+      <div>
+        <h2 class="text-lg font-bold text-stone-900">🗺️ Sơ Đồ Luồng Trang (Wireframe Flow): Web AE vs. Brief AIDA Của Khách</h2>
+        <p class="text-xs text-stone-500 mt-0.5">Nhìn từ trên xuống dưới để thấy thứ tự xuất hiện của từng phần</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Luồng Web AE -->
+        <div class="border border-stone-200 rounded-xl p-4 bg-stone-50 space-y-2.5">
+          <div class="font-bold text-xs uppercase tracking-wider text-stone-700 pb-2 border-b border-stone-200">
+            💻 Luồng Trang Hiện Tại Của Anh Em (10 Khối)
+          </div>
+          <div class="p-2.5 rounded bg-white border border-stone-200 text-xs flex justify-between">
+            <span><b>0. Topbar + Sticky Header</b> (Logo giữa, 6 mục menu)</span>
+            <span class="text-stone-400">Header</span>
+          </div>
+          <div class="p-2.5 rounded bg-white border border-stone-200 text-xs flex justify-between">
+            <span><b>1. Hero Boutique</b> ("Nghệ thuật khứu giác..." + 1 ảnh Warm Orange)</span>
+            <span class="text-amber-700 font-semibold">Attention</span>
+          </div>
+          <div class="p-2.5 rounded bg-white border border-stone-200 text-xs flex justify-between">
+            <span><b>2. 4 Trụ cột chất lượng</b> (Sáp thực vật, IFRA, 15h cháy, Đổ tay)</span>
+            <span class="text-stone-500">Trust</span>
+          </div>
+          <div class="p-2.5 rounded bg-white border border-stone-200 text-xs flex justify-between">
+            <span><b>3. Danh mục 3 Sản phẩm</b> (Warm Orange, Creamy Butter, <b class="text-red-600">Orchid Veil</b> - <b class="text-red-600">149k</b>)</span>
+            <span class="text-purple-700 font-semibold">Desire</span>
+          </div>
+          <div class="p-2.5 rounded bg-white border border-stone-200 text-xs flex justify-between">
+            <span><b>4. Tháp 3 tầng hương chi tiết</b> (Top / Heart / Base notes)</span>
+            <span class="text-blue-700 font-semibold">Interest</span>
+          </div>
+          <div class="p-2.5 rounded bg-emerald-50 border border-emerald-200 text-xs flex justify-between">
+            <span><b>5. Trắc nghiệm chọn mùi theo tâm trạng</b> (Mood Matcher)</span>
+            <span class="text-emerald-700 font-semibold">✨ Bonus</span>
+          </div>
+          <div class="p-2.5 rounded bg-white border border-stone-200 text-xs flex justify-between">
+            <span><b>6. Set Quà Tặng Trio</b> (<b class="text-red-600">399k</b> - Hộp quà cứng, chưa có bảng đối lập mua lẻ)</span>
+            <span class="text-purple-700 font-semibold">Desire</span>
+          </div>
+          <div class="p-2.5 rounded bg-white border border-stone-200 text-xs flex justify-between">
+            <span><b>7. Cẩm nang đốt nến + Câu chuyện & Review</b></span>
+            <span class="text-stone-500">Retention</span>
+          </div>
+          <div class="p-2.5 rounded bg-white border border-stone-200 text-xs flex justify-between">
+            <span><b>8. Footer 4 cột</b> (Chưa có địa chỉ Minh Khai & 5 nút Shopee/TikTok...)</span>
+            <span class="text-rose-700 font-semibold">Action</span>
+          </div>
+        </div>
+
+        <!-- Luồng Brief Khách -->
+        <div class="border-2 border-[#C8A89B] rounded-xl p-4 bg-[#F0E7DE]/50 space-y-2.5">
+          <div class="font-bold text-xs uppercase tracking-wider text-[#5E4A42] pb-2 border-b border-[#D8C7B4]">
+            📝 Luồng Trang Khách Yêu Cầu Trong Brief (Chuẩn AIDA 5 Khối)
+          </div>
+          <div class="p-3 rounded-lg bg-[#F0E7DE] border border-[#D8C7B4] text-xs flex justify-between items-center">
+            <span><b>0. Header</b> (Logo trái • <i>Trang Chủ, Sản Phẩm, Tin Tức, Về Chúng Tôi</i> • Search & Giỏ hàng phải)</span>
+            <span class="px-2 py-0.5 rounded bg-[#5E4A42] text-white text-[10px]">Header</span>
+          </div>
+          <div class="p-3 rounded-lg bg-white border border-[#D8C7B4] text-xs flex justify-between items-center">
+            <div>
+              <b>BƯỚC 1 — ATTENTION (Trang đầu / Hero):</b><br>
+              Ảnh 3 sản phẩm chính + Title <b>"Bộ Sưu Tập Thu Đông"</b> + Mô tả sáp đậu nành & sáp cọ + Nút <b>"Đặt Hàng Ngay"</b>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-900 font-bold text-[10px]">A</span>
+          </div>
+          <div class="p-3 rounded-lg bg-white border border-[#D8C7B4] text-xs flex justify-between items-center">
+            <div>
+              <b>BƯỚC 2 — INTEREST (Trang Công dụng):</b><br>
+              Bố cục theo 3 ảnh PDF (Thẻ pill <i>Thơm lâu / Tiết kiệm / Dịu nhẹ</i>, khung <i>Natural fragrance calm your mind</i>, 4 icon nguyên liệu) + Nút <b>Mua Hàng Nhanh</b>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-blue-100 text-blue-900 font-bold text-[10px]">I</span>
+          </div>
+          <div class="p-3 rounded-lg bg-white border border-[#D8C7B4] text-xs flex justify-between items-center">
+            <div>
+              <b>BƯỚC 3.1 — DESIRE (Danh mục 3 sản phẩm):</b><br>
+              <i>Warm Orange, Pure Flower, Creamy Butter</i> • Giá gốc <s>150.000đ</s> giảm còn <b>120.000 VNĐ</b>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-900 font-bold text-[10px]">D1</span>
+          </div>
+          <div class="p-3 rounded-lg bg-white border border-[#D8C7B4] text-xs flex justify-between items-center">
+            <div>
+              <b>BƯỚC 3.2 — DESIRE (Highlight Combo vs. Mua Lẻ):</b><br>
+              <b>Combo 3 hũ 3 hương giảm 10% + Freeship (324k)</b> đặt cạnh cột <b>Mua nến lẻ</b> để thấy sự đối lập + Nút <b>Mua Nhanh</b>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-900 font-bold text-[10px]">D2</span>
+          </div>
+          <div class="p-3 rounded-lg bg-[#5E4A42] text-[#F0E7DE] text-xs flex justify-between items-center">
+            <div>
+              <b>BƯỚC 4 — ACTION (Footer 3 cột):</b><br>
+              Trái: Logo + <i>"Nến thơm và quà tặng"</i> | Giữa: SĐT, Email, <i>Minh Khai, HBT, HN</i> | Phải: <i>"Trang chính thức"</i> + 5 nút (FB, IG, Web, Shopee, TikTok)
+            </div>
+            <span class="px-2 py-0.5 rounded bg-[#C8A89B] text-[#5E4A42] font-bold text-[10px]">A</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. GÓC NHÌN CỦA TEAM BMAD PARTY MODE -->
+    <section class="bg-stone-900 text-stone-100 rounded-2xl p-6 space-y-4">
+      <div class="flex items-center justify-between border-b border-stone-700 pb-3">
+        <h2 class="text-base font-bold text-[#F0E7DE]">💬 Tóm Tắt Góc Nhìn Của Team (BMAD Roundtable)</h2>
+        <span class="text-xs text-stone-400">Để bạn dễ trao đổi lại với khách hoặc quyết định hướng tiếp theo</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs leading-relaxed">
+        <div class="p-4 rounded-xl bg-stone-800/80 border border-stone-700">
+          <p class="font-bold text-[#C8A89B]">📊 Mary (Analyst) & 📋 John (PM)</p>
+          <p class="mt-1.5 text-stone-300">
+            Điểm mấu chốt nhất không phải chuyện xấu/đẹp, mà là <b>dữ liệu kinh doanh thực tế của khách</b>: Tên mùi số 3 là <b>Pure Flower</b> (không phải Orchid Veil), giá bán thực tế là <b>120.000đ</b> (gốc 150k), combo 3 hũ giảm 10% + Freeship, và địa chỉ ở <b>Minh Khai, Hai Bà Trưng</b> kèm kênh <b>Shopee/TikTok</b>. Những thông tin cứng này bắt buộc phải khớp với thực tế bán hàng của khách.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-stone-800/80 border border-stone-700">
+          <p class="font-bold text-[#C8A89B]">🎨 Sally (UX Designer)</p>
+          <p class="mt-1.5 text-stone-300">
+            Web anh em đã làm có đẳng cấp thẩm mỹ cao hơn hẳn một trang web "giá rẻ" thông thường. Nếu khách xem bản web hiện tại, khách có thể bất ngờ vì trông sang quá! Nhưng nếu khách kiên quyết giữ màu <b>Soft Mocha (`#F0E7DE`, `#5E4A42`)</b> cho đồng bộ với bộ nhận diện thương hiệu (PDF) đã in lên nhãn hũ nến, thì việc đổi bảng màu và bo tròn khung ảnh là hoàn toàn hợp lý.
+          </p>
+        </div>
+        <div class="p-4 rounded-xl bg-stone-800/80 border border-stone-700">
+          <p class="font-bold text-[#C8A89B]">🏗️ Winston (Architect) & 💻 Amelia (Dev)</p>
+          <p class="mt-1.5 text-stone-300">
+            Các tính năng <b>Giỏ hàng trượt, Tự động tạo mã VietQR MB Bank (đúng số TK 0385315581 của Touchie), Mood Matcher và Chế độ Thắp Nến Đêm</b> trên web của anh em là "vũ khí bí mật" mà brief của khách chưa hề nghĩ tới. Dù giữ nguyên hay chỉnh sửa giao diện, tuyệt đối nên giữ lại bộ tính năng này để đem khoe khách!
+          </p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function filterRows(status) {
+      const rows = document.querySelectorAll('.comp-row');
+      const btns = document.querySelectorAll('.filter-btn');
+      
+      btns.forEach(btn => {
+        btn.classList.remove('ring-2', 'ring-offset-1', 'ring-stone-900');
+      });
+      document.getElementById('btn-' + status).classList.add('ring-2', 'ring-offset-1', 'ring-stone-900');
+
+      rows.forEach(row => {
+        if (status === 'all' || row.getAttribute('data-status') === status) {
+          row.style.display = '';
+        } else {
+          row.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>

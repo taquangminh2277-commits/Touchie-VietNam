@@ -124,12 +124,16 @@
     <div class="touchie-drawer-panel fixed inset-y-0 right-0 max-w-md w-full bg-white shadow-2xl flex flex-col justify-between border-l border-[#F2ECE4] z-10">
         
         <!-- Drawer Header -->
+        <?php $touchie_footer_xmas = function_exists( 'touchie_is_christmas_mode' ) && touchie_is_christmas_mode(); ?>
         <div class="p-6 border-b border-[#F2ECE4] flex items-center justify-between bg-[#FAF7F2]">
-            <div class="flex items-center gap-3">
-                <img src="<?php echo esc_url( touchie_img( 'touchie-logo-dark.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="32" style="height: 32px !important; max-height: 32px !important; width: auto !important; max-width: 130px !important; object-fit: contain !important;" class="h-8 w-auto object-contain">
+            <div class="touchie-logo-swap flex items-center gap-3">
+                <img src="<?php echo esc_url( touchie_img( 'touchie-logo-dark.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="32" style="height: 32px !important; max-height: 32px !important; width: auto !important; max-width: 130px !important; object-fit: contain !important;" class="logo-img-dark h-8 w-auto object-contain">
+                <?php if ( $touchie_footer_xmas ) : ?>
+                <img src="<?php echo esc_url( touchie_img( 'touchie-logo-light.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="32" style="height: 32px !important; max-height: 32px !important; width: auto !important; max-width: 130px !important; object-fit: contain !important;" class="logo-img-light h-8 w-auto object-contain">
+                <?php endif; ?>
                 <div class="border-l border-[#F2ECE4] pl-3">
-                    <h3 id="cart-title" class="font-luxury text-xl text-[#1C1917] font-medium">GIỎ HÀNG CỦA QUÝ KHÁCH</h3>
-                    <p class="text-[11px] text-[#6B5344]">Touchie Vietnam • Nến thơm &amp; Quà tặng</p>
+                    <h3 id="cart-title" class="font-luxury text-xl text-[#1C1917] font-medium"><?php echo $touchie_footer_xmas ? 'GIỎ QUÀ CỦA BẠN' : 'GIỎ HÀNG CỦA QUÝ KHÁCH'; ?></h3>
+                    <p class="text-[11px] text-[#6B5344]"><?php echo $touchie_footer_xmas ? 'Touchie Vietnam • Holiday Edition 2026' : 'Touchie Vietnam • Nến thơm &amp; Quà tặng'; ?></p>
                 </div>
             </div>
             <button onclick="TouchieApp.closeDrawer()" aria-label="<?php esc_attr_e( 'Đóng giỏ hàng', 'touchie-theme' ); ?>" class="text-[#6B5344] hover:text-[#1C1917] text-2xl p-2">&times;</button>
@@ -191,6 +195,22 @@
                 <input type="text" id="cust-name" required placeholder="Họ và tên của bạn *" class="w-full px-3.5 py-2.5 text-xs border border-[#F2ECE4] rounded-xl focus:outline-none focus:border-[#C85A17]">
                 <input type="tel" id="cust-phone" required placeholder="Số điện thoại nhận hàng *" class="w-full px-3.5 py-2.5 text-xs border border-[#F2ECE4] rounded-xl focus:outline-none focus:border-[#C85A17]">
                 <input type="text" id="cust-address" required placeholder="Địa chỉ giao hàng chi tiết *" class="w-full px-3.5 py-2.5 text-xs border border-[#F2ECE4] rounded-xl focus:outline-none focus:border-[#C85A17]">
+                <?php if ( ! empty( $touchie_footer_xmas ) ) : ?>
+                <div class="touchie-xmas-gift-helper">
+                    <div class="text-[11px] font-bold text-[#3D2B1F]">🎀 Chọn nhanh màu ruy băng gói quà (Miễn phí)</div>
+                    <div class="touchie-xmas-chip-row">
+                        <button type="button" class="touchie-xmas-chip" data-xmas-ribbon="Đỏ Rượu Vang">● Đỏ Rượu</button>
+                        <button type="button" class="touchie-xmas-chip" data-xmas-ribbon="Xanh Thông Trầm">● Xanh Thông</button>
+                        <button type="button" class="touchie-xmas-chip" data-xmas-ribbon="Mộc Kraft">● Mộc Kraft</button>
+                    </div>
+                    <div class="text-[11px] font-bold text-[#3D2B1F]">💌 Chọn nhanh lời chúc viết tay trên thiệp</div>
+                    <div class="touchie-xmas-chip-row" style="margin-bottom:0;">
+                        <button type="button" class="touchie-xmas-chip" data-xmas-wish="Giáng Sinh là ngày gói trọn mọi khoảnh khắc bên nhau. Merry Christmas!">Gói trọn khoảnh khắc</button>
+                        <button type="button" class="touchie-xmas-chip" data-xmas-wish="Chúc bạn một mùa Giáng Sinh an lành và thật nhiều hơi ấm!">Giáng Sinh an lành</button>
+                        <button type="button" class="touchie-xmas-chip" data-xmas-wish="Cảm ơn vì đã luôn bên nhau suốt một năm qua!">Cảm ơn đã bên nhau</button>
+                    </div>
+                </div>
+                <?php endif; ?>
                 <input type="text" id="cust-note" placeholder="Ghi chú đơn hàng hoặc lời nhắn viết thiệp (nếu có)" class="w-full px-3.5 py-2.5 text-xs border border-[#F2ECE4] rounded-xl focus:outline-none focus:border-[#C85A17]">
                 
                 <div class="grid grid-cols-2 gap-2 pt-1 text-[11px]">

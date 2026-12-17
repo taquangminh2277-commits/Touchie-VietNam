@@ -1,0 +1,137 @@
+[
+  {
+    "name": "Màu sắc thương hiệu",
+    "settings": [
+      {
+        "type": "color",
+        "id": "color_cream_bg",
+        "label": "Màu nền kem chủ đạo",
+        "default": "#FAF7F2"
+      },
+      {
+        "type": "color",
+        "id": "color_espresso_dark",
+        "label": "Màu chữ nâu Espresso",
+        "default": "#3D2B1F"
+      },
+      {
+        "type": "color",
+        "id": "color_terracotta_accent",
+        "label": "Màu điểm nhấn cam cháy",
+        "default": "#C85A17"
+      }
+    ]
+  },
+  {
+    "name": "Logo & Nhận diện",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo_dark",
+        "label": "Logo thương hiệu (Header)"
+      },
+      {
+        "type": "image_picker",
+        "id": "logo_light",
+        "label": "Logo sáng màu (Footer)"
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon trang web (32x32)"
+      },
+      {
+        "type": "text",
+        "id": "slogan_text",
+        "label": "Câu khẩu hiệu thương hiệu",
+        "default": "Nến thơm và quà tặng"
+      }
+    ]
+  },
+  {
+    "name": "Thông báo đầu trang (Announcement Bar)",
+    "settings": [
+      {
+        "type": "text",
+        "id": "announcement_text",
+        "label": "Nội dung thanh thông báo",
+        "default": "✦ MIỄN PHÍ VẬN CHUYỂN TOÀN QUỐC CHO COMBO 3 HŨ (TỪ 324.000₫) ✦ TẶNG DIÊM DÀI VINTAGE & THIỆP THẢO MỘC ✦"
+      }
+    ]
+  },
+  {
+    "name": "Thông tin liên hệ & Cửa hàng",
+    "settings": [
+      {
+        "type": "text",
+        "id": "hotline_phone",
+        "label": "Số điện thoại Hotline",
+        "default": "+84 38 531 5581"
+      },
+      {
+        "type": "text",
+        "id": "contact_email",
+        "label": "Email hỗ trợ",
+        "default": "touchie.vn@gmail.com"
+      },
+      {
+        "type": "text",
+        "id": "store_address",
+        "label": "Địa chỉ cửa hàng / kho",
+        "default": "Khu đô thị Vạn Phúc, TP. Thủ Đức, TP.HCM"
+      }
+    ]
+  },
+  {
+    "name": "Mạng xã hội & Kênh bán hàng",
+    "settings": [
+      {
+        "type": "text",
+        "id": "facebook_url",
+        "label": "Link Facebook Fanpage",
+        "default": "https://www.facebook.com/touchievietnam"
+      },
+      {
+        "type": "text",
+        "id": "shopee_url",
+        "label": "Link Gian hàng Shopee",
+        "default": "https://shopee.vn/touchie.vn"
+      },
+      {
+        "type": "text",
+        "id": "tiktok_url",
+        "label": "Link Kênh TikTok",
+        "default": "https://www.tiktok.com/@touchie.vn"
+      },
+      {
+        "type": "text",
+        "id": "instagram_url",
+        "label": "Link Kênh Instagram",
+        "default": "https://www.instagram.com/touchie.vn"
+      }
+    ]
+  },
+  {
+    "name": "Cổng VietQR Napas247",
+    "settings": [
+      {
+        "type": "text",
+        "id": "bank_name",
+        "label": "Tên ngân hàng thụ hưởng",
+        "default": "ACB"
+      },
+      {
+        "type": "text",
+        "id": "bank_account_number",
+        "label": "Số tài khoản nhận tiền",
+        "default": "27258741"
+      },
+      {
+        "type": "text",
+        "id": "bank_account_holder",
+        "label": "Chủ tài khoản",
+        "default": "DOAN NGOC MINH CHAU"
+      }
+    ]
+  }
+]

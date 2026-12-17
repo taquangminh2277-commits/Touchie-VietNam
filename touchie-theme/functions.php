@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'TOUCHIE_VERSION', '1.6.7' );
+define( 'TOUCHIE_VERSION', '1.7.1' );
 define( 'TOUCHIE_ADMIN_EMAIL', 'touchie.vn@gmail.com' );
 define( 'TOUCHIE_BANK_ID', 'ACB' );
 define( 'TOUCHIE_BANK_ACCOUNT', '27258741' );
@@ -81,6 +81,142 @@ function touchie_customize_register_social( $wp_customize ) {
     }
 }
 add_action( 'customize_register', 'touchie_customize_register_social' );
+
+/**
+ * Seasonal Holiday Edition Controls (1-Click Enable / Disable in WP Customizer)
+ * WP-Admin -> Giao diện -> Tùy biến -> Chủ Đề Mùa Lễ Hội (Touchie)
+ */
+function touchie_get_season_mode() {
+    $mode = sanitize_key( (string) get_theme_mod( 'touchie_season_mode', 'christmas' ) );
+    return in_array( $mode, array( 'christmas', 'newyear', 'none' ), true ) ? $mode : 'christmas';
+}
+
+function touchie_is_christmas_mode() {
+    return in_array( touchie_get_season_mode(), array( 'christmas', 'newyear' ), true );
+}
+
+function touchie_get_seasonal_config() {
+    $mode = touchie_get_season_mode();
+    $default_announcement = ( 'newyear' === $mode )
+        ? '✦ CHÀO NĂM MỚI 2027: TẶNG THIỆP CHÚC TẾT DƯƠNG LỊCH & RUY BĂNG NHUNG CHO SET 3 HŨ (324.000₫) ✦'
+        : '✦ MÙA LỄ HỘI 2026: TẶNG THIỆP GIÁNG SINH VIẾT TAY & RUY BĂNG NHUNG CHO SET 3 HŨ (324.000₫) ✦';
+
+    $custom_announcement = trim( (string) get_theme_mod( 'touchie_xmas_announcement', '' ) );
+
+    return array(
+        'mode'         => $mode,
+        'enabled'      => touchie_is_christmas_mode(),
+        'defaultNight' => (bool) get_theme_mod( 'touchie_xmas_default_night', true ),
+        'snowEnabled'  => (bool) get_theme_mod( 'touchie_xmas_snow_enabled', true ),
+        'announcement' => '' !== $custom_announcement ? $custom_announcement : $default_announcement,
+        'cutoffDate'   => trim( (string) get_theme_mod( 'touchie_xmas_cutoff_date', '2026-12-20T23:59:59+07:00' ) ),
+        'cutoffLabel'  => trim( (string) get_theme_mod( 'touchie_xmas_cutoff_label', 'Ship tỉnh kịp Noel:' ) ),
+    );
+}
+
+function touchie_customize_register_seasonal( $wp_customize ) {
+    $wp_customize->add_section( 'touchie_seasonal_section', array(
+        'title'       => __( 'Chủ Đề Mùa Lễ Hội — Giáng Sinh (Touchie)', 'touchie-theme' ),
+        'description' => __( 'Bật/tắt toàn bộ giao diện Giáng Sinh 2026 chỉ bằng 1 click. Chọn "Tắt" sau 02/01/2027 để quay về bản gốc v1.6.7.', 'touchie-theme' ),
+        'priority'    => 28,
+    ) );
+
+    $wp_customize->add_setting( 'touchie_season_mode', array(
+        'default'           => 'christmas',
+        'sanitize_callback' => 'sanitize_key',
+        'transport'         => 'refresh',
+    ) );
+    $wp_customize->add_control( 'touchie_season_mode', array(
+        'label'   => __( '1. Chế độ giao diện mùa lễ', 'touchie-theme' ),
+        'section' => 'touchie_seasonal_section',
+        'type'    => 'select',
+        'choices' => array(
+            'christmas' => __( 'Bật — Giáng Sinh 2026 (Holiday Edition)', 'touchie-theme' ),
+            'newyear'   => __( 'Bật — Chào Năm Mới 2027 (Giữ khung mùa đông)', 'touchie-theme' ),
+            'none'      => __( 'Tắt — Quay về giao diện gốc Touchie', 'touchie-theme' ),
+        ),
+    ) );
+
+    $wp_customize->add_setting( 'touchie_xmas_default_night', array(
+        'default'           => true,
+        'sanitize_callback' => 'wp_validate_boolean',
+        'transport'         => 'refresh',
+    ) );
+    $wp_customize->add_control( 'touchie_xmas_default_night', array(
+        'label'   => __( '2. Mặc định bật "Đêm Giáng Sinh" (nền tối ấm áp) khi khách vừa vào web', 'touchie-theme' ),
+        'section' => 'touchie_seasonal_section',
+        'type'    => 'checkbox',
+    ) );
+
+    $wp_customize->add_setting( 'touchie_xmas_snow_enabled', array(
+        'default'           => true,
+        'sanitize_callback' => 'wp_validate_boolean',
+        'transport'         => 'refresh',
+    ) );
+    $wp_customize->add_control( 'touchie_xmas_snow_enabled', array(
+        'label'   => __( '3. Bật hiệu ứng tuyết rơi & bụi vàng nhẹ (khách vẫn tự tắt được)', 'touchie-theme' ),
+        'section' => 'touchie_seasonal_section',
+        'type'    => 'checkbox',
+    ) );
+
+    $wp_customize->add_setting( 'touchie_xmas_announcement', array(
+        'default'           => '',
+        'sanitize_callback' => 'sanitize_text_field',
+        'transport'         => 'refresh',
+    ) );
+    $wp_customize->add_control( 'touchie_xmas_announcement', array(
+        'label'       => __( '4. Nội dung thanh thông báo đầu trang (để trống dùng mặc định)', 'touchie-theme' ),
+        'section'     => 'touchie_seasonal_section',
+        'type'        => 'text',
+        'input_attrs' => array(
+            'placeholder' => '✦ MÙA LỄ HỘI 2026: TẶNG THIỆP GIÁNG SINH VIẾT TAY...',
+        ),
+    ) );
+
+    $wp_customize->add_setting( 'touchie_xmas_cutoff_date', array(
+        'default'           => '2026-12-20T23:59:59+07:00',
+        'sanitize_callback' => 'sanitize_text_field',
+        'transport'         => 'refresh',
+    ) );
+    $wp_customize->add_control( 'touchie_xmas_cutoff_date', array(
+        'label'       => __( '5. Mốc đếm ngược hạn giao hàng (ISO 8601)', 'touchie-theme' ),
+        'description' => __( 'Đổi sang 2026-12-24T18:00:00+07:00 sau ngày 20/12 cho đơn hỏa tốc Hà Nội.', 'touchie-theme' ),
+        'section'     => 'touchie_seasonal_section',
+        'type'        => 'text',
+    ) );
+
+    $wp_customize->add_setting( 'touchie_xmas_cutoff_label', array(
+        'default'           => 'Ship tỉnh kịp Noel:',
+        'sanitize_callback' => 'sanitize_text_field',
+        'transport'         => 'refresh',
+    ) );
+    $wp_customize->add_control( 'touchie_xmas_cutoff_label', array(
+        'label'   => __( '6. Nhãn đếm ngược trên thanh thông báo', 'touchie-theme' ),
+        'section' => 'touchie_seasonal_section',
+        'type'    => 'text',
+    ) );
+}
+add_action( 'customize_register', 'touchie_customize_register_seasonal' );
+
+/**
+ * Append Seasonal Body Classes when Holiday Mode is enabled
+ */
+function touchie_seasonal_body_classes( $classes ) {
+    if ( touchie_is_christmas_mode() ) {
+        $cfg       = touchie_get_seasonal_config();
+        $classes[] = 'touchie-xmas';
+        $classes[] = 'touchie-season-' . $cfg['mode'];
+        if ( ! empty( $cfg['defaultNight'] ) ) {
+            $classes[] = 'touchie-xmas-night';
+            $classes[] = 'candlelight-mode';
+        }
+        if ( empty( $cfg['snowEnabled'] ) ) {
+            $classes[] = 'touchie-snow-off';
+        }
+    }
+    return $classes;
+}
+add_filter( 'body_class', 'touchie_seasonal_body_classes' );
 
 /**
  * Output Organization JSON-LD Schema with Official Connected Channels (sameAs)
@@ -288,10 +424,14 @@ add_action( 'widgets_init', 'touchie_widgets_init' );
  * Enqueue scripts and styles.
  */
 function touchie_scripts() {
-    // 1. Google Fonts: Cormorant Garamond (Editorial Serif), Montserrat (Bold Headings), Plus Jakarta Sans & Quicksand
+    // 1. Google Fonts: Cormorant Garamond, Montserrat, Plus Jakarta Sans & Quicksand (+ Dancing Script when Holiday Edition is active)
+    $google_fonts_url = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap';
+    if ( touchie_is_christmas_mode() ) {
+        $google_fonts_url = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Dancing+Script:wght@700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap';
+    }
     wp_enqueue_style(
         'touchie-google-fonts',
-        'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap',
+        $google_fonts_url,
         array(),
         null
     );
@@ -315,6 +455,16 @@ function touchie_scripts() {
         TOUCHIE_VERSION
     );
 
+    // 4b. Seasonal Holiday Edition CSS (Zero-bleed: only enqueued when Holiday mode is ON)
+    if ( touchie_is_christmas_mode() ) {
+        wp_enqueue_style(
+            'touchie-christmas-css',
+            TOUCHIE_URI . '/assets/css/christmas.css',
+            array( 'touchie-main-css' ),
+            TOUCHIE_VERSION
+        );
+    }
+
     // 5. Vanilla JavaScript Logic
     wp_enqueue_script(
         'touchie-main-js',
@@ -323,6 +473,17 @@ function touchie_scripts() {
         TOUCHIE_VERSION,
         true
     );
+
+    // 5b. Seasonal Holiday Edition JS (Procedural pine garland, GPU snow, countdown & gift note presets)
+    if ( touchie_is_christmas_mode() ) {
+        wp_enqueue_script(
+            'touchie-christmas-js',
+            TOUCHIE_URI . '/assets/js/christmas.js',
+            array( 'touchie-main-js' ),
+            TOUCHIE_VERSION,
+            true
+        );
+    }
 
     // 6. Localize Script for AJAX and Dynamic URLs
     wp_localize_script( 'touchie-main-js', 'touchieData', array(
@@ -336,6 +497,7 @@ function touchie_scripts() {
         'bankId'      => TOUCHIE_BANK_ID,
         'bankAccount' => TOUCHIE_BANK_ACCOUNT,
         'bankHolder'  => TOUCHIE_BANK_HOLDER,
+        'seasonal'    => touchie_get_seasonal_config(),
     ) );
 }
 add_action( 'wp_enqueue_scripts', 'touchie_scripts' );
@@ -697,6 +859,28 @@ function touchie_ajax_submit_order() {
 
     // Send instant notification email to admin
     touchie_send_order_email( $saved_orders[ $order_id ] );
+
+    // Push order to Touchie Omnichannel Hub (Non-blocking webhook)
+    $hub_webhook_url = apply_filters( 'touchie_hub_webhook_url', 'https://retailer-michel-knowing-nursery.trycloudflare.com/api/webhooks/woocommerce' );
+    if ( ! empty( $hub_webhook_url ) ) {
+        wp_remote_post( $hub_webhook_url, array(
+            'blocking'    => false,
+            'timeout'     => 3,
+            'headers'     => array( 'Content-Type' => 'application/json' ),
+            'body'        => wp_json_encode( array(
+                'order_id'     => $order_id,
+                'name'         => $name,
+                'phone'        => $phone,
+                'address'      => $address,
+                'note'         => $note,
+                'items'        => $items,
+                'method'       => $method,
+                'total'        => $total,
+                'date'         => current_time( 'd/m/Y H:i' ),
+                'source'       => 'website'
+            ) ),
+        ) );
+    }
 
     wp_send_json_success( array(
         'order_id'     => $order_id,
@@ -1464,3 +1648,42 @@ function touchie_render_admin_inquiries_page() {
     </div>
     <?php
 }
+
+
+/**
+ * Touchie Omnichannel Hub - Live WooCommerce New Order Webhook
+ */
+function touchie_push_wc_order_to_hub( $order_id ) {
+    $order = wc_get_order( $order_id );
+    if ( ! $order ) return;
+    $hub_webhook_url = apply_filters( 'touchie_hub_webhook_url', 'https://retailer-michel-knowing-nursery.trycloudflare.com/api/webhooks/woocommerce' );
+    if ( empty( $hub_webhook_url ) ) return;
+
+    $line_items = array();
+    foreach ( $order->get_items() as $item ) {
+        $line_items[] = array(
+            'name' => $item->get_name(),
+            'qty'  => $item->get_quantity(),
+            'price'=> $item->get_total(),
+        );
+    }
+
+    $billing_name = trim( $order->get_billing_first_name() . ' ' . $order->get_billing_last_name() );
+    wp_remote_post( $hub_webhook_url, array(
+        'blocking' => false,
+        'timeout'  => 3,
+        'headers'  => array( 'Content-Type' => 'application/json' ),
+        'body'     => wp_json_encode( array(
+            'order_id' => 'WC' . $order_id,
+            'name'     => ! empty( $billing_name ) ? $billing_name : 'Khách Hàng Web',
+            'phone'    => $order->get_billing_phone(),
+            'address'  => trim( $order->get_billing_address_1() . ', ' . $order->get_billing_city(), ', ' ),
+            'method'   => $order->get_payment_method_title() ?: $order->get_payment_method(),
+            'total'    => (float) $order->get_total(),
+            'items'    => $line_items,
+            'date'     => current_time( 'd/m/Y H:i' ),
+            'source'   => 'woocommerce'
+        ) ),
+    ) );
+}
+add_action( 'woocommerce_new_order', 'touchie_push_wc_order_to_hub', 20, 1 );

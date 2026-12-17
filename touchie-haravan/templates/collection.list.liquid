@@ -1,0 +1,503 @@
+<main id="primary" class="site-main py-10 md:py-16 bg-[#FAF7F2]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+
+                    
+            <!-- =========================================================================
+                 TRANG CỬA HÀNG & BỘ SƯU TẬP (/cua-hang/ & /danh-muc/... - SITEMAP 2.2)
+                 ========================================================================= -->
+
+            <!-- 1. BOUTIQUE SHOP HEADER BANNER -->
+            <div class="mb-10 text-center max-w-3xl mx-auto">
+                <span class="text-[11px] uppercase tracking-[0.25em] text-[#C85A17] font-medium bg-[#F2ECE4] px-3.5 py-1 rounded-full border border-[#F2ECE4]">
+                    Artisanal Candles & Gifting Collection
+                </span>
+                <h1 class="font-luxury text-3xl sm:text-5xl text-[#3D2B1F] font-extrabold mt-3 mb-4 tracking-tight">
+                    Cửa Hàng Nến Thơm Nghệ Thuật                </h1>
+                <p class="text-sm md:text-base text-[#6B5344] font-light leading-relaxed">
+                    Được đổ tay thủ công từ 100% sáp cọ và sáp đậu nành thiên nhiên. Khói sạch an toàn, lưu hương êm ái cùng tinh dầu tự nhiên nhập khẩu dịu nhẹ.
+                </p>
+            </div>
+
+            <!-- 2. SITEMAP CATEGORY TABS (LỌC THEO DÒNG SẢN PHẨM) -->
+            <div class="mb-6 border-b border-[#F2ECE4] pb-4">
+                <div class="flex items-center justify-center flex-wrap gap-2 sm:gap-3 text-xs uppercase tracking-wider font-medium">
+                    <a href="/collections/all" data-touchie-nav="shop" 
+                       class="px-4 py-2.5 rounded-full border transition-all duration-200 bg-[#1C1917] text-white border-[#1C1917] shadow-sm">
+                        Tất Cả Sản Phẩm (7)
+                    </a>
+                    <a href="https://touchie.vn/danh-muc/nen-hu-don/" 
+                       class="px-4 py-2.5 rounded-full border transition-all duration-200 bg-white text-[#6B5344] border-[#F2ECE4] hover:border-[#1C1917] hover:text-[#1C1917]">
+                        Nến Hũ Đơn 100gr (3)
+                    </a>
+                    <a href="https://touchie.vn/danh-muc/set-qua-tang/" 
+                       class="px-4 py-2.5 rounded-full border transition-all duration-200 bg-white text-[#6B5344] border-[#F2ECE4] hover:border-[#1C1917] hover:text-[#1C1917]">
+                        Set Quà Tặng (1)
+                    </a>
+                    <a href="https://touchie.vn/danh-muc/combo-tiet-kiem/" 
+                       class="px-4 py-2.5 rounded-full border transition-all duration-200 bg-white text-[#6B5344] border-[#F2ECE4] hover:border-[#1C1917] hover:text-[#1C1917]">
+                        Combo Tiết Kiệm (1)
+                    </a>
+                    <a href="https://touchie.vn/danh-muc/phu-kien-nen/" 
+                       class="px-4 py-2.5 rounded-full border transition-all duration-200 bg-white text-[#6B5344] border-[#F2ECE4] hover:border-[#1C1917] hover:text-[#1C1917]">
+                        Phụ Kiện Nến (2)
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. BỘ LỌC THÔNG MINH (SMART FILTERS: NỐT HƯƠNG & MỨC GIÁ - SITEMAP 2.2 - Bo tròn) -->
+            <div class="mb-8 bg-white border border-[#F2ECE4] p-4 sm:p-5 shadow-sm flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 text-xs rounded-2xl">
+                <!-- Lọc theo nốt hương -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[#6B5344] uppercase tracking-wider font-semibold mr-1">Lọc nốt hương:</span>
+                    <button type="button" onclick="TouchieApp.filterShop('scent', 'all', this)" class="shop-scent-btn active bg-[#1C1917] text-white px-3.5 py-1.5 rounded-full border border-[#1C1917] transition-colors">
+                        Tất cả
+                    </button>
+                    <button type="button" onclick="TouchieApp.filterShop('scent', 'wood', this)" class="shop-scent-btn bg-[#FAF7F2] text-[#3D2B1F] hover:border-[#C85A17] px-3.5 py-1.5 rounded-full border border-[#F2ECE4] transition-colors">
+                        🍊 Hương Gỗ Ấm
+                    </button>
+                    <button type="button" onclick="TouchieApp.filterShop('scent', 'gourmand', this)" class="shop-scent-btn bg-[#FAF7F2] text-[#3D2B1F] hover:border-[#C85A17] px-3.5 py-1.5 rounded-full border border-[#F2ECE4] transition-colors">
+                        🧁 Hương Ngọt Béo
+                    </button>
+                    <button type="button" onclick="TouchieApp.filterShop('scent', 'floral', this)" class="shop-scent-btn bg-[#FAF7F2] text-[#3D2B1F] hover:border-[#C85A17] px-3.5 py-1.5 rounded-full border border-[#F2ECE4] transition-colors">
+                        🪻 Hương Hoa Thanh Khiết
+                    </button>
+                </div>
+
+                <!-- Lọc theo mức giá -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-[#6B5344] uppercase tracking-wider font-semibold mr-1">Lọc theo giá:</span>
+                    <button type="button" onclick="TouchieApp.filterShop('price', 'all', this)" class="shop-price-btn active bg-[#1C1917] text-white px-3.5 py-1.5 rounded-full border border-[#1C1917] transition-colors">
+                        Mọi mức giá
+                    </button>
+                    <button type="button" onclick="TouchieApp.filterShop('price', 'under200', this)" class="shop-price-btn bg-[#FAF7F2] text-[#3D2B1F] hover:border-[#C85A17] px-3.5 py-1.5 rounded-full border border-[#F2ECE4] transition-colors">
+                        Dưới 200k
+                    </button>
+                    <button type="button" onclick="TouchieApp.filterShop('price', '200to500', this)" class="shop-price-btn bg-[#FAF7F2] text-[#3D2B1F] hover:border-[#C85A17] px-3.5 py-1.5 rounded-full border border-[#F2ECE4] transition-colors">
+                        200k – 500k
+                    </button>
+                </div>
+            </div>
+
+            <!-- 4. LƯỚI SẢN PHẨM BOUTIQUE (3 CỘT CHUẨN RESPONSIVE - SITEMAP 2.2 - Bo tròn [24px]) -->
+            <div id="touchie-shop-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                    <article class="touchie-shop-card group bg-white border border-[#F2ECE4] p-5 sm:p-6 flex flex-col justify-between h-full hover:border-[#C85A17]/50 hover:shadow-xl transition-all duration-300 rounded-[24px]"
+                             data-scent="wood"
+                             data-price="under200">
+                        <div>
+                            <!-- Hình ảnh & Nút Xem Nhanh (Quick View - Bo tròn 2xl & full) -->
+                            <div class="relative bg-[#FAF7F2] aspect-square overflow-hidden flex items-center justify-center border border-[#F2ECE4]/60 rounded-2xl">
+                                <span class="absolute top-3 left-3 z-10 bg-[#1C1917] text-white text-[9px] uppercase tracking-widest px-3 py-1 font-medium rounded-full shadow-sm">
+                                    Best Seller                                </span>
+
+                                <a href="/products/warm-orange" data-touchie-nav="product:warm-orange" class="w-full h-full block">
+                                    <img src="https://touchie.vn/wp-content/themes/touchie-v159/assets/images/warm-orange.png" alt="Nến Thơm Warm Orange" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
+                                </a>
+
+                                <button type="button" onclick="TouchieApp.openQuickView('warm-orange')" class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm text-[#1C1917] text-[11px] uppercase tracking-wider font-medium py-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-[#F2ECE4] hover:bg-[#1C1917] hover:text-white rounded-full shadow-sm">
+                                    Xem Nhanh (Quick View)
+                                </button>
+                            </div>
+
+                            <!-- Thông tin sản phẩm -->
+                            <div class="mt-5 text-center">
+                                <span class="text-[10px] uppercase tracking-[0.22em] text-[#C85A17] font-medium">
+                                    Nến Hũ Đơn 100gr                                </span>
+                                <h2 class="font-luxury text-2xl text-[#3D2B1F] mt-1 font-bold">
+                                    <a href="/products/warm-orange" data-touchie-nav="product:warm-orange" class="hover:text-[#C85A17] transition-colors">
+                                        Warm Orange                                    </a>
+                                </h2>
+                                <p class="text-xs text-[#6B5344] mt-1.5 font-light line-clamp-2 min-h-[2.25rem] leading-relaxed">
+                                    Sự kết hợp mộc mạc giữa hương cam vàng tươi mát, chút quế ấm dịu và gỗ thông tự nhiên — mang lại cảm giác ấm cúng, thư thái và làm mới không gian sống của bạn.                                </p>
+
+                                <div class="mt-4 py-2 border border-[#F2ECE4]/70 bg-[#FAF7F2]/60 rounded-xl text-[11px] text-[#3D2B1F] flex items-center justify-center gap-1.5">
+                                    <span class="text-[#6B5344]">Điểm nhấn:</span>
+                                    <b class="font-medium text-[#1C1917]">Cam Vàng • Quế Thanh • Gỗ Thông</b>
+                                </div>
+
+                                <div class="mt-3.5 flex items-center justify-center gap-2">
+                                    <span class="font-medium text-lg text-[#1C1917]">120.000₫</span>
+                                    <span class="text-xs text-[#6B5344] line-through">150.000₫</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cụm nút: Chi tiết, Mua ngay & Shopee (Nút bo tròn full) -->
+                        <div class="mt-5 space-y-2">
+                            <div class="grid grid-cols-12 gap-2">
+                                <a href="/products/warm-orange" data-touchie-nav="product:warm-orange" class="col-span-4 border border-[#F2ECE4] hover:border-[#1C1917] text-[#1C1917] text-[11px] uppercase tracking-wider py-3 flex items-center justify-center transition-colors font-medium rounded-full">
+                                    Chi Tiết
+                                </a>
+                                <button type="button" onclick="TouchieApp.addToCart('Nến Thơm Warm Orange', 120000, 'https://touchie.vn/wp-content/themes/touchie-v159/assets/images/warm-orange.png')" class="col-span-8 bg-[#1C1917] hover:bg-[#C85A17] text-white text-[11px] uppercase tracking-[0.15em] py-3 transition-colors font-medium rounded-full shadow-sm hover:shadow-md">
+                                    + Mua Ngay
+                                </button>
+                            </div>
+                            <a href="https://shopee.vn/touchie.vn?categoryId=100636&#038;entryPoint=ShopByPDP&#038;itemId=52318657722&#038;is_from_login=true" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-full border border-[#C85A17]/30 bg-[#FAF7F2] hover:bg-[#C85A17] text-[#C85A17] hover:text-white text-[11px] font-semibold text-center block transition-colors">
+                                🛍️ Mua Trên Gian Hàng Shopee
+                            </a>
+                        </div>
+                    </article>
+                                    <article class="touchie-shop-card group bg-white border border-[#F2ECE4] p-5 sm:p-6 flex flex-col justify-between h-full hover:border-[#C85A17]/50 hover:shadow-xl transition-all duration-300 rounded-[24px]"
+                             data-scent="gourmand"
+                             data-price="under200">
+                        <div>
+                            <!-- Hình ảnh & Nút Xem Nhanh (Quick View - Bo tròn 2xl & full) -->
+                            <div class="relative bg-[#FAF7F2] aspect-square overflow-hidden flex items-center justify-center border border-[#F2ECE4]/60 rounded-2xl">
+                                <span class="absolute top-3 left-3 z-10 bg-[#1C1917] text-white text-[9px] uppercase tracking-widest px-3 py-1 font-medium rounded-full shadow-sm">
+                                    Ngọt Dịu                                </span>
+
+                                <a href="/products/creamy-butter" data-touchie-nav="product:creamy-butter" class="w-full h-full block">
+                                    <img src="https://touchie.vn/wp-content/themes/touchie-v159/assets/images/creamy-butter.png" alt="Nến Thơm Creamy Butter" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
+                                </a>
+
+                                <button type="button" onclick="TouchieApp.openQuickView('creamy-butter')" class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm text-[#1C1917] text-[11px] uppercase tracking-wider font-medium py-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-[#F2ECE4] hover:bg-[#1C1917] hover:text-white rounded-full shadow-sm">
+                                    Xem Nhanh (Quick View)
+                                </button>
+                            </div>
+
+                            <!-- Thông tin sản phẩm -->
+                            <div class="mt-5 text-center">
+                                <span class="text-[10px] uppercase tracking-[0.22em] text-[#C85A17] font-medium">
+                                    Nến Hũ Đơn 100gr                                </span>
+                                <h2 class="font-luxury text-2xl text-[#3D2B1F] mt-1 font-bold">
+                                    <a href="/products/creamy-butter" data-touchie-nav="product:creamy-butter" class="hover:text-[#C85A17] transition-colors">
+                                        Creamy Butter                                    </a>
+                                </h2>
+                                <p class="text-xs text-[#6B5344] mt-1.5 font-light line-clamp-2 min-h-[2.25rem] leading-relaxed">
+                                    Hòa quyện ngọt ngào giữa bơ tươi béo ngậy, vani êm dịu và hạnh nhân bùi thơm — mang lại cảm giác vỗ về, ấm áp như được cuộn tròn trong chiếc chăn êm.                                </p>
+
+                                <div class="mt-4 py-2 border border-[#F2ECE4]/70 bg-[#FAF7F2]/60 rounded-xl text-[11px] text-[#3D2B1F] flex items-center justify-center gap-1.5">
+                                    <span class="text-[#6B5344]">Điểm nhấn:</span>
+                                    <b class="font-medium text-[#1C1917]">Bơ Tươi • Vani • Hạnh Nhân</b>
+                                </div>
+
+                                <div class="mt-3.5 flex items-center justify-center gap-2">
+                                    <span class="font-medium text-lg text-[#1C1917]">120.000₫</span>
+                                    <span class="text-xs text-[#6B5344] line-through">150.000₫</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cụm nút: Chi tiết, Mua ngay & Shopee (Nút bo tròn full) -->
+                        <div class="mt-5 space-y-2">
+                            <div class="grid grid-cols-12 gap-2">
+                                <a href="/products/creamy-butter" data-touchie-nav="product:creamy-butter" class="col-span-4 border border-[#F2ECE4] hover:border-[#1C1917] text-[#1C1917] text-[11px] uppercase tracking-wider py-3 flex items-center justify-center transition-colors font-medium rounded-full">
+                                    Chi Tiết
+                                </a>
+                                <button type="button" onclick="TouchieApp.addToCart('Nến Thơm Creamy Butter', 120000, 'https://touchie.vn/wp-content/themes/touchie-v159/assets/images/creamy-butter.png')" class="col-span-8 bg-[#1C1917] hover:bg-[#C85A17] text-white text-[11px] uppercase tracking-[0.15em] py-3 transition-colors font-medium rounded-full shadow-sm hover:shadow-md">
+                                    + Mua Ngay
+                                </button>
+                            </div>
+                            <a href="https://shopee.vn/touchie.vn?categoryId=100636&#038;entryPoint=ShopByPDP&#038;itemId=52318657722&#038;is_from_login=true" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-full border border-[#C85A17]/30 bg-[#FAF7F2] hover:bg-[#C85A17] text-[#C85A17] hover:text-white text-[11px] font-semibold text-center block transition-colors">
+                                🛍️ Mua Trên Gian Hàng Shopee
+                            </a>
+                        </div>
+                    </article>
+                                    <article class="touchie-shop-card group bg-white border border-[#F2ECE4] p-5 sm:p-6 flex flex-col justify-between h-full hover:border-[#C85A17]/50 hover:shadow-xl transition-all duration-300 rounded-[24px]"
+                             data-scent="floral"
+                             data-price="under200">
+                        <div>
+                            <!-- Hình ảnh & Nút Xem Nhanh (Quick View - Bo tròn 2xl & full) -->
+                            <div class="relative bg-[#FAF7F2] aspect-square overflow-hidden flex items-center justify-center border border-[#F2ECE4]/60 rounded-2xl">
+                                <span class="absolute top-3 left-3 z-10 bg-[#1C1917] text-white text-[9px] uppercase tracking-widest px-3 py-1 font-medium rounded-full shadow-sm">
+                                    Thư Giãn                                </span>
+
+                                <a href="/products/orchid-veil" data-touchie-nav="product:orchid-veil" class="w-full h-full block">
+                                    <img src="https://touchie.vn/wp-content/themes/touchie-v159/assets/images/orchid-veil.png" alt="Nến Thơm Orchid Veil" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
+                                </a>
+
+                                <button type="button" onclick="TouchieApp.openQuickView('orchid-veil')" class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm text-[#1C1917] text-[11px] uppercase tracking-wider font-medium py-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-[#F2ECE4] hover:bg-[#1C1917] hover:text-white rounded-full shadow-sm">
+                                    Xem Nhanh (Quick View)
+                                </button>
+                            </div>
+
+                            <!-- Thông tin sản phẩm -->
+                            <div class="mt-5 text-center">
+                                <span class="text-[10px] uppercase tracking-[0.22em] text-[#C85A17] font-medium">
+                                    Nến Hũ Đơn 100gr                                </span>
+                                <h2 class="font-luxury text-2xl text-[#3D2B1F] mt-1 font-bold">
+                                    <a href="/products/orchid-veil" data-touchie-nav="product:orchid-veil" class="hover:text-[#C85A17] transition-colors">
+                                        Orchid Veil                                    </a>
+                                </h2>
+                                <p class="text-xs text-[#6B5344] mt-1.5 font-light line-clamp-2 min-h-[2.25rem] leading-relaxed">
+                                    Nốt sương mai thanh mát kết hợp cùng hoa phong lan dịu dàng trên nền gỗ đàn hương trầm ấm — giúp không gian trở nên yên ả, tinh tế và thanh lọc tâm trí.                                </p>
+
+                                <div class="mt-4 py-2 border border-[#F2ECE4]/70 bg-[#FAF7F2]/60 rounded-xl text-[11px] text-[#3D2B1F] flex items-center justify-center gap-1.5">
+                                    <span class="text-[#6B5344]">Điểm nhấn:</span>
+                                    <b class="font-medium text-[#1C1917]">Sương Mai • Hoa Phong Lan • Gỗ Đàn Hương</b>
+                                </div>
+
+                                <div class="mt-3.5 flex items-center justify-center gap-2">
+                                    <span class="font-medium text-lg text-[#1C1917]">120.000₫</span>
+                                    <span class="text-xs text-[#6B5344] line-through">150.000₫</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cụm nút: Chi tiết, Mua ngay & Shopee (Nút bo tròn full) -->
+                        <div class="mt-5 space-y-2">
+                            <div class="grid grid-cols-12 gap-2">
+                                <a href="/products/orchid-veil" data-touchie-nav="product:orchid-veil" class="col-span-4 border border-[#F2ECE4] hover:border-[#1C1917] text-[#1C1917] text-[11px] uppercase tracking-wider py-3 flex items-center justify-center transition-colors font-medium rounded-full">
+                                    Chi Tiết
+                                </a>
+                                <button type="button" onclick="TouchieApp.addToCart('Nến Thơm Orchid Veil', 120000, 'https://touchie.vn/wp-content/themes/touchie-v159/assets/images/orchid-veil.png')" class="col-span-8 bg-[#1C1917] hover:bg-[#C85A17] text-white text-[11px] uppercase tracking-[0.15em] py-3 transition-colors font-medium rounded-full shadow-sm hover:shadow-md">
+                                    + Mua Ngay
+                                </button>
+                            </div>
+                            <a href="https://shopee.vn/touchie.vn?categoryId=100636&#038;entryPoint=ShopByPDP&#038;itemId=52318657722&#038;is_from_login=true" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-full border border-[#C85A17]/30 bg-[#FAF7F2] hover:bg-[#C85A17] text-[#C85A17] hover:text-white text-[11px] font-semibold text-center block transition-colors">
+                                🛍️ Mua Trên Gian Hàng Shopee
+                            </a>
+                        </div>
+                    </article>
+                                    <article class="touchie-shop-card group bg-white border border-[#F2ECE4] p-5 sm:p-6 flex flex-col justify-between h-full hover:border-[#C85A17]/50 hover:shadow-xl transition-all duration-300 rounded-[24px]"
+                             data-scent="wood gourmand floral"
+                             data-price="200to500">
+                        <div>
+                            <!-- Hình ảnh & Nút Xem Nhanh (Quick View - Bo tròn 2xl & full) -->
+                            <div class="relative bg-[#FAF7F2] aspect-square overflow-hidden flex items-center justify-center border border-[#F2ECE4]/60 rounded-2xl">
+                                <span class="absolute top-3 left-3 z-10 bg-[#1C1917] text-white text-[9px] uppercase tracking-widest px-3 py-1 font-medium rounded-full shadow-sm">
+                                    Giảm 10% + Freeship                                </span>
+
+                                <a href="/products/giftset-trio" data-touchie-nav="product:giftset-trio" class="w-full h-full block">
+                                    <img src="https://touchie.vn/wp-content/themes/touchie-v159/assets/images/warm-orange.png" alt="Hộp Quà Tặng 3 Mùi Signature (The Trio Giftset)" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
+                                </a>
+
+                                <button type="button" onclick="TouchieApp.openQuickView('giftset-trio')" class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm text-[#1C1917] text-[11px] uppercase tracking-wider font-medium py-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-[#F2ECE4] hover:bg-[#1C1917] hover:text-white rounded-full shadow-sm">
+                                    Xem Nhanh (Quick View)
+                                </button>
+                            </div>
+
+                            <!-- Thông tin sản phẩm -->
+                            <div class="mt-5 text-center">
+                                <span class="text-[10px] uppercase tracking-[0.22em] text-[#C85A17] font-medium">
+                                    Set Quà Tặng Cao Cấp                                </span>
+                                <h2 class="font-luxury text-2xl text-[#3D2B1F] mt-1 font-bold">
+                                    <a href="/products/giftset-trio" data-touchie-nav="product:giftset-trio" class="hover:text-[#C85A17] transition-colors">
+                                        Set quà Combo 3 mùi hương                                    </a>
+                                </h2>
+                                <p class="text-xs text-[#6B5344] mt-1.5 font-light line-clamp-2 min-h-[2.25rem] leading-relaxed">
+                                    Hộp quà cao cấp gồm trọn bộ 3 mùi hương nến thơm Touchie (Cam ấm, Bơ béo, Lan gỗ), tặng kèm lọ diêm gỗ dài vintage và thiệp thảo mộc viết tay — món quà tinh tế trao gửi cảm xúc trọn vẹn.                                </p>
+
+                                <div class="mt-4 py-2 border border-[#F2ECE4]/70 bg-[#FAF7F2]/60 rounded-xl text-[11px] text-[#3D2B1F] flex items-center justify-center gap-1.5">
+                                    <span class="text-[#6B5344]">Điểm nhấn:</span>
+                                    <b class="font-medium text-[#1C1917]">Trọn Bộ 3 Mùi • Hộp Quà &amp; Thiệp</b>
+                                </div>
+
+                                <div class="mt-3.5 flex items-center justify-center gap-2">
+                                    <span class="font-medium text-lg text-[#1C1917]">324.000₫</span>
+                                    <span class="text-xs text-[#6B5344] line-through">450.000₫</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cụm nút: Chi tiết, Mua ngay & Shopee (Nút bo tròn full) -->
+                        <div class="mt-5 space-y-2">
+                            <div class="grid grid-cols-12 gap-2">
+                                <a href="/products/giftset-trio" data-touchie-nav="product:giftset-trio" class="col-span-4 border border-[#F2ECE4] hover:border-[#1C1917] text-[#1C1917] text-[11px] uppercase tracking-wider py-3 flex items-center justify-center transition-colors font-medium rounded-full">
+                                    Chi Tiết
+                                </a>
+                                <button type="button" onclick="TouchieApp.addToCart('Hộp Quà Tặng 3 Mùi Signature (The Trio Giftset)', 324000, 'https://touchie.vn/wp-content/themes/touchie-v159/assets/images/warm-orange.png')" class="col-span-8 bg-[#1C1917] hover:bg-[#C85A17] text-white text-[11px] uppercase tracking-[0.15em] py-3 transition-colors font-medium rounded-full shadow-sm hover:shadow-md">
+                                    + Mua Ngay
+                                </button>
+                            </div>
+                            <a href="https://shopee.vn/touchie.vn?categoryId=100636&#038;entryPoint=ShopByPDP&#038;itemId=52318657722&#038;is_from_login=true" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-full border border-[#C85A17]/30 bg-[#FAF7F2] hover:bg-[#C85A17] text-[#C85A17] hover:text-white text-[11px] font-semibold text-center block transition-colors">
+                                🛍️ Mua Trên Gian Hàng Shopee
+                            </a>
+                        </div>
+                    </article>
+                                    <article class="touchie-shop-card group bg-white border border-[#F2ECE4] p-5 sm:p-6 flex flex-col justify-between h-full hover:border-[#C85A17]/50 hover:shadow-xl transition-all duration-300 rounded-[24px]"
+                             data-scent="wood gourmand floral"
+                             data-price="200to500">
+                        <div>
+                            <!-- Hình ảnh & Nút Xem Nhanh (Quick View - Bo tròn 2xl & full) -->
+                            <div class="relative bg-[#FAF7F2] aspect-square overflow-hidden flex items-center justify-center border border-[#F2ECE4]/60 rounded-2xl">
+                                <span class="absolute top-3 left-3 z-10 bg-[#1C1917] text-white text-[9px] uppercase tracking-widest px-3 py-1 font-medium rounded-full shadow-sm">
+                                    Tiết kiệm 10%                                </span>
+
+                                <a href="/products/combo-2-hu-tu-chon" data-touchie-nav="product:combo-2-hu-tu-chon" class="w-full h-full block">
+                                    <img src="https://touchie.vn/wp-content/themes/touchie-v159/assets/images/creamy-butter.png" alt="Combo 2 Hũ Nến Thơm Tự Chọn (Tiết Kiệm)" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
+                                </a>
+
+                                <button type="button" onclick="TouchieApp.openQuickView('combo-2-hu-tu-chon')" class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm text-[#1C1917] text-[11px] uppercase tracking-wider font-medium py-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-[#F2ECE4] hover:bg-[#1C1917] hover:text-white rounded-full shadow-sm">
+                                    Xem Nhanh (Quick View)
+                                </button>
+                            </div>
+
+                            <!-- Thông tin sản phẩm -->
+                            <div class="mt-5 text-center">
+                                <span class="text-[10px] uppercase tracking-[0.22em] text-[#C85A17] font-medium">
+                                    Combo Tiết Kiệm                                </span>
+                                <h2 class="font-luxury text-2xl text-[#3D2B1F] mt-1 font-bold">
+                                    <a href="/products/combo-2-hu-tu-chon" data-touchie-nav="product:combo-2-hu-tu-chon" class="hover:text-[#C85A17] transition-colors">
+                                        Combo 2 Hũ Tự Chọn                                    </a>
+                                </h2>
+                                <p class="text-xs text-[#6B5344] mt-1.5 font-light line-clamp-2 min-h-[2.25rem] leading-relaxed">
+                                    Combo tiết kiệm gồm 02 hũ nến thơm 100gr tùy chọn mùi hương (Warm Orange, Creamy Butter hoặc Orchid Veil). Giải pháp hoàn hảo để luân phiên mùi hương cho phòng khách và phòng ngủ.                                </p>
+
+                                <div class="mt-4 py-2 border border-[#F2ECE4]/70 bg-[#FAF7F2]/60 rounded-xl text-[11px] text-[#3D2B1F] flex items-center justify-center gap-1.5">
+                                    <span class="text-[#6B5344]">Điểm nhấn:</span>
+                                    <b class="font-medium text-[#1C1917]">Tự Chọn 2 Mùi • Tiết Kiệm Ngay</b>
+                                </div>
+
+                                <div class="mt-3.5 flex items-center justify-center gap-2">
+                                    <span class="font-medium text-lg text-[#1C1917]">216.000₫</span>
+                                    <span class="text-xs text-[#6B5344] line-through">300.000₫</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cụm nút: Chi tiết, Mua ngay & Shopee (Nút bo tròn full) -->
+                        <div class="mt-5 space-y-2">
+                            <div class="grid grid-cols-12 gap-2">
+                                <a href="/products/combo-2-hu-tu-chon" data-touchie-nav="product:combo-2-hu-tu-chon" class="col-span-4 border border-[#F2ECE4] hover:border-[#1C1917] text-[#1C1917] text-[11px] uppercase tracking-wider py-3 flex items-center justify-center transition-colors font-medium rounded-full">
+                                    Chi Tiết
+                                </a>
+                                <button type="button" onclick="TouchieApp.addToCart('Combo 2 Hũ Nến Thơm Tự Chọn (Tiết Kiệm)', 216000, 'https://touchie.vn/wp-content/themes/touchie-v159/assets/images/creamy-butter.png')" class="col-span-8 bg-[#1C1917] hover:bg-[#C85A17] text-white text-[11px] uppercase tracking-[0.15em] py-3 transition-colors font-medium rounded-full shadow-sm hover:shadow-md">
+                                    + Mua Ngay
+                                </button>
+                            </div>
+                            <a href="https://shopee.vn/touchie.vn?categoryId=100636&#038;entryPoint=ShopByPDP&#038;itemId=52318657722&#038;is_from_login=true" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-full border border-[#C85A17]/30 bg-[#FAF7F2] hover:bg-[#C85A17] text-[#C85A17] hover:text-white text-[11px] font-semibold text-center block transition-colors">
+                                🛍️ Mua Trên Gian Hàng Shopee
+                            </a>
+                        </div>
+                    </article>
+                                    <article class="touchie-shop-card group bg-white border border-[#F2ECE4] p-5 sm:p-6 flex flex-col justify-between h-full hover:border-[#C85A17]/50 hover:shadow-xl transition-all duration-300 rounded-[24px]"
+                             data-scent="accessory"
+                             data-price="under200">
+                        <div>
+                            <!-- Hình ảnh & Nút Xem Nhanh (Quick View - Bo tròn 2xl & full) -->
+                            <div class="relative bg-[#FAF7F2] aspect-square overflow-hidden flex items-center justify-center border border-[#F2ECE4]/60 rounded-2xl">
+                                <span class="absolute top-3 left-3 z-10 bg-[#1C1917] text-white text-[9px] uppercase tracking-widest px-3 py-1 font-medium rounded-full shadow-sm">
+                                    Mới                                </span>
+
+                                <a href="/products/bo-phu-kien-cham-soc-nen" data-touchie-nav="product:bo-phu-kien-cham-soc-nen" class="w-full h-full block">
+                                    <img src="https://touchie.vn/wp-content/themes/touchie-v159/assets/images/warm-orange.png" alt="Bộ Phụ Kiện Chăm Sóc Nến 3 Món (Đen Nhám)" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
+                                </a>
+
+                                <button type="button" onclick="TouchieApp.openQuickView('bo-phu-kien-cham-soc-nen')" class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm text-[#1C1917] text-[11px] uppercase tracking-wider font-medium py-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-[#F2ECE4] hover:bg-[#1C1917] hover:text-white rounded-full shadow-sm">
+                                    Xem Nhanh (Quick View)
+                                </button>
+                            </div>
+
+                            <!-- Thông tin sản phẩm -->
+                            <div class="mt-5 text-center">
+                                <span class="text-[10px] uppercase tracking-[0.22em] text-[#C85A17] font-medium">
+                                    Phụ Kiện Nến                                </span>
+                                <h2 class="font-luxury text-2xl text-[#3D2B1F] mt-1 font-bold">
+                                    <a href="/products/bo-phu-kien-cham-soc-nen" data-touchie-nav="product:bo-phu-kien-cham-soc-nen" class="hover:text-[#C85A17] transition-colors">
+                                        Bộ Phụ Kiện Nến 3 Món                                    </a>
+                                </h2>
+                                <p class="text-xs text-[#6B5344] mt-1.5 font-light line-clamp-2 min-h-[2.25rem] leading-relaxed">
+                                    Bộ dụng cụ chăm sóc nến chuyên dụng bằng thép không gỉ sơn tĩnh điện đen nhám: gồm Kéo cắt bấc chống rơi tàn, Chuông chụp tắt nến không khói và Khay đặt sang trọng.                                </p>
+
+                                <div class="mt-4 py-2 border border-[#F2ECE4]/70 bg-[#FAF7F2]/60 rounded-xl text-[11px] text-[#3D2B1F] flex items-center justify-center gap-1.5">
+                                    <span class="text-[#6B5344]">Điểm nhấn:</span>
+                                    <b class="font-medium text-[#1C1917]">Kéo Cắt Bấc • Chuông Dập • Khay</b>
+                                </div>
+
+                                <div class="mt-3.5 flex items-center justify-center gap-2">
+                                    <span class="font-medium text-lg text-[#1C1917]">129.000₫</span>
+                                    <span class="text-xs text-[#6B5344] line-through">169.000₫</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cụm nút: Chi tiết, Mua ngay & Shopee (Nút bo tròn full) -->
+                        <div class="mt-5 space-y-2">
+                            <div class="grid grid-cols-12 gap-2">
+                                <a href="/products/bo-phu-kien-cham-soc-nen" data-touchie-nav="product:bo-phu-kien-cham-soc-nen" class="col-span-4 border border-[#F2ECE4] hover:border-[#1C1917] text-[#1C1917] text-[11px] uppercase tracking-wider py-3 flex items-center justify-center transition-colors font-medium rounded-full">
+                                    Chi Tiết
+                                </a>
+                                <button type="button" onclick="TouchieApp.addToCart('Bộ Phụ Kiện Chăm Sóc Nến 3 Món (Đen Nhám)', 129000, 'https://touchie.vn/wp-content/themes/touchie-v159/assets/images/warm-orange.png')" class="col-span-8 bg-[#1C1917] hover:bg-[#C85A17] text-white text-[11px] uppercase tracking-[0.15em] py-3 transition-colors font-medium rounded-full shadow-sm hover:shadow-md">
+                                    + Mua Ngay
+                                </button>
+                            </div>
+                            <a href="https://shopee.vn/touchie.vn?categoryId=100636&#038;entryPoint=ShopByPDP&#038;itemId=52318657722&#038;is_from_login=true" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-full border border-[#C85A17]/30 bg-[#FAF7F2] hover:bg-[#C85A17] text-[#C85A17] hover:text-white text-[11px] font-semibold text-center block transition-colors">
+                                🛍️ Mua Trên Gian Hàng Shopee
+                            </a>
+                        </div>
+                    </article>
+                                    <article class="touchie-shop-card group bg-white border border-[#F2ECE4] p-5 sm:p-6 flex flex-col justify-between h-full hover:border-[#C85A17]/50 hover:shadow-xl transition-all duration-300 rounded-[24px]"
+                             data-scent="accessory"
+                             data-price="under200">
+                        <div>
+                            <!-- Hình ảnh & Nút Xem Nhanh (Quick View - Bo tròn 2xl & full) -->
+                            <div class="relative bg-[#FAF7F2] aspect-square overflow-hidden flex items-center justify-center border border-[#F2ECE4]/60 rounded-2xl">
+                                <span class="absolute top-3 left-3 z-10 bg-[#1C1917] text-white text-[9px] uppercase tracking-widest px-3 py-1 font-medium rounded-full shadow-sm">
+                                    Phụ Kiện Hot                                </span>
+
+                                <a href="/products/diem-go-dai-vintage" data-touchie-nav="product:diem-go-dai-vintage" class="w-full h-full block">
+                                    <img src="https://touchie.vn/wp-content/themes/touchie-v159/assets/images/orchid-veil.png" alt="Lọ Diêm Gỗ Dài Vintage Touchie (50 Que)" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
+                                </a>
+
+                                <button type="button" onclick="TouchieApp.openQuickView('diem-go-dai-vintage')" class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm text-[#1C1917] text-[11px] uppercase tracking-wider font-medium py-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-[#F2ECE4] hover:bg-[#1C1917] hover:text-white rounded-full shadow-sm">
+                                    Xem Nhanh (Quick View)
+                                </button>
+                            </div>
+
+                            <!-- Thông tin sản phẩm -->
+                            <div class="mt-5 text-center">
+                                <span class="text-[10px] uppercase tracking-[0.22em] text-[#C85A17] font-medium">
+                                    Phụ Kiện Nến                                </span>
+                                <h2 class="font-luxury text-2xl text-[#3D2B1F] mt-1 font-bold">
+                                    <a href="/products/diem-go-dai-vintage" data-touchie-nav="product:diem-go-dai-vintage" class="hover:text-[#C85A17] transition-colors">
+                                        Lọ Diêm Dài Vintage                                    </a>
+                                </h2>
+                                <p class="text-xs text-[#6B5344] mt-1.5 font-light line-clamp-2 min-h-[2.25rem] leading-relaxed">
+                                    Lọ thủy tinh nút bần đựng 50 que diêm gỗ thông tự nhiên dài 10cm, tích hợp giấy đánh lửa ngay dưới đáy lọ. Giúp thắp nến sâu dưới đáy hũ an toàn, không lo nóng tay.                                </p>
+
+                                <div class="mt-4 py-2 border border-[#F2ECE4]/70 bg-[#FAF7F2]/60 rounded-xl text-[11px] text-[#3D2B1F] flex items-center justify-center gap-1.5">
+                                    <span class="text-[#6B5344]">Điểm nhấn:</span>
+                                    <b class="font-medium text-[#1C1917]">50 Que 10cm • Lọ Nút Bần</b>
+                                </div>
+
+                                <div class="mt-3.5 flex items-center justify-center gap-2">
+                                    <span class="font-medium text-lg text-[#1C1917]">39.000₫</span>
+                                    <span class="text-xs text-[#6B5344] line-through">55.000₫</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Cụm nút: Chi tiết, Mua ngay & Shopee (Nút bo tròn full) -->
+                        <div class="mt-5 space-y-2">
+                            <div class="grid grid-cols-12 gap-2">
+                                <a href="/products/diem-go-dai-vintage" data-touchie-nav="product:diem-go-dai-vintage" class="col-span-4 border border-[#F2ECE4] hover:border-[#1C1917] text-[#1C1917] text-[11px] uppercase tracking-wider py-3 flex items-center justify-center transition-colors font-medium rounded-full">
+                                    Chi Tiết
+                                </a>
+                                <button type="button" onclick="TouchieApp.addToCart('Lọ Diêm Gỗ Dài Vintage Touchie (50 Que)', 39000, 'https://touchie.vn/wp-content/themes/touchie-v159/assets/images/orchid-veil.png')" class="col-span-8 bg-[#1C1917] hover:bg-[#C85A17] text-white text-[11px] uppercase tracking-[0.15em] py-3 transition-colors font-medium rounded-full shadow-sm hover:shadow-md">
+                                    + Mua Ngay
+                                </button>
+                            </div>
+                            <a href="https://shopee.vn/touchie.vn?categoryId=100636&#038;entryPoint=ShopByPDP&#038;itemId=52318657722&#038;is_from_login=true" target="_blank" rel="noopener noreferrer" class="w-full py-2 px-3 rounded-full border border-[#C85A17]/30 bg-[#FAF7F2] hover:bg-[#C85A17] text-[#C85A17] hover:text-white text-[11px] font-semibold text-center block transition-colors">
+                                🛍️ Mua Trên Gian Hàng Shopee
+                            </a>
+                        </div>
+                    </article>
+                            </div>
+
+            <!-- Thông báo khi bộ lọc không khớp -->
+            <div id="shop-empty-filter" class="hidden text-center py-12 bg-white border border-[#F2ECE4] mt-6 p-8 rounded-2xl">
+                <p class="text-sm text-[#6B5344]">Không có sản phẩm nào khớp với bộ lọc hiện tại.</p>
+                <button type="button" onclick="TouchieApp.resetShopFilters()" class="mt-4 bg-[#1C1917] text-white text-xs uppercase tracking-widest px-6 py-2.5 rounded-full hover:bg-[#C85A17] transition-colors">
+                    Xem Tất Cả Sản Phẩm
+                </button>
+            </div>
+
+            <!-- 5. CAM KẾT DỊCH VỤ BOUTIQUE (Bo tròn 2xl) -->
+            <div class="mt-12 bg-white border border-[#F2ECE4] p-6 rounded-2xl shadow-sm grid grid-cols-1 sm:grid-cols-3 gap-4 text-center text-xs text-[#3D2B1F]">
+                <div class="flex items-center justify-center gap-2">
+                    <span class="text-[#C85A17]">✦</span>
+                    <span><b>Freeship toàn quốc</b> từ 399.000₫</span>
+                </div>
+                <div class="flex items-center justify-center gap-2 border-y sm:border-y-0 sm:border-x border-[#F2ECE4] py-2 sm:py-0">
+                    <span class="text-[#C85A17]">✦</span>
+                    <span><b>Đổi mới 100%</b> nếu nứt vỡ khi vận chuyển</span>
+                </div>
+                <div class="flex items-center justify-center gap-2">
+                    <span class="text-[#C85A17]">✦</span>
+                    <span><b>Tặng diêm dài vintage</b> & thiệp thảo mộc</span>
+                </div>
+            </div>
+
+        
+    </div>
+</main>

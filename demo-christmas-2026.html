@@ -1,0 +1,1957 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mô Phỏng Giáng Sinh 2026 (Bản Lắp Ghép) — Touchie Vietnam</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,600&family=Dancing+Script:wght@700&family=Montserrat:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* =========================================================================
+       TOUCHIE VIETNAM — CHRISTMAS 2026 CURATED HYBRID PREVIEW
+       Modes:
+         - hybrid    (NEW: Curated elements from user's reference poster)
+         - nordic    (A: Minimal Nordic Candlelight)
+         - sanctuary (B: Dark-First Winter Sanctuary)
+         - festive   (C: Festive Boutique Pop)
+         - base      (Original v1.6.7 for instant Before/After)
+       ========================================================================= */
+    :root {
+      --bg: #FAF7F2;
+      --bg-hero: #F4EFE6;
+      --bg-alt: #FFFFFF;
+      --bg-soft: #EFE7DB;
+      --card: #FFFFFF;
+      --text: #1C1917;
+      --heading: #3D2B1F;
+      --muted: #6B5344;
+      --border: #E6DCCE;
+      --border-accent: rgba(197, 168, 128, 0.55);
+      --accent: #8B2626;
+      --accent-hover: #6D1C1C;
+      --pine: #1E3A2F;
+      --gold: #C8A258;
+      --champagne: #E8D5B7;
+      --topbar-bg: #1A3329;
+      --topbar-text: #F2E3C9;
+      --header-bg: rgba(250, 247, 242, 0.96);
+      --footer-bg: #111B17;
+      --cta-primary-bg: #1E3A2F;
+      --cta-primary-hover: #8B2626;
+      --cta-primary-text: #FFFFFF;
+      --badge-bg: #1E3A2F;
+      --badge-text: #FAF7F2;
+      --ribbon-bg: #8B2626;
+      --script-color: #8B2626;
+      --aura-1: rgba(224, 165, 72, 0.28);
+      --aura-2: rgba(30, 58, 47, 0.12);
+      --shadow-card: 0 20px 48px -18px rgba(30, 58, 47, 0.16), 0 3px 10px -2px rgba(61, 43, 31, 0.05);
+      --shadow-hover: 0 26px 56px -14px rgba(139, 38, 38, 0.18), 0 6px 16px -4px rgba(30, 58, 47, 0.08);
+      --photo-vignette: none;
+      --font-display: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-script: 'Dancing Script', 'Cormorant Garamond', Georgia, cursive;
+    }
+
+    /* MODE A: Minimal Nordic */
+    body[data-mode="nordic"] {
+      --accent: #7C2D2B;
+      --cta-primary-bg: #1E3A2F;
+      --cta-primary-hover: #7C2D2B;
+      --badge-bg: #1E3A2F;
+      --topbar-bg: #1E3A2F;
+      --script-color: #7C2D2B;
+    }
+
+    /* MODE B: Winter Sanctuary OR Night Candlelight on Hybrid/Nordic */
+    body[data-mode="sanctuary"],
+    body.candlelight-on:not([data-mode="base"]) {
+      --bg: #14171D;
+      --bg-hero: #171621;
+      --bg-alt: #181C23;
+      --bg-soft: #21252F;
+      --card: #1D212B;
+      --text: #F2ECE4;
+      --heading: #FAF7F2;
+      --muted: #C6BCB0;
+      --border: #2E3442;
+      --border-accent: rgba(232, 213, 183, 0.34);
+      --accent: #E5A94C;
+      --accent-hover: #CC8E31;
+      --topbar-bg: #0D1015;
+      --topbar-text: #F2E3C9;
+      --header-bg: rgba(20, 22, 30, 0.93);
+      --footer-bg: #0C0F14;
+      --cta-primary-bg: #8B2626;
+      --cta-primary-hover: #A63131;
+      --cta-primary-text: #FFFFFF;
+      --badge-bg: #8B2626;
+      --badge-text: #FAF7F2;
+      --ribbon-bg: #8B2626;
+      --script-color: #FFF6E5;
+      --aura-1: rgba(229, 169, 76, 0.42);
+      --aura-2: rgba(139, 38, 38, 0.24);
+      --shadow-card: 0 24px 60px -16px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(232, 213, 183, 0.14);
+      --photo-vignette: inset 0 0 42px rgba(18, 20, 28, 0.42);
+    }
+    body[data-mode="sanctuary"] {
+      --bg: #121714;
+      --bg-hero: #101512;
+      --bg-alt: #161D19;
+      --bg-soft: #1E2722;
+      --card: #1A221D;
+      --border: #2B3730;
+      --header-bg: rgba(18, 23, 20, 0.93);
+      --footer-bg: #0B0F0D;
+    }
+
+    /* MODE C: Festive Pop */
+    body[data-mode="festive"] {
+      --bg: #FBF6EE;
+      --bg-hero: #F6ECE0;
+      --bg-soft: #F3E5D8;
+      --accent: #8B2626;
+      --topbar-bg: #7C2D2B;
+      --topbar-text: #FFF7EB;
+      --cta-primary-bg: #8B2626;
+      --cta-primary-hover: #1E4635;
+      --badge-bg: #8B2626;
+    }
+
+    /* MODE BASE: Original v1.6.7 */
+    body[data-mode="base"] {
+      --bg: #FAF7F2;
+      --bg-hero: #F7F2EC;
+      --bg-alt: #FFFFFF;
+      --bg-soft: #F2ECE4;
+      --card: #FFFFFF;
+      --text: #1C1917;
+      --heading: #3D2B1F;
+      --muted: #6B5344;
+      --border: #F2ECE4;
+      --border-accent: #E8DFD5;
+      --accent: #C85A17;
+      --accent-hover: #AF4B0E;
+      --topbar-bg: #1C1917;
+      --topbar-text: #FAF7F2;
+      --header-bg: rgba(250, 247, 242, 0.96);
+      --footer-bg: #1C1917;
+      --cta-primary-bg: #1C1917;
+      --cta-primary-hover: #C85A17;
+      --badge-bg: #1C1917;
+      --ribbon-bg: #C85A17;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-body);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.45s ease, color 0.45s ease;
+    }
+    img { display: block; max-width: 100%; }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    a { text-decoration: none; color: inherit; }
+
+    /* Visibility gating by mode */
+    body[data-mode="base"] .xmas-only { display: none !important; }
+    .poster-only { display: none; }
+    body[data-mode="hybrid"] .poster-only { display: block; }
+    body[data-mode="hybrid"] .poster-only-flex { display: inline-flex; }
+    .poster-only-flex { display: none; }
+    body[data-mode="hybrid"] .non-hybrid-only { display: none !important; }
+
+    /* Snow Canvas (pointer-events: none, capped count, below header) */
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 30;
+      transition: opacity 0.4s ease;
+    }
+    body[data-mode="base"] #snow-canvas,
+    body.snow-off #snow-canvas { opacity: 0; }
+
+    /* Floating Preview Switcher */
+    .preview-bar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(15, 20, 18, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(232, 213, 183, 0.2);
+      color: #FAF7F2;
+      padding: 8px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 11.5px;
+    }
+    body.hide-bar .preview-bar { display: none; }
+    .preview-brand {
+      display: flex; align-items: center; gap: 7px;
+      font-weight: 700; letter-spacing: 0.04em; color: #E8D5B7;
+      font-size: 11px; text-transform: uppercase;
+    }
+    .preview-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #E5A94C; box-shadow: 0 0 10px rgba(229, 169, 76, 0.8);
+    }
+    .mode-pills, .preview-tools { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .mode-btn, .tool-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      border: 1px solid rgba(255,255,255,0.16);
+      color: rgba(250, 247, 242, 0.82);
+      transition: all 0.2s ease;
+      display: inline-flex; align-items: center; gap: 5px;
+    }
+    .mode-btn:hover, .tool-btn:hover { border-color: #E8D5B7; color: #FFFFFF; }
+    .mode-btn.active { background: #E8D5B7; color: #14231D; border-color: #E8D5B7; font-weight: 700; }
+    .tool-btn { background: rgba(255,255,255,0.08); }
+    .tool-btn.is-on { background: #8B2626; border-color: #B34040; color: #fff; }
+
+    .shot-label {
+      display: none;
+      position: fixed;
+      bottom: 16px;
+      left: 18px;
+      z-index: 70;
+      background: rgba(15, 20, 18, 0.9);
+      color: #F2E3C9;
+      border: 1px solid rgba(232, 213, 183, 0.38);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+    body.hide-bar .shot-label { display: inline-flex; align-items: center; gap: 7px; }
+
+    /* Festive subtle vintage stripe hairline (Mode C only) */
+    .festive-trim {
+      height: 0;
+      background: repeating-linear-gradient(-45deg, #7C2D2B 0 10px, #E8D5B7 10px 16px, #1E4635 16px 26px, #E8D5B7 26px 32px);
+    }
+    body[data-mode="festive"] .festive-trim { height: 4px; }
+
+    /* 1. ANNOUNCEMENT BAR */
+    .announcement-bar {
+      background: var(--topbar-bg);
+      color: var(--topbar-text);
+      text-align: center;
+      padding: 8px 16px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid rgba(200, 162, 88, 0.28);
+    }
+    .cutoff-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 2px 10px; border-radius: 999px;
+      background: rgba(232, 213, 183, 0.14);
+      border: 1px solid rgba(232, 213, 183, 0.35);
+      font-size: 10px; font-weight: 700; color: #FAF7F2;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 2. STICKY HEADER (100% clean, zero overlapping garland!) */
+    .site-header {
+      position: sticky;
+      top: 43px;
+      z-index: 40;
+      background: var(--header-bg);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-accent);
+      transition: background-color 0.4s ease;
+    }
+    body.hide-bar .site-header { top: 0; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 28px; }
+    .header-inner {
+      height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .header-logo { display: flex; flex-direction: column; align-items: flex-start; }
+    .header-logo img { height: 34px; width: auto; object-fit: contain; }
+    .header-logo .logo-light { display: none; }
+    body[data-mode="sanctuary"] .header-logo .logo-dark,
+    body.candlelight-on .header-logo .logo-dark { display: none; }
+    body[data-mode="sanctuary"] .header-logo .logo-light,
+    body.candlelight-on .header-logo .logo-light { display: block; }
+    .header-slogan { font-size: 9.5px; letter-spacing: 0.16em; color: var(--muted); margin-top: 2px; font-weight: 500; }
+    .nav-links {
+      display: flex; align-items: center; gap: 30px;
+      font-size: 13px; font-weight: 600; color: var(--heading);
+    }
+    .nav-links a { position: relative; padding: 4px 0; transition: color 0.2s ease; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-links a.active::after {
+      content: ''; position: absolute; left: 0; right: 0; bottom: -2px;
+      height: 1.5px; background: var(--accent);
+    }
+    .header-actions { display: flex; align-items: center; gap: 8px; }
+    .icon-pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 6px 12px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--card);
+      color: var(--heading); font-size: 11px; font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .icon-pill:hover { border-color: var(--accent); color: var(--accent); }
+    .cart-pill { background: var(--cta-primary-bg); color: #FFFFFF; border-color: transparent; padding: 7px 15px; }
+    .cart-pill:hover { background: var(--cta-primary-hover); color: #FFFFFF; }
+    .cart-count {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-width: 18px; height: 18px; padding: 0 5px; border-radius: 999px;
+      background: #E8D5B7; color: #14231D; font-size: 10px; font-weight: 800;
+    }
+
+    /* 3. HERO SECTION WITH CURATED POSTER GARLAND, TWIN BELLS & OUTER STOCKINGS */
+    .hero {
+      position: relative;
+      background: var(--bg-hero);
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+      padding: 82px 0 54px;
+      transition: background-color 0.45s ease;
+    }
+    body:not([data-mode="hybrid"]) .hero { padding: 48px 0 54px; }
+    /* Subtle magical warm dusk glow when in Hybrid + Night mode (nod to poster's twilight) */
+    body[data-mode="hybrid"].candlelight-on .hero {
+      background: radial-gradient(ellipse 75% 65% at 50% 10%, rgba(92, 62, 108, 0.34) 0%, rgba(23, 22, 33, 0.96) 55%, #12151C 100%);
+    }
+    .hero-dots {
+      position: absolute; inset: 0;
+      background-image: radial-gradient(var(--gold) 1px, transparent 1px);
+      background-size: 32px 32px;
+      opacity: 0.14; pointer-events: none;
+    }
+
+    /* TOP LUSH PINE GARLAND LAYER (Curated from reference poster) */
+    .hero-garland-wrap {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 175px;
+      pointer-events: none;
+      z-index: 6;
+      overflow: visible;
+    }
+    .hero-garland-svg {
+      width: 100%;
+      height: 175px;
+      display: block;
+    }
+    /* Gentle fairy bokeh twinkle */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.55; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+    .bokeh-dot { transform-box: fill-box; transform-origin: center; animation: twinkle 3.6s ease-in-out infinite; }
+    .bokeh-dot.b2 { animation-delay: 0.9s; animation-duration: 4.2s; }
+    .bokeh-dot.b3 { animation-delay: 1.8s; animation-duration: 3.1s; }
+
+    /* Center-top Twin Golden Bells swaying gently */
+    @keyframes gentleSway {
+      0%, 100% { transform: rotate(-2.4deg); }
+      50% { transform: rotate(2.4deg); }
+    }
+    .hanging-bell-group {
+      transform-box: fill-box;
+      transform-origin: 50% 6%;
+      animation: gentleSway 5.4s ease-in-out infinite;
+    }
+
+    /* Outer Margin Hanging Stockings (desktop >= 1280px only so they NEVER overlap text/cards!) */
+    .outer-stocking {
+      position: absolute;
+      top: 0;
+      z-index: 7;
+      pointer-events: none;
+      width: 112px;
+      filter: drop-shadow(0 14px 20px rgba(28, 22, 18, 0.2));
+      transform-origin: 50% 0;
+      animation: gentleSway 6.5s ease-in-out infinite;
+    }
+    .outer-stocking.left { left: max(6px, calc((100% - 1390px) / 2 + 8px)); animation-delay: -1.1s; }
+    .outer-stocking.right { right: max(6px, calc((100% - 1390px) / 2 + 8px)); animation-delay: -2.8s; }
+    @media (max-width: 1320px) {
+      .outer-stocking { width: 84px; opacity: 0.9; }
+    }
+    @media (max-width: 1220px) {
+      .outer-stocking { display: none !important; }
+    }
+
+    .ambient-aura {
+      position: absolute; border-radius: 50%;
+      background: radial-gradient(circle, var(--aura-1) 0%, var(--aura-2) 48%, transparent 72%);
+      filter: blur(42px); pointer-events: none;
+      animation: breathe 7s ease-in-out infinite;
+    }
+    @keyframes breathe {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.07); opacity: 1; }
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 10;
+      display: grid;
+      grid-template-columns: 1.16fr 0.86fr;
+      gap: 48px;
+      align-items: center;
+    }
+    .hero-badges { display: flex; align-items: center; gap: 9px; flex-wrap: wrap; margin-bottom: 14px; }
+    .holiday-tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 13px; border-radius: 999px;
+      background: var(--badge-bg); color: var(--badge-text);
+      font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    }
+    .candle-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 13px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border-accent);
+      color: var(--heading); font-size: 11px; font-weight: 600;
+      transition: all 0.2s ease;
+    }
+    .candle-btn:hover { border-color: var(--accent); }
+
+    /* Brush Script "Merry Christmas" + Golden Sparkles + Mini Bell (from reference poster) */
+    .merry-script-row {
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 4px;
+    }
+    .merry-script {
+      font-family: var(--font-script);
+      font-weight: 700;
+      font-size: clamp(2.15rem, 3.3vw, 2.9rem);
+      line-height: 1.05;
+      color: var(--script-color);
+      letter-spacing: 0.01em;
+      position: relative;
+      display: inline-block;
+    }
+    body[data-mode="hybrid"].candlelight-on .merry-script {
+      text-shadow: 0 2px 18px rgba(229, 169, 76, 0.38);
+    }
+    .sparkle-svg { width: 18px; height: 18px; color: #D9A648; flex-shrink: 0; }
+    .mini-bell-inline { width: 32px; height: 32px; flex-shrink: 0; transform: rotate(12deg); filter: drop-shadow(0 3px 5px rgba(0,0,0,0.16)); }
+
+    .hero-kicker {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 18px;
+      color: var(--accent);
+      margin-bottom: 8px;
+      font-weight: 600;
+    }
+    .hero h1 {
+      font-family: var(--font-display);
+      font-weight: 900;
+      font-size: clamp(2.05rem, 3.45vw, 3.15rem);
+      line-height: 1.09;
+      letter-spacing: -0.03em;
+      color: var(--heading);
+      margin-bottom: 16px;
+    }
+    .hero h1 .accent-word { color: var(--accent); }
+    .hero-desc {
+      font-size: 14.5px;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.68;
+      margin-bottom: 20px;
+    }
+    .trust-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .trust-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 13px; border-radius: 999px;
+      background: var(--card); border: 1px solid var(--border);
+      font-size: 11.5px; font-weight: 500; color: var(--heading);
+    }
+    .cta-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--cta-primary-bg); color: var(--cta-primary-text);
+      padding: 14px 28px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+      box-shadow: 0 10px 24px -8px rgba(30, 58, 47, 0.35);
+      transition: all 0.25s ease;
+    }
+    .btn-primary:hover { background: var(--cta-primary-hover); transform: translateY(-1px); }
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: transparent; color: var(--heading);
+      border: 1.5px solid var(--border-accent);
+      padding: 13px 24px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase;
+      transition: all 0.2s ease;
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    .hero-footnote {
+      margin-top: 16px;
+      display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+      font-size: 11.5px; color: var(--muted);
+    }
+
+    /* HERO SHOWCASE CARD */
+    .showcase-wrap { position: relative; max-width: 416px; width: 100%; margin: 0 auto; }
+    .showcase-card {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--border-accent);
+      border-radius: 26px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+    }
+    /* Delicate gold corner bell badge only on Hybrid/Festive without covering jar */
+    .showcase-photo {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #EFE9E0;
+    }
+    .showcase-photo::after {
+      content: ''; position: absolute; inset: 0;
+      box-shadow: var(--photo-vignette); pointer-events: none; border-radius: 18px;
+    }
+    .showcase-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .showcase-card:hover .showcase-photo img { transform: scale(1.04); }
+    .photo-badge {
+      position: absolute; top: 12px; left: 12px; z-index: 3;
+      background: var(--badge-bg); color: var(--badge-text);
+      font-size: 9.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase;
+      padding: 5px 12px; border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.22);
+    }
+    .festive-sash {
+      display: none;
+      position: absolute; top: 16px; right: -34px; z-index: 4;
+      background: #8B2626; color: #FFF7EB;
+      font-size: 9px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 5px 40px; transform: rotate(35deg);
+      border-top: 1px solid #E8D5B7; border-bottom: 1px solid #E8D5B7;
+    }
+    body[data-mode="festive"] .festive-sash { display: block; }
+    .showcase-meta {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 12px 2px 10px; border-bottom: 1px solid var(--border);
+    }
+    .showcase-sub { font-size: 9.5px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); }
+    .showcase-title { font-family: var(--font-display); font-weight: 800; font-size: 20px; color: var(--heading); margin-top: 2px; }
+    .price-now { font-size: 16px; font-weight: 800; color: var(--accent); display: block; text-align: right; }
+    .price-old { font-size: 11px; color: var(--muted); text-decoration: line-through; text-align: right; display: block; }
+    .notes-strip {
+      margin-top: 9px; padding: 7px 11px; border-radius: 11px;
+      background: var(--bg-soft); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; font-size: 11px;
+    }
+    .notes-label { font-size: 9.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+    .notes-val { font-weight: 700; color: var(--heading); }
+    .scent-tabs { margin-top: 9px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+    .scent-tab {
+      padding: 6px 5px; border-radius: 999px; border: 1px solid var(--border);
+      font-size: 10.5px; font-weight: 600; color: var(--muted); transition: all 0.2s ease;
+    }
+    .scent-tab.active, .scent-tab:hover { border-color: var(--accent); background: var(--bg-soft); color: var(--heading); }
+    .card-ctas { margin-top: 9px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .card-cta-dark {
+      padding: 10px; border-radius: 999px; background: #1E3A2F; color: #FFFFFF;
+      font-size: 11px; font-weight: 700; text-align: center; transition: background 0.2s ease;
+    }
+    .card-cta-dark:hover { background: #142820; }
+    body[data-mode="base"] .card-cta-dark { background: #1C1917; }
+    body[data-mode="sanctuary"] .card-cta-dark,
+    body.candlelight-on:not([data-mode="base"]) .card-cta-dark { background: #8B2626; }
+    .card-cta-accent {
+      padding: 10px; border-radius: 999px; background: var(--accent); color: #FFFFFF;
+      font-size: 11px; font-weight: 700; text-align: center;
+    }
+    body[data-mode="sanctuary"] .card-cta-accent,
+    body.candlelight-on:not([data-mode="base"]) .card-cta-accent { background: #E8D5B7; color: #121714; }
+
+    /* 4. SECRET SANTA BUDGET STRIP */
+    .budget-section { padding: 50px 0 18px; background: var(--bg); }
+    .section-head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 22px; gap: 14px; flex-wrap: wrap; }
+    .section-eyebrow {
+      font-size: 10.5px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.18em; color: var(--accent); display: inline-flex; align-items: center; gap: 6px; margin-bottom: 5px;
+    }
+    .section-title {
+      font-family: var(--font-display); font-weight: 800;
+      font-size: clamp(1.55rem, 2.5vw, 2.25rem); color: var(--heading);
+      letter-spacing: -0.025em; line-height: 1.18;
+    }
+    .budget-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .budget-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 20px;
+      padding: 19px 22px; display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      transition: all 0.25s ease;
+    }
+    .budget-card:hover { border-color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-card); }
+    .budget-card.featured { border-color: var(--accent); background: linear-gradient(135deg, var(--card) 0%, var(--bg-soft) 100%); }
+    .budget-tier { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent); }
+    .budget-price { font-family: var(--font-display); font-weight: 900; font-size: 19px; color: var(--heading); margin: 2px 0; }
+    .budget-hint { font-size: 12px; color: var(--muted); }
+    .budget-arrow {
+      width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%;
+      border: 1px solid var(--border-accent); display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--heading);
+    }
+
+    /* 5. SIGNATURE PRODUCTS */
+    .products-section { padding: 54px 0 64px; background: var(--bg); }
+    .products-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 26px; }
+    .prod-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+      padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+      transition: all 0.3s ease;
+    }
+    .prod-card:hover { border-color: var(--border-accent); box-shadow: var(--shadow-hover); transform: translateY(-3px); }
+    .prod-img-box { position: relative; aspect-ratio: 1/1; border-radius: 16px; overflow: hidden; background: #EFE9E0; }
+    .prod-img-box img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+    .prod-card:hover .prod-img-box img { transform: scale(1.05); }
+    .prod-body { text-align: center; padding: 14px 4px 10px; }
+    .prod-mood { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+    .prod-name { font-family: var(--font-display); font-weight: 800; font-size: 20px; color: var(--heading); margin-top: 4px; }
+    .prod-notes { margin-top: 9px; padding: 7px 10px; border-radius: 10px; background: var(--bg-soft); font-size: 11px; color: var(--heading); font-weight: 600; }
+    .prod-price-row { margin-top: 11px; display: flex; align-items: baseline; justify-content: center; gap: 8px; }
+    .prod-btn {
+      width: 100%; margin-top: 11px; padding: 12px; border-radius: 999px;
+      background: var(--cta-primary-bg); color: #FFFFFF; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.13em; text-transform: uppercase; transition: background 0.2s ease;
+    }
+    .prod-btn:hover { background: var(--cta-primary-hover); }
+
+    /* 6. GIFTSET TRIO WITH GOLD WAX SEAL */
+    .giftset-section { padding: 68px 0; background: var(--bg-alt); border-top: 1px solid var(--border); }
+    .giftset-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 48px; align-items: center; }
+    .giftbox-stage {
+      position: relative; background: var(--bg-soft); border: 1px solid var(--border-accent);
+      border-radius: 28px; padding: 40px 28px 30px; text-align: center; overflow: hidden;
+    }
+    .giftbox-frame {
+      position: relative; max-width: 376px; margin: 16px auto 0;
+      background: var(--card); border: 1px solid var(--border-accent);
+      border-radius: 20px; padding: 26px 18px 16px; box-shadow: var(--shadow-card);
+    }
+    .velvet-ribbon {
+      position: relative; height: 14px;
+      background: linear-gradient(180deg, var(--ribbon-bg) 0%, #561B1A 100%);
+      border-radius: 999px; margin-bottom: 20px;
+      box-shadow: 0 3px 8px rgba(139, 38, 38, 0.32);
+    }
+    .wax-seal {
+      position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+      width: 44px; height: 44px; filter: drop-shadow(0 4px 8px rgba(0,0,0,0.28));
+    }
+    .trio-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 14px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .trio-item img { width: 70px; height: 70px; margin: 0 auto 6px; border-radius: 12px; object-fit: cover; border: 1px solid var(--border); }
+    .trio-item span { font-size: 10px; font-weight: 700; color: var(--heading); }
+    .trio-extras { margin-top: 11px; display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); font-weight: 600; }
+    .perk-list { list-style: none; margin: 20px 0; display: grid; gap: 10px; font-size: 13.5px; }
+    .perk-list li { display: flex; align-items: flex-start; gap: 10px; }
+    .perk-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); margin-top: 7px; flex-shrink: 0; }
+    .b2b-box {
+      margin: 20px 0; padding: 13px 16px; border-radius: 15px;
+      background: var(--bg-soft); border: 1px dashed var(--border-accent);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 12px;
+    }
+    .b2b-btn { padding: 7px 13px; border-radius: 999px; border: 1px solid var(--accent); color: var(--accent); font-size: 11px; font-weight: 700; white-space: nowrap; }
+
+    /* 7. COZY TWILIGHT SANTA SLEIGH & QUOTE BANNER (Curated from bottom of poster!) */
+    .santa-banner {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 46% 65% at 72% 76%, rgba(235, 148, 66, 0.34) 0%, rgba(164, 72, 62, 0.16) 45%, transparent 72%),
+        radial-gradient(ellipse 60% 70% at 24% 20%, rgba(88, 60, 108, 0.38) 0%, transparent 65%),
+        linear-gradient(180deg, #16241F 0%, #221A2B 58%, #2E1F31 100%);
+      color: #FAF7F2;
+      padding: 64px 0 0;
+      border-top: 1px solid rgba(232, 213, 183, 0.25);
+    }
+    .santa-grid {
+      position: relative;
+      z-index: 4;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: center;
+      padding-bottom: 52px;
+    }
+    .santa-eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 10.5px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      color: #E8D5B7; margin-bottom: 10px;
+    }
+    .santa-script {
+      font-family: var(--font-script);
+      font-weight: 700;
+      font-size: clamp(2.6rem, 4.4vw, 3.85rem);
+      line-height: 1.04;
+      color: #FFFFFF;
+      text-shadow: 0 4px 24px rgba(235, 178, 86, 0.38);
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .santa-quote-en {
+      font-family: var(--font-serif);
+      font-size: 14px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #F2DFC0;
+      margin-bottom: 6px;
+    }
+    .santa-quote-vi {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 22px;
+      color: rgba(255, 250, 242, 0.94);
+      margin-bottom: 20px;
+    }
+    .santa-pills {
+      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 24px;
+      font-size: 12px; color: #F2E3C9;
+    }
+    .santa-pill {
+      padding: 6px 13px; border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(232, 213, 183, 0.28);
+      backdrop-filter: blur(4px);
+    }
+    .santa-cta {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 13px 26px; border-radius: 999px;
+      background: #E8D5B7; color: #19221D;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.35);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .santa-cta:hover { background: #FFFFFF; transform: translateY(-1px); }
+
+    @keyframes sleighFloat {
+      0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
+      50% { transform: translateY(-7px) rotate(0.8deg); }
+    }
+    .sleigh-art {
+      width: 100%;
+      max-width: 490px;
+      margin: 0 auto;
+      filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.45));
+      animation: sleighFloat 4.8s ease-in-out infinite;
+    }
+    .santa-clouds-bottom {
+      display: block;
+      width: 100%;
+      height: 58px;
+      margin-top: -26px;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* 8. FOOTER */
+    .site-footer {
+      background: var(--footer-bg);
+      color: rgba(250, 247, 242, 0.78);
+      padding: 44px 0 26px;
+      font-size: 12.5px;
+    }
+    .footer-grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 36px; padding-bottom: 24px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+    .footer-title { color: #FFFFFF; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.18em; margin-bottom: 10px; }
+    .social-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .social-pill { padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18); color: #FFFFFF; font-size: 11px; font-weight: 600; }
+    .social-pill.shopee { background: #8B2626; border-color: #8B2626; }
+
+    /* 9. CART DRAWER */
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(10, 14, 12, 0.56); backdrop-filter: blur(4px);
+      display: none; justify-content: flex-end;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer-panel {
+      width: 100%; max-width: 430px; height: 100%;
+      background: var(--card); color: var(--text);
+      border-left: 1px solid var(--border-accent);
+      display: flex; flex-direction: column;
+      box-shadow: -16px 0 48px rgba(0, 0, 0, 0.35);
+    }
+    .drawer-head { padding: 18px 22px; background: var(--bg-soft); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .drawer-body { padding: 18px 22px; flex: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 13px; }
+    .cart-item { display: flex; gap: 12px; padding: 11px; border-radius: 13px; border: 1px solid var(--border); background: var(--bg); align-items: center; }
+    .cart-item img { width: 54px; height: 54px; border-radius: 10px; object-fit: cover; }
+    .gift-helper-box { padding: 12px 14px; border-radius: 13px; border: 1px solid var(--border-accent); background: var(--bg-soft); font-size: 11px; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0 9px; }
+    .chip-btn {
+      padding: 5px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 600;
+      border: 1px solid var(--border-accent); background: var(--card); color: var(--heading);
+    }
+    .chip-btn.selected { background: var(--accent); color: #FFFFFF; border-color: var(--accent); }
+    .drawer-input {
+      width: 100%; padding: 9px 12px; border-radius: 10px;
+      border: 1px solid var(--border-accent); background: var(--bg); color: var(--text);
+      font-family: inherit; font-size: 11.5px;
+    }
+    .drawer-foot { padding: 15px 22px 20px; border-top: 1px solid var(--border); display: grid; gap: 9px; }
+
+    .toast {
+      position: fixed; bottom: 20px; right: 20px; z-index: 90;
+      background: #1E3A2F; color: #FAF7F2; padding: 10px 16px; border-radius: 12px;
+      font-size: 12px; font-weight: 600; border: 1px solid rgba(232,213,183,0.35);
+      transform: translateY(70px); opacity: 0; transition: all 0.25s ease; pointer-events: none;
+    }
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ambient-aura, .bokeh-dot, .hanging-bell-group, .outer-stocking, .sleigh-art { animation: none !important; }
+      #snow-canvas { display: none !important; }
+    }
+    @media (max-width: 960px) {
+      .hero-grid, .giftset-grid, .products-grid, .budget-grid, .footer-grid, .santa-grid { grid-template-columns: 1fr; gap: 28px; }
+      .nav-links { display: none; }
+      .site-header { top: 0; }
+      .container { padding: 0 18px; }
+      .announcement-bar { font-size: 9.5px; padding: 6px 10px; gap: 6px; letter-spacing: 0.04em; }
+      .header-inner { height: 60px; }
+      .header-logo img { height: 28px; }
+      .hero { padding: 76px 0 38px; text-align: center; }
+      .hero-garland-wrap, .hero-garland-svg { height: 82px; }
+      .footnote-sep { display: none; }
+      .hero-badges, .trust-row, .cta-row, .hero-footnote, .merry-script-row { justify-content: center; }
+      .hero-desc { margin-left: auto; margin-right: auto; font-size: 13.5px; }
+      .santa-banner { text-align: center; padding-top: 46px; }
+      .santa-pills { justify-content: center; }
+      .santa-script { justify-content: center; }
+      .icon-pill#hdr-snow-btn span:last-child { display: none; }
+    }
+  </style>
+</head>
+<body data-mode="hybrid">
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Switcher Bar -->
+  <div class="preview-bar" role="region" aria-label="Thanh chuyển phiên bản mô phỏng">
+    <div class="preview-brand">
+      <span class="preview-dot"></span>
+      <span>Mô Phỏng Noel 2026 • Touchie.vn</span>
+    </div>
+    <div class="mode-pills">
+      <button type="button" class="mode-btn active" data-set-mode="hybrid">★ Bản Lắp Ghép (Ảnh Gợi Ý)</button>
+      <button type="button" class="mode-btn" data-set-mode="nordic">A. Nordic Tối Giản</button>
+      <button type="button" class="mode-btn" data-set-mode="sanctuary">B. Đêm Thông</button>
+      <button type="button" class="mode-btn" data-set-mode="festive">C. Festive Pop</button>
+      <button type="button" class="mode-btn" data-set-mode="base">Gốc (v1.6.7)</button>
+    </div>
+    <div class="preview-tools">
+      <button type="button" id="btn-toggle-snow" class="tool-btn is-on">❄ Tuyết: Bật</button>
+      <button type="button" id="btn-toggle-night" class="tool-btn">🌙 Đêm Giáng Sinh</button>
+      <button type="button" id="btn-open-cart-top" class="tool-btn">🎁 Giỏ Quà</button>
+    </div>
+  </div>
+
+  <div class="shot-label" id="shot-label">Bản Lắp Ghép — Nền Sáng (Ban Ngày)</div>
+  <div class="festive-trim"></div>
+
+  <!-- 1. TOP ANNOUNCEMENT BAR -->
+  <aside class="announcement-bar">
+    <span id="announcement-copy">✦ MÙA LỄ HỘI 2026: TẶNG THIỆP GIÁNG SINH VIẾT TAY &amp; RUY BĂNG NHUNG CHO SET 3 HŨ (324.000₫) ✦</span>
+    <span class="cutoff-pill xmas-only">⏳ Ship tỉnh kịp Noel: <strong id="countdown-text">12 ngày 04g 00p</strong></span>
+  </aside>
+
+  <!-- 2. STICKY HEADER (Clean navigation, zero overlap!) -->
+  <header class="site-header" id="masthead">
+    <div class="container header-inner">
+      <a href="#top" class="header-logo">
+        <img src="touchie-theme/assets/images/touchie-logo-dark.png" alt="Touchie Vietnam" class="logo-dark">
+        <img src="touchie-theme/assets/images/touchie-logo-light.png" alt="Touchie Vietnam" class="logo-light">
+        <span class="header-slogan">Nến thơm và quà tặng</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Điều hướng chính">
+        <a href="#top" class="active">Trang Chủ</a>
+        <a href="#products">Sản Phẩm</a>
+        <a href="#giftsets">Quà Giáng Sinh</a>
+        <a href="#holiday-wish">Lời Chúc Noel</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="hdr-snow-btn" class="icon-pill xmas-only" title="Bật/tắt tuyết rơi nhẹ">
+          <span>❄</span><span id="hdr-snow-lbl">Tắt tuyết</span>
+        </button>
+        <button type="button" id="hdr-cart-btn" class="icon-pill cart-pill">
+          <span>Giỏ hàng</span>
+          <span class="cart-count" id="cart-count">1</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 3. HERO SECTION WITH CURATED ELEMENTS FROM REFERENCE POSTER -->
+    <section class="hero">
+      <div class="hero-dots"></div>
+
+      <!-- ELEMENT 1 & 2 FROM POSTER: Lush Top Pine Garland + Warm Bokeh Lights + Spiral Ribbons + Twin Golden Bells -->
+      <div class="hero-garland-wrap poster-only" aria-hidden="true">
+        <svg id="garland-svg" class="hero-garland-svg" viewBox="0 0 1440 175" preserveAspectRatio="xMidYMin slice">
+          <defs>
+            <radialGradient id="bokehGold" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#FFFBE0" stop-opacity="1"/>
+              <stop offset="40%" stop-color="#F7C955" stop-opacity="0.88"/>
+              <stop offset="100%" stop-color="#E59A28" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="bellMetal" x1="15%" y1="0%" x2="85%" y2="100%">
+              <stop offset="0%" stop-color="#FFF1BE"/>
+              <stop offset="32%" stop-color="#E5B754"/>
+              <stop offset="72%" stop-color="#A67423"/>
+              <stop offset="100%" stop-color="#6B4610"/>
+            </linearGradient>
+            <linearGradient id="ribbonGold" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#F5DF9D"/>
+              <stop offset="50%" stop-color="#C9963D"/>
+              <stop offset="100%" stop-color="#8A611E"/>
+            </linearGradient>
+            <linearGradient id="ribbonCream" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="55%" stop-color="#E8DFD2"/>
+              <stop offset="100%" stop-color="#BCAE9B"/>
+            </linearGradient>
+            <linearGradient id="velvetRed" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#C73832"/>
+              <stop offset="55%" stop-color="#8F1F1D"/>
+              <stop offset="100%" stop-color="#5B1110"/>
+            </linearGradient>
+            <filter id="softDrop" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="5" stdDeviation="4" flood-color="#111814" flood-opacity="0.28"/>
+            </filter>
+          </defs>
+
+          <!-- Hanging curled ribbons & delicate gold stars (populated cleanly behind pine boughs) -->
+          <g id="garland-ribbons" opacity="0.92">
+            <!-- Left ivory curl -->
+            <path d="M116 42 C102 56, 128 64, 114 78 C100 92, 126 100, 113 114" fill="none" stroke="url(#ribbonCream)" stroke-width="6.5" stroke-linecap="round"/>
+            <!-- Left gold curl -->
+            <path d="M372 30 C358 44, 384 52, 370 66 C356 80, 382 88, 369 102" fill="none" stroke="url(#ribbonGold)" stroke-width="6" stroke-linecap="round"/>
+            <!-- Right ivory curl -->
+            <path d="M1066 30 C1080 44, 1054 52, 1068 66 C1082 80, 1056 88, 1069 102" fill="none" stroke="url(#ribbonCream)" stroke-width="6" stroke-linecap="round"/>
+            <!-- Right gold curl -->
+            <path d="M1324 42 C1338 56, 1312 64, 1326 78 C1340 92, 1314 100, 1327 114" fill="none" stroke="url(#ribbonGold)" stroke-width="6.5" stroke-linecap="round"/>
+            <!-- Hanging gold stars -->
+            <g stroke="#D9A84C" stroke-width="1">
+              <line x1="238" y1="30" x2="238" y2="86"/>
+              <line x1="518" y1="16" x2="518" y2="62"/>
+              <line x1="922" y1="16" x2="922" y2="62"/>
+              <line x1="1202" y1="30" x2="1202" y2="86"/>
+            </g>
+            <polygon points="238,78 241,85 248,85 242.5,89.5 244.5,96 238,92 231.5,96 233.5,89.5 228,85 235,85" fill="url(#bellMetal)"/>
+            <polygon points="518,55 520.3,60.5 526,60.5 521.4,64 523,69.5 518,66.2 513,69.5 514.6,64 510,60.5 515.7,60.5" fill="url(#bellMetal)"/>
+            <polygon points="922,55 924.3,60.5 930,60.5 925.4,64 927,69.5 922,66.2 917,69.5 918.6,64 914,60.5 919.7,60.5" fill="url(#bellMetal)"/>
+            <polygon points="1202,78 1205,85 1212,85 1206.5,89.5 1208.5,96 1202,92 1195.5,96 1197.5,89.5 1192,85 1199,85" fill="url(#bellMetal)"/>
+          </g>
+
+          <!-- Procedurally generated lush layered pine needles + warm bokeh lights -->
+          <g id="pine-needles-layer" filter="url(#softDrop)"></g>
+          <g id="pine-bokeh-layer"></g>
+
+          <!-- Center-top Twin Golden Bells with Velvet Red Bow (wrapped so CSS rotate preserves SVG translate!) -->
+          <g transform="translate(720, 2) scale(1.18)" filter="url(#softDrop)">
+          <g class="hanging-bell-group">
+            <!-- Left angled bell -->
+            <g transform="translate(-14, 24) rotate(22)">
+              <path d="M-11 0 C-11 -10, 11 -10, 11 0 L17 24 C18 28, -18 28, -17 24 Z" fill="url(#bellMetal)"/>
+              <ellipse cx="0" cy="25" rx="17" ry="4.5" fill="#7C5315"/>
+              <path d="M-6 2 L-9 20" stroke="#FFF7D6" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+              <circle cx="0" cy="27" r="4.2" fill="#E8BE5E"/>
+            </g>
+            <!-- Right angled bell -->
+            <g transform="translate(14, 24) rotate(-22)">
+              <path d="M-11 0 C-11 -10, 11 -10, 11 0 L17 24 C18 28, -18 28, -17 24 Z" fill="url(#bellMetal)"/>
+              <ellipse cx="0" cy="25" rx="17" ry="4.5" fill="#7C5315"/>
+              <path d="M6 2 L9 20" stroke="#FFF7D6" stroke-width="2" stroke-linecap="round" opacity="0.65"/>
+              <circle cx="0" cy="27" r="4.2" fill="#E8BE5E"/>
+            </g>
+            <!-- Small pine / holly backing -->
+            <path d="M-24 14 Q-12 6 0 14 Q12 6 24 14 Q10 22 0 18 Q-10 22 -24 14 Z" fill="#1F4D34"/>
+            <!-- Velvet bow ribbons & loops -->
+            <path d="M-3 18 L-16 38 L-9 35 L-5 40 L0 21 Z" fill="url(#velvetRed)"/>
+            <path d="M3 18 L16 38 L9 35 L5 40 L0 21 Z" fill="url(#velvetRed)"/>
+            <path d="M0 15 C-14 2, -28 8, -22 20 C-16 27, -5 21, 0 16 Z" fill="url(#velvetRed)"/>
+            <path d="M0 15 C14 2, 28 8, 22 20 C16 27, 5 21, 0 16 Z" fill="url(#velvetRed)"/>
+            <circle cx="0" cy="16" r="5" fill="#A62522"/>
+            <!-- 3 glossy holly berries -->
+            <circle cx="-4" cy="21" r="2.7" fill="#D93832"/>
+            <circle cx="4" cy="21" r="2.7" fill="#D93832"/>
+            <circle cx="0" cy="23.5" r="2.9" fill="#B82420"/>
+          </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- ELEMENT 3A FROM POSTER: Left Hanging Stocking (Gingerbread Man + Cinnamon Sticks) — Outer desktop margin only -->
+      <svg class="outer-stocking left poster-only" viewBox="0 0 130 295" aria-hidden="true">
+        <defs>
+          <linearGradient id="sockRedL" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#D13B34"/>
+            <stop offset="55%" stop-color="#9B1F1D"/>
+            <stop offset="100%" stop-color="#651110"/>
+          </linearGradient>
+          <linearGradient id="cuffCream" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="100%" stop-color="#E7DDD0"/>
+          </linearGradient>
+          <linearGradient id="gingerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#C98344"/>
+            <stop offset="100%" stop-color="#8A4E20"/>
+          </linearGradient>
+        </defs>
+        <!-- Hanging ribbon -->
+        <rect x="64" y="0" width="4" height="128" fill="#9B1F1D"/>
+        <!-- Pine sprig peeking out left -->
+        <g transform="translate(36, 130) rotate(-32)" stroke="#235438" stroke-width="2.2" stroke-linecap="round">
+          <line x1="0" y1="22" x2="0" y2="-16"/>
+          <line x1="0" y1="10" x2="-9" y2="2"/>
+          <line x1="0" y1="10" x2="9" y2="2"/>
+          <line x1="0" y1="0" x2="-10" y2="-8"/>
+          <line x1="0" y1="0" x2="10" y2="-8"/>
+          <line x1="0" y1="-8" x2="-7" y2="-15"/>
+          <line x1="0" y1="-8" x2="7" y2="-15"/>
+        </g>
+        <!-- 2 Cinnamon sticks peeking right (matches Touchie spice warmth!) -->
+        <g transform="translate(76, 118) rotate(14)">
+          <rect x="0" y="0" width="9" height="44" rx="4" fill="#7D4320"/>
+          <rect x="2" y="2" width="2" height="38" rx="1" fill="#A66135" opacity="0.6"/>
+          <rect x="10" y="3" width="9" height="42" rx="4" fill="#633316"/>
+          <rect x="12" y="5" width="2" height="36" rx="1" fill="#96562E" opacity="0.5"/>
+        </g>
+        <!-- Cute Gingerbread Man peeking out -->
+        <g transform="translate(56, 116) rotate(-10)">
+          <circle cx="0" cy="-12" r="16" fill="url(#gingerGrad)"/>
+          <!-- Frosting eyes & smile -->
+          <circle cx="-5.5" cy="-14" r="2.2" fill="#FFFDF8"/>
+          <circle cx="5.5" cy="-14" r="2.2" fill="#FFFDF8"/>
+          <circle cx="-5.5" cy="-14" r="1" fill="#3D2B1F"/>
+          <circle cx="5.5" cy="-14" r="1" fill="#3D2B1F"/>
+          <path d="M-6 -7 Q0 -1 6 -7" fill="none" stroke="#FFFDF8" stroke-width="2" stroke-linecap="round"/>
+          <!-- Arms & torso -->
+          <rect x="-24" y="2" width="48" height="11" rx="5.5" fill="url(#gingerGrad)"/>
+          <rect x="-14" y="1" width="28" height="34" rx="10" fill="url(#gingerGrad)"/>
+          <!-- Tiny red scarf / sweater buttons -->
+          <rect x="-12" y="3" width="24" height="5" rx="2.5" fill="#B52B27"/>
+          <circle cx="0" cy="14" r="2.4" fill="#FFFDF8"/>
+          <circle cx="0" cy="22" r="2.4" fill="#D93832"/>
+          <!-- Frosting sleeve lines -->
+          <path d="M-19 3 Q-17 7 -19 11 M19 3 Q17 7 19 11" stroke="#FFFDF8" stroke-width="1.6" fill="none"/>
+        </g>
+        <!-- Stocking body (angled gently left) -->
+        <g transform="translate(65, 200) rotate(-14)">
+          <path d="M-24 -54 L26 -54 L26 24 C26 42, 16 54, -2 58 L-24 64 C-46 68, -56 50, -48 34 C-42 22, -24 20, -24 8 Z" fill="url(#sockRedL)"/>
+          <!-- Heel patch -->
+          <path d="M26 8 C12 10, 8 24, 16 38 C23 32, 26 22, 26 8 Z" fill="#EFE6D9" opacity="0.95"/>
+          <!-- Toe patch -->
+          <path d="M-40 28 C-52 34, -54 54, -38 62 C-31 50, -31 36, -40 28 Z" fill="#EFE6D9" opacity="0.95"/>
+          <!-- Plush white cuff -->
+          <rect x="-29" y="-68" width="60" height="22" rx="10" fill="url(#cuffCream)"/>
+          <line x1="-22" y1="-49" x2="24" y2="-49" stroke="#D1C3B0" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <!-- Soft highlight -->
+          <path d="M-17 -38 L-17 6" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.2"/>
+        </g>
+      </svg>
+
+      <!-- ELEMENT 3B FROM POSTER: Right Hanging Stocking (Candy Canes + Peppermint + Holly) — Outer desktop margin only -->
+      <svg class="outer-stocking right poster-only" viewBox="0 0 130 305" aria-hidden="true">
+        <defs>
+          <pattern id="candyStripe" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(42)">
+            <rect width="10" height="10" fill="#FFFDF9"/>
+            <rect width="5" height="10" fill="#C42C29"/>
+          </pattern>
+        </defs>
+        <!-- Hanging ribbon -->
+        <rect x="64" y="0" width="4" height="142" fill="#9B1F1D"/>
+        <!-- Left Candy Cane -->
+        <path d="M46 158 L35 124 C30 108, 12 112, 16 126" fill="none" stroke="url(#candyStripe)" stroke-width="9" stroke-linecap="round"/>
+        <!-- Right Candy Cane -->
+        <path d="M76 158 L87 122 C92 106, 110 110, 106 124" fill="none" stroke="url(#candyStripe)" stroke-width="9" stroke-linecap="round"/>
+        <!-- Peppermint Lollipop Swirl center -->
+        <g transform="translate(61, 116)">
+          <circle cx="0" cy="0" r="15" fill="#FFFDF9" stroke="#C42C29" stroke-width="2"/>
+          <path d="M0 0 C5 -8, 13 -6, 13 0 M0 0 C8 5, 6 13, 0 13 M0 0 C-5 8, -13 6, -13 0 M0 0 C-8 -5, -6 -13, 0 -13" fill="none" stroke="#C42C29" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <!-- Holly leaves & red berries at cuff -->
+        <g transform="translate(62, 146)">
+          <path d="M0 0 C-10 -14, -22 -10, -18 2 C-12 4, -4 4, 0 0 Z" fill="#235438"/>
+          <path d="M0 0 C10 -14, 22 -10, 18 2 C12 4, 4 4, 0 0 Z" fill="#1B432C"/>
+          <circle cx="-4" cy="-2" r="3.4" fill="#D93832"/>
+          <circle cx="4" cy="-2" r="3.4" fill="#D93832"/>
+          <circle cx="0" cy="1.5" r="3.6" fill="#B5221E"/>
+        </g>
+        <!-- Stocking body (mirrored gently right) -->
+        <g transform="translate(64, 214) rotate(12)">
+          <path d="M-26 -54 L24 -54 L24 8 C24 20, 42 22, 48 34 C56 50, 46 68, 24 64 L2 58 C-16 54, -26 42, -26 24 Z" fill="url(#sockRedL)"/>
+          <path d="M-26 8 C-12 10, -8 24, -16 38 C-23 32, -26 22, -26 8 Z" fill="#EFE6D9" opacity="0.95"/>
+          <path d="M40 28 C52 34, 54 54, 38 62 C31 50, 31 36, 40 28 Z" fill="#EFE6D9" opacity="0.95"/>
+          <rect x="-31" y="-68" width="60" height="22" rx="10" fill="url(#cuffCream)"/>
+          <line x1="-24" y1="-49" x2="22" y2="-49" stroke="#D1C3B0" stroke-width="1.2" stroke-dasharray="3 3"/>
+          <path d="M17 -38 L17 6" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" opacity="0.2"/>
+        </g>
+      </svg>
+
+      <div class="ambient-aura" style="width: 440px; height: 440px; top: -60px; right: 18%;"></div>
+
+      <div class="container hero-grid">
+        <!-- Left Typography Column -->
+        <div>
+          <div class="hero-badges">
+            <span class="holiday-tag xmas-only">✦ Holiday Edition 2026</span>
+            <button type="button" id="hero-candle-btn" class="candle-btn">
+              <span id="hero-candle-icon">🕯️</span>
+              <span id="hero-candle-label">Đêm Nến Giáng Sinh</span>
+            </button>
+          </div>
+
+          <!-- ELEMENT 4 FROM POSTER: Brush Script "Merry Christmas" + 4-point Golden Sparkles + Mini Bell -->
+          <div class="merry-script-row poster-only-flex">
+            <svg class="sparkle-svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/></svg>
+            <span class="merry-script">Merry Christmas</span>
+            <svg class="sparkle-svg" style="width:13px;height:13px;margin-top:-14px;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z"/></svg>
+            <svg class="mini-bell-inline" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M12 12 C12 4, 28 4, 28 12 L33 29 C34 32, 6 32, 7 29 Z" fill="url(#bellMetal)"/>
+              <ellipse cx="20" cy="30" rx="13" ry="3.5" fill="#7C5315"/>
+              <circle cx="20" cy="32" r="3.2" fill="#E8BE5E"/>
+              <path d="M20 9 C13 2, 7 6, 10 12 C13 15, 18 12, 20 9 Z" fill="#B52B27"/>
+              <path d="M20 9 C27 2, 33 6, 30 12 C27 15, 22 12, 20 9 Z" fill="#B52B27"/>
+              <circle cx="20" cy="10" r="2.8" fill="#8A1C1A"/>
+            </svg>
+          </div>
+
+          <p class="hero-kicker xmas-only non-hybrid-only">“Mùa trao hơi ấm — Chạm khẽ yêu thương”</p>
+
+          <h1 id="hero-headline">
+            Thắp ấm đêm đông,<br><span class="accent-word">trao trọn bình yên</span>.
+          </h1>
+
+          <p class="hero-desc" id="hero-desc">
+            100% sáp cọ và sáp đậu nành thực vật, hòa quyện hương cam chín, gỗ ấm và hổ phách dịu êm. Gói sẵn hộp quà cứng thắt ruy băng thủ công — gửi trao hơi ấm dịp Giáng Sinh 2026.
+          </p>
+
+          <div class="trust-row">
+            <span class="trust-pill">🌿 100% Sáp Cọ &amp; Đậu Nành</span>
+            <span class="trust-pill">🔥 ~15 Giờ Thắp Sáng</span>
+            <span class="trust-pill xmas-only">🎁 Miễn Phí Thiệp Noel Viết Tay</span>
+          </div>
+
+          <div class="cta-row">
+            <a href="#giftsets" class="btn-primary" id="hero-cta-1">Chọn Quà Giáng Sinh &rarr;</a>
+            <a href="#products" class="btn-outline" id="hero-cta-2">Khám Phá 3 Mùi Hương</a>
+          </div>
+
+          <div class="hero-footnote xmas-only">
+            <span>🚚 Freeship toàn quốc set 324k</span>
+            <span class="footnote-sep">•</span>
+            <span>📦 Đơn tỉnh trước <strong>20/12</strong> • Hỏa tốc HN đến <strong>24/12</strong></span>
+          </div>
+        </div>
+
+        <!-- Right Showcase Card (Real Product Photo — Clean & Readable!) -->
+        <div class="showcase-wrap">
+          <div class="ambient-aura" style="inset: -28px;"></div>
+          <div class="showcase-card">
+            <div class="showcase-photo">
+              <span class="photo-badge" id="showcase-badge">★ Mùi Hương Noel</span>
+              <div class="festive-sash">XMAS GIFT</div>
+              <img id="showcase-img" src="touchie-theme/assets/images/warm-orange.png" alt="Nến thơm Touchie Warm Orange 100gr">
+            </div>
+
+            <div class="showcase-meta">
+              <div>
+                <p class="showcase-sub">Hũ Thủy Tinh Hổ Phách 100gr</p>
+                <div class="showcase-title" id="showcase-title">Warm Orange &rarr;</div>
+              </div>
+              <div>
+                <span class="price-now">120.000₫</span>
+                <span class="price-old">150.000₫</span>
+              </div>
+            </div>
+
+            <div class="notes-strip">
+              <span class="notes-label">Tầng hương:</span>
+              <span class="notes-val" id="showcase-notes">Cam Chín • Gỗ Ấm • Hổ Phách</span>
+            </div>
+
+            <div class="scent-tabs">
+              <button type="button" class="scent-tab active" data-scent="warm-orange">Warm Orange</button>
+              <button type="button" class="scent-tab" data-scent="creamy-butter">Creamy Butter</button>
+              <button type="button" class="scent-tab" data-scent="orchid-veil">Orchid Veil</button>
+            </div>
+
+            <div class="card-ctas">
+              <button type="button" class="card-cta-dark" onclick="addDemoItem('Warm Orange (100gr)', 120000, 'warm-orange.png')">+ Thêm Vào Giỏ</button>
+              <a href="#giftsets" class="card-cta-accent">Set Quà 324k &rarr;</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SECRET SANTA BUDGET STRIP -->
+    <section class="budget-section xmas-only" id="budget">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-eyebrow">✦ Gợi Ý Chọn Quà Nhanh • Secret Santa</span>
+            <h2 class="section-title">Chọn Quà Noel Theo Ngân Sách</h2>
+          </div>
+          <span style="font-size:12px; color:var(--muted);">Bấm chọn để nhảy nhanh tới gói phù hợp &darr;</span>
+        </div>
+        <div class="budget-grid">
+          <a href="#products" class="budget-card">
+            <div>
+              <div class="budget-tier">Secret Santa • Bạn Bè</div>
+              <div class="budget-price">Dưới 150.000₫</div>
+              <div class="budget-hint">Hũ đơn 100gr (120k) • Phụ kiện 3 món (129k)</div>
+            </div>
+            <span class="budget-arrow">&rarr;</span>
+          </a>
+          <a href="#products" class="budget-card">
+            <div>
+              <div class="budget-tier">Đôi Bạn Thân • Người Thương</div>
+              <div class="budget-price">Khoảng 220.000₫</div>
+              <div class="budget-hint">Combo 2 hũ tự chọn — <strong>216.000₫</strong> (-24k)</div>
+            </div>
+            <span class="budget-arrow">&rarr;</span>
+          </a>
+          <a href="#giftsets" class="budget-card featured">
+            <div>
+              <div class="budget-tier">★ Bán Chạy Nhất • Sếp / Đối Tác</div>
+              <div class="budget-price">324.000₫ (Freeship)</div>
+              <div class="budget-hint">Hộp quà Trio 3 mùi + Diêm dài + Thiệp Noel</div>
+            </div>
+            <span class="budget-arrow">&rarr;</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SIGNATURE COLLECTION -->
+    <section class="products-section" id="products">
+      <div class="container">
+        <div class="section-head" style="border-bottom: 1px solid var(--border); padding-bottom: 16px;">
+          <div>
+            <span class="section-eyebrow">✦ The Signature Collection</span>
+            <h2 class="section-title">BỘ SƯU TẬP MINI 100GR</h2>
+          </div>
+          <span style="font-size:11.5px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:var(--accent);">Xem Cửa Hàng (7 SP) &rarr;</span>
+        </div>
+
+        <div class="products-grid">
+          <article class="prod-card">
+            <div>
+              <div class="prod-img-box">
+                <span class="photo-badge" data-xmas-text="★ Quà Noel Ấm Áp" data-base-text="Best Seller">★ Quà Noel Ấm Áp</span>
+                <img src="touchie-theme/assets/images/warm-orange.png" alt="Warm Orange">
+              </div>
+              <div class="prod-body">
+                <div class="prod-mood" data-xmas-text="Hương Cam Gỗ Đêm Đông" data-base-text="Citrus & Wood">Hương Cam Gỗ Đêm Đông</div>
+                <h3 class="prod-name">Warm Orange</h3>
+                <div class="prod-notes">Cam Chín • Gỗ Ấm • Hổ Phách</div>
+                <div class="prod-price-row">
+                  <span class="price-now" style="font-size:18px;">120.000₫</span>
+                  <span class="price-old">150.000₫</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="prod-btn" onclick="addDemoItem('Warm Orange (100gr)', 120000, 'warm-orange.png')">Thêm Vào Giỏ Hàng</button>
+          </article>
+
+          <article class="prod-card">
+            <div>
+              <div class="prod-img-box">
+                <span class="photo-badge" data-xmas-text="Tặng Người Yêu" data-base-text="Ngọt Dịu">Tặng Người Yêu</span>
+                <img src="touchie-theme/assets/images/creamy-butter.png" alt="Creamy Butter">
+              </div>
+              <div class="prod-body">
+                <div class="prod-mood" data-xmas-text="Hương Bánh Quy Bơ Ấm Áp" data-base-text="Gourmand & Vanilla">Hương Bánh Quy Bơ Ấm Áp</div>
+                <h3 class="prod-name">Creamy Butter</h3>
+                <div class="prod-notes">Bơ Tươi • Kem Béo • Hạnh Nhân</div>
+                <div class="prod-price-row">
+                  <span class="price-now" style="font-size:18px;">120.000₫</span>
+                  <span class="price-old">150.000₫</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="prod-btn" onclick="addDemoItem('Creamy Butter (100gr)', 120000, 'creamy-butter.png')">Thêm Vào Giỏ Hàng</button>
+          </article>
+
+          <article class="prod-card">
+            <div>
+              <div class="prod-img-box">
+                <span class="photo-badge" data-xmas-text="Tặng Đồng Nghiệp" data-base-text="Thư Giãn">Tặng Đồng Nghiệp</span>
+                <img src="touchie-theme/assets/images/orchid-veil.png" alt="Orchid Veil">
+              </div>
+              <div class="prod-body">
+                <div class="prod-mood" data-xmas-text="Hương Đêm Đông Tĩnh Lặng" data-base-text="Floral & Sandalwood">Hương Đêm Đông Tĩnh Lặng</div>
+                <h3 class="prod-name">Orchid Veil</h3>
+                <div class="prod-notes">Lan Tím • Gỗ Đàn Hương</div>
+                <div class="prod-price-row">
+                  <span class="price-now" style="font-size:18px;">120.000₫</span>
+                  <span class="price-old">150.000₫</span>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="prod-btn" onclick="addDemoItem('Orchid Veil (100gr)', 120000, 'orchid-veil.png')">Thêm Vào Giỏ Hàng</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. GIFTSET TRIO WITH GOLD WAX SEAL -->
+    <section class="giftset-section" id="giftsets">
+      <div class="container giftset-grid">
+        <div class="giftbox-stage">
+          <span class="photo-badge" style="top:16px; left:16px;" data-xmas-text="Quà Noel Đẹp Nhất 2026" data-base-text="Best Gift Idea">Quà Noel Đẹp Nhất 2026</span>
+          <div class="giftbox-frame">
+            <div class="velvet-ribbon">
+              <svg class="wax-seal xmas-only" viewBox="0 0 64 64" aria-hidden="true">
+                <defs>
+                  <radialGradient id="waxGold" cx="35%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#F6E3B8"/>
+                    <stop offset="45%" stop-color="#C8A262"/>
+                    <stop offset="100%" stop-color="#7E5E2D"/>
+                  </radialGradient>
+                </defs>
+                <path d="M32 3 C37 2,42 6,47 7 C52 9,55 14,58 19 C60 24,61 30,60 35 C59 41,56 46,52 50 C48 54,43 58,37 60 C31 61,25 60,20 57 C14 54,10 50,7 45 C4 39,3 33,4 27 C5 21,8 16,12 11 C16 7,22 4,27 3 Z" fill="url(#waxGold)"/>
+                <circle cx="32" cy="32" r="21" fill="none" stroke="#F8EACA" stroke-width="1.4" opacity="0.8"/>
+                <text x="32" y="39" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-style="italic" font-weight="700" font-size="25" fill="#4B3412">T</text>
+              </svg>
+            </div>
+            <div class="trio-thumbs">
+              <div class="trio-item"><img src="touchie-theme/assets/images/warm-orange.png" alt="Warm Orange"><span>Warm Orange</span></div>
+              <div class="trio-item"><img src="touchie-theme/assets/images/creamy-butter.png" alt="Creamy Butter"><span>Creamy Butter</span></div>
+              <div class="trio-item"><img src="touchie-theme/assets/images/orchid-veil.png" alt="Orchid Veil"><span>Orchid Veil</span></div>
+            </div>
+            <div class="trio-extras">
+              <span>+ Diêm gỗ dài vintage</span>
+              <span>+ Thiệp Noel &amp; Ruy băng</span>
+            </div>
+          </div>
+          <h3 style="font-family:var(--font-display); font-weight:800; font-size:23px; color:var(--heading); margin-top:20px;">Set Quà Combo 3 Mùi Hương</h3>
+          <p style="font-size:12.5px; color:var(--muted); max-width:380px; margin:6px auto 0;">Hộp cứng nắp gập lót rơm mộc, thắt ruy băng thủ công (Đỏ Rượu / Xanh Thông / Kraft), sẵn sàng trao tay đêm Noel.</p>
+        </div>
+
+        <div>
+          <span class="section-eyebrow">✦ The Holiday Trio Giftset</span>
+          <h2 class="section-title">Hộp quà Giáng Sinh tinh tế cho người thương &amp; đối tác.</h2>
+          <ul class="perk-list">
+            <li><span class="perk-dot"></span><span>03 hũ nến thủy tinh hổ phách 100gr (Warm Orange, Creamy Butter, Orchid Veil)</span></li>
+            <li><span class="perk-dot"></span><span>Hộp quà cứng lót rơm mộc, chọn ruy băng <strong>Đỏ Rượu / Xanh Thông / Kraft</strong></span></li>
+            <li><span class="perk-dot"></span><span>Tặng kèm lọ diêm dài vintage 50 que &amp; <strong>thiệp viết tay miễn phí</strong></span></li>
+            <li><span class="perk-dot"></span><span><strong>Miễn phí vận chuyển toàn quốc</strong> (Freeship)</span></li>
+          </ul>
+          <div class="b2b-box xmas-only">
+            <div>
+              <strong style="color:var(--heading); display:block;">🏢 Quà Tặng Doanh Nghiệp / Nhóm Bạn (từ 10 set)</strong>
+              <span style="color:var(--muted);">Chiết khấu riêng cuối năm • In logo lên thiệp • Giao đúng lịch tiệc</span>
+            </div>
+            <button type="button" class="b2b-btn" onclick="showToast('Zalo báo giá B2B: 038 531 5581')">Báo Giá Zalo</button>
+          </div>
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:18px; flex-wrap:wrap; padding-top:18px; border-top:1px solid var(--border);">
+            <div>
+              <div style="font-size:10px; text-transform:uppercase; letter-spacing:0.12em; color:var(--muted);">Ưu đãi trọn set quà</div>
+              <div style="display:flex; align-items:baseline; gap:10px;">
+                <span style="font-family:var(--font-display); font-weight:900; font-size:32px; color:var(--heading);">324.000₫</span>
+                <span class="price-old" style="font-size:13px;">499.000₫</span>
+              </div>
+            </div>
+            <button type="button" class="btn-primary" onclick="openCartDrawer()">Đặt Set &amp; Ghi Thiệp Noel &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. ELEMENT 5 & 6 FROM POSTER: COZY TWILIGHT SANTA SLEIGH + QUOTE BANNER (right above Footer!) -->
+    <section class="santa-banner poster-only" id="holiday-wish">
+      <!-- Subtle twinkling twilight stars SVG background -->
+      <svg style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0.8;" viewBox="0 0 1440 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <g fill="#FFF4D4">
+          <circle cx="88" cy="64" r="1.6" opacity="0.7"/>
+          <circle cx="214" cy="120" r="1.2" opacity="0.5"/>
+          <circle cx="380" cy="48" r="1.8" opacity="0.8"/>
+          <circle cx="540" cy="86" r="1.1" opacity="0.5"/>
+          <circle cx="670" cy="42" r="1.5" opacity="0.7"/>
+          <circle cx="842" cy="70" r="1.4" opacity="0.6"/>
+          <circle cx="998" cy="38" r="1.9" opacity="0.75"/>
+          <circle cx="1170" cy="92" r="1.3" opacity="0.6"/>
+          <circle cx="1310" cy="54" r="1.7" opacity="0.8"/>
+          <circle cx="1380" cy="148" r="1.2" opacity="0.5"/>
+          <circle cx="145" cy="245" r="1.3" opacity="0.5"/>
+          <circle cx="765" cy="190" r="1.4" opacity="0.45"/>
+        </g>
+        <!-- 4-point golden sparkles echoing the poster -->
+        <g fill="#F0B85A">
+          <path d="M162 84 l2 7 7 2 -7 2 -2 7 -2-7 -7-2 7-2z" opacity="0.85"/>
+          <path d="M624 114 l1.6 5.5 5.5 1.6 -5.5 1.6 -1.6 5.5 -1.6-5.5 -5.5-1.6 5.5-1.6z" opacity="0.75"/>
+          <path d="M1260 112 l2.2 7.5 7.5 2.2 -7.5 2.2 -2.2 7.5 -2.2-7.5 -7.5-2.2 7.5-2.2z" opacity="0.8"/>
+          <path d="M812 136 l1.4 4.8 4.8 1.4 -4.8 1.4 -1.4 4.8 -1.4-4.8 -4.8-1.4 4.8-1.4z" opacity="0.7"/>
+        </g>
+      </svg>
+
+      <div class="container santa-grid">
+        <div>
+          <span class="santa-eyebrow">✦ Touchie Vietnam Wishes You ✦</span>
+          <div class="santa-script">
+            <span>Merry Christmas</span>
+            <svg style="width:36px;height:36px;transform:rotate(14deg);" viewBox="0 0 40 40" aria-hidden="true">
+              <path d="M12 12 C12 4, 28 4, 28 12 L33 29 C34 32, 6 32, 7 29 Z" fill="url(#bellMetal)"/>
+              <ellipse cx="20" cy="30" rx="13" ry="3.5" fill="#7C5315"/>
+              <circle cx="20" cy="32" r="3.2" fill="#E8BE5E"/>
+              <path d="M20 9 C13 2, 7 6, 10 12 C13 15, 18 12, 20 9 Z" fill="#C9332E"/>
+              <path d="M20 9 C27 2, 33 6, 30 12 C27 15, 22 12, 20 9 Z" fill="#C9332E"/>
+            </svg>
+          </div>
+          <p class="santa-quote-en">Christmas is the day that holds all time together.</p>
+          <p class="santa-quote-vi">“Giáng Sinh là ngày gói trọn mọi khoảnh khắc bên nhau.”</p>
+          <div class="santa-pills">
+            <span class="santa-pill">🛷 Giao tỉnh kịp Noel: đặt trước <strong>20/12</strong></span>
+            <span class="santa-pill">⚡ Hỏa tốc Hà Nội đến <strong>24/12</strong></span>
+          </div>
+          <button type="button" class="santa-cta" onclick="openCartDrawer()">
+            Gửi Quà Kịp Đêm Noel &rarr;
+          </button>
+        </div>
+
+        <!-- Cozy stylized Santa on Golden-Trimmed Sleigh + Gift Sack + Tiny Penguin (reimagined warm boutique palette!) -->
+        <div>
+          <svg class="sleigh-art" viewBox="0 0 520 270" role="img" aria-label="Ông già Noel Touchie chở túi quà Giáng Sinh">
+            <defs>
+              <radialGradient id="lampGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#FFEBA8" stop-opacity="0.95"/>
+                <stop offset="42%" stop-color="#F29E38" stop-opacity="0.42"/>
+                <stop offset="100%" stop-color="#F29E38" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="sleighRed" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#C93A32"/>
+                <stop offset="60%" stop-color="#8B1F1D"/>
+                <stop offset="100%" stop-color="#5B1211"/>
+              </linearGradient>
+              <linearGradient id="sleighGold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FCE8B2"/>
+                <stop offset="50%" stop-color="#D7A449"/>
+                <stop offset="100%" stop-color="#8E631D"/>
+              </linearGradient>
+              <linearGradient id="sackBrown" x1="15%" y1="0%" x2="85%" y2="100%">
+                <stop offset="0%" stop-color="#A86B43"/>
+                <stop offset="55%" stop-color="#7B4628"/>
+                <stop offset="100%" stop-color="#4F2B17"/>
+              </linearGradient>
+              <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#523C59" stop-opacity="0.72"/>
+                <stop offset="100%" stop-color="#271D2E" stop-opacity="0.95"/>
+              </linearGradient>
+              <linearGradient id="speedGlow" x1="0%" y1="50%" x2="100%" y2="50%">
+                <stop offset="0%" stop-color="#FFE7A1" stop-opacity="0.95"/>
+                <stop offset="45%" stop-color="#F09436" stop-opacity="0.65"/>
+                <stop offset="100%" stop-color="#F09436" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <!-- Soft dusk clouds behind sleigh -->
+            <path d="M24 226 C24 198, 56 184, 82 194 C98 170, 146 168, 168 190 C192 178, 228 194, 232 218 L24 226 Z" fill="url(#cloudGrad)"/>
+            <path d="M312 222 C320 192, 358 176, 392 188 C416 158, 472 162, 492 194 C506 196, 514 210, 514 226 Z" fill="url(#cloudGrad)"/>
+
+            <!-- Warm front headlight aura + gentle rear stardust speed trail -->
+            <circle cx="118" cy="182" r="56" fill="url(#lampGlow)"/>
+            <path d="M378 175 L488 158 L466 176 L496 186 L458 192 L474 206 L376 196 Z" fill="url(#speedGlow)" opacity="0.88"/>
+            <line x1="395" y1="145" x2="464" y2="145" stroke="#F6D58E" stroke-width="2" stroke-linecap="round" opacity="0.45"/>
+            <line x1="408" y1="216" x2="482" y2="216" stroke="#F6D58E" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+            <circle cx="446" cy="162" r="2.5" fill="#FFF3C4" opacity="0.9"/>
+            <circle cx="472" cy="196" r="2" fill="#FFF3C4" opacity="0.75"/>
+
+            <!-- Big Cozy Gift Sack packed behind Santa -->
+            <g transform="translate(298, 108)">
+              <path d="M-54 68 C-62 20, -40 -28, 4 -34 C46 -38, 72 4, 68 58 C64 78, -46 82, -54 68 Z" fill="url(#sackBrown)"/>
+              <!-- Tied top ruffle -->
+              <path d="M-12 -32 C-24 -52, 0 -64, 14 -56 C28 -62, 36 -44, 18 -30 Z" fill="#925835"/>
+              <path d="M-10 -31 Q6 -25 20 -31" stroke="#E5B754" stroke-width="5" stroke-linecap="round" fill="none"/>
+              <!-- Patch stitch detail echoing poster -->
+              <rect x="-26" y="4" width="26" height="22" rx="4" transform="rotate(-12 -13 15)" fill="#5C311B" stroke="#E8D5B7" stroke-width="1.2" stroke-dasharray="3 2.5" opacity="0.85"/>
+              <!-- Tiny Touchie wax monogram tag -->
+              <circle cx="28" cy="16" r="11" fill="#E8D5B7" opacity="0.9"/>
+              <text x="28" y="21" text-anchor="middle" font-family="Cormorant Garamond, serif" font-style="italic" font-weight="700" font-size="14" fill="#5B2618">T</text>
+            </g>
+
+            <!-- Cute Mini Penguin Buddy peeking over the sack (from the poster!) -->
+            <g transform="translate(256, 72) rotate(-14)">
+              <ellipse cx="0" cy="10" rx="14" ry="18" fill="#232D3F"/>
+              <ellipse cx="0" cy="13" rx="9" ry="13" fill="#FAF7F2"/>
+              <circle cx="-4" cy="4" r="2" fill="#141923"/>
+              <circle cx="4" cy="4" r="2" fill="#141923"/>
+              <polygon points="-3,8 3,8 0,13" fill="#F09B38"/>
+              <!-- Tiny red knit scarf -->
+              <path d="M-10 14 Q0 18 10 14" stroke="#C93A32" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <!-- Tiny beanie pom -->
+              <path d="M-11 -2 C-8 -15, 8 -15, 11 -2 Z" fill="#C93A32"/>
+              <circle cx="0" cy="-14" r="3.5" fill="#FFFDF8"/>
+            </g>
+
+            <!-- Friendly Cozy Santa -->
+            <g transform="translate(198, 114)">
+              <!-- Red coat & fluffy cuff -->
+              <path d="M-24 62 C-28 24, -10 4, 16 4 C40 4, 52 28, 48 64 Z" fill="url(#sleighRed)"/>
+              <!-- Face -->
+              <circle cx="2" cy="-10" r="21" fill="#F7C9A8"/>
+              <!-- Rosy nose & happy closed eye -->
+              <circle cx="-11" cy="-9" r="5" fill="#E67968"/>
+              <path d="M-4 -16 Q0 -20 4 -16" fill="none" stroke="#4D2F20" stroke-width="2.2" stroke-linecap="round"/>
+              <!-- Fluffy white beard & mustache -->
+              <path d="M-18 -2 C-24 22, -4 40, 18 32 C34 26, 30 4, 16 -2 C8 4, -8 4, -18 -2 Z" fill="#FAF7F2"/>
+              <path d="M-20 -4 C-12 -10, -2 -4, 4 -6 C0 4, -12 5, -20 -4 Z" fill="#FFFFFF"/>
+              <!-- Santa hat -->
+              <path d="M-18 -24 C-14 -48, 22 -54, 40 -34 C32 -24, 18 -22, 16 -22 Z" fill="url(#sleighRed)"/>
+              <rect x="-21" y="-29" width="44" height="10" rx="5" fill="#FAF7F2" transform="rotate(-6)"/>
+              <circle cx="41" cy="-31" r="6.5" fill="#FAF7F2"/>
+              <!-- Arm holding gold reins/sleigh rim -->
+              <path d="M8 24 C-10 30, -28 32, -38 28" stroke="#A62522" stroke-width="15" stroke-linecap="round" fill="none"/>
+              <circle cx="-40" cy="27" r="7.5" fill="#FAF7F2"/>
+              <circle cx="-46" cy="27" r="6.5" fill="#5E2A1E"/>
+            </g>
+
+            <!-- Golden-trimmed Velvet Red Sleigh Body -->
+            <g>
+              <!-- Decorative curved wooden/gold runner blades -->
+              <path d="M84 198 C66 202, 66 228, 92 228 L374 228 C396 228, 404 214, 396 206" fill="none" stroke="url(#sleighGold)" stroke-width="7.5" stroke-linecap="round"/>
+              <circle cx="88" cy="201" r="5" fill="#FCE8B2"/>
+              <!-- Struts -->
+              <line x1="160" y1="205" x2="152" y2="226" stroke="url(#sleighGold)" stroke-width="5.5"/>
+              <line x1="252" y1="208" x2="252" y2="226" stroke="url(#sleighGold)" stroke-width="5.5"/>
+              <line x1="340" y1="204" x2="348" y2="226" stroke="url(#sleighGold)" stroke-width="5.5"/>
+
+              <!-- Rear warm glowing lantern-nozzle (refined nod to rocket glow) -->
+              <path d="M364 166 L386 160 L386 202 L362 198 Z" fill="url(#sleighGold)"/>
+              <ellipse cx="386" cy="181" rx="5" ry="18" fill="#FFE699"/>
+
+              <!-- Main sleigh hull -->
+              <path d="M126 144 C112 144, 108 164, 124 176 C134 184, 138 212, 168 212 L348 212 C372 212, 382 184, 376 146 L354 146 C348 164, 326 168, 290 166 L192 166 C166 166, 152 144, 126 144 Z" fill="url(#sleighRed)" stroke="url(#sleighGold)" stroke-width="6.5" stroke-linejoin="round"/>
+              <!-- Inner gold ornamental swirl -->
+              <path d="M168 194 C205 180, 240 202, 286 190 C316 182, 336 196, 352 186" fill="none" stroke="#F2D082" stroke-width="2.2" stroke-linecap="round" opacity="0.8"/>
+              <!-- Little round lantern badge on front scroll -->
+              <circle cx="128" cy="158" r="8" fill="#FFEBA8" stroke="#C9963D" stroke-width="2.5"/>
+            </g>
+
+            <!-- Soft foreground twilight wisps -->
+            <ellipse cx="228" cy="236" rx="135" ry="12" fill="#46334E" opacity="0.5"/>
+            <ellipse cx="366" cy="232" rx="90" ry="10" fill="#E89E4A" opacity="0.16"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Smooth cloud transition into Dark Pine Footer -->
+      <svg class="santa-clouds-bottom" viewBox="0 0 1440 60" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 60 L0 36 Q120 12 260 32 T560 28 T880 34 T1180 22 T1440 36 L1440 60 Z" fill="var(--footer-bg)"/>
+      </svg>
+    </section>
+  </main>
+
+  <!-- 8. FOOTER -->
+  <footer class="site-footer" id="story">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <img src="touchie-theme/assets/images/touchie-logo-light.png" alt="Touchie Vietnam" style="height:36px; margin-bottom:10px;">
+          <p style="font-family:var(--font-serif); font-style:italic; font-size:17px; color:#E8D5B7; margin-bottom:8px;">“Nến thơm và quà tặng”</p>
+          <p style="max-width:340px; line-height:1.65; color:rgba(250,247,242,0.7);">
+            Thương hiệu nến thơm thực vật thủ công, mang đến những cái chạm cảm xúc ấm áp và bình yên cho mùa lễ hội của bạn.
+          </p>
+        </div>
+        <div>
+          <div class="footer-title">Thông Tin Liên Hệ</div>
+          <p style="margin-bottom:5px;">SĐT: <strong style="color:#fff;">+84 38 531 5581</strong></p>
+          <p style="margin-bottom:5px;">Email: touchie.vn@gmail.com</p>
+          <p>Địa chỉ: <strong style="color:#fff;">Minh Khai, Hai Bà Trưng, Hà Nội</strong></p>
+        </div>
+        <div>
+          <div class="footer-title">Trang Chính Thức</div>
+          <p style="font-size:11.5px; color:rgba(250,247,242,0.62);">Kết nối &amp; đặt mua qua các kênh:</p>
+          <div class="social-row">
+            <span class="social-pill">Facebook</span>
+            <span class="social-pill">Instagram</span>
+            <span class="social-pill">Website</span>
+            <span class="social-pill shopee">Shopee</span>
+            <span class="social-pill">TikTok</span>
+          </div>
+        </div>
+      </div>
+      <div style="padding-top:16px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:11px; color:rgba(250,247,242,0.48);">
+        <span>© 2026 Touchie Vietnam. Nến thơm và quà tặng ấm áp.</span>
+        <span>Demo Preview • Tắt/Bật 1-click trong WP Customizer</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 9. CART DRAWER -->
+  <div class="drawer-backdrop" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Giỏ quà mô phỏng">
+    <div class="drawer-panel">
+      <div class="drawer-head">
+        <div>
+          <h3 style="font-family:var(--font-display); font-weight:800; font-size:15px; color:var(--heading);">GIỎ QUÀ CỦA BẠN</h3>
+          <p style="font-size:11px; color:var(--muted);">Touchie Vietnam • Holiday Edition 2026</p>
+        </div>
+        <button type="button" id="close-drawer-btn" style="font-size:26px; line-height:1; color:var(--muted);">&times;</button>
+      </div>
+      <div class="drawer-body">
+        <div id="cart-items-list">
+          <div class="cart-item">
+            <img src="touchie-theme/assets/images/warm-orange.png" alt="Set Trio">
+            <div style="flex:1;">
+              <div style="font-weight:700; font-size:12.5px; color:var(--heading);">Set quà Combo 3 mùi hương</div>
+              <div style="font-size:11px; color:var(--muted);">Warm Orange • Creamy Butter • Orchid Veil</div>
+              <div style="font-weight:800; font-size:13px; color:var(--accent); margin-top:3px;">324.000₫ × 1</div>
+            </div>
+          </div>
+        </div>
+        <div class="gift-helper-box xmas-only">
+          <div style="font-weight:700; color:var(--heading);">🎀 Chọn màu ruy băng gói quà (Miễn phí)</div>
+          <div class="chip-group" id="ribbon-chips">
+            <button type="button" class="chip-btn selected" data-ribbon="Đỏ Rượu Vang">● Đỏ Rượu</button>
+            <button type="button" class="chip-btn" data-ribbon="Xanh Thông Trầm">● Xanh Thông</button>
+            <button type="button" class="chip-btn" data-ribbon="Mộc Kraft">● Mộc Kraft</button>
+          </div>
+          <div style="font-weight:700; color:var(--heading);">💌 Chọn nhanh lời chúc viết tay trên thiệp</div>
+          <div class="chip-group" id="wish-chips">
+            <button type="button" class="chip-btn selected" data-wish="Giáng Sinh là ngày gói trọn mọi khoảnh khắc bên nhau. Merry Christmas!">Gói trọn khoảnh khắc</button>
+            <button type="button" class="chip-btn" data-wish="Chúc bạn một mùa Giáng Sinh an lành và thật nhiều hơi ấm!">Giáng Sinh an lành</button>
+            <button type="button" class="chip-btn" data-wish="Cảm ơn vì đã luôn bên nhau suốt một năm qua!">Cảm ơn đã bên nhau</button>
+          </div>
+        </div>
+        <textarea id="cust-note" class="drawer-input" rows="2" style="resize:none;">[Ruy băng: Đỏ Rượu Vang] Thiệp: Giáng Sinh là ngày gói trọn mọi khoảnh khắc bên nhau. Merry Christmas!</textarea>
+      </div>
+      <div class="drawer-foot">
+        <div style="display:flex; justify-content:space-between; align-items:baseline;">
+          <span style="font-size:12.5px; color:var(--muted); font-weight:600;">Tổng cộng (Freeship)</span>
+          <span id="drawer-total" style="font-family:var(--font-display); font-weight:900; font-size:22px; color:var(--accent);">324.000₫</span>
+        </div>
+        <button type="button" class="btn-primary" style="width:100%;" onclick="showToast('Đặt thử thành công — lời chúc đã tự nối vào #cust-note!')">Xác Nhận Đặt Hàng (Demo)</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      /* -----------------------------------------------------------------------
+         1. PROCEDURAL LUSH PINE GARLAND & WARM FAIRY BOKEH GENERATOR (~1.5KB)
+            Generates realistic multi-shade tapered pine needles & glowing bulbs
+         ----------------------------------------------------------------------- */
+      function buildPineGarland() {
+        const needleLayer = document.getElementById('pine-needles-layer');
+        const bokehLayer = document.getElementById('pine-bokeh-layer');
+        if (!needleLayer || !bokehLayer) return;
+        const ns = 'http://www.w3.org/2000/svg';
+        const mk = (tag, attrs) => {
+          const el = document.createElementNS(ns, tag);
+          for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+          return el;
+        };
+
+        // Deterministic PRNG so screenshots look consistent & lush
+        let seed = 20261224;
+        const rand = () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+
+        const greens = ['#0F261A', '#193D2A', '#245339', '#356E4B', '#4B8253'];
+
+        // Sweeping symmetric bough spines: fuller on left/right corners, gracefully thin across center top
+        const boughs = [
+          // Left main sweeps
+          { x0: -10, y0: 4, x1: 210, y1: 62, n: 46, len: 34 },
+          { x0: 40,  y0: -4, x1: 315, y1: 42, n: 44, len: 30 },
+          { x0: -20, y0: 24, x1: 115, y1: 110, n: 32, len: 29 },
+          { x0: 185, y0: -6, x1: 445, y1: 36, n: 38, len: 26 },
+          { x0: 360, y0: -8, x1: 580, y1: 24, n: 30, len: 22 },
+          { x0: 520, y0: -10, x1: 705, y1: 18, n: 28, len: 20 },
+          // Right symmetric sweeps
+          { x0: 1450, y0: 4, x1: 1230, y1: 62, n: 46, len: 34 },
+          { x0: 1400, y0: -4, x1: 1125, y1: 42, n: 44, len: 30 },
+          { x0: 1460, y0: 24, x1: 1325, y1: 110, n: 32, len: 29 },
+          { x0: 1255, y0: -6, x1: 995, y1: 36, n: 38, len: 26 },
+          { x0: 1080, y0: -8, x1: 860, y1: 24, n: 30, len: 22 },
+          { x0: 920,  y0: -10, x1: 735, y1: 18, n: 28, len: 20 }
+        ];
+
+        for (const b of boughs) {
+          const dx = b.x1 - b.x0, dy = b.y1 - b.y0;
+          const baseAngle = Math.atan2(dy, dx);
+          // Subtle wood spine
+          needleLayer.appendChild(mk('line', {
+            x1: b.x0, y1: b.y0, x2: b.x1, y2: b.y1,
+            stroke: '#2C2118', 'stroke-width': 2.6, 'stroke-linecap': 'round', opacity: 0.75
+          }));
+          for (let i = 0; i < b.n; i++) {
+            const t = i / (b.n - 1);
+            const cx = b.x0 + dx * t + (rand() - 0.5) * 4;
+            const cy = b.y0 + dy * t + (rand() - 0.5) * 3;
+            const taper = 1 - t * 0.42;
+            for (const side of [-1, 1]) {
+              const spread = side * (0.48 + rand() * 0.58);
+              const len = b.len * taper * (0.72 + rand() * 0.48);
+              const a = baseAngle + spread;
+              const nx = cx + Math.cos(a) * len;
+              const ny = cy + Math.sin(a) * len;
+              const color = greens[Math.min(greens.length - 1, Math.floor(rand() * greens.length))];
+              needleLayer.appendChild(mk('line', {
+                x1: cx.toFixed(1), y1: cy.toFixed(1),
+                x2: nx.toFixed(1), y2: ny.toFixed(1),
+                stroke: color,
+                'stroke-width': (1.45 + rand() * 1.15).toFixed(2),
+                'stroke-linecap': 'round'
+              }));
+            }
+          }
+        }
+
+        // Small clusters of crimson holly berries tucked into pine
+        const berrySpots = [
+          [78, 36], [198, 42], [326, 28], [488, 18], [625, 14],
+          [1362, 36], [1242, 42], [1114, 28], [952, 18], [815, 14]
+        ];
+        for (const [bx, by] of berrySpots) {
+          needleLayer.appendChild(mk('circle', { cx: bx, cy: by, r: 3.1, fill: '#B52420' }));
+          needleLayer.appendChild(mk('circle', { cx: bx + 4.2, cy: by + 2.2, r: 2.8, fill: '#D43A35' }));
+          needleLayer.appendChild(mk('circle', { cx: bx + 1.2, cy: by + 4.8, r: 2.6, fill: '#961C19' }));
+        }
+
+        // Warm golden LED bokeh fairy lights dotted gracefully inside the garland
+        const lights = [
+          [38, 48, 10], [92, 26, 12], [156, 52, 11], [218, 28, 9], [286, 44, 12],
+          [352, 22, 10], [428, 30, 11], [548, 16, 9], [648, 14, 10], [48, 86, 9],
+          [1402, 48, 10], [1348, 26, 12], [1284, 52, 11], [1222, 28, 9], [1154, 44, 12],
+          [1088, 22, 10], [1012, 30, 11], [892, 16, 9], [792, 14, 10], [1392, 86, 9]
+        ];
+        lights.forEach(([lx, ly, lr], idx) => {
+          const cls = idx % 3 === 0 ? 'bokeh-dot' : (idx % 3 === 1 ? 'bokeh-dot b2' : 'bokeh-dot b3');
+          bokehLayer.appendChild(mk('circle', { cx: lx, cy: ly, r: lr, fill: 'url(#bokehGold)', class: cls }));
+          bokehLayer.appendChild(mk('circle', { cx: lx, cy: ly, r: (lr * 0.24).toFixed(1), fill: '#FFFDF2', opacity: 0.95 }));
+        });
+      }
+      buildPineGarland();
+
+      /* -----------------------------------------------------------------------
+         2. INTERACTIVE MODE, SCENT, SNOW, NIGHT & CART DRAWER LOGIC
+         ----------------------------------------------------------------------- */
+      const scents = {
+        'warm-orange': {
+          title: 'Warm Orange →', badgeXmas: '★ Mùi Hương Noel', badgeBase: 'Signature Scent',
+          notes: 'Cam Chín • Gỗ Ấm • Hổ Phách', img: 'touchie-theme/assets/images/warm-orange.png'
+        },
+        'creamy-butter': {
+          title: 'Creamy Butter →', badgeXmas: 'Bánh Quy Đêm Đông', badgeBase: 'Ngọt Ngào Êm Ái',
+          notes: 'Bơ Tươi • Kem Béo • Hạnh Nhân', img: 'touchie-theme/assets/images/creamy-butter.png'
+        },
+        'orchid-veil': {
+          title: 'Orchid Veil →', badgeXmas: 'Đêm Đông Tĩnh Lặng', badgeBase: 'Thanh Yên Dịu Mát',
+          notes: 'Lan Tím • Gỗ Đàn Hương', img: 'touchie-theme/assets/images/orchid-veil.png'
+        }
+      };
+
+      const modeLabels = {
+        hybrid: 'Bản Lắp Ghép (Từ Ảnh Gợi Ý) — Nền Sáng',
+        nordic: 'Phương án A — Nordic Tối Giản',
+        sanctuary: 'Phương án B — Winter Sanctuary (Nền Tối)',
+        festive: 'Phương án C — Festive Boutique Pop',
+        base: 'Bản Gốc Hiện Tại — Touchie v1.6.7'
+      };
+
+      let currentMode = 'hybrid';
+      let activeScent = 'warm-orange';
+      let snowOn = true;
+      let selectedRibbon = 'Đỏ Rượu Vang';
+      let selectedWish = 'Giáng Sinh là ngày gói trọn mọi khoảnh khắc bên nhau. Merry Christmas!';
+      let cartCount = 1, cartTotal = 324000;
+
+      function applyMode(mode) {
+        if (!modeLabels[mode]) mode = 'hybrid';
+        currentMode = mode;
+        document.body.setAttribute('data-mode', mode);
+        if (mode !== 'sanctuary') document.body.classList.remove('candlelight-on');
+        document.getElementById('shot-label').textContent = modeLabels[mode];
+        document.getElementById('announcement-copy').textContent = mode === 'base'
+          ? '✦ MIỄN PHÍ VẬN CHUYỂN TOÀN QUỐC CHO COMBO 3 HŨ (TỪ 324.000₫) ✦ TẶNG DIÊM DÀI VINTAGE & THIỆP THẢO MỘC ✦'
+          : '✦ MÙA LỄ HỘI 2026: TẶNG THIỆP GIÁNG SINH VIẾT TAY & RUY BĂNG NHUNG CHO SET 3 HŨ (324.000₫) ✦';
+        document.getElementById('hero-headline').innerHTML = mode === 'base'
+          ? 'Chạm vào bình yên<br><span class="accent-word">sau một ngày dài</span>.'
+          : 'Thắp ấm đêm đông,<br><span class="accent-word">trao trọn bình yên</span>.';
+        document.querySelectorAll('[data-xmas-text]').forEach(el => {
+          el.textContent = mode === 'base' ? el.getAttribute('data-base-text') : el.getAttribute('data-xmas-text');
+        });
+        document.querySelectorAll('.mode-btn').forEach(b => b.classList.toggle('active', b.getAttribute('data-set-mode') === mode));
+        document.getElementById('btn-toggle-night').classList.toggle('is-on', mode === 'sanctuary');
+        document.getElementById('hero-candle-icon').textContent = mode === 'sanctuary' ? '☀️' : '🕯️';
+        document.getElementById('hero-candle-label').textContent = mode === 'sanctuary' ? 'Bật Sáng Ban Ngày' : 'Đêm Nến Giáng Sinh';
+        applyScent(activeScent);
+        rebuildFlakes();
+      }
+
+      function applyScent(key) {
+        activeScent = key;
+        const s = scents[key];
+        document.getElementById('showcase-img').src = s.img;
+        document.getElementById('showcase-title').textContent = s.title;
+        document.getElementById('showcase-notes').textContent = s.notes;
+        document.getElementById('showcase-badge').textContent = currentMode === 'base' ? s.badgeBase : s.badgeXmas;
+        document.querySelectorAll('.scent-tab').forEach(b => b.classList.toggle('active', b.getAttribute('data-scent') === key));
+      }
+
+      function toggleSnow() {
+        snowOn = !snowOn;
+        document.body.classList.toggle('snow-off', !snowOn);
+        const btn = document.getElementById('btn-toggle-snow');
+        btn.textContent = snowOn ? '❄ Tuyết: Bật' : '❄ Tuyết: Tắt';
+        btn.classList.toggle('is-on', snowOn);
+        document.getElementById('hdr-snow-lbl').textContent = snowOn ? 'Tắt tuyết' : 'Bật tuyết';
+      }
+
+      function toggleNight(forceOn) {
+        if (currentMode === 'sanctuary') { applyMode('nordic'); return; }
+        const isOn = typeof forceOn === 'boolean'
+          ? (document.body.classList.toggle('candlelight-on', forceOn), forceOn)
+          : document.body.classList.toggle('candlelight-on');
+        document.getElementById('btn-toggle-night').classList.toggle('is-on', isOn);
+        document.getElementById('hero-candle-icon').textContent = isOn ? '☀️' : '🕯️';
+        document.getElementById('hero-candle-label').textContent = isOn ? 'Bật Sáng Ban Ngày' : 'Đêm Nến Giáng Sinh';
+        if (currentMode === 'hybrid') {
+          document.getElementById('shot-label').textContent = isOn
+            ? 'Bản Lắp Ghép — Chế Độ Đêm Giáng Sinh'
+            : 'Bản Lắp Ghép (Từ Ảnh Gợi Ý) — Nền Sáng';
+        }
+      }
+
+      window.openCartDrawer = () => document.getElementById('cart-drawer').classList.add('open');
+      window.closeCartDrawer = () => document.getElementById('cart-drawer').classList.remove('open');
+      window.showToast = (msg) => {
+        const t = document.getElementById('toast');
+        t.textContent = msg; t.classList.add('show');
+        clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('show'), 2500);
+      };
+      window.addDemoItem = (name, price, img) => {
+        cartCount++; cartTotal += price;
+        document.getElementById('cart-count').textContent = cartCount;
+        document.getElementById('drawer-total').textContent = cartTotal.toLocaleString('vi-VN') + '₫';
+        const d = document.createElement('div'); d.className = 'cart-item';
+        d.innerHTML = `<img src="touchie-theme/assets/images/${img}" alt="${name}"><div style="flex:1;"><div style="font-weight:700;font-size:12.5px;color:var(--heading);">${name}</div><div style="font-weight:800;font-size:13px;color:var(--accent);">${price.toLocaleString('vi-VN')}₫ × 1</div></div>`;
+        document.getElementById('cart-items-list').appendChild(d);
+        showToast(`Đã thêm ${name} vào giỏ quà!`);
+      };
+
+      document.querySelectorAll('.mode-btn').forEach(b => b.addEventListener('click', () => applyMode(b.getAttribute('data-set-mode'))));
+      document.querySelectorAll('.scent-tab').forEach(b => b.addEventListener('click', () => applyScent(b.getAttribute('data-scent'))));
+      document.getElementById('btn-toggle-snow').addEventListener('click', toggleSnow);
+      document.getElementById('hdr-snow-btn').addEventListener('click', toggleSnow);
+      document.getElementById('btn-toggle-night').addEventListener('click', () => toggleNight());
+      document.getElementById('hero-candle-btn').addEventListener('click', () => toggleNight());
+      document.getElementById('btn-open-cart-top').addEventListener('click', window.openCartDrawer);
+      document.getElementById('hdr-cart-btn').addEventListener('click', window.openCartDrawer);
+      document.getElementById('close-drawer-btn').addEventListener('click', window.closeCartDrawer);
+      document.getElementById('cart-drawer').addEventListener('click', e => { if (e.target.id === 'cart-drawer') window.closeCartDrawer(); });
+
+      const syncNote = () => {
+        document.getElementById('cust-note').value = `[Ruy băng: ${selectedRibbon}] Thiệp: ${selectedWish}`;
+      };
+      document.querySelectorAll('#ribbon-chips .chip-btn').forEach(btn => btn.addEventListener('click', () => {
+        document.querySelectorAll('#ribbon-chips .chip-btn').forEach(x => x.classList.remove('selected'));
+        btn.classList.add('selected'); selectedRibbon = btn.getAttribute('data-ribbon'); syncNote();
+      }));
+      document.querySelectorAll('#wish-chips .chip-btn').forEach(btn => btn.addEventListener('click', () => {
+        document.querySelectorAll('#wish-chips .chip-btn').forEach(x => x.classList.remove('selected'));
+        btn.classList.add('selected'); selectedWish = btn.getAttribute('data-wish'); syncNote();
+      }));
+
+      // Countdown to 20/12/2026
+      function updateCountdown() {
+        const diff = Math.max(0, new Date('2026-12-20T23:59:59+07:00').getTime() - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        document.getElementById('countdown-text').textContent = `${d} ngày ${String(h).padStart(2,'0')}g ${String(m).padStart(2,'0')}p`;
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 30000);
+
+      // Gentle Snow / Golden Dust Canvas (capped 26 desktop / 12 mobile)
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      let flakes = [], rafId = null;
+      const resize = () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; };
+      function rebuildFlakes() {
+        const isMobile = window.innerWidth < 768;
+        const count = currentMode === 'festive' ? (isMobile ? 16 : 32) : (isMobile ? 10 : 24);
+        flakes = Array.from({ length: count }, (_, i) => ({
+          x: ((i * 137.5) % 100) / 100 * (canvas.width || 1440),
+          y: ((i * 73.1) % 100) / 100 * (canvas.height || 900),
+          r: 1.3 + (i % 3) * 0.85,
+          vy: 0.34 + (i % 5) * 0.13,
+          vx: ((i % 3) - 1) * 0.2,
+          phase: i * 0.7,
+          gold: i % 3 === 0
+        }));
+      }
+      function drawSnow() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        if (snowOn && currentMode !== 'base') {
+          const isDark = currentMode === 'sanctuary' || document.body.classList.contains('candlelight-on');
+          for (const f of flakes) {
+            f.y += f.vy; f.x += f.vx + Math.sin(f.phase += 0.011) * 0.24;
+            if (f.y > canvas.height + 8) { f.y = -8; f.x = Math.random() * canvas.width; }
+            ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+            ctx.fillStyle = isDark
+              ? (f.gold ? 'rgba(245, 208, 128, 0.58)' : 'rgba(255, 255, 255, 0.45)')
+              : (f.gold ? 'rgba(200, 162, 88, 0.48)' : 'rgba(182, 170, 154, 0.35)');
+            ctx.fill();
+          }
+        }
+        rafId = requestAnimationFrame(drawSnow);
+      }
+      resize(); rebuildFlakes();
+      window.addEventListener('resize', () => { resize(); rebuildFlakes(); });
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && rafId) { cancelAnimationFrame(rafId); rafId = null; }
+        else if (!document.hidden && !rafId) { drawSnow(); }
+      });
+      if (!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) drawSnow();
+
+      // Query params: ?mode=hybrid|a|b|c|base&night=1&hidebar=1&scroll=holiday-wish
+      const p = new URLSearchParams(window.location.search);
+      const map = { hybrid: 'hybrid', a: 'nordic', b: 'sanctuary', c: 'festive', base: 'base' };
+      if (p.get('hidebar') === '1') document.body.classList.add('hide-bar');
+      applyMode(map[p.get('mode')] || 'hybrid');
+      if (p.get('night') === '1') toggleNight(true);
+      if (p.get('cart') === '1') window.openCartDrawer();
+      if (p.get('label')) document.getElementById('shot-label').textContent = p.get('label');
+    })();
+  </script>
+</body>
+</html>

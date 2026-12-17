@@ -2,14 +2,34 @@
 node_modules/
 .npm/
 
+# Secrets, Credentials & Environment
+.env
+**/.env
+*.env.local
+scratch/
+touchie_backup.sql
+update_pages.mjs
+
 # Cloudflare & Wrangler
 .wrangler/
 dist/
+cloudflared.exe
+
+# Logs & Binaries
+*.log
+*.exe
+
+# Local IDE / Tool Duplicates
+.claude/settings.local.json
+.taste-skill/
+.codex/
+.agents/skills/impeccable/
+.claude/skills/impeccable/
+.github/skills/impeccable/
+.agent/skills/impeccable/scripts/bin/
 
 # OS & Temp
 .DS_Store
 Thumbs.db
 
 node-website-scraper/
-cloudflared.exe
-

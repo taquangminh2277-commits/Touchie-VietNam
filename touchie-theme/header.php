@@ -45,20 +45,20 @@
         -moz-osx-font-smoothing: grayscale;
       }
       
-      /* Default dark brown for headings on standard light background */
-      h1:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
-      h2:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
-      h3:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
-      h4:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
-      h5:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
-      h6:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
-      .font-luxury:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
-      .font-display:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
-      .font-title:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
-      .page-title:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
-      .product-title:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
-      .entry-title:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
-      .section-title:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]) {
+      /* Default dark brown for headings on standard light background ONLY */
+      body:not(.candlelight-mode) h1:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      body:not(.candlelight-mode) h2:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      body:not(.candlelight-mode) h3:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      body:not(.candlelight-mode) h4:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      body:not(.candlelight-mode) h5:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      body:not(.candlelight-mode) h6:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      body:not(.candlelight-mode) .font-luxury:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      body:not(.candlelight-mode) .font-display:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      body:not(.candlelight-mode) .font-title:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      body:not(.candlelight-mode) .page-title:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      body:not(.candlelight-mode) .product-title:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      body:not(.candlelight-mode) .entry-title:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]),
+      body:not(.candlelight-mode) .section-title:not([class*="text-white"]):not([class*="text-[#FAF7F2]"]):not([class*="text-[#D8C7B4]"]) {
         color: #3D2B1F !important;
       }
 
@@ -137,16 +137,32 @@
 
 </head>
 <body <?php body_class( 'touchie-body touchie-cursor-stage' ); ?>>
-<?php wp_body_open(); ?>
+<?php
+wp_body_open();
+$touchie_is_xmas       = function_exists( 'touchie_is_christmas_mode' ) && touchie_is_christmas_mode();
+$touchie_xmas_cfg      = ( $touchie_is_xmas && function_exists( 'touchie_get_seasonal_config' ) ) ? touchie_get_seasonal_config() : array();
+$touchie_default_night = ! empty( $touchie_xmas_cfg['defaultNight'] );
+?>
+<?php if ( $touchie_is_xmas ) : ?>
+<script>(function(){try{var s=localStorage.getItem('touchie_xmas_night_mode');if(s==='0'){document.body.classList.remove('candlelight-mode','touchie-xmas-night');}else if(s==='1'){document.body.classList.add('candlelight-mode','touchie-xmas-night');}}catch(e){}})();</script>
+<canvas id="touchie-snow-canvas" aria-hidden="true"></canvas>
+<?php endif; ?>
 
-<!-- 1. TOP ANNOUNCEMENT BAR (ORIGINAL BOUTIQUE STYLE) -->
+<!-- 1. TOP ANNOUNCEMENT BAR -->
 <aside aria-label="<?php esc_attr_e( 'Thông báo ưu đãi', 'touchie-theme' ); ?>" class="touchie-announcement-bar">
     <div class="announcement-content">
-        <span>✦ MIỄN PHÍ VẬN CHUYỂN TOÀN QUỐC CHO COMBO 3 HŨ (TỪ 324.000₫) ✦ TẶNG DIÊM DÀI VINTAGE & THIỆP THẢO MỘC ✦</span>
+        <?php if ( $touchie_is_xmas ) : ?>
+            <span><?php echo esc_html( $touchie_xmas_cfg['announcement'] ); ?></span>
+            <?php if ( ! empty( $touchie_xmas_cfg['cutoffDate'] ) ) : ?>
+                <span class="touchie-xmas-cutoff-pill">⏳ <?php echo esc_html( $touchie_xmas_cfg['cutoffLabel'] ); ?> <strong id="touchie-xmas-countdown">...</strong></span>
+            <?php endif; ?>
+        <?php else : ?>
+            <span>✦ MIỄN PHÍ VẬN CHUYỂN TOÀN QUỐC CHO COMBO 3 HŨ (TỪ 324.000₫) ✦ TẶNG DIÊM DÀI VINTAGE & THIỆP THẢO MỘC ✦</span>
+        <?php endif; ?>
     </div>
 </aside>
 
-<!-- 2. BOUTIQUE STICKY HEADER (ORIGINAL CREAM #FAF7F2 PALETTE) -->
+<!-- 2. BOUTIQUE STICKY HEADER -->
 <header id="masthead" class="touchie-header sticky top-0 z-40 bg-[#FAF7F2]/98 backdrop-blur-sm border-b border-[#F2ECE4]" style="will-change: transform;">
     <div class="max-w-7xl mx-auto px-4 sm:px-6">
         
@@ -154,9 +170,12 @@
         <div class="hidden lg:flex items-center justify-between h-20">
             
             <!-- BÊN TRÁI: Logo Touchie + Slogan "Nến thơm và quà tặng" -->
-            <div class="flex items-center">
+            <div class="header-logo touchie-logo-swap flex items-center">
                 <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="group flex flex-col items-start" aria-label="<?php bloginfo( 'name' ); ?>">
-                    <img src="<?php echo esc_url( touchie_img( 'touchie-logo-dark.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="40" style="height: 40px !important; max-height: 40px !important; width: auto !important; max-width: 170px !important; object-fit: contain !important;" class="h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+                    <img src="<?php echo esc_url( touchie_img( 'touchie-logo-dark.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="40" style="height: 40px !important; max-height: 40px !important; width: auto !important; max-width: 170px !important; object-fit: contain !important;" class="logo-img-dark h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+                    <?php if ( $touchie_is_xmas ) : ?>
+                    <img src="<?php echo esc_url( touchie_img( 'touchie-logo-light.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="40" style="height: 40px !important; max-height: 40px !important; width: auto !important; max-width: 170px !important; object-fit: contain !important;" class="logo-img-light h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+                    <?php endif; ?>
                     <span class="text-[10px] sm:text-[11px] font-light tracking-[0.16em] text-[#6B5344] mt-0.5 whitespace-nowrap">Nến thơm và quà tặng</span>
                 </a>
             </div>
@@ -239,12 +258,19 @@
                 </div>
             </nav>
 
-            <!-- BÊN PHẢI: Giữ nguyên 100% Cụm Tiện Ích Hiện Tại Theo Ảnh (Màu nguyên bản) -->
+            <!-- BÊN PHẢI: Cụm Tiện Ích -->
             <div class="flex items-center gap-2 xl:gap-3">
-                <!-- Nút Công Tắc "🕯️ Thắp Nến" bo tròn chuẩn ảnh -->
+                <?php if ( $touchie_is_xmas ) : ?>
+                <button type="button" onclick="window.toggleChristmasSnow && window.toggleChristmasSnow()" class="touchie-snow-toggle-btn" title="Bật/Tắt hiệu ứng tuyết rơi" aria-label="<?php esc_attr_e( 'Bật tắt tuyết rơi', 'touchie-theme' ); ?>">
+                    <span>❄</span>
+                    <span class="touchie-snow-label">Tắt tuyết</span>
+                </button>
+                <?php endif; ?>
+
+                <!-- Nút Công Tắc "Thắp Nến / Đêm Giáng Sinh" -->
                 <button type="button" onclick="TouchieApp.toggleCandlelightMode()" class="candlelight-toggle-btn px-3.5 py-1.5 rounded-full border border-[#F2ECE4] bg-white hover:border-[#C85A17] shadow-sm text-[10px] uppercase tracking-wider font-semibold text-[#3D2B1F] flex items-center justify-center gap-1.5 transition-all duration-300" title="Bật/Tắt không gian ánh nến đêm" aria-label="<?php esc_attr_e( 'Chế độ thắp nến đêm', 'touchie-theme' ); ?>">
-                    <span class="touchie-flame-badge text-xs">🕯️</span>
-                    <span class="candlelight-label uppercase font-medium">THẮP NẾN</span>
+                    <span class="touchie-flame-badge text-xs"><?php echo ( $touchie_is_xmas && $touchie_default_night ) ? '☀️' : '🕯️'; ?></span>
+                    <span class="candlelight-label uppercase font-medium"><?php echo ( $touchie_is_xmas && $touchie_default_night ) ? 'Bật Sáng Ban Ngày' : 'THẮP NẾN'; ?></span>
                 </button>
 
                 <!-- Kính Lúp: Tìm Hương Theo Tâm Trạng -->
@@ -284,17 +310,25 @@
             </div>
 
             <!-- Mobile Centered Logo + Slogan -->
-            <div class="header-logo flex flex-col items-center justify-center">
+            <div class="header-logo touchie-logo-swap flex flex-col items-center justify-center">
                 <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="flex items-center justify-center">
-                    <img src="<?php echo esc_url( touchie_img( 'touchie-logo-dark.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="36" style="height: 36px !important; max-height: 36px !important; width: auto !important; max-width: 140px !important; object-fit: contain !important;" class="h-9 w-auto object-contain">
+                    <img src="<?php echo esc_url( touchie_img( 'touchie-logo-dark.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="36" style="height: 36px !important; max-height: 36px !important; width: auto !important; max-width: 140px !important; object-fit: contain !important;" class="logo-img-dark h-9 w-auto object-contain">
+                    <?php if ( $touchie_is_xmas ) : ?>
+                    <img src="<?php echo esc_url( touchie_img( 'touchie-logo-light.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="36" style="height: 36px !important; max-height: 36px !important; width: auto !important; max-width: 140px !important; object-fit: contain !important;" class="logo-img-light h-9 w-auto object-contain">
+                    <?php endif; ?>
                 </a>
                 <span class="text-[9px] font-light tracking-[0.14em] text-[#6B5344] -mt-0.5">Nến thơm và quà tặng</span>
             </div>
 
             <!-- Mobile Candlelight Toggle, Search, Account & Cart -->
             <div class="flex items-center gap-1">
+                <?php if ( $touchie_is_xmas ) : ?>
+                <button type="button" onclick="window.toggleChristmasSnow && window.toggleChristmasSnow()" class="touchie-snow-toggle-btn" style="padding:4px 8px;" title="Bật/Tắt tuyết rơi" aria-label="<?php esc_attr_e( 'Bật tắt tuyết rơi', 'touchie-theme' ); ?>">
+                    <span>❄</span>
+                </button>
+                <?php endif; ?>
                 <button type="button" onclick="TouchieApp.toggleCandlelightMode()" class="candlelight-toggle-btn px-2 py-1 rounded-full border border-[#F2ECE4] bg-white text-[10px] font-medium text-[#3D2B1F] flex items-center gap-1" title="Bật/Tắt chế độ Thắp Nến">
-                    <span class="touchie-flame-badge">🕯️</span>
+                    <span class="touchie-flame-badge"><?php echo ( $touchie_is_xmas && $touchie_default_night ) ? '☀️' : '🕯️'; ?></span>
                 </button>
                 <button type="button" onclick="TouchieApp.scrollToScentMatcher()" class="p-2 text-[#3D2B1F] hover:text-[#C85A17] transition-colors flex items-center justify-center" title="Khám phá bộ sưu tập nến" aria-label="<?php esc_attr_e( 'Xem bộ sưu tập', 'touchie-theme' ); ?>">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -324,8 +358,11 @@
     <div class="fixed inset-y-0 left-0 max-w-xs w-full bg-[#FAF7F2] shadow-2xl p-6 flex flex-col justify-between border-r border-[#F2ECE4] z-10">
         <div>
             <div class="flex items-center justify-between pb-6 border-b border-[#F2ECE4]">
-                <a href="<?php echo esc_url( home_url( '/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="flex flex-col">
-                    <img src="<?php echo esc_url( touchie_img( 'touchie-logo-dark.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="36" style="height: 36px !important; max-height: 36px !important; width: auto !important; max-width: 140px !important; object-fit: contain !important;" class="h-9 w-auto object-contain">
+                <a href="<?php echo esc_url( home_url( '/' ) ); ?>" onclick="TouchieApp.toggleMobileNav()" class="touchie-logo-swap flex flex-col">
+                    <img src="<?php echo esc_url( touchie_img( 'touchie-logo-dark.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="36" style="height: 36px !important; max-height: 36px !important; width: auto !important; max-width: 140px !important; object-fit: contain !important;" class="logo-img-dark h-9 w-auto object-contain">
+                    <?php if ( $touchie_is_xmas ) : ?>
+                    <img src="<?php echo esc_url( touchie_img( 'touchie-logo-light.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="36" style="height: 36px !important; max-height: 36px !important; width: auto !important; max-width: 140px !important; object-fit: contain !important;" class="logo-img-light h-9 w-auto object-contain">
+                    <?php endif; ?>
                     <span class="text-[9px] font-light tracking-[0.14em] text-[#6B5344] mt-0.5">Nến thơm và quà tặng</span>
                 </a>
                 <button onclick="TouchieApp.toggleMobileNav()" class="text-[#6B5344] hover:text-[#1C1917] text-2xl p-1" aria-label="<?php esc_attr_e( 'Đóng menu', 'touchie-theme' ); ?>">&times;</button>

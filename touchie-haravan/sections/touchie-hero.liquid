@@ -1,0 +1,185 @@
+<!-- 3. HERO SECTION (SENSORY CANDLELIGHT & CHROMATIC AURA STAGE) -->
+    <section class="touchie-hero relative min-h-[82vh] md:min-h-[88vh] flex items-center justify-center overflow-hidden bg-[#F2ECE4]/40 border-b border-[#F2ECE4]">
+        <!-- Texture background -->
+        <div class="absolute inset-0 bg-[radial-gradient(#C5A880_1px,transparent_1px)] [background-size:28px_28px] opacity-20 pointer-events-none"></div>
+
+        <!-- Living Chromatic Candlelight Aura Stage -->
+        <div id="hero-ambient-aura" class="touchie-ambient-aura absolute -top-24 right-1/4 w-[28rem] h-[28rem] rounded-full"></div>
+
+        <div class="max-w-7xl mx-auto px-6 py-16 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+            
+            <!-- Cột Trái: Text Typography Sang Trọng -->
+            <div class="lg:col-span-7 text-center lg:text-left space-y-6 lux-reveal is-visible">
+                <div class="inline-flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                    
+                    <button type="button" onclick="TouchieApp.toggleCandlelightMode()" class="candlelight-toggle-btn inline-flex items-center gap-1.5 px-3.5 py-1 bg-white hover:border-[#C85A17] rounded-full border border-[#F2ECE4] text-[11px] font-medium tracking-wider text-[#3D2B1F] transition-all shadow-sm">
+                        <span class="touchie-flame-badge">🕯️</span>
+                        <span class="candlelight-label">Trải Nghiệm Thắp Nến Đêm</span>
+                    </button>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-luxury font-black text-[#3D2B1F] leading-[1.08] tracking-tight" style="font-family: 'Montserrat', sans-serif !important; font-weight: 900 !important;">
+                    Chạm vào bình yên <span class="font-extrabold text-[#C85A17]">sau một ngày dài</span>.
+                </h1>
+
+                <p class="text-sm md:text-base text-[#6B5344] max-w-xl mx-auto lg:mx-0 font-light leading-relaxed">
+                    Được làm từ sáp cọ và sáp đậu nành thiên nhiên, Touchie là sự hòa quyện tinh tế giữa tinh dầu cao cấp và bao bì trẻ trung — vừa giúp trang trí vừa mang lại trải nghiệm thư giãn cho không gian sống của bạn.
+                </p>
+
+                <!-- 3 Thẻ cam kết nhanh (Pill Tags) chuẩn 100% ảnh tham khảo & Brief khách hàng -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-2">
+                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-[#E8DFD5] shadow-xs text-xs font-normal text-[#3D2B1F] hover:border-[#C85A17] hover:bg-[#FAF7F2] transition-all duration-300">
+                        <span>🌿</span>
+                        <span>100% Sáp Cọ & Đậu Nành</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-[#E8DFD5] shadow-xs text-xs font-normal text-[#3D2B1F] hover:border-[#C85A17] hover:bg-[#FAF7F2] transition-all duration-300">
+                        <span>🔥</span>
+                        <span>15 Giờ Thắp Sáng</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white border border-[#E8DFD5] shadow-xs text-xs font-normal text-[#3D2B1F] hover:border-[#C85A17] hover:bg-[#FAF7F2] transition-all duration-300">
+                        <span>✨</span>
+                        <span>Không Khói Độc</span>
+                    </span>
+                </div>
+
+                <!-- CTA Action Buttons per SITEMAP.md -->
+                <div class="pt-4 flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                    <a href="/collections/all" data-touchie-nav="shop" class="inline-flex items-center justify-center bg-[#1C1917] hover:bg-[#C85A17] text-white text-xs uppercase tracking-[0.2em] font-medium px-8 py-4 transition-all duration-300 shadow-md hover:shadow-lg rounded-full">
+                        Khám Phá Mùi Hương
+                    </a>
+                    <a href="/products/giftset-trio" data-touchie-nav="product:giftset-trio" class="inline-flex items-center justify-center border border-[#1C1917]/40 hover:border-[#C85A17] bg-white/60 hover:bg-white text-[#1C1917] text-xs uppercase tracking-[0.2em] font-medium px-8 py-4 transition-all duration-300 rounded-full">
+                        Đặt Set Quà 324k &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- Cột Phải: Hình ảnh Hero Độc Bản + Hiệu Ứng Làn Hương & Đốm Sáng Hổ Phách -->
+            <div class="lg:col-span-5 flex justify-center relative lux-reveal is-visible lux-stagger-2">
+                <div class="relative max-w-sm sm:max-w-md w-full group">
+                    <!-- Dynamic Breathing Candlelight Aura Behind Frame -->
+                    <div class="touchie-ambient-aura absolute -inset-8 rounded-full"></div>
+
+                    <!-- Floating Golden Micro-Embers (Hạt sáng hổ phách bay lên) -->
+                    <span class="touchie-ember" style="left: 22%; bottom: 35%; --ember-duration: 5.8s; --ember-delay: 0s; --ember-drift: -16px;"></span>
+                    <span class="touchie-ember" style="left: 48%; bottom: 42%; --ember-duration: 7.2s; --ember-delay: 1.2s; --ember-drift: 18px;"></span>
+                    <span class="touchie-ember" style="left: 74%; bottom: 38%; --ember-duration: 6.4s; --ember-delay: 2.4s; --ember-drift: -12px;"></span>
+                    <span class="touchie-ember" style="left: 35%; bottom: 55%; --ember-duration: 8.0s; --ember-delay: 0.7s; --ember-drift: 14px;"></span>
+                    <span class="touchie-ember" style="left: 62%; bottom: 50%; --ember-duration: 6.1s; --ember-delay: 3.1s; --ember-drift: -20px;"></span>
+
+                    <!-- Khung ảnh Gallery (Bo tròn mềm mại chuẩn Brief) -->
+                    <div class="lux-card-glow relative bg-white p-4 sm:p-5 shadow-2xl border border-[#F2ECE4] rounded-[24px]">
+                        <div class="overflow-hidden bg-[#FAF7F2] aspect-square flex items-center justify-center relative rounded-2xl">
+                            <!-- SVG Botanical Scent Vapor Wisp Overlay -->
+                            <svg class="touchie-vapor-wisp absolute top-4 left-1/2 -translate-x-1/2 w-32 h-32 z-10 opacity-30" viewBox="0 0 100 100" fill="none">
+                                <path d="M50 90 C35 68, 65 45, 48 15" stroke="#D9822B" stroke-width="1.2" stroke-linecap="round" opacity="0.55"/>
+                                <path d="M58 85 C70 60, 40 40, 56 10" stroke="#C5A880" stroke-width="0.9" stroke-linecap="round" opacity="0.4"/>
+                            </svg>
+
+                            <a id="hero-showcase-link" href="/products/warm-orange" data-touchie-nav="product:warm-orange" class="w-full h-full block" title="Xem chi tiết sản phẩm">
+                                <img id="hero-showcase-img" src="https://touchie.vn/wp-content/themes/touchie-v159/assets/images/warm-orange.png" alt="Touchie Signature Candle" class="w-full h-full object-cover filter contrast-[1.02] transition-all duration-700 group-hover:scale-105">
+                            </a>
+                            
+                            <span id="hero-showcase-badge" class="absolute top-3 left-3 bg-[#1C1917]/90 text-white text-[9px] tracking-widest uppercase px-3 py-1 font-medium rounded-full shadow-sm pointer-events-none">
+                                Signature Scent
+                            </span>
+                        </div>
+
+                        <!-- Nhãn chú thích bên dưới ảnh (Bấm vào tên dẫn tới sản phẩm đang bán) -->
+                        <div class="pt-4 flex items-center justify-between border-b border-[#F2ECE4] pb-3">
+                            <div>
+                                <p class="text-[10px] tracking-widest uppercase text-[#6B5344]">Hũ Thủy Tinh Hổ Phách 100gr</p>
+                                <a id="hero-showcase-title-link" href="/products/warm-orange" data-touchie-nav="product:warm-orange" class="hover:text-[#C85A17] transition-colors inline-flex items-center gap-1.5">
+                                    <span id="hero-showcase-title" class="font-luxury text-2xl font-bold text-[#3D2B1F] hover:text-[#C85A17]">Warm Orange</span>
+                                    <span class="text-xs text-[#C85A17]">&rarr;</span>
+                                </a>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-sm font-semibold text-[#C85A17]">120.000₫</span>
+                                <p class="text-[10px] text-[#6B5344] line-through">150.000₫</p>
+                            </div>
+                        </div>
+
+                        <!-- Tầng hương tích hợp cân đối bên dưới -->
+                        <div class="pt-3 flex items-center justify-between text-xs bg-[#FAF7F2]/60 px-3.5 py-2 mt-2 border border-[#F2ECE4] rounded-xl">
+                            <span class="text-[10px] uppercase tracking-wider text-[#C85A17] font-semibold">Tầng hương chính:</span>
+                            <span id="hero-showcase-notes" class="font-serif font-medium text-[#1C1917]">Cam Chín • Quế Thanh • Hổ Phách</span>
+                        </div>
+
+                        <!-- Bộ chuyển đổi ánh sáng & mùi hương trực tiếp trên Hero (Nút bo tròn) -->
+                        <div class="mt-3 pt-2.5 border-t border-[#F2ECE4] flex items-center justify-between gap-1.5 text-[10px]">
+                            <button type="button" onclick="TouchieApp.previewHeroScent('warm-orange')" class="hero-scent-pill flex-1 py-1.5 px-2 border border-[#C85A17] bg-[#FAF7F2] text-[#1C1917] font-medium rounded-full text-center transition-all">
+                                🍊 Warm Orange
+                            </button>
+                            <button type="button" onclick="TouchieApp.previewHeroScent('creamy-butter')" class="hero-scent-pill flex-1 py-1.5 px-2 border border-[#F2ECE4] hover:border-[#D9822B] text-[#6B5344] rounded-full text-center transition-all">
+                                🧁 Creamy Butter
+                            </button>
+                            <button type="button" onclick="TouchieApp.previewHeroScent('orchid-veil')" class="hero-scent-pill flex-1 py-1.5 px-2 border border-[#F2ECE4] hover:border-[#8E7C93] text-[#6B5344] rounded-full text-center transition-all">
+                                🪻 Orchid Veil
+                            </button>
+                        </div>
+
+                        <!-- Nút Xem Chi Tiết & Mua Trên Shopee ngay trên thẻ Hero -->
+                        <div class="mt-3 pt-2.5 border-t border-[#F2ECE4] grid grid-cols-2 gap-2 text-[11px]">
+                            <a id="hero-showcase-cta" href="/products/warm-orange" data-touchie-nav="product:warm-orange" class="py-2 px-3 rounded-full bg-[#1C1917] hover:bg-[#3D2B1F] text-white font-medium text-center transition-colors">
+                                Xem Sản Phẩm &rarr;
+                            </a>
+                            <a href="https://shopee.vn/touchie.vn?categoryId=100636&#038;entryPoint=ShopByPDP&#038;itemId=52318657722&#038;is_from_login=true" target="_blank" rel="noopener noreferrer" class="py-2 px-3 rounded-full bg-[#C85A17] hover:bg-[#B34D10] text-white font-semibold text-center transition-colors">
+                                🛍️ Mua Trên Shopee
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+{% schema %}
+{
+  "name": "Banner Mở Đầu (Hero)",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Tiêu đề chính",
+      "default": "Chạm vào bình yên sau một ngày dài."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Mô tả mở đầu",
+      "default": "Được làm từ sáp cọ và sáp đậu nành thiên nhiên, Touchie là sự hòa quyện tinh tế giữa tinh dầu cao cấp và bao bì trẻ trung."
+    },
+    {
+      "type": "text",
+      "id": "tag_1",
+      "label": "Cam kết 1",
+      "default": "100% Sáp Cọ & Đậu Nành"
+    },
+    {
+      "type": "text",
+      "id": "tag_2",
+      "label": "Cam kết 2",
+      "default": "15 Giờ Thắp Sáng"
+    },
+    {
+      "type": "text",
+      "id": "tag_3",
+      "label": "Cam kết 3",
+      "default": "Không Khói Độc"
+    },
+    {
+      "type": "text",
+      "id": "btn_text_1",
+      "label": "Nút kêu gọi 1",
+      "default": "Khám Phá Mùi Hương"
+    },
+    {
+      "type": "text",
+      "id": "btn_text_2",
+      "label": "Nút kêu gọi 2",
+      "default": "Đặt Set Quà 324k →"
+    }
+  ]
+}
+{% endschema %}

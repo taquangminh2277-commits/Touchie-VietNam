@@ -1,0 +1,676 @@
+/* ==========================================================================
+   Touchie Vietnam — Holiday Edition 2026 (Curated Christmas Overlay)
+   Version: 1.7.0
+   Zero-bleed: Loaded ONLY when touchie_is_christmas_mode() === true.
+   Scoped strictly under body.touchie-xmas (supports Light Day & Default Night).
+   ========================================================================== */
+
+body.touchie-xmas {
+  --xmas-bg: #FAF7F2;
+  --xmas-hero: #F4EFE6;
+  --xmas-alt: #FFFFFF;
+  --xmas-soft: #EFE7DB;
+  --xmas-card: #FFFFFF;
+  --xmas-text: #1C1917;
+  --xmas-heading: #3D2B1F;
+  --xmas-muted: #6B5344;
+  --xmas-border: #E6DCCE;
+  --xmas-border-gold: rgba(197, 168, 128, 0.52);
+  --xmas-accent: #8B2626;
+  --xmas-accent-hover: #6D1C1C;
+  --xmas-pine: #1E3A2F;
+  --xmas-gold: #C8A258;
+  --xmas-champagne: #E8D5B7;
+  --xmas-topbar-bg: #1A3329;
+  --xmas-topbar-text: #F2E3C9;
+  --xmas-header-bg: rgba(250, 247, 242, 0.96);
+  --xmas-footer-bg: #111B17;
+  --xmas-cta-bg: #1E3A2F;
+  --xmas-cta-hover: #8B2626;
+  --xmas-script: #8B2626;
+  --xmas-ribbon: #8B2626;
+  --xmas-photo-vignette: none;
+  --scent-aura-primary: rgba(224, 165, 72, 0.28);
+  --scent-aura-secondary: rgba(30, 58, 47, 0.14);
+}
+
+/* DEFAULT NIGHT MODE: "Đêm Giáng Sinh" (Twilight Plum-Pine + Warm Amber Glow) */
+body.touchie-xmas.candlelight-mode {
+  --xmas-bg: #14171D;
+  --xmas-hero: #171621;
+  --xmas-alt: #181C23;
+  --xmas-soft: #21252F;
+  --xmas-card: #1D212B;
+  --xmas-text: #F2ECE4;
+  --xmas-heading: #FAF7F2;
+  --xmas-muted: #C6BCB0;
+  --xmas-border: #2E3442;
+  --xmas-border-gold: rgba(232, 213, 183, 0.34);
+  --xmas-accent: #E5A94C;
+  --xmas-accent-hover: #CC8E31;
+  --xmas-topbar-bg: #0D1015;
+  --xmas-topbar-text: #F2E3C9;
+  --xmas-header-bg: rgba(20, 22, 30, 0.94);
+  --xmas-footer-bg: #0C0F14;
+  --xmas-cta-bg: #8B2626;
+  --xmas-cta-hover: #A63131;
+  --xmas-script: #FFF6E5;
+  --xmas-ribbon: #8B2626;
+  --xmas-photo-vignette: inset 0 0 42px rgba(18, 20, 28, 0.42);
+  --scent-aura-primary: rgba(229, 169, 76, 0.42);
+  --scent-aura-secondary: rgba(139, 38, 38, 0.24);
+  background-color: #14171D !important;
+  color: #F2ECE4 !important;
+}
+
+/* 1. SNOW CANVAS (Pointer-events none, below sticky header z-40) */
+#touchie-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 30;
+  opacity: 1;
+  transition: opacity 0.35s ease;
+}
+body.touchie-snow-off #touchie-snow-canvas {
+  opacity: 0;
+}
+
+/* 2. ANNOUNCEMENT BAR & SHIPPING CUTOFF COUNTDOWN */
+body.touchie-xmas .touchie-announcement-bar {
+  background: var(--xmas-topbar-bg) !important;
+  color: var(--xmas-topbar-text) !important;
+  border-bottom: 1px solid rgba(200, 162, 88, 0.28);
+  padding: 8px 16px;
+}
+body.touchie-xmas .touchie-announcement-bar .announcement-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.touchie-xmas-cutoff-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: rgba(232, 213, 183, 0.14);
+  border: 1px solid rgba(232, 213, 183, 0.35);
+  font-size: 10px;
+  font-weight: 700;
+  color: #FAF7F2;
+  font-variant-numeric: tabular-nums;
+}
+
+/* 3. STICKY HEADER & CLEAN DUAL LOGO SWAP (ID-SCOPED TO BEAT main.css #masthead .header-logo img) */
+body.touchie-xmas #masthead.touchie-header {
+  background-color: var(--xmas-header-bg) !important;
+  border-color: var(--xmas-border-gold) !important;
+}
+html body.touchie-xmas #masthead .touchie-logo-swap .logo-img-light,
+html body.touchie-xmas #mobile-nav-drawer .touchie-logo-swap .logo-img-light,
+html body.touchie-xmas #cart-drawer .touchie-logo-swap .logo-img-light,
+body.touchie-xmas .touchie-logo-swap .logo-img-light {
+  display: none !important;
+}
+html body.touchie-xmas.candlelight-mode #masthead .touchie-logo-swap .logo-img-dark,
+html body.touchie-xmas.candlelight-mode #mobile-nav-drawer .touchie-logo-swap .logo-img-dark,
+html body.touchie-xmas.candlelight-mode #cart-drawer .touchie-logo-swap .logo-img-dark,
+body.touchie-xmas.candlelight-mode .touchie-logo-swap .logo-img-dark {
+  display: none !important;
+}
+html body.touchie-xmas.candlelight-mode #masthead .touchie-logo-swap .logo-img-light,
+html body.touchie-xmas.candlelight-mode #mobile-nav-drawer .touchie-logo-swap .logo-img-light,
+html body.touchie-xmas.candlelight-mode #cart-drawer .touchie-logo-swap .logo-img-light,
+body.touchie-xmas.candlelight-mode .touchie-logo-swap .logo-img-light {
+  display: block !important;
+}
+/* Override main.css filter:invert on logo-swap images so white+orange logo stays crisp */
+html body.touchie-xmas.candlelight-mode #masthead .touchie-logo-swap img,
+html body.touchie-xmas.candlelight-mode #mobile-nav-drawer .touchie-logo-swap img,
+html body.touchie-xmas.candlelight-mode #cart-drawer .touchie-logo-swap img {
+  filter: none !important;
+}
+
+body.touchie-xmas .touchie-snow-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--xmas-border);
+  background: var(--xmas-card);
+  color: var(--xmas-heading);
+  font-size: 10.5px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+body.touchie-xmas .touchie-snow-toggle-btn:hover {
+  border-color: var(--xmas-accent);
+  color: var(--xmas-accent);
+}
+body.touchie-xmas #cart-count-badge,
+body.touchie-xmas #cart-count-badge-mobile {
+  background-color: #8B2626 !important;
+  color: #FFFFFF !important;
+}
+
+/* Dark Header Nav & Dropdown Contrast */
+body.touchie-xmas.candlelight-mode #masthead .nav-link,
+body.touchie-xmas.candlelight-mode #masthead .touchie-cart-btn,
+body.touchie-xmas.candlelight-mode #masthead button[aria-label],
+body.touchie-xmas.candlelight-mode #masthead a[aria-label] {
+  color: #F2ECE4 !important;
+}
+body.touchie-xmas.candlelight-mode #masthead .nav-link:hover {
+  color: #E5A94C !important;
+}
+body.touchie-xmas.candlelight-mode .candlelight-toggle-btn {
+  background-color: #21252F !important;
+  color: #FAF7F2 !important;
+  border-color: rgba(232, 213, 183, 0.35) !important;
+  box-shadow: 0 0 18px rgba(229, 169, 76, 0.22);
+}
+body.touchie-xmas.candlelight-mode .candlelight-toggle-btn:hover {
+  border-color: #E5A94C !important;
+}
+
+/* 4. HERO SECTION — LUSH PINE GARLAND, TWIN GOLDEN BELLS, OUTER STOCKINGS & SCRIPT */
+body.touchie-xmas .touchie-hero {
+  background: var(--xmas-hero) !important;
+  border-color: var(--xmas-border) !important;
+  padding-top: 66px !important;
+  padding-bottom: 36px !important;
+  min-height: 78vh !important;
+}
+body.touchie-xmas .touchie-hero > .max-w-7xl {
+  padding-top: 22px !important;
+  padding-bottom: 24px !important;
+}
+body.touchie-xmas.candlelight-mode .touchie-hero {
+  background:
+    radial-gradient(ellipse 75% 65% at 50% 10%, rgba(92, 62, 108, 0.34) 0%, rgba(23, 22, 33, 0.96) 55%, #12151C 100%) !important;
+}
+
+.touchie-xmas-garland-wrap {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 175px;
+  pointer-events: none;
+  z-index: 6;
+  overflow: visible;
+}
+.touchie-xmas-garland-svg {
+  width: 100%;
+  height: 175px;
+  display: block;
+}
+
+@keyframes touchieTwinkle {
+  0%, 100% { opacity: 0.55; transform: scale(0.95); }
+  50% { opacity: 1; transform: scale(1.08); }
+}
+.touchie-bokeh-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: touchieTwinkle 3.6s ease-in-out infinite;
+}
+.touchie-bokeh-dot.b2 { animation-delay: 0.9s; animation-duration: 4.2s; }
+.touchie-bokeh-dot.b3 { animation-delay: 1.8s; animation-duration: 3.1s; }
+
+@keyframes touchieGentleSway {
+  0%, 100% { transform: rotate(-2.4deg); }
+  50% { transform: rotate(2.4deg); }
+}
+.touchie-hanging-bell-group {
+  transform-box: fill-box;
+  transform-origin: 50% 6%;
+  animation: touchieGentleSway 5.4s ease-in-out infinite;
+}
+
+/* Outer Desktop Hanging Stockings (Auto-hidden < 1220px so text & cards stay 100% unobstructed) */
+.touchie-outer-stocking {
+  position: absolute;
+  top: 0;
+  z-index: 7;
+  pointer-events: none;
+  width: 110px;
+  filter: drop-shadow(0 14px 20px rgba(15, 18, 22, 0.28));
+  transform-origin: 50% 0;
+  animation: touchieGentleSway 6.5s ease-in-out infinite;
+}
+.touchie-outer-stocking.left {
+  left: max(6px, calc((100% - 1390px) / 2 + 8px));
+  animation-delay: -1.1s;
+}
+.touchie-outer-stocking.right {
+  right: max(6px, calc((100% - 1390px) / 2 + 8px));
+  animation-delay: -2.8s;
+}
+@media (max-width: 1320px) {
+  .touchie-outer-stocking { width: 84px; opacity: 0.92; }
+}
+@media (max-width: 1220px) {
+  .touchie-outer-stocking { display: none !important; }
+}
+
+/* Holiday Edition Badge & Brush Script "Merry Christmas" */
+.touchie-xmas-edition-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: var(--xmas-cta-bg);
+  color: #FAF7F2;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+
+.touchie-merry-script-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+.touchie-merry-script {
+  font-family: 'Dancing Script', 'Cormorant Garamond', Georgia, cursive !important;
+  font-weight: 700 !important;
+  font-size: clamp(2.1rem, 3.2vw, 2.85rem);
+  line-height: 1.06;
+  color: var(--xmas-script) !important;
+  letter-spacing: 0.01em;
+}
+body.touchie-xmas.candlelight-mode .touchie-merry-script {
+  text-shadow: 0 2px 18px rgba(229, 169, 76, 0.38);
+}
+.touchie-sparkle-svg {
+  width: 17px;
+  height: 17px;
+  color: #D9A648;
+  flex-shrink: 0;
+}
+.touchie-mini-bell-inline {
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  transform: rotate(12deg);
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.2));
+}
+
+body.touchie-xmas .touchie-hero h1 {
+  font-size: clamp(2.15rem, 3.65vw, 3.35rem) !important;
+  line-height: 1.09 !important;
+}
+body.touchie-xmas .touchie-hero h1 .xmas-accent-span {
+  color: var(--xmas-accent) !important;
+}
+
+/* Hero CTA & Card Buttons */
+body.touchie-xmas .touchie-xmas-btn-primary {
+  background-color: var(--xmas-cta-bg) !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+body.touchie-xmas .touchie-xmas-btn-primary:hover {
+  background-color: var(--xmas-cta-hover) !important;
+}
+body.touchie-xmas.candlelight-mode .touchie-xmas-btn-outline {
+  background-color: transparent !important;
+  border-color: rgba(232, 213, 183, 0.38) !important;
+  color: #FAF7F2 !important;
+}
+body.touchie-xmas.candlelight-mode .touchie-xmas-btn-outline:hover {
+  border-color: #E5A94C !important;
+  color: #E5A94C !important;
+}
+
+body.touchie-xmas.candlelight-mode .touchie-hero .lux-card-glow,
+body.touchie-xmas.candlelight-mode .bg-white {
+  background-color: #1D212B !important;
+  border-color: #2E3442 !important;
+}
+body.touchie-xmas.candlelight-mode .bg-\[\#FAF7F2\],
+body.touchie-xmas.candlelight-mode .bg-\[\#FAF7F2\]\/60,
+body.touchie-xmas.candlelight-mode .bg-\[\#FAF7F2\]\/50,
+body.touchie-xmas.candlelight-mode .bg-\[\#F2ECE4\]\/40,
+body.touchie-xmas.candlelight-mode .bg-\[\#F2ECE4\]\/50,
+body.touchie-xmas.candlelight-mode .bg-\[\#F2ECE4\]\/30 {
+  background-color: #171B22 !important;
+}
+body.touchie-xmas.candlelight-mode .bg-\[\#F2ECE4\] {
+  background-color: #21252F !important;
+}
+body.touchie-xmas.candlelight-mode .text-\[\#1C1917\],
+body.touchie-xmas.candlelight-mode .text-\[\#3D2B1F\] {
+  color: #FAF7F2 !important;
+}
+body.touchie-xmas.candlelight-mode .text-\[\#6B5344\],
+body.touchie-xmas.candlelight-mode .text-\[\#5E4A42\] {
+  color: #C6BCB0 !important;
+}
+body.touchie-xmas.candlelight-mode .text-\[\#C85A17\] {
+  color: #E5A94C !important;
+}
+body.touchie-xmas.candlelight-mode .border-\[\#F2ECE4\],
+body.touchie-xmas.candlelight-mode .border-\[\#F2ECE4\]\/60,
+body.touchie-xmas.candlelight-mode .border-\[\#F2ECE4\]\/70,
+body.touchie-xmas.candlelight-mode .border-\[\#E8DFD5\] {
+  border-color: #2E3442 !important;
+}
+body.touchie-xmas.candlelight-mode .bg-\[\#1C1917\] {
+  background-color: #8B2626 !important;
+  color: #FFFFFF !important;
+}
+body.touchie-xmas.candlelight-mode .bg-\[\#1C1917\]:hover {
+  background-color: #A63131 !important;
+}
+body.touchie-xmas.candlelight-mode .bg-\[\#C85A17\] {
+  background-color: #E8D5B7 !important;
+  color: #121714 !important;
+}
+body.touchie-xmas.candlelight-mode .bg-\[\#C85A17\]:hover {
+  background-color: #FFFFFF !important;
+}
+body.touchie-xmas.candlelight-mode #hero-showcase-badge,
+body.touchie-xmas.candlelight-mode #products .rounded-full.bg-\[\#1C1917\] {
+  background-color: #8B2626 !important;
+  color: #FAF7F2 !important;
+}
+body.touchie-xmas:not(.candlelight-mode) #hero-showcase-badge {
+  background-color: #1E3A2F !important;
+  color: #FAF7F2 !important;
+}
+
+/* Keep Hero & Product studio jar photos subtly framed in dark night mode */
+body.touchie-xmas.candlelight-mode .touchie-hero .aspect-square::after,
+body.touchie-xmas.candlelight-mode #products .aspect-square::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0 38px rgba(18, 20, 28, 0.36);
+  pointer-events: none;
+  border-radius: inherit;
+}
+
+/* Inputs, Textareas, Select & Modals in Đêm Giáng Sinh */
+body.touchie-xmas.candlelight-mode input[type="text"],
+body.touchie-xmas.candlelight-mode input[type="tel"],
+body.touchie-xmas.candlelight-mode input[type="email"],
+body.touchie-xmas.candlelight-mode input[type="number"],
+body.touchie-xmas.candlelight-mode textarea,
+body.touchie-xmas.candlelight-mode select {
+  background-color: #14171D !important;
+  color: #FAF7F2 !important;
+  border-color: #363E4E !important;
+}
+body.touchie-xmas.candlelight-mode input::placeholder,
+body.touchie-xmas.candlelight-mode textarea::placeholder {
+  color: #8E97A8 !important;
+}
+/* CRITICAL: Keep VietQR code scan box pure white so banking apps scan 100% reliably */
+body.touchie-xmas.candlelight-mode #popup-qr-img {
+  background-color: #FFFFFF !important;
+  padding: 6px;
+}
+body.touchie-xmas.candlelight-mode .bg-\[\#FFF8E5\] {
+  background-color: rgba(229, 169, 76, 0.14) !important;
+  border-color: rgba(229, 169, 76, 0.35) !important;
+  color: #F2E3C9 !important;
+}
+body.touchie-xmas.candlelight-mode .text-\[\#5D4037\],
+body.touchie-xmas.candlelight-mode .text-\[\#B76E00\] {
+  color: #F2DFC0 !important;
+}
+
+/* 5. SECRET SANTA BUDGET STRIP */
+.touchie-budget-section {
+  background: var(--xmas-bg);
+  border-bottom: 1px solid var(--xmas-border);
+  padding: 48px 0;
+}
+.touchie-budget-card {
+  background: var(--xmas-card);
+  border: 1px solid var(--xmas-border);
+  border-radius: 20px;
+  padding: 20px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  transition: all 0.25s ease;
+}
+.touchie-budget-card:hover {
+  border-color: var(--xmas-accent);
+  transform: translateY(-2px);
+}
+.touchie-budget-card.is-featured {
+  border-color: var(--xmas-accent);
+  background: linear-gradient(135deg, var(--xmas-card) 0%, var(--xmas-soft) 100%);
+}
+.touchie-budget-arrow {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 1px solid var(--xmas-border-gold);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--xmas-heading);
+}
+
+/* 6. GIFTSET TRIO VELVET RIBBON + EMBOSSED GOLD WAX SEAL + B2B BOX */
+body.touchie-xmas .touchie-gift-ribbon {
+  position: relative !important;
+  height: 14px !important;
+  background: linear-gradient(180deg, #9C2B29 0%, #5A1514 100%) !important;
+  box-shadow: 0 3px 10px rgba(139, 38, 38, 0.38);
+  margin-bottom: 20px !important;
+}
+.touchie-wax-seal {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  pointer-events: none;
+}
+.touchie-b2b-callout {
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--xmas-soft);
+  border: 1px dashed var(--xmas-border-gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+/* 7. COZY TWILIGHT SANTA SLEIGH & BILINGUAL QUOTE BANNER (ABOVE FOOTER) */
+.touchie-santa-banner {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 46% 65% at 72% 76%, rgba(235, 148, 66, 0.34) 0%, rgba(164, 72, 62, 0.16) 45%, transparent 72%),
+    radial-gradient(ellipse 60% 70% at 24% 20%, rgba(88, 60, 108, 0.38) 0%, transparent 65%),
+    linear-gradient(180deg, #16241F 0%, #221A2B 58%, #2E1F31 100%);
+  color: #FAF7F2;
+  padding-top: 64px;
+  border-top: 1px solid rgba(232, 213, 183, 0.25);
+}
+.touchie-santa-script {
+  font-family: 'Dancing Script', 'Cormorant Garamond', Georgia, cursive !important;
+  font-weight: 700 !important;
+  font-size: clamp(2.5rem, 4.2vw, 3.7rem);
+  line-height: 1.05;
+  color: #FFFFFF !important;
+  text-shadow: 0 4px 24px rgba(235, 178, 86, 0.38);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.touchie-santa-quote-en {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 14px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #F2DFC0;
+}
+.touchie-santa-quote-vi {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: 21px;
+  color: rgba(255, 250, 242, 0.94);
+}
+.touchie-santa-pill {
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(232, 213, 183, 0.28);
+  font-size: 12px;
+  color: #F2E3C9;
+}
+.touchie-santa-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: #E8D5B7 !important;
+  color: #19221D !important;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+.touchie-santa-cta:hover {
+  background: #FFFFFF !important;
+  transform: translateY(-1px);
+}
+@keyframes touchieSleighFloat {
+  0%, 100% { transform: translateY(0px) rotate(-0.8deg); }
+  50% { transform: translateY(-7px) rotate(0.8deg); }
+}
+.touchie-sleigh-art {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.45));
+  animation: touchieSleighFloat 4.8s ease-in-out infinite;
+}
+.touchie-santa-clouds {
+  display: block;
+  width: 100%;
+  height: 54px;
+  margin-top: -20px;
+  position: relative;
+  z-index: 2;
+}
+
+/* Footer matches cloud transition seamlessly */
+body.touchie-xmas #colophon.touchie-footer {
+  background-color: var(--xmas-footer-bg) !important;
+  border-top-color: var(--xmas-footer-bg) !important;
+}
+
+/* 8. CART DRAWER QUICK-SELECT RIBBON & HOLIDAY GREETING CARD HELPER */
+html body.touchie-xmas.candlelight-mode #cart-total,
+html body.touchie-xmas.candlelight-mode #popup-amount {
+  color: #E5A94C !important;
+}
+html body.touchie-xmas.candlelight-mode #cart-title {
+  color: #FAF7F2 !important;
+}
+body.touchie-xmas #cart-drawer .p-6.border-t {
+  padding: 14px 20px !important;
+}
+body.touchie-xmas #cart-drawer .p-4.bg-\[\#FAF7F2\] {
+  padding: 10px 20px !important;
+}
+.touchie-xmas-gift-helper {
+  padding: 11px 12px;
+  border-radius: 13px;
+  border: 1px solid var(--xmas-border-gold);
+  background: var(--xmas-soft);
+  margin-bottom: 8px;
+}
+.touchie-xmas-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 5px;
+  margin-bottom: 8px;
+}
+.touchie-xmas-chip {
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 600;
+  border: 1px solid var(--xmas-border-gold);
+  background: var(--xmas-card);
+  color: var(--xmas-heading);
+  transition: all 0.18s ease;
+  cursor: pointer;
+}
+.touchie-xmas-chip.is-selected {
+  background: #8B2626 !important;
+  color: #FFFFFF !important;
+  border-color: #8B2626 !important;
+}
+body.touchie-xmas.candlelight-mode .touchie-xmas-chip.is-selected {
+  background: #E8D5B7 !important;
+  color: #14171D !important;
+  border-color: #E8D5B7 !important;
+}
+
+/* 9. REDUCED MOTION & MOBILE RESPONSIVE POLISH */
+@media (prefers-reduced-motion: reduce) {
+  .touchie-bokeh-dot,
+  .touchie-hanging-bell-group,
+  .touchie-outer-stocking,
+  .touchie-sleigh-art {
+    animation: none !important;
+  }
+  #touchie-snow-canvas {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1023px) {
+  body.touchie-xmas .touchie-hero {
+    padding-top: 72px !important;
+  }
+  .touchie-xmas-garland-wrap,
+  .touchie-xmas-garland-svg {
+    height: 82px;
+  }
+  .touchie-xmas-footnote-sep {
+    display: none;
+  }
+  .touchie-santa-banner {
+    text-align: center;
+    padding-top: 46px;
+  }
+  .touchie-santa-script {
+    justify-content: center;
+  }
+}

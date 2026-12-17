@@ -1,0 +1,1181 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Touchie Vietnam — Nến Thơm & Quà Tặng | BST Thu Đông</title>
+  
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  
+  <!-- Google Fonts: DM Serif Display & Montserrat theo đúng Brief & PDF -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            touchie: {
+              porcelain: '#F0E7DE',  /* Nền chính */
+              oat: '#D8C7B4',        /* Nền phụ / Khung mảng */
+              blush: '#C8A89B',      /* Màu nhấn dịu dàng */
+              taupe: '#A58E80',      /* Chữ phụ / Tiêu đề nhỏ */
+              truffle: '#5E4A42',    /* Chữ chính / CTA / Nền Footer */
+              truffle_dark: '#483730'
+            }
+          },
+          fontFamily: {
+            serif: ['"DM Serif Display"', 'Georgia', 'serif'],
+            sans: ['"Montserrat"', 'sans-serif']
+          },
+          boxShadow: {
+            'soft-sm': '0 4px 15px -2px rgba(94, 74, 66, 0.06)',
+            'soft-md': '0 10px 25px -4px rgba(94, 74, 66, 0.08), 0 4px 10px -2px rgba(94, 74, 66, 0.04)',
+            'soft-lg': '0 20px 35px -6px rgba(94, 74, 66, 0.12), 0 8px 16px -4px rgba(94, 74, 66, 0.06)',
+            'soft-drawer': '-10px 0 40px rgba(94, 74, 66, 0.18)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F0E7DE;
+      color: #5E4A42;
+      font-family: 'Montserrat', sans-serif;
+    }
+    h1, h2, h3, h4, .font-serif-display {
+      font-family: 'DM Serif Display', Georgia, serif;
+    }
+    
+    /* Pill Tags chuẩn layout PDF trang 1 & 3 */
+    .pill-tag {
+      background-color: #FFFFFF;
+      border: 1px solid #D8C7B4;
+      color: #5E4A42;
+      border-radius: 9999px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.25s ease;
+    }
+    .pill-tag:hover {
+      background-color: #D8C7B4;
+      border-color: #C8A89B;
+      transform: translateY(-1px);
+    }
+
+    /* Primary CTA Button */
+    .btn-touchie-primary {
+      background-color: #5E4A42;
+      color: #F0E7DE;
+      border-radius: 9999px;
+      padding: 13px 30px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 4px 14px rgba(94, 74, 66, 0.2);
+    }
+    .btn-touchie-primary:hover {
+      background-color: #C8A89B;
+      color: #FFFFFF;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(200, 168, 155, 0.35);
+    }
+
+    /* Secondary / Outline Button */
+    .btn-touchie-outline {
+      border: 1.5px solid #5E4A42;
+      color: #5E4A42;
+      border-radius: 9999px;
+      padding: 11px 26px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      background-color: transparent;
+    }
+    .btn-touchie-outline:hover {
+      background-color: #5E4A42;
+      color: #F0E7DE;
+      transform: translateY(-1px);
+    }
+
+    /* Small Quick Action Button */
+    .btn-quick-buy {
+      color: #5E4A42;
+      background-color: #D8C7B4;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-quick-buy:hover {
+      background-color: #C8A89B;
+      color: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    /* Social Pills in Footer */
+    .btn-social {
+      background-color: rgba(240, 231, 222, 0.12);
+      color: #F0E7DE;
+      border: 1px solid rgba(240, 231, 222, 0.25);
+      border-radius: 9999px;
+      padding: 7px 16px;
+      font-size: 11px;
+      font-weight: 500;
+      transition: all 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn-social:hover {
+      background-color: #C8A89B;
+      color: #5E4A42;
+      border-color: #C8A89B;
+      transform: translateY(-2px);
+    }
+
+    /* Smooth Scrollbar */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F0E7DE;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C8A89B;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5E4A42;
+    }
+  </style>
+</head>
+<body class="selection:bg-touchie-blush selection:text-white antialiased">
+
+  <!-- =====================================================================
+       PHẦN 0: HEADER CHUNG (STICKY HEADER XUYÊN SUỐT CÁC TRANG)
+       Bố cục chuẩn brief:
+       - Bên trái: Logo Touchie + dòng chữ nhỏ "Nến thơm và quà tặng"
+       - Ở giữa: "Trang Chủ", "Sản Phẩm", "Tin Tức", "Về Chúng Tôi" (hover sang #C8A89B)
+       - Bên phải: Icon Tìm kiếm & Giỏ hàng có badge số lượng
+  ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-touchie-porcelain/95 backdrop-blur-md border-b border-touchie-oat/70 shadow-soft-sm transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-20 flex items-center justify-between">
+      
+      <!-- Bên trái: Logo Touchie + Slogan nhỏ bên dưới -->
+      <a href="#" class="flex items-center gap-3 group">
+        <img src="src/assets/images/touchie-logo-dark.png" alt="Touchie Vietnam" class="h-10 sm:h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+        <div class="border-l border-touchie-oat pl-3 hidden sm:block">
+          <p class="text-[11px] font-medium tracking-wide text-touchie-taupe leading-tight">
+            Nến thơm và quà tặng
+          </p>
+          <p class="text-[9px] uppercase tracking-widest text-touchie-blush font-semibold mt-0.5">
+            Handcrafted with love
+          </p>
+        </div>
+      </a>
+
+      <!-- Ở giữa: 4 Mục điều hướng chuẩn theo brief -->
+      <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium tracking-wider text-touchie-truffle">
+        <a href="#hero" class="hover:text-touchie-blush transition-colors pb-1 border-b-2 border-touchie-truffle">Trang Chủ</a>
+        <a href="#products" class="hover:text-touchie-blush transition-colors pb-1 border-b-2 border-transparent hover:border-touchie-blush">Sản Phẩm</a>
+        <a href="#benefits" class="hover:text-touchie-blush transition-colors pb-1 border-b-2 border-transparent hover:border-touchie-blush">Tin Tức</a>
+        <a href="#about" class="hover:text-touchie-blush transition-colors pb-1 border-b-2 border-transparent hover:border-touchie-blush">Về Chúng Tôi</a>
+      </nav>
+
+      <!-- Bên phải: Icon Tìm kiếm và Giỏ hàng có badge -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Nút Tìm kiếm -->
+        <button onclick="toggleSearchModal()" aria-label="Tìm kiếm" class="p-2.5 rounded-full hover:bg-touchie-oat/60 text-touchie-truffle hover:text-touchie-blush transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+          </svg>
+        </button>
+
+        <!-- Nút Giỏ hàng có Badge số lượng -->
+        <button onclick="openDrawer()" aria-label="Mở giỏ hàng" class="relative p-2.5 rounded-full hover:bg-touchie-oat/60 text-touchie-truffle hover:text-touchie-blush transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+          </svg>
+          <span id="header-cart-badge" class="absolute top-1 right-1 bg-touchie-truffle text-touchie-porcelain text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center">
+            3
+          </span>
+        </button>
+
+        <!-- CTA Nhanh trên Header (Desktop) -->
+        <a href="#combo" class="hidden lg:inline-flex btn-touchie-primary text-xs py-2 px-5">
+          Đặt Combo 324k &rarr;
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+
+  <!-- =====================================================================
+       BƯỚC 1: ATTENTION (GÂY SỰ CHÚ Ý) — TRANG CHỦ & BANNER BST THU ĐÔNG
+       Mục đích: Thu hút khách hàng ngay từ giây đầu tiên bằng không gian ấm áp
+       Bố cục:
+       - Banner chính bo tròn mềm mại
+       - Cột trái: Thẻ tag "✨ BST Thu Đông • Natural calm your mind", H1 "Bộ Sưu Tập Thu Đông",
+         mô tả quote sáp đậu nành & sáp cọ lành tính, Nút CTA "Đặt Hàng Ngay"
+       - Cột phải: Ảnh 3 sản phẩm chính của BST Thu Đông xếp cạnh nhau hài hòa
+  ===================================================================== -->
+  <section id="hero" class="relative py-12 md:py-20 overflow-hidden border-b border-touchie-oat/70">
+    <!-- Họa tiết chấm bi mộc mạc như giấy kraft -->
+    <div class="absolute inset-0 bg-[radial-gradient(#C8A89B_1.2px,transparent_1.2px)] [background-size:26px_26px] opacity-30 pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 relative z-10">
+      
+      <!-- Khung Banner chính bo tròn mềm mại chuẩn brief -->
+      <div class="bg-gradient-to-br from-white/90 via-touchie-porcelain to-touchie-oat/40 rounded-[32px] sm:rounded-[40px] p-8 sm:p-12 lg:p-16 border-2 border-touchie-oat shadow-soft-md">
+        
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          
+          <!-- Cột Trái (Nội dung Text) -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            
+            <!-- Thẻ tag nhỏ xinh -->
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-touchie-oat shadow-soft-sm">
+              <span class="text-sm">✨</span>
+              <span class="text-xs font-semibold tracking-wider uppercase text-touchie-taupe">
+                BST Thu Đông • Natural calm your mind
+              </span>
+            </div>
+
+            <!-- Tiêu đề chính Heading 1 -->
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl text-touchie-truffle font-normal leading-[1.12]">
+              Bộ Sưu Tập <br>
+              <span class="italic text-touchie-blush font-normal">Thu Đông</span>
+            </h1>
+
+            <!-- Mô tả mềm mại theo đúng brief khách -->
+            <p class="text-sm sm:text-base text-touchie-taupe max-w-xl mx-auto lg:mx-0 font-normal leading-relaxed">
+              “Chiết xuất từ sáp đậu nành và sáp cọ lành tính, mỗi hũ nến nhỏ đều mang tới những trải nghiệm tuyệt đối hoàn hảo cho tiết trời thu đông.”
+            </p>
+
+            <!-- 3 Pill Tags đặc tính nhanh -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2 pt-1">
+              <span class="pill-tag">🌿 100% Sáp Thực Vật</span>
+              <span class="pill-tag">🕯️ Bấc Cotton Không Khói</span>
+              <span class="pill-tag">✨ Giữ Hương 15 Giờ</span>
+            </div>
+
+            <!-- Nút CTA "Đặt Hàng Ngay" bo tròn nền #5E4A42 chữ trắng #F0E7DE hover #C8A89B -->
+            <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+              <a href="#combo" class="btn-touchie-primary w-full sm:w-auto text-center text-sm py-3.5 px-8">
+                <span>Đặt Hàng Ngay</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                </svg>
+              </a>
+              <a href="#products" class="btn-touchie-outline w-full sm:w-auto text-center text-sm py-3.5 px-7">
+                Khám Phá 3 Mùi Hương (120k)
+              </a>
+            </div>
+
+          </div>
+
+          <!-- Cột Phải (Hình ảnh): Trưng bày ảnh chụp nghệ thuật 3 sản phẩm chính xếp cạnh nhau -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-md bg-white p-5 sm:p-6 rounded-[28px] border-2 border-touchie-oat shadow-soft-lg">
+              
+              <!-- Badge góc nổi bật -->
+              <span class="absolute -top-3.5 -right-3.5 bg-touchie-truffle text-touchie-porcelain text-[11px] font-bold px-3.5 py-1.5 rounded-full shadow-md flex items-center gap-1.5">
+                <span>🍁 BST Mới Ra Mắt</span>
+              </span>
+
+              <!-- Trưng bày 3 hũ nến đặt cạnh nhau trên nền ấm -->
+              <div class="bg-touchie-porcelain rounded-[22px] p-4 sm:p-5 border border-touchie-oat/70 space-y-4">
+                
+                <div class="grid grid-cols-3 gap-2.5">
+                  <!-- Hũ 1: Warm Orange -->
+                  <div onclick="scrollToProduct('warm-orange')" class="cursor-pointer group bg-white rounded-2xl p-2 border border-touchie-oat text-center hover:border-touchie-blush hover:shadow-soft-sm transition-all">
+                    <div class="overflow-hidden rounded-xl aspect-square bg-touchie-porcelain flex items-center justify-center">
+                      <img src="src/assets/images/warm-orange.png" alt="Warm Orange" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <p class="text-[11px] font-bold text-touchie-truffle mt-2 truncate">Warm Orange</p>
+                    <p class="text-[10px] text-touchie-taupe">Cam chín & gỗ</p>
+                  </div>
+
+                  <!-- Hũ 2: Pure Flower -->
+                  <div onclick="scrollToProduct('pure-flower')" class="cursor-pointer group bg-white rounded-2xl p-2 border border-touchie-oat text-center hover:border-touchie-blush hover:shadow-soft-sm transition-all">
+                    <div class="overflow-hidden rounded-xl aspect-square bg-touchie-porcelain flex items-center justify-center">
+                      <img src="src/assets/images/orchid-veil.png" alt="Pure Flower" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <p class="text-[11px] font-bold text-touchie-truffle mt-2 truncate">Pure Flower</p>
+                    <p class="text-[10px] text-touchie-taupe">Hoa oải hương</p>
+                  </div>
+
+                  <!-- Hũ 3: Creamy Butter -->
+                  <div onclick="scrollToProduct('creamy-butter')" class="cursor-pointer group bg-white rounded-2xl p-2 border border-touchie-oat text-center hover:border-touchie-blush hover:shadow-soft-sm transition-all">
+                    <div class="overflow-hidden rounded-xl aspect-square bg-touchie-porcelain flex items-center justify-center">
+                      <img src="src/assets/images/creamy-butter.png" alt="Creamy Butter" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+                    </div>
+                    <p class="text-[11px] font-bold text-touchie-truffle mt-2 truncate">Creamy Butter</p>
+                    <p class="text-[10px] text-touchie-taupe">Bơ vani ngọt</p>
+                  </div>
+                </div>
+
+                <!-- Dải giá ưu đãi bên dưới -->
+                <div class="pt-3 border-t border-touchie-oat flex items-center justify-between text-xs">
+                  <span class="text-touchie-taupe">Đồng giá hũ 100gr:</span>
+                  <div class="text-right">
+                    <span class="text-[11px] text-touchie-taupe line-through">150.000₫</span>
+                    <span class="font-bold text-touchie-truffle text-sm ml-1">120.000 VNĐ</span>
+                  </div>
+                </div>
+
+              </div>
+
+              <!-- Ghi chú chân trang của banner -->
+              <div class="mt-4 px-2 flex items-center justify-between text-[11px] text-touchie-taupe">
+                <span>✦ Đổ tay thủ công tại Việt Nam</span>
+                <span class="text-touchie-blush font-semibold">Tặng que diêm dài vintage</span>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       BƯỚC 2: INTEREST (TẠO SỰ THÍCH THÚ) — TRANG CÔNG DỤNG & TRẢI NGHIỆM NẾN
+       Mục đích: Kích thích sự tò mò thông qua công dụng chi tiết dựa theo
+       bố cục của 3 ảnh trong folder Touchie (Trang 1, 2, 3 của PDF):
+       - Card 1 (PDF Trang 1): Pill tags "Thơm lâu", "Tiết kiệm", "Dịu nhẹ" + Mua 2 giảm 10%
+       - Card 2 (PDF Trang 2): THU ĐÔNG Set + Natural fragrance calm your mind + 4 icon nguyên liệu
+       - Card 3 (PDF Trang 3): Bố cục nến cột + Giảm 20%
+       - Mỗi card có nút "Mua Hàng Nhanh" dạng button nhỏ màu #C8A89B / #5E4A42
+  ===================================================================== -->
+  <section id="benefits" class="py-16 md:py-24 bg-white border-b border-touchie-oat/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12 sm:space-y-16">
+      
+      <!-- Section Header -->
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="text-xs uppercase tracking-widest font-semibold text-touchie-blush">
+          Thành Phần Lành Tính & An Toàn Ban Đêm
+        </span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl text-touchie-truffle font-normal">
+          Góc Nhỏ Vỗ Về Tâm Hồn
+        </h2>
+        <p class="text-xs sm:text-sm text-touchie-taupe leading-relaxed">
+          Được chiết xuất hoàn toàn từ sáp đậu nành và sáp cọ tự nhiên, an toàn tuyệt đối khi thắp vào ban đêm hoặc trong không gian kín khi bạn muốn thả lỏng tâm trí sau ngày dài.
+        </p>
+      </div>
+
+      <!-- 3 Card Bố cục công dụng phỏng theo Trang 1, 2, 3 của Bộ Design PDF -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <!-- CARD 1 (Dựa theo Layout PDF Trang 1): Pill tags + Quote Sáp Đậu Nành + Mua 2 Giảm 10% -->
+        <div class="bg-touchie-porcelain/60 rounded-[28px] p-7 border border-touchie-oat flex flex-col justify-between space-y-6 hover:shadow-soft-md hover:border-touchie-blush transition-all">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-touchie-truffle text-touchie-porcelain text-[10px] font-bold uppercase tracking-wider">
+                Ưu Đãi Kép
+              </span>
+              <span class="text-xs font-bold text-touchie-blush font-serif italic text-base">
+                Mua 2 Giảm 10%
+              </span>
+            </div>
+
+            <!-- 3 Pill Tags đúng theo PDF Trang 1 -->
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="pill-tag text-xs font-semibold">Thơm lâu</span>
+              <span class="pill-tag text-xs font-semibold">Tiết kiệm</span>
+              <span class="pill-tag text-xs font-semibold">Dịu nhẹ</span>
+            </div>
+
+            <p class="text-xs text-touchie-taupe leading-relaxed pt-2">
+              “Chiết xuất từ sáp đậu nành lành tính, mỗi hũ nến nhỏ là một trải nghiệm hương thơm tinh tế — thắp sáng không gian sống, vỗ về tâm trí và lan tỏa sự ấm áp sang trọng cho ngôi nhà.”
+            </p>
+
+            <div class="p-3 bg-white/80 rounded-2xl border border-touchie-oat text-[11px] text-touchie-truffle flex items-center gap-2.5">
+              <span>🕯️</span>
+              <span>Thời gian cháy êm dịu kéo dài từ <b>15 - 18 giờ</b></span>
+            </div>
+          </div>
+
+          <div class="pt-5 border-t border-touchie-oat flex items-center justify-between">
+            <span class="text-xs text-touchie-taupe">Thích hợp cho phòng khách</span>
+            <button onclick="quickAddToCart('Warm Orange (100gr)', 120000, 'src/assets/images/warm-orange.png')" class="btn-quick-buy">
+              <span>Mua Hàng Nhanh</span> &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- CARD 2 (Dựa theo Layout PDF Trang 2): THU ĐÔNG Set + Natural fragrance calm your mind + 4 Icon Nguyên Liệu -->
+        <div class="bg-touchie-oat/30 rounded-[28px] p-7 border-2 border-touchie-oat flex flex-col justify-between space-y-6 hover:shadow-soft-md hover:border-touchie-truffle transition-all relative overflow-hidden">
+          
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-touchie-blush text-touchie-truffle text-[10px] font-bold uppercase tracking-wider">
+                Trải Nghiệm Đêm
+              </span>
+              <span class="text-xs font-bold text-touchie-truffle font-serif text-base">
+                THU ĐÔNG Set
+              </span>
+            </div>
+
+            <p class="text-sm font-serif italic text-touchie-truffle leading-snug pt-1">
+              “Natural fragrance can calm your mind. Suitable for use at night when you want to sleep.”
+            </p>
+
+            <!-- 4 Icon Nét Vẽ Tay Nguyên Liệu theo đúng PDF Trang 2 -->
+            <div class="pt-2">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-touchie-taupe mb-2">Ingredients :</p>
+              <div class="grid grid-cols-4 gap-2 text-center bg-white/90 p-3 rounded-2xl border border-touchie-oat">
+                <div class="flex flex-col items-center">
+                  <span class="text-xl">🌸</span>
+                  <span class="text-[9px] text-touchie-taupe mt-1">Hoa dịu</span>
+                </div>
+                <div class="flex flex-col items-center">
+                  <span class="text-xl">🪵</span>
+                  <span class="text-[9px] text-touchie-taupe mt-1">Gỗ thông</span>
+                </div>
+                <div class="flex flex-col items-center">
+                  <span class="text-xl">🌿</span>
+                  <span class="text-[9px] text-touchie-taupe mt-1">Thảo mộc</span>
+                </div>
+                <div class="flex flex-col items-center">
+                  <span class="text-xl">🍊</span>
+                  <span class="text-[9px] text-touchie-taupe mt-1">Cam chín</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-5 border-t border-touchie-oat flex items-center justify-between">
+            <span class="text-xs text-touchie-taupe">Thích hợp đốt trước khi ngủ</span>
+            <button onclick="quickAddToCart('Pure Flower (100gr)', 120000, 'src/assets/images/orchid-veil.png')" class="btn-quick-buy">
+              <span>Mua Hàng Nhanh</span> &rarr;
+            </button>
+          </div>
+        </div>
+
+        <!-- CARD 3 (Dựa theo Layout PDF Trang 3): Nến Cột & Mộc Mạc + Giảm 20% -->
+        <div class="bg-touchie-porcelain/60 rounded-[28px] p-7 border border-touchie-oat flex flex-col justify-between space-y-6 hover:shadow-soft-md hover:border-touchie-blush transition-all">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <span class="px-3 py-1 rounded-full bg-touchie-taupe text-touchie-porcelain text-[10px] font-bold uppercase tracking-wider">
+                Tinh Tế & Mộc
+              </span>
+              <span class="text-xs font-bold text-touchie-truffle font-serif text-base">
+                Giảm 20%
+              </span>
+            </div>
+
+            <!-- Pill tags theo layout PDF Trang 3 -->
+            <div class="flex flex-wrap gap-2 pt-1">
+              <span class="pill-tag text-xs font-semibold">Khói sạch</span>
+              <span class="pill-tag text-xs font-semibold">Bấc cotton</span>
+              <span class="pill-tag text-xs font-semibold">100gr</span>
+            </div>
+
+            <p class="text-xs text-touchie-taupe leading-relaxed pt-2">
+              Sáp thực vật tự nhiên tan đều tới thành hũ, không lõm mặt nến (tunneling). Hũ thủy tinh hổ phách bảo quản tinh dầu nguyên vẹn khỏi ánh sáng mặt trời.
+            </p>
+
+            <div class="p-3 bg-white/80 rounded-2xl border border-touchie-oat text-[11px] text-touchie-truffle flex items-center gap-2.5">
+              <span>🍂</span>
+              <span>Hương thơm thư giãn, giảm mệt mỏi hiệu quả</span>
+            </div>
+          </div>
+
+          <div class="pt-5 border-t border-touchie-oat flex items-center justify-between">
+            <span class="text-xs text-touchie-taupe">Góc bàn trà & làm việc</span>
+            <button onclick="quickAddToCart('Creamy Butter (100gr)', 120000, 'src/assets/images/creamy-butter.png')" class="btn-quick-buy">
+              <span>Mua Hàng Nhanh</span> &rarr;
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       BƯỚC 3: DESIRE (KHƠI GỢI KHAO KHÁT)
+       Phần 3.1: Trưng bày danh mục 3 sản phẩm chủ đạo (Grid 3 cột)
+       - Mỗi thẻ có nền trắng, viền mảnh #D8C7B4, bo góc mềm mại
+       - Ảnh hũ nến thực tế (Warm Orange, Pure Flower, Creamy Butter)
+       - Giá gốc 150.000 VNĐ gạch ngang đi kèm giá khuyến mãi 120.000 VNĐ
+       - Nút Chọn Mua / Thêm Vào Giỏ
+  ===================================================================== -->
+  <section id="products" class="py-16 md:py-24 max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+    
+    <div class="flex flex-col md:flex-row md:items-end justify-between border-b border-touchie-oat pb-6 gap-4">
+      <div>
+        <span class="text-xs uppercase tracking-widest font-semibold text-touchie-blush">
+          Danh Mục Sản Phẩm Chủ Đạo
+        </span>
+        <h2 class="text-3xl sm:text-4xl text-touchie-truffle font-normal mt-1">
+          3 Sắc Thái Hương Thơm Touchie
+        </h2>
+      </div>
+      <p class="text-xs text-touchie-taupe">
+        Giá niêm yết: <span class="line-through">150.000 VNĐ</span> &bull; Ưu đãi hôm nay: <b class="text-touchie-truffle text-sm font-bold">120.000 VNĐ</b> / hũ 100gr
+      </p>
+    </div>
+
+    <!-- Product Grid 3 Cột Đều Nhau -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <!-- SẢN PHẨM 1: WARM ORANGE -->
+      <div id="card-warm-orange" class="bg-white rounded-[26px] border border-touchie-oat p-6 flex flex-col justify-between shadow-soft-sm hover:shadow-soft-lg hover:border-touchie-blush transition-all duration-300">
+        <div>
+          <!-- Ảnh sản phẩm -->
+          <div class="relative bg-touchie-porcelain aspect-square rounded-[20px] overflow-hidden flex items-center justify-center border border-touchie-oat/70 group">
+            <span class="absolute top-3 left-3 bg-touchie-truffle text-touchie-porcelain text-[10px] font-bold px-3 py-1 rounded-full z-10">
+              Bestseller
+            </span>
+
+            <img src="src/assets/images/warm-orange.png" alt="Warm Orange" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+
+            <!-- Overlay Quick View -->
+            <button onclick="openQuickView('warm-orange')" class="absolute inset-x-3 bottom-3 bg-white/95 text-touchie-truffle text-xs font-semibold py-2.5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity border border-touchie-oat hover:bg-touchie-truffle hover:text-white">
+              Xem Chi Tiết Mùi Hương
+            </button>
+          </div>
+
+          <!-- Thông tin chi tiết theo đúng nhãn PDF Trang 7 -->
+          <div class="mt-5 text-center space-y-2">
+            <span class="text-[10px] uppercase tracking-widest font-semibold text-touchie-blush">Cam ấm & Gỗ thông</span>
+            <h3 class="text-2xl text-touchie-truffle font-medium">Warm Orange</h3>
+            <p class="text-xs text-touchie-taupe font-medium">
+              Honey | Wood | Dry Orange | Amber
+            </p>
+            <p class="text-xs text-touchie-taupe line-clamp-2 leading-relaxed">
+              Cam chín mọng hòa quyện nhựa thông Siberi và hổ phách ấm nồng, xua tan cái lạnh và nạp đầy năng lượng tươi mới.
+            </p>
+
+            <div class="pt-3 border-t border-touchie-oat/60 flex items-center justify-center gap-2.5">
+              <span class="text-xs text-touchie-taupe line-through">150.000 VNĐ</span>
+              <span class="text-lg font-bold text-touchie-truffle">120.000 VNĐ</span>
+              <span class="text-[10px] bg-touchie-oat text-touchie-truffle font-bold px-2 py-0.5 rounded-full">-20%</span>
+            </div>
+            <p class="text-[10px] text-touchie-taupe">Trọng lượng: 100 gr</p>
+          </div>
+        </div>
+
+        <button onclick="quickAddToCart('Warm Orange (100gr)', 120000, 'src/assets/images/warm-orange.png')" class="mt-6 w-full btn-touchie-primary text-xs py-3.5">
+          Thêm Vào Giỏ Hàng
+        </button>
+      </div>
+
+      <!-- SẢN PHẨM 2: PURE FLOWER (ĐÚNG TÊN CHUẨN PDF TRANG 8) -->
+      <div id="card-pure-flower" class="bg-white rounded-[26px] border border-touchie-oat p-6 flex flex-col justify-between shadow-soft-sm hover:shadow-soft-lg hover:border-touchie-blush transition-all duration-300">
+        <div>
+          <!-- Ảnh sản phẩm -->
+          <div class="relative bg-touchie-porcelain aspect-square rounded-[20px] overflow-hidden flex items-center justify-center border border-touchie-oat/70 group">
+            <span class="absolute top-3 left-3 bg-touchie-blush text-touchie-truffle text-[10px] font-bold px-3 py-1 rounded-full z-10">
+              Thư Giãn Tinh Thần
+            </span>
+
+            <img src="src/assets/images/orchid-veil.png" alt="Pure Flower" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+
+            <!-- Overlay Quick View -->
+            <button onclick="openQuickView('pure-flower')" class="absolute inset-x-3 bottom-3 bg-white/95 text-touchie-truffle text-xs font-semibold py-2.5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity border border-touchie-oat hover:bg-touchie-truffle hover:text-white">
+              Xem Chi Tiết Mùi Hương
+            </button>
+          </div>
+
+          <!-- Thông tin chi tiết theo đúng nhãn PDF Trang 8 -->
+          <div class="mt-5 text-center space-y-2">
+            <span class="text-[10px] uppercase tracking-widest font-semibold text-touchie-blush">Hoa oải hương & Nhài</span>
+            <h3 class="text-2xl text-touchie-truffle font-medium">Pure Flower</h3>
+            <p class="text-xs text-touchie-taupe font-medium">
+              Lavender | Rose | Jasmine
+            </p>
+            <p class="text-xs text-touchie-taupe line-clamp-2 leading-relaxed">
+              Hoa oải hương dịu lành kết hợp hoa hồng Pháp và hoa nhài thanh sạch, vỗ về giấc ngủ sâu êm đềm mỗi tối.
+            </p>
+
+            <div class="pt-3 border-t border-touchie-oat/60 flex items-center justify-center gap-2.5">
+              <span class="text-xs text-touchie-taupe line-through">150.000 VNĐ</span>
+              <span class="text-lg font-bold text-touchie-truffle">120.000 VNĐ</span>
+              <span class="text-[10px] bg-touchie-oat text-touchie-truffle font-bold px-2 py-0.5 rounded-full">-20%</span>
+            </div>
+            <p class="text-[10px] text-touchie-taupe">Trọng lượng: 100 gr</p>
+          </div>
+        </div>
+
+        <button onclick="quickAddToCart('Pure Flower (100gr)', 120000, 'src/assets/images/orchid-veil.png')" class="mt-6 w-full btn-touchie-primary text-xs py-3.5">
+          Thêm Vào Giỏ Hàng
+        </button>
+      </div>
+
+      <!-- SẢN PHẨM 3: CREAMY BUTTER -->
+      <div id="card-creamy-butter" class="bg-white rounded-[26px] border border-touchie-oat p-6 flex flex-col justify-between shadow-soft-sm hover:shadow-soft-lg hover:border-touchie-blush transition-all duration-300">
+        <div>
+          <!-- Ảnh sản phẩm -->
+          <div class="relative bg-touchie-porcelain aspect-square rounded-[20px] overflow-hidden flex items-center justify-center border border-touchie-oat/70 group">
+            <span class="absolute top-3 left-3 bg-touchie-oat text-touchie-truffle text-[10px] font-bold px-3 py-1 rounded-full z-10">
+              Ngọt Ngào Ấm Cúm
+            </span>
+
+            <img src="src/assets/images/creamy-butter.png" alt="Creamy Butter" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+
+            <!-- Overlay Quick View -->
+            <button onclick="openQuickView('creamy-butter')" class="absolute inset-x-3 bottom-3 bg-white/95 text-touchie-truffle text-xs font-semibold py-2.5 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity border border-touchie-oat hover:bg-touchie-truffle hover:text-white">
+              Xem Chi Tiết Mùi Hương
+            </button>
+          </div>
+
+          <!-- Thông tin chi tiết theo đúng nhãn PDF Trang 9 -->
+          <div class="mt-5 text-center space-y-2">
+            <span class="text-[10px] uppercase tracking-widest font-semibold text-touchie-blush">Bơ tươi & Hạnh nhân</span>
+            <h3 class="text-2xl text-touchie-truffle font-medium">Creamy Butter</h3>
+            <p class="text-xs text-touchie-taupe font-medium">
+              Fresh Butter | Rich Cream | Almond
+            </p>
+            <p class="text-xs text-touchie-taupe line-clamp-2 leading-relaxed">
+              Bơ sữa béo ngậy ngọt dịu và hạnh nhân nướng thơm phức, tựa như đang ngồi thưởng thức bánh nóng trong tiệm bánh nhỏ.
+            </p>
+
+            <div class="pt-3 border-t border-touchie-oat/60 flex items-center justify-center gap-2.5">
+              <span class="text-xs text-touchie-taupe line-through">150.000 VNĐ</span>
+              <span class="text-lg font-bold text-touchie-truffle">120.000 VNĐ</span>
+              <span class="text-[10px] bg-touchie-oat text-touchie-truffle font-bold px-2 py-0.5 rounded-full">-20%</span>
+            </div>
+            <p class="text-[10px] text-touchie-taupe">Trọng lượng: 100 gr</p>
+          </div>
+        </div>
+
+        <button onclick="quickAddToCart('Creamy Butter (100gr)', 120000, 'src/assets/images/creamy-butter.png')" class="mt-6 w-full btn-touchie-primary text-xs py-3.5">
+          Thêm Vào Giỏ Hàng
+        </button>
+      </div>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================================================
+       PHẦN 3.2: HIGHLIGHT COMBO 3 HŨ (TIẾT KIỆM & ƯU ĐÃI ĐẶC BIỆT)
+       Bố cục Split Banner so sánh đối lập trực diện:
+       - Cột trái: Highlight Combo 3 Hũ 3 Hương - Trọn vẹn yêu thương (Giảm 10% + Freeship)
+       - Cột phải: Bảng so sánh đối lập Mua Lẻ vs Mua Combo (Highlight màu #D8C7B4)
+       - Đi kèm nút điều hướng "Mua Nhanh Combo Ngay"
+  ===================================================================== -->
+  <section id="combo" class="py-16 md:py-24 bg-touchie-oat/30 border-y border-touchie-oat">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 space-y-12">
+      
+      <div class="text-center max-w-2xl mx-auto space-y-3">
+        <span class="text-xs uppercase tracking-widest font-semibold text-touchie-blush">
+          Chiến Lược Tiết Kiệm Tối Đa
+        </span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl text-touchie-truffle font-normal">
+          Combo 3 Hũ 3 Hương — Trọn Vẹn Yêu Thương
+        </h2>
+        <p class="text-xs sm:text-sm text-touchie-taupe leading-relaxed">
+          Trải nghiệm trọn bộ 3 mùi hương best-seller của Touchie cho không gian ngập tràn cảm xúc, với ưu đãi giảm giá kép và miễn phí vận chuyển tận cửa nhà.
+        </p>
+      </div>
+
+      <!-- BẢNG SO SÁNH ĐỐI LẬP (MUA LẺ VS. MUA COMBO) ĐẶT CẠNH NHAU TRỰC DIỆN -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch max-w-5xl mx-auto">
+        
+        <!-- Cột So Sánh 1: MUA LẺ TỪNG HŨ (Ít ưu đãi, tốn ship) -->
+        <div class="lg:col-span-5 bg-white/90 rounded-[30px] p-7 sm:p-8 border border-touchie-oat flex flex-col justify-between shadow-soft-sm">
+          <div>
+            <div class="pb-4 border-b border-touchie-oat">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-touchie-taupe">Lựa chọn thường</span>
+              <h3 class="text-2xl text-touchie-truffle font-normal mt-1">Mua Lẻ Từng Hũ</h3>
+              <p class="text-xs text-touchie-taupe mt-1">Chỉ trải nghiệm được 1 nốt hương</p>
+            </div>
+
+            <div class="py-6 space-y-3 text-xs text-touchie-taupe">
+              <div class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">✕</span>
+                <span>Giá bán lẻ: <b>120.000 VNĐ</b> / 1 hũ</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">✕</span>
+                <span>Phí vận chuyển riêng: <b>+25.000₫ ~ 35.000₫</b></span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">✕</span>
+                <span>Chỉ thử được 1 hương, dễ gây cảm giác nhàm chán</span>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="w-5 h-5 rounded-full bg-red-100 text-red-600 flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">✕</span>
+                <span>Đóng gói hũ lẻ, không kèm hộp quà tặng hay thiệp viết tay</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-5 border-t border-touchie-oat text-center">
+            <span class="text-xs text-touchie-taupe">Chi phí thực tế cho 1 hũ lẻ:</span>
+            <p class="text-xl font-bold text-touchie-truffle mt-0.5">~ 150.000₫ (gồm ship)</p>
+          </div>
+        </div>
+
+        <!-- Cột So Sánh 2: MUA COMBO 3 HŨ (Nổi bật, Nền #D8C7B4 ấm áp, -10% + Freeship) -->
+        <div class="lg:col-span-7 bg-touchie-porcelain rounded-[30px] p-7 sm:p-9 border-2 border-touchie-truffle shadow-soft-lg flex flex-col justify-between relative overflow-hidden">
+          
+          <!-- Badge góc trên phải -->
+          <div class="absolute top-0 right-0 bg-touchie-truffle text-touchie-porcelain text-xs font-bold px-4 py-1.5 rounded-bl-2xl">
+            ★ KHUYÊN DÙNG • TIẾT KIỆM NHẤT
+          </div>
+
+          <div>
+            <div class="pb-4 border-b border-touchie-oat">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-touchie-blush">Lựa chọn thông minh</span>
+              <h3 class="text-2xl sm:text-3xl text-touchie-truffle font-normal mt-1">
+                Combo 3 Hũ 3 Hương
+              </h3>
+              <p class="text-xs text-touchie-taupe mt-1">Trọn bộ Warm Orange + Pure Flower + Creamy Butter</p>
+            </div>
+
+            <!-- Danh sách lợi ích vượt trội -->
+            <div class="py-6 space-y-3.5 text-xs text-touchie-truffle">
+              <div class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs flex-shrink-0">✓</span>
+                <span>Giá gốc 3 hũ: <s>450.000 VNĐ</s> &rarr; Giá lẻ 3 hũ: 360.000 VNĐ</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs flex-shrink-0">✓</span>
+                <span><b>GIẢM TIẾP 10%:</b> Chỉ còn <b class="text-base text-touchie-truffle">324.000 VNĐ</b> (tiết kiệm thêm 36.000₫)</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs flex-shrink-0">✓</span>
+                <span><b class="text-emerald-800 uppercase tracking-wider">FREESHIP TOÀN QUỐC</b> (Miễn phí 100% cước giao hàng tận nhà)</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs flex-shrink-0">✓</span>
+                <span>Sở hữu trọn vẹn cả 3 không gian hương thơm (ấm áp, thư giãn, ngọt ngào)</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <span class="w-5 h-5 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs flex-shrink-0">✓</span>
+                <span>Tặng kèm hộp bìa Touchie mộc mạc + Diêm dài + Thiệp viết tay xinh xắn</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Giá trọn gói & Nút CTA lớn -->
+          <div class="pt-6 border-t border-touchie-oat flex flex-col sm:flex-row items-center justify-between gap-5">
+            <div>
+              <span class="text-xs text-touchie-taupe block">Tổng thanh toán về tận tay:</span>
+              <div class="flex items-baseline gap-2.5">
+                <span class="text-3xl sm:text-4xl font-bold text-touchie-truffle">324.000 VNĐ</span>
+                <span class="text-xs text-touchie-taupe line-through">450.000₫</span>
+              </div>
+            </div>
+
+            <!-- Nút CTA "Mua Nhanh Combo Ngay" đúng brief -->
+            <button onclick="quickAddToCart('Combo 3 Hũ 3 Hương (Freeship)', 324000, 'src/assets/images/warm-orange.png')" class="btn-touchie-primary w-full sm:w-auto text-sm py-4 px-8">
+              <span>Mua Nhanh Combo Ngay</span> &rarr;
+            </button>
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- =====================================================================
+       BƯỚC 4: ACTION (HÀNH ĐỘNG) — FOOTER WEBSITE
+       Bố cục chuẩn brief khách: Nền tối ấm #5E4A42, chữ sáng #F0E7DE, chia 3 cột:
+       - Cột trái: Logo Touchie + dòng chữ “Nến thơm và quà tặng”
+       - Ở giữa:
+         SĐT: +84 38 531 5581
+         Email: touchie.vn@gmail.com
+         Địa chỉ: Minh Khai, Hai Bà Trưng, Hà Nội
+       - Bên phải:
+         Text “Trang chính thức”
+         5 Button bo tròn: Facebook, Instagram, Website, Shopee, TikTok
+  ===================================================================== -->
+  <footer id="about" class="bg-touchie-truffle text-touchie-porcelain py-16 px-4 sm:px-6 border-t border-touchie-truffle_dark">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-12 text-xs leading-relaxed">
+      
+      <!-- Cột Bên Trái: Logo Touchie + Slogan chuẩn -->
+      <div class="space-y-4">
+        <a href="#" class="inline-block">
+          <img src="src/assets/images/touchie-logo-light.png" alt="Touchie Vietnam" class="h-11 w-auto object-contain">
+        </a>
+        <p class="text-sm font-serif italic text-touchie-oat">
+          “Nến thơm và quà tặng”
+        </p>
+        <p class="text-touchie-porcelain/70 text-xs leading-relaxed max-w-sm">
+          Mỗi ngọn nến nhỏ thắp lên là một cái chạm yêu thương vỗ về tâm hồn. Tự hào được chế tác thủ công tại Việt Nam từ 100% sáp cọ và sáp đậu nành tự nhiên lành tính.
+        </p>
+      </div>
+
+      <!-- Cột Ở Giữa: Thông tin liên hệ đúng địa chỉ Minh Khai, HBT -->
+      <div class="space-y-3">
+        <h4 class="text-sm font-semibold uppercase tracking-wider text-white mb-4">
+          Thông Tin Liên Hệ
+        </h4>
+        <p class="flex items-center gap-2.5 text-touchie-porcelain/90">
+          <span class="text-touchie-blush">📞 SĐT:</span>
+          <a href="tel:0385315581" class="font-bold text-white hover:underline">+84 38 531 5581</a>
+        </p>
+        <p class="flex items-center gap-2.5 text-touchie-porcelain/90">
+          <span class="text-touchie-blush">✉️ Email:</span>
+          <a href="mailto:touchie.vn@gmail.com" class="text-white hover:underline">touchie.vn@gmail.com</a>
+        </p>
+        <p class="flex items-start gap-2.5 text-touchie-porcelain/90">
+          <span class="text-touchie-blush">📍 Địa chỉ:</span>
+          <span class="text-white">Minh Khai, Hai Bà Trưng, Hà Nội</span>
+        </p>
+        <p class="text-touchie-porcelain/60 text-[11px] pt-1">
+          Giờ phục vụ: 08:30 - 21:30 (Tất cả các ngày trong tuần)
+        </p>
+      </div>
+
+      <!-- Cột Bên Phải: "Trang chính thức" + 5 Button bo tròn theo brief -->
+      <div class="space-y-4">
+        <h4 class="text-sm font-semibold uppercase tracking-wider text-white mb-4">
+          Trang Chính Thức
+        </h4>
+        <p class="text-touchie-porcelain/70 text-xs">
+          Kết nối, xem feedback và đặt hàng qua các kênh chính thức của Touchie:
+        </p>
+
+        <!-- Nhóm 5 Button bo tròn chuẩn brief -->
+        <div class="flex flex-wrap gap-2.5 pt-1">
+          <a href="https://facebook.com" target="_blank" rel="noopener" class="btn-social">
+            <span>📘</span> Facebook
+          </a>
+          <a href="https://instagram.com" target="_blank" rel="noopener" class="btn-social">
+            <span>📷</span> Instagram
+          </a>
+          <a href="https://touchie.vn" target="_blank" rel="noopener" class="btn-social">
+            <span>🌐</span> Website
+          </a>
+          <a href="https://shopee.vn" target="_blank" rel="noopener" class="btn-social bg-touchie-oat text-touchie-truffle font-bold border-touchie-oat hover:bg-white">
+            <span>🛍️</span> Shopee
+          </a>
+          <a href="https://tiktok.com" target="_blank" rel="noopener" class="btn-social">
+            <span>🎵</span> TikTok
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Dòng Copyright chân trang -->
+    <div class="max-w-7xl mx-auto mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between text-touchie-porcelain/50 text-[11px] gap-2">
+      <p>&copy; 2026 Touchie Vietnam. Bảo lưu mọi quyền.</p>
+      <p>Nến thơm sáp thực vật & quà tặng xinh xắn.</p>
+    </div>
+  </footer>
+
+
+  <!-- =====================================================================
+       INTERACTIVE COMPONENTS: GIỎ HÀNG SLIDE-OVER + QUICK VIEW + VIETQR POPUP
+  ===================================================================== -->
+  
+  <!-- 1. SLIDE-OVER CART DRAWER -->
+  <div id="cart-drawer" class="fixed inset-0 z-50 overflow-hidden hidden" role="dialog" aria-modal="true">
+    <div onclick="closeDrawer()" class="absolute inset-0 bg-black/40 backdrop-blur-sm transition-opacity"></div>
+    <div class="fixed inset-y-0 right-0 max-w-md w-full bg-white shadow-soft-drawer flex flex-col justify-between border-l border-touchie-oat z-10">
+      
+      <!-- Drawer Header -->
+      <div class="p-6 border-b border-touchie-oat flex items-center justify-between bg-touchie-porcelain">
+        <div class="flex items-center gap-3">
+          <img src="src/assets/images/touchie-logo-dark.png" alt="Touchie" class="h-8 w-auto object-contain">
+          <div class="border-l border-touchie-oat pl-3">
+            <h3 class="font-serif text-xl text-touchie-truffle font-medium">Giỏ Hàng Của Bạn</h3>
+            <p class="text-[10px] text-touchie-taupe">Nến thơm & Quà tặng</p>
+          </div>
+        </div>
+        <button onclick="closeDrawer()" class="text-touchie-taupe hover:text-touchie-truffle text-2xl p-2">&times;</button>
+      </div>
+
+      <!-- Drawer Body -->
+      <div class="p-6 overflow-y-auto flex-1 space-y-5">
+        <div id="cart-items" class="space-y-4">
+          <!-- Dynamic Cart Items via JS -->
+        </div>
+
+        <!-- Form đặt hàng nhanh -->
+        <div class="pt-4 border-t border-touchie-oat space-y-3">
+          <p class="text-xs uppercase tracking-wider font-bold text-touchie-truffle">Thông tin nhận hàng nhanh</p>
+          <input type="text" id="order-name" placeholder="Họ và tên người nhận *" class="w-full border border-touchie-oat p-3 rounded-xl text-xs bg-touchie-porcelain/40 focus:outline-none focus:border-touchie-truffle">
+          <input type="tel" id="order-phone" placeholder="Số điện thoại nhận hàng *" class="w-full border border-touchie-oat p-3 rounded-xl text-xs bg-touchie-porcelain/40 focus:outline-none focus:border-touchie-truffle">
+          <input type="text" id="order-address" placeholder="Địa chỉ giao hàng (Số nhà, đường, phường, quận) *" class="w-full border border-touchie-oat p-3 rounded-xl text-xs bg-touchie-porcelain/40 focus:outline-none focus:border-touchie-truffle">
+          <textarea id="order-note" rows="2" placeholder="Nội dung thiệp quà tặng hoặc lời nhắn..." class="w-full border border-touchie-oat p-3 rounded-xl text-xs bg-touchie-porcelain/40 focus:outline-none focus:border-touchie-truffle"></textarea>
+        </div>
+      </div>
+
+      <!-- Drawer Footer -->
+      <div class="p-6 border-t border-touchie-oat bg-touchie-porcelain space-y-3">
+        <div class="flex items-center justify-between text-sm">
+          <span class="text-touchie-taupe">Tổng thanh toán:</span>
+          <span id="cart-total" class="font-serif text-2xl font-bold text-touchie-truffle">0₫</span>
+        </div>
+        <button onclick="submitOrder()" class="w-full btn-touchie-primary py-4 text-xs font-bold uppercase tracking-wider">
+          Xác Nhận Đặt Hàng Ngay
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 2. QUICK VIEW MODAL -->
+  <div id="quickview-modal" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white max-w-xl w-full rounded-[28px] border border-touchie-oat shadow-soft-lg relative overflow-hidden">
+      <button onclick="closeQuickView()" class="absolute top-4 right-4 text-touchie-taupe hover:text-touchie-truffle text-2xl z-10 p-2">&times;</button>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2">
+        <div class="bg-touchie-porcelain p-6 flex items-center justify-center border-b sm:border-b-0 sm:border-r border-touchie-oat">
+          <img id="qv-img" src="src/assets/images/warm-orange.png" alt="Product" class="max-h-56 object-contain rounded-xl">
+        </div>
+        <div class="p-6 sm:p-7 space-y-3 flex flex-col justify-between">
+          <div>
+            <span id="qv-badge" class="text-[10px] uppercase tracking-wider font-semibold text-touchie-blush">Bestseller</span>
+            <h3 id="qv-title" class="font-serif text-2xl text-touchie-truffle font-medium mt-1">Warm Orange</h3>
+            <p id="qv-notes" class="text-xs text-touchie-blush font-medium mt-0.5">Honey | Wood | Dry Orange | Amber</p>
+            <div class="pt-2 flex items-baseline gap-2">
+              <span id="qv-price" class="text-xl font-bold text-touchie-truffle">120.000 VNĐ</span>
+              <span class="text-xs text-touchie-taupe line-through">150.000₫</span>
+            </div>
+            <p id="qv-desc" class="text-xs text-touchie-taupe leading-relaxed pt-2">
+              Chiết xuất sáp cọ và sáp đậu nành tự nhiên, an toàn cho sức khỏe.
+            </p>
+          </div>
+          <button id="qv-btn-add" class="w-full btn-touchie-primary py-3 text-xs">
+            Thêm Vào Giỏ Hàng
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. VIETQR POPUP -->
+  <div id="qr-popup" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-white max-w-sm w-full p-7 rounded-[28px] border border-touchie-oat shadow-soft-lg text-center space-y-4">
+      <span class="text-3xl block">🎉</span>
+      <h3 class="font-serif text-2xl text-touchie-truffle font-medium">Đặt Hàng Thành Công!</h3>
+      <p class="text-xs text-touchie-taupe">Mã đơn: <span id="popup-order-id" class="font-bold text-touchie-truffle">TC2026</span></p>
+
+      <div class="bg-touchie-porcelain p-4 rounded-2xl border border-touchie-oat">
+        <p class="text-[11px] text-touchie-taupe mb-2">Quét mã VietQR chuyển khoản nhanh:</p>
+        <img id="popup-qr-img" src="" alt="VietQR" class="w-44 h-44 mx-auto rounded-xl shadow-sm border border-white object-contain">
+        <p id="popup-amount" class="text-lg font-bold text-touchie-truffle mt-2 font-serif">120.000 VNĐ</p>
+      </div>
+
+      <p class="text-[11px] text-touchie-taupe">Chuyên viên Touchie (+84 38 531 5581) sẽ liên hệ xác nhận đơn với bạn ngay.</p>
+
+      <button onclick="closeQrPopup()" class="w-full btn-touchie-primary py-3 text-xs">
+        Đã Hoàn Tất
+      </button>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT LOGIC CHO DEMO
+  ===================================================================== -->
+  <script>
+    // State giỏ hàng khởi tạo với 3 hũ của Combo để AD thấy ngay
+    let cart = [
+      { name: 'Warm Orange (100gr)', price: 120000, qty: 1, img: 'src/assets/images/warm-orange.png' },
+      { name: 'Pure Flower (100gr)', price: 120000, qty: 1, img: 'src/assets/images/orchid-veil.png' },
+      { name: 'Creamy Butter (100gr)', price: 120000, qty: 1, img: 'src/assets/images/creamy-butter.png' }
+    ];
+
+    const productsInfo = {
+      'warm-orange': {
+        title: 'Warm Orange (100gr)',
+        badge: 'Bestseller',
+        notes: 'Honey | Wood | Dry Orange | Amber',
+        price: 120000,
+        desc: 'Hương cam vàng mọng nước chín đượm, hòa quyện nhựa thông Siberi và hổ phách ấm nồng. 100% sáp cọ tự nhiên.',
+        img: 'src/assets/images/warm-orange.png'
+      },
+      'pure-flower': {
+        title: 'Pure Flower (100gr)',
+        badge: 'Thư Giãn Tinh Thần',
+        notes: 'Lavender | Rose | Jasmine',
+        price: 120000,
+        desc: 'Hoa oải hương dịu lành kết hợp hoa hồng cổ và hoa nhài trắng thanh khiết, vỗ về giấc ngủ êm đềm mỗi tối.',
+        img: 'src/assets/images/orchid-veil.png'
+      },
+      'creamy-butter': {
+        title: 'Creamy Butter (100gr)',
+        badge: 'Ngọt Ngào Ấm Cúm',
+        notes: 'Fresh Butter | Rich Cream | Almond',
+        price: 120000,
+        desc: 'Bơ sữa béo ngậy ngọt dịu và hạnh nhân nướng thơm phức, tựa như đang ngồi thưởng thức bánh nóng trong tiệm bánh nhỏ.',
+        img: 'src/assets/images/creamy-butter.png'
+      }
+    };
+
+    function openDrawer() {
+      document.getElementById('cart-drawer').classList.remove('hidden');
+    }
+
+    function closeDrawer() {
+      document.getElementById('cart-drawer').classList.add('hidden');
+    }
+
+    function quickAddToCart(name, price, img) {
+      const existing = cart.find(i => i.name === name);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ name, price, qty: 1, img });
+      }
+      renderCart();
+      openDrawer();
+    }
+
+    function changeQty(idx, delta) {
+      if (!cart[idx]) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      renderCart();
+    }
+
+    function removeFromCart(idx) {
+      cart.splice(idx, 1);
+      renderCart();
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cart-items');
+      const totalEl = document.getElementById('cart-total');
+      const badge = document.getElementById('header-cart-badge');
+
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      badge.textContent = totalQty;
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-10 space-y-2 text-touchie-taupe text-xs">
+            <span class="text-3xl block">🕯️</span>
+            <p>Giỏ hàng của bạn đang trống.</p>
+          </div>
+        `;
+        totalEl.textContent = '0 VNĐ';
+        return;
+      }
+
+      let total = 0;
+      container.innerHTML = cart.map((item, idx) => {
+        const itemTotal = item.price * item.qty;
+        total += itemTotal;
+        return `
+          <div class="flex items-center justify-between gap-3 pb-3 border-b border-touchie-oat text-xs">
+            <img src="${item.img}" alt="${item.name}" class="w-12 h-12 rounded-xl object-cover border border-touchie-oat bg-touchie-porcelain flex-shrink-0">
+            <div class="flex-1 min-w-0">
+              <p class="font-medium text-touchie-truffle truncate">${item.name}</p>
+              <p class="text-touchie-taupe text-[11px]">${item.price.toLocaleString('vi-VN')} VNĐ</p>
+              <div class="flex items-center gap-2 mt-1">
+                <button onclick="changeQty(${idx}, -1)" class="w-5 h-5 rounded border border-touchie-oat flex items-center justify-center bg-touchie-porcelain text-[11px]">-</button>
+                <span class="font-medium px-1">${item.qty}</span>
+                <button onclick="changeQty(${idx}, 1)" class="w-5 h-5 rounded border border-touchie-oat flex items-center justify-center bg-touchie-porcelain text-[11px]">+</button>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="font-bold text-touchie-truffle">${itemTotal.toLocaleString('vi-VN')}₫</span>
+              <button onclick="removeFromCart(${idx})" class="text-touchie-taupe hover:text-red-500 block text-xs mt-1">&times; Xóa</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      totalEl.textContent = total.toLocaleString('vi-VN') + ' VNĐ';
+    }
+
+    function openQuickView(key) {
+      const p = productsInfo[key];
+      if (!p) return;
+      document.getElementById('qv-title').textContent = p.title;
+      document.getElementById('qv-badge').textContent = p.badge;
+      document.getElementById('qv-notes').textContent = p.notes;
+      document.getElementById('qv-desc').textContent = p.desc;
+      document.getElementById('qv-img').src = p.img;
+      document.getElementById('qv-btn-add').onclick = function() {
+        quickAddToCart(p.title, p.price, p.img);
+        closeQuickView();
+      };
+      document.getElementById('quickview-modal').classList.remove('hidden');
+    }
+
+    function closeQuickView() {
+      document.getElementById('quickview-modal').classList.add('hidden');
+    }
+
+    function scrollToProduct(key) {
+      const el = document.getElementById('card-' + key);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleSearchModal() {
+      alert('Tính năng tìm kiếm nến thơm Touchie: Bạn có thể tìm "Cam", "Oải hương", "Bơ vani" hoặc "BST Thu Đông"!');
+    }
+
+    function submitOrder() {
+      if (cart.length === 0) {
+        alert('Giỏ hàng trống!');
+        return;
+      }
+      const totalAmount = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+      const orderId = 'TC' + Math.floor(1000 + Math.random() * 9000);
+
+      document.getElementById('popup-order-id').textContent = orderId;
+      document.getElementById('popup-amount').textContent = totalAmount.toLocaleString('vi-VN') + ' VNĐ';
+
+      // Sinh mã QR MB Bank theo SĐT trong brief của khách: 0385315581
+      const bankId = 'MB';
+      const accountNo = '0385315581';
+      const desc = encodeURIComponent(`TOUCHIE ${orderId}`);
+      const qrUrl = `https://img.vietqr.io/image/${bankId}-${accountNo}-compact.png?amount=${totalAmount}&addInfo=${desc}&accountName=TOUCHIE%20VIETNAM`;
+      document.getElementById('popup-qr-img').src = qrUrl;
+
+      closeDrawer();
+      document.getElementById('qr-popup').classList.remove('hidden');
+    }
+
+    function closeQrPopup() {
+      document.getElementById('qr-popup').classList.add('hidden');
+      alert('Cảm ơn bạn! Đơn hàng của bạn tại Touchie Vietnam đã được ghi nhận.');
+    }
+
+    // Khởi tạo render giỏ hàng
+    renderCart();
+  </script>
+
+</body>
+</html>
