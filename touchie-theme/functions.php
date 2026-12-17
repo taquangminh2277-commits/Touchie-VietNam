@@ -10,7 +10,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit; // Exit if accessed directly
 }
 
-define( 'TOUCHIE_VERSION', '1.7.2' );
+define( 'TOUCHIE_VERSION', '1.7.3' );
 define( 'TOUCHIE_FREESHIP_THRESHOLD', 324000 );
 define( 'TOUCHIE_ADMIN_EMAIL', 'touchie.vn@gmail.com' );
 define( 'TOUCHIE_BANK_ID', 'ACB' );
@@ -452,10 +452,10 @@ add_action( 'widgets_init', 'touchie_widgets_init' );
  * Enqueue scripts and styles.
  */
 function touchie_scripts() {
-    // 1. Google Fonts: Cormorant Garamond, Montserrat, Plus Jakarta Sans & Quicksand (+ Dancing Script when Holiday Edition is active)
-    $google_fonts_url = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap';
+    // 1. Google Fonts: Pruned to active weights only (Montserrat 700-900, Quicksand 400-700, Cormorant Garamond 400/italic, + Dancing Script 700 in Holiday mode)
+    $google_fonts_url = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400;1,700&family=Montserrat:wght@700;800;900&family=Quicksand:wght@400;500;600;700&display=swap';
     if ( touchie_is_christmas_mode() ) {
-        $google_fonts_url = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600;1,700&family=Dancing+Script:wght@700&family=Montserrat:ital,wght@0,700;0,800;0,900;1,700;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap';
+        $google_fonts_url = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400;1,700&family=Dancing+Script:wght@700&family=Montserrat:wght@700;800;900&family=Quicksand:wght@400;500;600;700&display=swap';
     }
     wp_enqueue_style(
         'touchie-google-fonts',
@@ -493,23 +493,29 @@ function touchie_scripts() {
         );
     }
 
-    // 5. Vanilla JavaScript Logic
+    // 5. Vanilla JavaScript Logic (Deferred so HTML parsing & LCP are never blocked)
     wp_enqueue_script(
         'touchie-main-js',
         TOUCHIE_URI . '/assets/js/main.js',
         array(),
         TOUCHIE_VERSION,
-        true
+        array(
+            'in_footer' => true,
+            'strategy'  => 'defer',
+        )
     );
 
-    // 5b. Seasonal Holiday Edition JS (Procedural pine garland, GPU snow, countdown & gift note presets)
+    // 5b. Seasonal Holiday Edition JS (Deferred)
     if ( touchie_is_christmas_mode() ) {
         wp_enqueue_script(
             'touchie-christmas-js',
             TOUCHIE_URI . '/assets/js/christmas.js',
             array( 'touchie-main-js' ),
             TOUCHIE_VERSION,
-            true
+            array(
+                'in_footer' => true,
+                'strategy'  => 'defer',
+            )
         );
     }
 
@@ -531,10 +537,98 @@ function touchie_scripts() {
 add_action( 'wp_enqueue_scripts', 'touchie_scripts' );
 
 /**
- * Helper: Get Asset Image URI
+ * Performance: Preload LCP Hero / Product WebP image early in <head>
+ */
+function touchie_preload_lcp_image() {
+    if ( is_front_page() ) {
+        echo '<link rel="preload" as="image" type="image/webp" href="' . esc_url( touchie_img( 'warm-orange.png' ) ) . '" fetchpriority="high">' . "\n";
+    } elseif ( function_exists( 'is_product' ) && is_product() ) {
+        global $post;
+        $slug = $post ? $post->post_name : 'warm-orange';
+        $all  = touchie_get_all_catalog_products();
+        if ( isset( $all[ $slug ]['image'] ) && empty( $all[ $slug ]['hidden_in_shop'] ) ) {
+            echo '<link rel="preload" as="image" type="image/webp" href="' . esc_url( $all[ $slug ]['image'] ) . '" fetchpriority="high">' . "\n";
+        }
+    }
+}
+add_action( 'wp_head', 'touchie_preload_lcp_image', 2 );
+
+/**
+ * Performance: Disable unnecessary WordPress Emoji script & styles site-wide
+ */
+function touchie_disable_emojis() {
+    remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+    remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+    remove_action( 'wp_print_styles', 'print_emoji_styles' );
+    remove_action( 'admin_print_styles', 'print_emoji_styles' );
+    remove_filter( 'the_content_feed', 'wp_staticize_emoji' );
+    remove_filter( 'comment_text_rss', 'wp_staticize_emoji' );
+    remove_filter( 'wp_mail', 'wp_staticize_emoji_for_email' );
+}
+add_action( 'init', 'touchie_disable_emojis' );
+
+/**
+ * Performance: Dequeue unused WooCommerce / Wishlist / Block assets on custom Touchie boutique pages.
+ * Keeps /tai-khoan/, /gio-hang/, /thanh-toan/, /wishlist/ and WP-Admin 100% untouched.
+ */
+function touchie_optimize_storefront_assets() {
+    if ( is_admin() ) {
+        return;
+    }
+
+    $is_wc_native_page = ( function_exists( 'is_cart' ) && is_cart() )
+        || ( function_exists( 'is_checkout' ) && is_checkout() )
+        || ( function_exists( 'is_account_page' ) && is_account_page() )
+        || is_page( array( 'wishlist', 'gio-hang', 'thanh-toan', 'tai-khoan' ) );
+
+    if ( $is_wc_native_page ) {
+        return;
+    }
+
+    // 1. Dequeue legacy WooCommerce stylesheets (our boutique templates use compiled Tailwind CSS)
+    foreach ( array( 'woocommerce-layout', 'woocommerce-smallscreen', 'woocommerce-general', 'wc-blocks-style', 'wc-blocks-vendors-style', 'woocommerce-inline' ) as $h ) {
+        wp_dequeue_style( $h );
+    }
+
+    // 2. Dequeue TI Wishlist CSS/Webfont/JS on custom storefront pages
+    foreach ( array( 'tinvwl', 'tinvwl-webfont', 'tinvwl-webfont-font' ) as $h ) {
+        wp_dequeue_style( $h );
+        wp_dequeue_script( $h );
+    }
+
+    // 3. Dequeue unused WooCommerce frontend JS (Touchie runs its own pure Vanilla JS Cart & Checkout Drawer)
+    foreach ( array( 'wc-cart-fragments', 'woocommerce', 'wc-add-to-cart', 'jquery-blockui', 'js-cookie', 'sourcebuster-js', 'wc-order-attribution' ) as $h ) {
+        wp_dequeue_script( $h );
+    }
+
+    // 4. Dequeue WP Gutenberg block CSS on non-blog custom templates
+    if ( ! is_singular( 'post' ) ) {
+        foreach ( array( 'wp-block-library', 'wp-block-library-theme', 'classic-theme-styles', 'global-styles' ) as $h ) {
+            wp_dequeue_style( $h );
+        }
+    }
+
+    // 5. Dequeue jQuery for anonymous guests on custom storefront pages (100% Vanilla JS theme)
+    if ( ! is_user_logged_in() ) {
+        wp_deregister_script( 'jquery' );
+        wp_deregister_script( 'jquery-core' );
+        wp_deregister_script( 'jquery-migrate' );
+    }
+}
+add_action( 'wp_enqueue_scripts', 'touchie_optimize_storefront_assets', 999 );
+
+/**
+ * Helper: Get Asset Image URI (Auto-upgrades .png to optimized .webp when available)
  */
 function touchie_img( $filename ) {
-    return TOUCHIE_URI . '/assets/images/' . sanitize_file_name( $filename );
+    $safe = sanitize_file_name( $filename );
+    if ( preg_match( '/\.png$/i', $safe ) ) {
+        $webp = preg_replace( '/\.png$/i', '.webp', $safe );
+        if ( file_exists( TOUCHIE_DIR . '/assets/images/' . $webp ) ) {
+            $safe = $webp;
+        }
+    }
+    return TOUCHIE_URI . '/assets/images/' . $safe;
 }
 
 /**

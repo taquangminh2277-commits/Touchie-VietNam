@@ -25,7 +25,7 @@
             title: 'Warm Orange',
             badge: '🍊 Mùi hương được thương nhất',
             notes: 'Cam Chín • Gỗ Ấm • Hổ Phách',
-            img: baseThemeUrl + '/assets/images/warm-orange.png'
+            img: baseThemeUrl + '/assets/images/warm-orange.webp'
         },
         'creamy-butter': {
             primary: 'rgba(235, 190, 115, 0.32)',
@@ -33,7 +33,7 @@
             title: 'Creamy Butter',
             badge: '🧁 Ngọt ngào êm ái',
             notes: 'Bơ Tươi • Vani • Hạnh Nhân',
-            img: baseThemeUrl + '/assets/images/creamy-butter.png'
+            img: baseThemeUrl + '/assets/images/creamy-butter.webp'
         },
         'orchid-veil': {
             primary: 'rgba(142, 124, 147, 0.30)',
@@ -41,7 +41,7 @@
             title: 'Orchid Veil',
             badge: '🪻 Thanh yên dịu mát',
             notes: 'Sương Mai • Hoa Phong Lan • Gỗ Đàn Hương',
-            img: baseThemeUrl + '/assets/images/orchid-veil.png'
+            img: baseThemeUrl + '/assets/images/orchid-veil.webp'
         }
     };
 
@@ -52,7 +52,7 @@
             badge: '🍊 Được thương nhất',
             price: 120000,
             desc: 'Sự kết hợp ấm áp giữa hương cam chín mọng, gỗ ấm mộc mạc và hổ phách dịu nhẹ — mang lại cảm giác thư thái, cân bằng và làm mới không gian sống của bạn.',
-            img: baseThemeUrl + '/assets/images/warm-orange.png',
+            img: baseThemeUrl + '/assets/images/warm-orange.webp',
             url: baseSiteUrl + 'san-pham/warm-orange/'
         },
         'creamy-butter': {
@@ -60,7 +60,7 @@
             badge: '🧁 Ngọt ngào êm ái',
             price: 120000,
             desc: 'Hòa quyện ngọt ngào giữa bơ tươi béo ngậy, vani êm dịu và hạnh nhân bùi thơm — mang lại cảm giác vỗ về, ấm áp như được cuộn tròn trong chiếc chăn êm.',
-            img: baseThemeUrl + '/assets/images/creamy-butter.png',
+            img: baseThemeUrl + '/assets/images/creamy-butter.webp',
             url: baseSiteUrl + 'san-pham/creamy-butter/'
         },
         'orchid-veil': {
@@ -68,7 +68,7 @@
             badge: '🪻 Thanh yên dịu mát',
             price: 120000,
             desc: 'Nốt sương mai thanh mát kết hợp cùng hoa phong lan dịu dàng trên nền gỗ đàn hương trầm ấm — giúp không gian trở nên yên ả, tinh tế và thanh lọc tâm trí.',
-            img: baseThemeUrl + '/assets/images/orchid-veil.png',
+            img: baseThemeUrl + '/assets/images/orchid-veil.webp',
             url: baseSiteUrl + 'san-pham/orchid-veil/'
         },
         'giftset-trio': {
@@ -76,7 +76,7 @@
             badge: '🎁 Tặng thiệp & Freeship',
             price: 324000,
             desc: 'Hộp quà cao cấp gồm trọn bộ 3 mùi hương nến thơm Touchie (Cam ấm, Bơ béo, Lan gỗ), tặng kèm lọ diêm gỗ dài vintage và thiệp thảo mộc viết tay — món quà tinh tế trao gửi cảm xúc trọn vẹn.',
-            img: baseThemeUrl + '/assets/images/warm-orange.png',
+            img: baseThemeUrl + '/assets/images/warm-orange.webp',
             url: baseSiteUrl + 'san-pham/giftset-trio/'
         },
         'combo-2-hu-tu-chon': {
@@ -84,7 +84,7 @@
             badge: '💛 Tiết kiệm 24k',
             price: 216000,
             desc: 'Một hũ để bàn làm việc, một hũ để góc đầu giường — hoặc rủ người bạn thân cùng chia sẻ 2 mùi hương yêu thích với giá thật hạt dẻ.',
-            img: baseThemeUrl + '/assets/images/creamy-butter.png',
+            img: baseThemeUrl + '/assets/images/creamy-butter.webp',
             url: baseSiteUrl + 'san-pham/combo-2-hu-tu-chon/'
         },
         'bo-phu-kien-cham-soc-nen': {
@@ -92,7 +92,7 @@
             badge: '✨ Phụ kiện xinh',
             price: 129000,
             desc: 'Trọn bộ kéo tỉa bấc, chuông chụp tắt nến không khói và khay đựng nhỏ xinh giúp hũ nến của bạn luôn sạch tinh tươm.',
-            img: baseThemeUrl + '/assets/images/warm-orange.png',
+            img: baseThemeUrl + '/assets/images/warm-orange.webp',
             url: baseSiteUrl + 'san-pham/bo-phu-kien-cham-soc-nen/'
         },
         'diem-go-dai-vintage': {
@@ -100,7 +100,7 @@
             badge: '🔥 Ai cũng thích',
             price: 39000,
             desc: 'Lọ thủy tinh nút bần đựng 50 que diêm gỗ thông dài 10cm, có sẵn mặt quẹt dưới đáy lọ để bạn thắp nến sâu thật dễ và an toàn.',
-            img: baseThemeUrl + '/assets/images/orchid-veil.png',
+            img: baseThemeUrl + '/assets/images/orchid-veil.webp',
             url: baseSiteUrl + 'san-pham/diem-go-dai-vintage/'
         }
     };
@@ -364,9 +364,9 @@
 
     function addBundle(type) {
         if (type === 2) {
-            addToCart('Combo 2 Hũ Nến Tự Chọn (Tiết kiệm 19k)', 216000, baseThemeUrl + '/assets/images/creamy-butter.png');
+            addToCart('Combo 2 Hũ Nến Tự Chọn (Tiết kiệm 24k)', 216000, baseThemeUrl + '/assets/images/creamy-butter.webp');
         } else if (type === 3) {
-            addToCart('Set 3 Hũ The Signature Trio Giftset', 324000, baseThemeUrl + '/assets/images/warm-orange.png');
+            addToCart('Set 3 Hũ The Signature Trio Giftset', 324000, baseThemeUrl + '/assets/images/warm-orange.webp');
         }
     }
 
@@ -591,7 +591,7 @@
             if (title) title.textContent = 'Nến Thơm Warm Orange (100gr)';
             if (desc) desc.textContent = 'Thơm mùi cam chín mọng vừa bóc vỏ, quyện nốt gỗ ấm mộc mạc và hổ phách dịu êm — xua tan mệt mỏi và nạp lại năng lượng ấm áp cho bạn!';
             if (price) price.textContent = '120.000₫';
-            selectedMoodProduct = { name: 'Nến Thơm Warm Orange (100gr)', price: 120000, img: baseThemeUrl + '/assets/images/warm-orange.png' };
+            selectedMoodProduct = { name: 'Nến Thơm Warm Orange (100gr)', price: 120000, img: baseThemeUrl + '/assets/images/warm-orange.webp' };
         } else if (type === 'creamy-butter') {
             const card = document.getElementById('mood-card-2');
             if (card) card.classList.add('ring-2', 'ring-[#C85A17]', 'bg-[#F2ECE4]/30');
@@ -599,7 +599,7 @@
             if (title) title.textContent = 'Nến Thơm Creamy Butter (100gr)';
             if (desc) desc.textContent = 'Thơm ngậy vị bơ tươi và kem béo bồng bềnh, điểm xuyết hạnh nhân nướng giòn tan — ôm ấp tâm trí và ru bạn vào giấc ngủ thật sâu.';
             if (price) price.textContent = '120.000₫';
-            selectedMoodProduct = { name: 'Nến Thơm Creamy Butter (100gr)', price: 120000, img: baseThemeUrl + '/assets/images/creamy-butter.png' };
+            selectedMoodProduct = { name: 'Nến Thơm Creamy Butter (100gr)', price: 120000, img: baseThemeUrl + '/assets/images/creamy-butter.webp' };
         } else if (type === 'orchid-veil') {
             const card = document.getElementById('mood-card-3');
             if (card) card.classList.add('ring-2', 'ring-[#C85A17]', 'bg-[#F2ECE4]/30');
@@ -607,7 +607,7 @@
             if (title) title.textContent = 'Nến Thơm Orchid Veil (100gr)';
             if (desc) desc.textContent = 'Trong trẻo mùi sương mai sớm cùng hoa lan tím và gỗ đàn hương tĩnh lặng — tạo góc nhỏ bình yên để bạn đọc sách hay làm việc.';
             if (price) price.textContent = '120.000₫';
-            selectedMoodProduct = { name: 'Nến Thơm Orchid Veil (100gr)', price: 120000, img: baseThemeUrl + '/assets/images/orchid-veil.png' };
+            selectedMoodProduct = { name: 'Nến Thơm Orchid Veil (100gr)', price: 120000, img: baseThemeUrl + '/assets/images/orchid-veil.webp' };
         }
 
         if (resultBox) {

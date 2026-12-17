@@ -1,6 +1,6 @@
 /* ==========================================================================
    Touchie Vietnam — Holiday Edition 2026 (Curated Christmas Overlay)
-   Version: 1.7.2
+   Version: 1.7.3
    Zero-bleed: Loaded ONLY when touchie_is_christmas_mode() === true.
    Scoped strictly under body.touchie-xmas (supports Light Day & Default Night).
    ========================================================================== */
@@ -98,7 +98,9 @@ body.touchie-xmas .touchie-announcement-bar .announcement-content {
 .touchie-xmas-cutoff-pill {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 5px;
+  min-width: 196px;
   padding: 2px 10px;
   border-radius: 999px;
   background: rgba(232, 213, 183, 0.14);

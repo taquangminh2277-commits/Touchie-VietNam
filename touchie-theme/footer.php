@@ -16,7 +16,7 @@
         <!-- CỘT 1 (BÊN TRÁI): Logo Touchie + Slogan trong ngoặc kép + Đoạn văn chuẩn ảnh -->
         <div class="space-y-4">
             <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="inline-block py-1 group">
-                <img src="<?php echo esc_url( touchie_img( 'touchie-logo-light.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="44" style="height: 44px !important; max-height: 44px !important; width: auto !important; max-width: 180px !important; object-fit: contain !important;" class="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+                <img src="<?php echo esc_url( touchie_img( 'touchie-logo-light.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="44" width="104" loading="lazy" decoding="async" style="height: 44px !important; max-height: 44px !important; width: auto !important; max-width: 180px !important; object-fit: contain !important;" class="h-11 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
             </a>
             
             <!-- Slogan in serif italic quotes chuẩn 100% ảnh -->
@@ -241,7 +241,7 @@
         <div class="grid grid-cols-1 md:grid-cols-2">
             <div class="bg-[#FAF7F2] p-8 flex items-center justify-center border-b md:border-b-0 md:border-r border-[#F2ECE4]">
                 <a id="qv-img-link" href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" class="block">
-                    <img id="qv-img" src="<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>" alt="Touchie QuickView" class="max-h-64 object-contain">
+                    <img id="qv-img" src="<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>" alt="Touchie QuickView" width="400" height="400" loading="lazy" decoding="async" class="max-h-64 object-contain">
                 </a>
             </div>
 

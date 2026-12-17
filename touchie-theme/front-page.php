@@ -346,7 +346,7 @@ $scent_meters = array(
                             </svg>
 
                             <a id="hero-showcase-link" href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" class="w-full h-full block" title="Xem chi tiết sản phẩm">
-                                <img id="hero-showcase-img" src="<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>" alt="Touchie Signature Candle" class="w-full h-full object-cover filter contrast-[1.02] transition-all duration-700 group-hover:scale-105">
+                                <img id="hero-showcase-img" src="<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>" alt="Touchie Signature Candle" width="900" height="900" fetchpriority="high" decoding="async" class="w-full h-full object-cover filter contrast-[1.02] transition-all duration-700 group-hover:scale-105">
                             </a>
                             
                             <span id="hero-showcase-badge" class="absolute top-3 left-3 bg-[#1C1917]/90 text-white text-[9px] tracking-widest uppercase px-3 py-1 font-medium rounded-full shadow-sm pointer-events-none">
@@ -527,7 +527,7 @@ $scent_meters = array(
                         </span>
 
                         <a href="<?php echo esc_url( home_url( '/san-pham/' . $key . '/' ) ); ?>" class="w-full h-full block" title="<?php echo esc_attr( $prod['name'] ); ?>">
-                            <img src="<?php echo esc_url( $prod['image'] ); ?>" alt="<?php echo esc_attr( $prod['name'] ); ?>" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
+                            <img src="<?php echo esc_url( $prod['image'] ); ?>" alt="<?php echo esc_attr( $prod['name'] ); ?>" width="900" height="900" loading="lazy" decoding="async" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
                         </a>
 
                         <!-- Quick View Button Overlay -->
@@ -710,19 +710,19 @@ $scent_meters = array(
                             <div class="grid grid-cols-3 gap-2 py-4 border-y border-[#F2ECE4]/60">
                                 <a href="<?php echo esc_url( home_url( '/san-pham/warm-orange/' ) ); ?>" class="text-center group/item block">
                                     <div class="w-16 h-16 mx-auto rounded-xl overflow-hidden border border-[#F2ECE4] group-hover/item:border-[#C85A17] shadow-sm mb-1.5 transition-colors">
-                                        <img src="<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>" alt="Warm Orange" class="w-full h-full object-cover">
+                                        <img src="<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>" alt="Warm Orange" width="64" height="64" loading="lazy" decoding="async" class="w-full h-full object-cover">
                                     </div>
                                     <p class="text-[9px] font-medium text-[#1C1917] group-hover/item:text-[#C85A17]">Warm Orange</p>
                                 </a>
                                 <a href="<?php echo esc_url( home_url( '/san-pham/creamy-butter/' ) ); ?>" class="text-center border-x border-[#F2ECE4]/60 px-1 group/item block">
                                     <div class="w-16 h-16 mx-auto rounded-xl overflow-hidden border border-[#F2ECE4] group-hover/item:border-[#C85A17] shadow-sm mb-1.5 transition-colors">
-                                        <img src="<?php echo esc_url( touchie_img( 'creamy-butter.png' ) ); ?>" alt="Creamy Butter" class="w-full h-full object-cover">
+                                        <img src="<?php echo esc_url( touchie_img( 'creamy-butter.png' ) ); ?>" alt="Creamy Butter" width="64" height="64" loading="lazy" decoding="async" class="w-full h-full object-cover">
                                     </div>
                                     <p class="text-[9px] font-medium text-[#1C1917] group-hover/item:text-[#C85A17]">Creamy Butter</p>
                                 </a>
                                 <a href="<?php echo esc_url( home_url( '/san-pham/orchid-veil/' ) ); ?>" class="text-center group/item block">
                                     <div class="w-16 h-16 mx-auto rounded-xl overflow-hidden border border-[#F2ECE4] group-hover/item:border-[#C85A17] shadow-sm mb-1.5 transition-colors">
-                                        <img src="<?php echo esc_url( touchie_img( 'orchid-veil.png' ) ); ?>" alt="Orchid Veil" class="w-full h-full object-cover">
+                                        <img src="<?php echo esc_url( touchie_img( 'orchid-veil.png' ) ); ?>" alt="Orchid Veil" width="64" height="64" loading="lazy" decoding="async" class="w-full h-full object-cover">
                                     </div>
                                     <p class="text-[9px] font-medium text-[#1C1917] group-hover/item:text-[#C85A17]">Orchid Veil</p>
                                 </a>

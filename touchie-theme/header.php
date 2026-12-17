@@ -149,7 +149,7 @@ $touchie_default_night = ! empty( $touchie_xmas_cfg['defaultNight'] );
         <?php if ( $touchie_is_xmas ) : ?>
             <span><?php echo esc_html( $touchie_xmas_cfg['announcement'] ); ?></span>
             <?php if ( ! empty( $touchie_xmas_cfg['cutoffDate'] ) ) : ?>
-                <span class="touchie-xmas-cutoff-pill">⏳ <?php echo esc_html( $touchie_xmas_cfg['cutoffLabel'] ); ?> <strong id="touchie-xmas-countdown">...</strong></span>
+                <span class="touchie-xmas-cutoff-pill">⏳ <?php echo esc_html( $touchie_xmas_cfg['cutoffLabel'] ); ?> <strong id="touchie-xmas-countdown">-- ngày --g --p</strong></span>
             <?php endif; ?>
         <?php else : ?>
             <span>✦ MIỄN PHÍ VẬN CHUYỂN TOÀN QUỐC CHO COMBO 3 HŨ (TỪ 324.000₫) ✦ TẶNG DIÊM DÀI VINTAGE & THIỆP THẢO MỘC ✦</span>
@@ -167,9 +167,9 @@ $touchie_default_night = ! empty( $touchie_xmas_cfg['defaultNight'] );
             <!-- BÊN TRÁI: Logo Touchie + Slogan "Nến thơm và quà tặng" -->
             <div class="header-logo touchie-logo-swap flex items-center">
                 <a href="<?php echo esc_url( home_url( '/' ) ); ?>" class="group flex flex-col items-start" aria-label="<?php bloginfo( 'name' ); ?>">
-                    <img src="<?php echo esc_url( touchie_img( 'touchie-logo-dark.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="40" style="height: 40px !important; max-height: 40px !important; width: auto !important; max-width: 170px !important; object-fit: contain !important;" class="logo-img-dark h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+                    <img src="<?php echo esc_url( touchie_img( 'touchie-logo-dark.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="40" width="94" style="height: 40px !important; max-height: 40px !important; width: auto !important; max-width: 170px !important; object-fit: contain !important;" class="logo-img-dark h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
                     <?php if ( $touchie_is_xmas ) : ?>
-                    <img src="<?php echo esc_url( touchie_img( 'touchie-logo-light.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="40" style="height: 40px !important; max-height: 40px !important; width: auto !important; max-width: 170px !important; object-fit: contain !important;" class="logo-img-light h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
+                    <img src="<?php echo esc_url( touchie_img( 'touchie-logo-light.png' ) ); ?>" alt="<?php bloginfo( 'name' ); ?>" height="40" width="94" style="height: 40px !important; max-height: 40px !important; width: auto !important; max-width: 170px !important; object-fit: contain !important;" class="logo-img-light h-10 w-auto object-contain transition-transform duration-300 group-hover:scale-105">
                     <?php endif; ?>
                     <span class="text-[10px] sm:text-[11px] font-light tracking-[0.16em] text-[#6B5344] mt-0.5 whitespace-nowrap">Nến thơm và quà tặng</span>
                 </a>

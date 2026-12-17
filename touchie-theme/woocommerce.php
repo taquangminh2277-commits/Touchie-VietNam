@@ -70,7 +70,7 @@ $shopee_url       = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'ht
                             <span class="absolute top-4 left-4 z-10 bg-[#1C1917] text-white text-[10px] uppercase tracking-widest px-3.5 py-1 font-medium rounded-full shadow-sm">
                                 <?php echo esc_html( $prod['badge'] ); ?>
                             </span>
-                            <img id="single-main-img" src="<?php echo esc_url( $prod['image'] ); ?>" alt="<?php echo esc_attr( $prod['name'] ); ?>" class="w-full h-full object-cover transition-all duration-500">
+                            <img id="single-main-img" src="<?php echo esc_url( $prod['image'] ); ?>" alt="<?php echo esc_attr( $prod['name'] ); ?>" width="900" height="900" fetchpriority="high" decoding="async" class="w-full h-full object-cover transition-all duration-500">
                         </div>
 
                         <!-- Thumbnails (Bo tròn xl) -->
@@ -427,7 +427,7 @@ $shopee_url       = ! empty( $wc_social['shopee'] ) ? $wc_social['shopee'] : 'ht
                                 </span>
 
                                 <a href="<?php echo esc_url( home_url( '/san-pham/' . $prod['id'] . '/' ) ); ?>" class="w-full h-full block">
-                                    <img src="<?php echo esc_url( $prod['image'] ); ?>" alt="<?php echo esc_attr( $prod['name'] ); ?>" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
+                                    <img src="<?php echo esc_url( $prod['image'] ); ?>" alt="<?php echo esc_attr( $prod['name'] ); ?>" width="900" height="900" loading="lazy" decoding="async" class="w-full h-full object-cover transition-all duration-700 group-hover:scale-105">
                                 </a>
 
                                 <button type="button" onclick="TouchieApp.openQuickView('<?php echo esc_attr( $key ); ?>')" class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-sm text-[#1C1917] text-[11px] uppercase tracking-wider font-medium py-2.5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 border border-[#F2ECE4] hover:bg-[#1C1917] hover:text-white rounded-full shadow-sm">

@@ -243,7 +243,7 @@ $products = touchie_get_default_products();
                                 <div class="lg:col-span-5">
                                     <div class="bg-white p-4 rounded-2xl border border-[#F2ECE4] shadow-md text-center">
                                         <div class="aspect-square rounded-xl overflow-hidden bg-[#FAF7F2]">
-                                            <img src="<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>" alt="Touchie Artisanal Candle" class="w-full h-full object-cover">
+                                            <img src="<?php echo esc_url( touchie_img( 'warm-orange.png' ) ); ?>" alt="Touchie Artisanal Candle" width="900" height="900" loading="lazy" decoding="async" class="w-full h-full object-cover">
                                         </div>
                                         <p class="font-luxury italic text-base text-[#1C1917] mt-3">“Nến thơm và quà tặng ấm áp từ tụi mình gửi bạn”</p>
                                     </div>
